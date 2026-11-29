@@ -2701,6 +2701,8 @@ async function main() {
     const m4 = merge(scan(), null).indices;
     if (m4.tw.date !== "2026-11-26" || m4.otc.value !== 289.84) errs.push("missing file must leave scan values (TAIEX dated)");
     if (m4.spx.date !== "2026-11-25" || m4.sox.date) errs.push("US close chips must carry usCloseDate (never on intraday)");
+    const lqUs = fs.readFileSync(path.join(ROOT, "src/live-quotes.js"), "utf8");
+    if (!/US_INDEX_CHIP_KEYS\.has\(key\) \? "America\/New_York" : "Asia\/Taipei"/.test(lqUs)) errs.push("live US index chips must be dated in ET, TW chips in Taipei time");
     const live = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/tw-index-closes.json"), "utf8"));
     for (const k of ["tw", "otc"]) if (!live[k] || !/^\d{4}-\d{2}-\d{2}$/.test(live[k].date || "") || !Number.isFinite(live[k].value)) errs.push(`tw-index-closes.json ${k} must carry date + value`);
     if (errs.length) fail(`熱門 TW official closes: ${errs.join("; ")}`);

@@ -457,6 +457,8 @@ function fmtClockTaipei(ms = Date.now()) {
   }
 }
 
+const US_INDEX_CHIP_KEYS = new Set(["spx", "nasdaq", "sox", "dji"]);
+
 function applyIndexChip(root, key, quote, fxExtra) {
   const nodes = root.querySelectorAll(`[data-lq-key="${key}"]`);
   if (!nodes.length || !quote || quote.price == null) return;
@@ -528,8 +530,11 @@ function applyIndexChip(root, key, quote, fxExtra) {
     const dateEl = chip.querySelector("[data-lq-field='date']");
     if (dateEl && quote.asOfMs) {
       try {
+        // US index chips show the US (ET) session date — Friday's 13:00 ET close is
+        // already Saturday in Taipei, which would mislabel the session.
+        const tz = US_INDEX_CHIP_KEYS.has(key) ? "America/New_York" : "Asia/Taipei";
         const md = new Date(quote.asOfMs).toLocaleDateString("en-US", {
-          timeZone: "Asia/Taipei", month: "2-digit", day: "2-digit",
+          timeZone: tz, month: "2-digit", day: "2-digit",
         });
         dateEl.textContent = md;
       } catch { /* keep server date */ }
