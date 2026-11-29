@@ -2675,6 +2675,38 @@ async function main() {
     else ok(`corporate actions: ${conv.length} CONVERT event(s) explained in plain words x4 locales (cash, shares, cash in lieu, realized, follow-up), history card, scan-exclusion note, engine + scan wiring`);
   }
 
+  // 2026-11-29: 熱門 TAIEX / 櫃買 use the newest official close (tw-index-closes.json) when newer than the scan
+  {
+    const errs = [];
+    const { parseTaiexRow } = await import(pathToFileURL(path.join(ROOT, "scripts/fetch-tw-index-closes.mjs")).href);
+    const mk = (dir, abs, pct) => ({ stat: "OK", date: "20261127", tables: [{ data: [["發行量加權股價指數", "39,308.08", dir, abs, pct, ""]] }] });
+    const up = parseTaiexRow(mk("<p style ='color:red'>+</p>", "156.27", "0.40"));
+    const dn = parseTaiexRow(mk("<p style ='color:green'>-</p>", "156.27", "0.40"));
+    if (!up || up.date !== "2026-11-27" || up.value !== 39308.08 || up.dayAbs !== 156.27 || up.dayPct !== 0.4) errs.push(`parseTaiexRow up ${JSON.stringify(up)}`);
+    if (!dn || dn.dayAbs !== -156.27 || dn.dayPct !== -0.4) errs.push(`parseTaiexRow down ${JSON.stringify(dn)}`);
+    if (parseTaiexRow({ stat: "很抱歉，沒有符合條件的資料!" }) !== null || parseTaiexRow(mk("+", "", "abc")) && parseTaiexRow(mk("+", "1", "99")) !== null) errs.push("parseTaiexRow must refuse garbage / impossible moves");
+    const ms = fs.readFileSync(path.join(ROOT, "src/main.js"), "utf8");
+    if (!/mergeTwIndexCloses\(cachedData, await twCloseP\)/.test(ms) || !/tw-index-closes\.json/.test(ms)) errs.push("main.js must merge tw-index-closes.json before mount");
+    const a = ms.indexOf("const TW_INDEX_RANGE");
+    const b = ms.indexOf("async function main()");
+    const merge = new Function(`${ms.slice(a, b)}; return mergeTwIndexCloses;`)();
+    const scan = () => ({ twCloseDate: "2026-11-26", usCloseDate: "2026-11-25", indices: { spx: { value: 7182.78, dayPct: -0.25, session: "close" }, sox: { value: 1, session: "intraday" }, tw: { name: "台灣加權 TAIEX", value: 39151.81, dayPct: 2.5 }, otc: { name: "櫃買", date: "2026-11-26", value: 289.84, dayPct: 5.03 } } });
+    const closes = { tw: { date: "2026-11-27", value: 39308.08, dayAbs: 156.27, dayPct: 0.4, source: "TWSE MI_INDEX" }, otc: { date: "2026-11-27", value: 285.77, dayAbs: -4.07, dayPct: -1.4, source: "TPEx" } };
+    const m1 = merge(scan(), closes).indices;
+    if (m1.tw.value !== 39308.08 || m1.tw.date !== "2026-11-27" || m1.tw.name !== "台灣加權 TAIEX" || m1.otc.value !== 285.77 || m1.otc.dayPct !== -1.4) errs.push(`newer official close not used ${JSON.stringify(m1)}`);
+    const m2 = merge(scan(), { tw: { ...closes.tw, date: "2026-11-26", value: 1 }, otc: { ...closes.otc, date: "2026-11-25" } }).indices;
+    if (m2.tw.value !== 39151.81 || m2.tw.date !== "2026-11-26" || m2.otc.value !== 289.84) errs.push("older/same-day close must not replace the scan (TAIEX keeps scan value, gains its date tag)");
+    const m3 = merge(scan(), { tw: { ...closes.tw, value: 5 }, otc: { ...closes.otc, dayPct: 40 } }).indices;
+    if (m3.tw.value !== 39151.81 || m3.otc.value !== 289.84) errs.push("out-of-range closes must be ignored");
+    const m4 = merge(scan(), null).indices;
+    if (m4.tw.date !== "2026-11-26" || m4.otc.value !== 289.84) errs.push("missing file must leave scan values (TAIEX dated)");
+    if (m4.spx.date !== "2026-11-25" || m4.sox.date) errs.push("US close chips must carry usCloseDate (never on intraday)");
+    const live = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/tw-index-closes.json"), "utf8"));
+    for (const k of ["tw", "otc"]) if (!live[k] || !/^\d{4}-\d{2}-\d{2}$/.test(live[k].date || "") || !Number.isFinite(live[k].value)) errs.push(`tw-index-closes.json ${k} must carry date + value`);
+    if (errs.length) fail(`熱門 TW official closes: ${errs.join("; ")}`);
+    else ok(`熱門 TAIEX / 櫃買: newer official close wins (live file TAIEX ${live.tw.date} ${live.tw.value}, 櫃買 ${live.otc.date} ${live.otc.value}); older/out-of-range ignored; TAIEX chip always dated`);
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }

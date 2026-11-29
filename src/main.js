@@ -86,6 +86,7 @@ function plainTimezoneNote(note) {
 }
 const DATA_URL = "./data/latest.json";
 const TAIPEI_FX_URL = "./data/usd-twd-taipei.json";
+const TW_INDEX_CLOSES_URL = "./data/tw-index-closes.json";
 
 /** Taiwan convention: 紅漲綠跌 */
 function pctClass(n) {
@@ -1471,6 +1472,59 @@ function mergeTaipeiFx(data, fx) {
   return data;
 }
 
+/** Official TWSE / TPEx closes (tw-index-closes.json); display-only, never blocks the page. */
+async function loadTwIndexCloses() {
+  try {
+    const r = await fetch(TW_INDEX_CLOSES_URL);
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+
+const TW_INDEX_RANGE = { tw: [1000, 200000], otc: [20, 2000] };
+
+/**
+ * 熱門 strip: the weekday scan writes indices.tw / indices.otc, so on weekends and holidays
+ * they lag the last TW session (Sun 11/29 showed TAIEX 11/26 while 台指期 showed the official
+ * 11/27 close). Use the official close only when it is NEWER than the scan's own date, and
+ * always give the TAIEX chip a date tag so the strip never shows an undated number.
+ */
+function mergeTwIndexCloses(data, closes) {
+  const idx = data?.indices;
+  if (!idx) return data;
+  // US chips: date them with the scan's own US close date (live quotes re-date them when they land).
+  const usYmd = /^\d{4}-\d{2}-\d{2}$/.test(data.usCloseDate || "") ? data.usCloseDate : null;
+  for (const key of ["spx", "nasdaq", "sox"]) {
+    const cur = idx[key];
+    if (cur && !cur.date && usYmd && cur.value != null && cur.session !== "intraday") cur.date = usYmd;
+  }
+  const scanYmd = /^\d{4}-\d{2}-\d{2}$/.test(data.twCloseDate || "") ? data.twCloseDate : null;
+  for (const key of ["tw", "otc"]) {
+    const cur = idx[key];
+    if (cur && !cur.date && scanYmd && cur.value != null) cur.date = scanYmd;
+    const c = closes?.[key];
+    if (!c || !/^\d{4}-\d{2}-\d{2}$/.test(c.date || "")) continue;
+    const [lo, hi] = TW_INDEX_RANGE[key];
+    if (!Number.isFinite(c.value) || c.value < lo || c.value > hi) continue;
+    if (c.dayPct != null && !(Number.isFinite(c.dayPct) && Math.abs(c.dayPct) <= 11)) continue;
+    const curYmd = cur?.date || scanYmd;
+    if (curYmd && c.date <= curYmd) continue;
+    idx[key] = {
+      name: cur?.name || c.name,
+      date: c.date,
+      value: c.value,
+      dayAbs: c.dayAbs ?? null,
+      dayPct: c.dayPct ?? null,
+      source: c.source,
+      sourceUrl: c.sourceUrl,
+      ...(c.stale ? { stale: true } : {}),
+    };
+  }
+  return data;
+}
+
 async function main() {
   const app = document.getElementById("app");
   // Saved non-default language: fetch its string chunk in parallel with data.
@@ -1483,11 +1537,13 @@ async function main() {
     // request them together (index.html also preloads latest.json) instead of
     // waiting for latest.json before asking for the paper book.
     const fxP = loadTaipeiFx();
+    const twCloseP = loadTwIndexCloses();
     const paperP = loadPaperPortfolio();
     const res = await fetch(DATA_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedData = await res.json();
     mergeTaipeiFx(cachedData, await fxP);
+    mergeTwIndexCloses(cachedData, await twCloseP);
     cachedPaper = await paperP;
     await langReady;
     applyDocumentLang();
