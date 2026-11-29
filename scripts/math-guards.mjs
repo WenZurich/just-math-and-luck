@@ -2012,7 +2012,7 @@ assert(stockRealizedPnl({ fillPrice: 10, avgCost: Infinity, sharesSold: 1 }) ===
     if (out !== legacyAddDays(ymd, d) || addDaysYmdUtc(out, -d) !== ymd) { bad(`addDays ${ymd} ${d}`); break; }
     n++; if ((legacyParse(out) - legacyParse(ymd)) / 86400000 !== d) { bad(`addDays distance ${ymd} ${d}`); break; }
   }
-  for (const [a, d, want] of [["2024-02-28", 1, "2024-02-29"], ["2026-03-01", -1, "2026-02-28"], ["2026-12-31", 1, "2027-01-01"], ["2026-10-22", -30, "2026-09-22"], ["2026-10-22", -7, "2026-10-15"], ["2026-10-22", -365, "2025-10-22"], ["2024-10-22", -365, "2023-10-23"]]) { n++; if (addDaysYmdUtc(a, d) !== want) bad(`addDays hand ${a}${d} → ${addDaysYmdUtc(a, d)} want ${want}`); }
+  for (const [a, d, want] of [["2024-02-28", 1, "2024-02-29"], ["2026-03-01", -1, "2026-02-28"], ["2026-12-31", 1, "2027-01-01"], ["2026-10-22", -30, "2026-09-22"], ["2026-10-22", -7, "2026-10-15"], ["2026-10-22", -365, "2025-10-22"], ["2024-10-22", -365, "2023-10-23"], ["0743-08-16", -9993, "0716-04-06"], ["0999-12-31", 1, "1000-01-01"]]) { n++; if (addDaysYmdUtc(a, d) !== want) bad(`addDays hand ${a}${d} → ${addDaysYmdUtc(a, d)} want ${want}`); }
   for (const [a, d] of [["2026-02-30", 1], ["2026-13-01", 1], ["2026-1-01", 1], [20261022, 1], ["2026-10-22", 1.5], ["2026-10-22", NaN]]) { n++; if (addDaysYmdUtc(a, d) !== null) bad(`addDays junk ${a},${d}`); }
   // 5) windowPerformance: verbatim legacy on random series + invariants + junk
   let wN = 0;
