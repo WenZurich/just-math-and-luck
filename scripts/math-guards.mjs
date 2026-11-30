@@ -3382,6 +3382,42 @@ function techFromBars(bars) {
   ok(`corporate actions (${n} cases: ROKU→FOXA hand case 56 sh → US$5,336.80 + 54 FOXA + 0.8744 sh cash-in-lieu US$58.27, realized +US$328.79; 20000 random deals = BigInt entitlement oracle, cents identities value = cash + stock, cost + realized = value, cash-in-lieu < 1 share; integral / 1-share / cash-only / stock-only / qty scaling; 11 refusals; 2000 random books equity bridge to the cent, acquirer blend, double-booking refused; engine date gate & market; listing filter holiday / half day / 1–2-day halt kept, 3 sessions stale, ROKU stale w/o list, delisted, last-day kept, wrong market, frozen 5 vs 4, flat-but-traded kept, unjudgeable kept, panel sessions, strategy-hit filter; live picks / strategy hits / positions / CONVERT terms & identities / dailyEquity)`);
 }
 
+// —— Paper sells: refused fill ≠ "sold today"; junk quote (0 / <0 / non-finite) is a gap, never a mark (2026-12-01) ——
+{
+  const { applySells, markPositions, quoteMap } = await import("./paper-trade.mjs");
+  const { readFileSync } = await import("node:fs");
+  const ledger = JSON.parse(readFileSync(new URL("../public/data/paper-portfolio.json", import.meta.url), "utf8"));
+  const latest = JSON.parse(readFileSync(new URL("../public/data/latest.json", import.meta.url), "utf8"));
+  const warn = console.warn; console.warn = () => {};
+  let n = 0, bad = 0;
+  try {
+    for (const m of ["TW", "US"]) {
+      const b0 = ledger.books[m];
+      for (const pos of b0.positions) {
+        const off = structuredClone(latest); off.us = (off.us || []).filter((s) => s.ticker !== pos.ticker); off.tw = (off.tw || []).filter((s) => s.ticker !== pos.ticker);
+        for (const junk of [0, -1, NaN, Infinity]) {
+          const b = structuredClone(b0), q = new Map(quoteMap(latest)); q.set(pos.ticker, { ticker: pos.ticker, price: junk, dayPct: -10, aboveSma20: false });
+          const nT = b.trades.length; let sold = null;
+          try { sold = applySells(b, off, m, q); } catch { sold = null; }
+          const p1 = b.positions.find((x) => x.ticker === pos.ticker);
+          n++; if (!sold || sold.has(pos.ticker) || b.trades.slice(nT).some((t) => t.ticker === pos.ticker) || !p1 || p1.qty !== pos.qty || p1.mark !== pos.mark) bad++;
+          const b2 = structuredClone(b0); try { markPositions(b2, q); } catch { bad++; }
+          n++; if (b2.positions.find((x) => x.ticker === pos.ticker).mark !== pos.mark) bad++;
+        }
+        const qv = quoteMap(latest).get(pos.ticker);
+        if (qv) {
+          const b = structuredClone(b0); b.positions.find((x) => x.ticker === pos.ticker).avgCost = 0;
+          const q = new Map(quoteMap(latest)); q.set(pos.ticker, { ...qv, dayPct: -10, aboveSma20: false });
+          const nT = b.trades.length; const sold = applySells(b, latest, m, q);
+          n++; if (sold.has(pos.ticker) || b.trades.slice(nT).some((t) => t.ticker === pos.ticker)) bad++;
+        }
+      }
+    }
+    const junkScan = structuredClone(latest); if (junkScan.us && junkScan.us[0]) { junkScan.us[0].price = 0; n++; const q = quoteMap(junkScan).get(junkScan.us[0].ticker); if (q && !(q.price > 0)) bad++; }
+  } finally { console.warn = warn; }
+  assert(bad === 0, `paper sells: refused fill not flagged sold, junk quote never marks/sells/throws (${n} live-ledger cases, ${bad} bad)`);
+}
+
 console.log("——");
 if (failures.length) {
   console.error(`▶ math-guards: ${failures.length} failure(s)`);

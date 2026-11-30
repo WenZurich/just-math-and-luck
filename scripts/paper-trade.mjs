@@ -209,15 +209,20 @@ function isLimitUpStyle(stock) {
   return limitUpStyleFlag(stock.dayPct, `${stock.risk || ""} ${stock.why || ""}`, LIMIT_UP_DAY_PCT);
 }
 
+/** A usable same-day quote price: finite and > 0. 0 / negative / NaN / ±Infinity is a data gap, never a mark or a fill. */
+function isQuotePrice(p) {
+  return typeof p === "number" && Number.isFinite(p) && p > 0;
+}
+
 /**
  * 合併 top5 + us + tw，給持倉標記市價用。
  * 掃描沒有、但仍持有的股票：用 paper-held-quotes 存下的同時段公開收盤價補（同一份 asOf 才採用）。
  */
-function quoteMap(latest) {
+export function quoteMap(latest) {
   const map = new Map();
   for (const list of [latest.top5 || [], latest.us || [], latest.tw || []]) {
     for (const s of list) {
-      if (s?.ticker && typeof s.price === "number") map.set(s.ticker, s);
+      if (s?.ticker && isQuotePrice(s.price)) map.set(s.ticker, s);
     }
   }
   const heldPath = join(ROOT, "public/data/paper-quotes", `${taipeiDate(latest.asOf)}.json`);
@@ -226,7 +231,7 @@ function quoteMap(latest) {
       const held = loadJson(heldPath);
       if (held.scanAsOf === latest.asOf) {
         for (const q of held.quotes || []) {
-          if (q?.ticker && typeof q.price === "number" && q.price > 0 && !map.has(q.ticker)) map.set(q.ticker, { ...q, heldQuote: true });
+          if (q?.ticker && isQuotePrice(q.price) && !map.has(q.ticker)) map.set(q.ticker, { ...q, heldQuote: true });
         }
       }
     } catch (e) {
@@ -281,10 +286,10 @@ function bookEquity(book) {
   return { positionsValue: roundMoney(v.positionsValue), equity: roundMoney(v.equity) };
 }
 
-function markPositions(book, quotes) {
+export function markPositions(book, quotes) {
   for (const p of book.positions) {
     const q = quotes.get(p.ticker);
-    if (q && typeof q.price === "number") {
+    if (q && isQuotePrice(q.price)) {
       p.mark = q.price;
       p.name = q.name || p.name;
       p.dayPct = q.dayPct;
@@ -353,7 +358,7 @@ function sellPosition(book, pos, qty, price, reason, reasonText, date, asOf) {
   return trade;
 }
 
-function applySells(book, latest, market, quotes) {
+export function applySells(book, latest, market, quotes) {
   const date = taipeiDate(latest.asOf);
   const inList = listTickers(latest, market);
   const soldTickers = new Set();
@@ -361,8 +366,8 @@ function applySells(book, latest, market, quotes) {
 
   for (const pos of book.positions) {
     const q = quotes.get(pos.ticker) || null;
-    if (!q || typeof q.price !== "number") {
-      // 當天沒有這檔的真實報價：不拿舊標記價成交，今天先不動它（資料缺口，不是訊號）
+    if (!q || !isQuotePrice(q.price)) {
+      // 當天沒有這檔的真實報價（或報價是 0／負數／非有限數＝資料缺口）：不拿舊標記價成交，今天先不動它（資料缺口，不是訊號）
       console.warn(`[paper] ${market} ${pos.ticker}: no same-day quote; holding, no sell rule applied`);
       remaining.push(pos);
       continue;
@@ -391,8 +396,9 @@ function applySells(book, latest, market, quotes) {
     const action = exit ? { reason: exit.reason, text: EXIT_TEXT[exit.reason], qty: exit.qty } : null;
 
     if (action) {
-      sellPosition(book, pos, action.qty, mark, action.reason, action.text, date, latest.asOf);
-      soldTickers.add(pos.ticker);
+      // only a BOOKED sale counts as "sold today"; a refused fill (junk cost/qty) leaves the position untouched
+      const trade = sellPosition(book, pos, action.qty, mark, action.reason, action.text, date, latest.asOf);
+      if (trade) soldTickers.add(pos.ticker);
     }
     if (pos.qty > 0) remaining.push(pos);
   }
