@@ -193,14 +193,14 @@ function paint(root, data, { error } = {}) {
   ]
     .map(
       (s) =>
-        `<button type="button" class="zj-subtab${sourceFilter === s.id ? " is-active" : ""}" data-zj-source="${s.id}">${escapeHtml(s.label)}</button>`
+        `<button type="button" class="zj-subtab${sourceFilter === s.id ? " is-active" : ""}" aria-pressed="${sourceFilter === s.id}" data-zj-source="${s.id}">${escapeHtml(s.label)}</button>`
     )
     .join("");
 
   const seriesTabs = seriesOpts
     .map((s) => {
       const label = s === "all" ? t("zhangJunanFilterSeriesAll") : s;
-      return `<button type="button" class="zj-series-tab${seriesFilter === s ? " is-active" : ""}" data-zj-series="${escapeHtml(s)}">${escapeHtml(label)}</button>`;
+      return `<button type="button" class="zj-series-tab${seriesFilter === s ? " is-active" : ""}" aria-pressed="${seriesFilter === s}" data-zj-series="${escapeHtml(s)}">${escapeHtml(label)}</button>`;
     })
     .join("");
 
@@ -228,8 +228,8 @@ function paint(root, data, { error } = {}) {
       </label>
     </div>
 
-    <div class="zj-subtabs" role="tablist" aria-label="${escapeHtml(t("zhangJunanSourceFilters"))}">${sourceTabs}</div>
-    <div class="zj-series-tabs" role="tablist" aria-label="${escapeHtml(t("zhangJunanSeriesFilters"))}">${seriesTabs}</div>
+    <div class="zj-subtabs" role="group" aria-label="${escapeHtml(t("zhangJunanSourceFilters"))}">${sourceTabs}</div>
+    <div class="zj-series-tabs" role="group" aria-label="${escapeHtml(t("zhangJunanSeriesFilters"))}">${seriesTabs}</div>
 
     <p class="zj-source-line">
       ${escapeHtml(t("zhangJunanSourceLine"))}
@@ -238,7 +238,7 @@ function paint(root, data, { error } = {}) {
       <a class="pc-link pc-link-ext" href="${PTT_USER}" target="_blank" rel="noopener noreferrer">PTT ${escapeHtml(data.person?.pttId || "et220870")}</a>
     </p>
 
-    <div class="zj-list" role="list">
+    <div class="zj-list">
       ${
         slice.length
           ? slice.map(postCard).join("")

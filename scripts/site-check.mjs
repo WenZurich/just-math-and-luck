@@ -16,10 +16,15 @@
  * and then falls back to a CORS proxy by design, so the browser logs CORS errors for those
  * hosts. They are counted as "expectedCors" in the report.
  *
+ * Accessibility: every route/viewport also runs axe-core (WCAG 2.0/2.1/2.2 A+AA rules). A "serious" or
+ * "critical" violation fails the check (e.g. text under 4.5:1 contrast, unlabeled button); "moderate"/"minor"
+ * ones are warnings. Set SITE_CHECK_AXE=0 to skip.
+ *
  * Screenshots + report.json go to /workspace/site-checks/YYYY-MM-DD/ (Asia/Taipei date).
  * Exit code 0 = all pass, 1 = at least one failure, 2 = could not start the browser.
  */
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { homedir } from "node:os";
 import { chromium } from "playwright-core";
@@ -38,6 +43,13 @@ const JINA_HOST = "r.jina.ai";
 /** Live-quote polling endpoints; blocked on every route except 今日 so 32 reloads don't get the proxy rate-limited. */
 const LIVE_QUOTE_RE = /\/v7\/finance\/spark|mis\.twse\.com\.tw\/stock\/api\/getStockInfo/i;
 const BANNED_TEXT = ["資料不足", "資料不全"];
+const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const AXE_FAIL_IMPACTS = new Set(["serious", "critical"]);
+let AXE_SRC = null;
+if (process.env.SITE_CHECK_AXE !== "0") {
+  try { AXE_SRC = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8"); }
+  catch { AXE_SRC = null; }
+}
 /** Page ids (vp/route) where the page's own r.jina.ai request was refused (401/403/429). */
 const relayRefusedOn = new Map();
 
@@ -183,6 +195,31 @@ async function checkLookup(page, where, { market, q }) {
 }
 
 /** Does r.jina.ai (the CORS relay lookup/live quotes fall back to) serve this checker's network? */
+/** axe-core audit of the current page state (after settle). Returns a compact summary for report.json. */
+async function checkA11y(page, where) {
+  if (!AXE_SRC) return null;
+  let violations;
+  try {
+    await page.addScriptTag({ content: AXE_SRC });
+    violations = await page.evaluate(async (tags) => {
+      // eslint-disable-next-line no-undef
+      const r = await axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] });
+      return r.violations.map((v) => ({
+        id: v.id, impact: v.impact, help: v.help, n: v.nodes.length,
+        nodes: v.nodes.slice(0, 3).map((n) => `${n.target.join(" ")} — ${String(n.failureSummary || "").replace(/\s+/g, " ").slice(0, 160)}`),
+      }));
+    }, AXE_TAGS);
+  } catch (e) {
+    warn(where, `a11y audit could not run: ${String(e.message || e).split("\n")[0]}`);
+    return null;
+  }
+  for (const v of violations) {
+    const msg = `a11y ${v.impact} ${v.id} ×${v.n}: ${v.help} — ${v.nodes[0] || ""}`;
+    if (AXE_FAIL_IMPACTS.has(v.impact)) fail(where, msg); else warn(where, msg);
+  }
+  return violations.map((v) => `${v.impact}:${v.id}×${v.n}`);
+}
+
 async function probeRelay() {
   report.relayBlockedForChecker = null;
   try {
@@ -317,7 +354,7 @@ async function main() {
   mkdirSync(OUT, { recursive: true });
   const exe = findChrome();
   if (!exe) { console.error("No Chrome/Chromium found. Set CHROME_PATH."); process.exit(2); }
-  console.log(`site-check ${BASE}\nbrowser ${exe}\nout ${OUT}`);
+  console.log(`site-check ${BASE}\nbrowser ${exe}\nout ${OUT}\na11y ${AXE_SRC ? `axe-core (${AXE_TAGS.join(", ")})` : "skipped"}`);
   let browser;
   try {
     browser = await chromium.launch({ executablePath: exe, headless: true, args: ["--no-sandbox", "--disable-gpu"] });
@@ -379,6 +416,7 @@ async function main() {
           entry.marquees = await checkMarquees(page, where);
           if (vp.isMobile) await checkMoreSheet(page, `${vp.id}/more`, join(OUT, `${vp.id}-more-open.png`));
         }
+        entry.a11y = await checkA11y(page, where);
         await page.screenshot({ path: join(OUT, `${vp.id}-${route.id}.png`), fullPage: true });
         report.pages.push(entry);
       } catch (e) {

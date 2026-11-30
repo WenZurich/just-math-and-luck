@@ -196,7 +196,7 @@ function paint(root, data, { error } = {}) {
       <a class="pc-link" href="${GOOAYE_RESEARCH_HASH}">${escapeHtml(t("podcastsGotoResearch"))}</a>
     </p>
 
-    <div class="gy-list" role="list">
+    <div class="gy-list">
       ${
         slice.length
           ? slice.map(episodeCard).join("")

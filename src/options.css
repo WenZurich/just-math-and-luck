@@ -155,7 +155,7 @@ details.uo-book[open] { padding-bottom: 0.75rem; }
 }
 .uo-fit-yes { background: var(--ok-bg); color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent); }
 .uo-fit-no { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
-.uo-risk-k { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; opacity: 0.85; }
+.uo-risk-k { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; } /* no opacity: it dropped the amber label to 4.1–4.4:1 (WCAG AA needs 4.5:1) */
 .uo-setup p:last-child { margin-bottom: 0; }
 @media (min-width: 960px) { .uo-setups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 600px) and (max-width: 959px) { .uo-setups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

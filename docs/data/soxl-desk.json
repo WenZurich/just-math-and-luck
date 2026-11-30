@@ -2,15 +2,20 @@
   "market": "US",
   "ticker": "SOXL",
   "fundName": "Direxion Daily Semiconductor Bull 3X ETF",
-  "asOf": "2026-11-30T00:13:31.458Z",
+  "asOf": "2026-11-30T01:51:23.756Z",
   "quote": {
-    "price": 36.57,
-    "change": 4.55,
-    "changePct": 14.21,
+    "price": 38.45,
+    "change": 1.88,
+    "changePct": 5.14,
     "currency": "USD",
-    "session": "NYSE Arca regular close (November 27 at 1:00:01 PM EST)",
+    "session": "overnight / extended (Yahoo)",
     "source": "https://finance.yahoo.com/quote/SOXL/",
-    "regularClose": null
+    "regularClose": {
+      "price": 36.57,
+      "change": 4.55,
+      "changePct": 14.21,
+      "session": "NYSE Arca regular close (November 27 at 1:00:01 PM EST)"
+    }
   },
   "holdingsAsOf": "2026-07-31",
   "holdingsSource": {
@@ -60,6 +65,15 @@
       "detail": "DividendInvestor reports a $0.0929 per-share distribution declared September 21, with a September 29 payment date for holders of record September 22.",
       "sources": [
         "https://www.dividendinvestor.com/dividend-news/20260921/daily-semiconductor-bull-3x-shs-direxion-shares-exchange-traded-fund-trust-nyse-soxl-declared-a-dividend-of-$0.0929-per-share/"
+      ]
+    },
+    {
+      "type": "session",
+      "severity": "info",
+      "title": "目前顯示隔夜／延長時段報價",
+      "detail": "最新報價時段：overnight / extended (Yahoo)。正規收盤另見 hero 備註。",
+      "sources": [
+        "https://finance.yahoo.com/quote/SOXL/"
       ]
     }
   ],
@@ -539,12 +553,11 @@
     "Research seed: /workspace/soxl-research/soxl-holdings-raw.json",
     "SEC N-PORT: https://www.sec.gov/Archives/edgar/data/1424958/000119312526404435/0001193125-26-404435.txt",
     "Yahoo quote page: https://finance.yahoo.com/quote/SOXL/",
-    "Yahoo quote HTML refresh @ 2026-11-30T00:13:31.458Z",
+    "Yahoo quote HTML refresh @ 2026-11-30T01:51:23.756Z",
     "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SOXL&region=US&lang=en-US",
     "Yahoo chart daily closes for 14 equity holdings"
   ],
   "blockers": [
-    "SEC N-PORT refresh: EDGAR feed HTTP 400",
     "https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs?keyword=soxl: 403/Cloudflare security verification — Could not download the issuer’s daily holdings CSV directly; the official page was still used as the product reference URL.",
     "https://query1.finance.yahoo.com/v8/finance/chart/SOXL?range=1d&interval=1m&includePrePost=true: 429 Too Many Requests — Used Yahoo’s public quote page instead for the quote snapshot.",
     "https://www.etf.com/SOXL: Cloudflare blocked — ETF.com holdings page could not be fetched; no ETF.com weights were used."

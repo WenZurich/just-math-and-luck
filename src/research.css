@@ -384,7 +384,7 @@
 }
 
 .rl-chip-count {
-  opacity: 0.65;
+  color: var(--text-dim); /* was opacity 0.65 → 2.9:1 on the grey chip; text-dim is AA */
   font-weight: 600;
   margin-left: 0.15rem;
 }
@@ -504,7 +504,7 @@
   color: var(--accent);
 }
 .rl-chip-count {
-  opacity: 0.65;
+  color: var(--text-dim); /* was opacity 0.65 → 2.9:1 on the grey chip; text-dim is AA */
   font-weight: 600;
   margin-left: 0.15rem;
 }

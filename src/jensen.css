@@ -71,6 +71,9 @@
   color: var(--accent);
   font-weight: 650;
   text-decoration: none;
+  display: inline-block;
+  min-height: 24px; /* WCAG 2.2 target size: the two stacked source links were 20px tall */
+  padding-block: 0.1rem;
 }
 .jh-yt:hover { text-decoration: underline; }
 .jh-source-cite { margin-left: 0.25rem; }

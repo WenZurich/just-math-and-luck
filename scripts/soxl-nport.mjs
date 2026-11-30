@@ -109,7 +109,7 @@ export function parseNportHoldings(xml, topN = 20) {
 /** Newest SOXL N-PORT-P from EDGAR (series-level atom feed). */
 export async function fetchLatestSoxlNport({ fetchImpl = fetch, ua = SEC_UA } = {}) {
   if (!ua) throw new Error("No real SEC contact (SEC_CONTACT placeholder/invalid); EDGAR refresh skipped");
-  const feed = `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${SOXL_SERIES_ID}&type=NPORT-P&dateb=&owner=include&count=5&output=atom`;
+  const feed = `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${SOXL_SERIES_ID}&type=NPORT-P&dateb=&owner=include&count=10&output=atom`;
   const r = await fetchImpl(feed, { headers: { "User-Agent": ua, Accept: "application/atom+xml" } });
   if (!r.ok) throw new Error(`EDGAR feed HTTP ${r.status}`);
   const atom = await r.text();

@@ -2709,6 +2709,45 @@ async function main() {
     else ok(`熱門 TAIEX / 櫃買: newer official close wins (live file TAIEX ${live.tw.date} ${live.tw.value}, 櫃買 ${live.otc.date} ${live.otc.value}); older/out-of-range ignored; TAIEX chip always dated`);
   }
 
+  {
+    // 2026-11-30: a11y — options 風險形狀 label contrast + axe-core audit in check:live; SOXL N-PORT EDGAR feed count.
+    const errs = [];
+    const optCss = fs.readFileSync(path.join(ROOT, "src/options.css"), "utf8");
+    const riskRule = optCss.match(/\.uo-risk-k\s*\{([^}]*)\}/)?.[1] || "";
+    if (!riskRule) errs.push(".uo-risk-k rule missing");
+    if (/opacity\s*:/.test(riskRule)) errs.push(".uo-risk-k must not use opacity (amber label fell to 4.1–4.4:1, below WCAG AA 4.5:1)");
+    // Amber label colour (computed rgb(138,88,0)) must clear 4.5:1 on both card backgrounds seen live.
+    const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+    for (const bg of [[255, 255, 255], [241, 248, 245]]) if (cr([138, 88, 0], bg) < 4.5) errs.push(`amber label contrast ${cr([138, 88, 0], bg).toFixed(2)} < 4.5 on rgb(${bg})`);
+    const sc = fs.readFileSync(path.join(ROOT, "scripts/site-check.mjs"), "utf8");
+    if (!/axe-core\/axe\.min\.js/.test(sc) || !/entry\.a11y = await checkA11y\(page, where\)/.test(sc)) errs.push("check:live must run the axe-core audit on every route");
+    if (!/AXE_FAIL_IMPACTS = new Set\(\["serious", "critical"\]\)/.test(sc)) errs.push("check:live must fail on serious/critical a11y violations");
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+    if (!pkg.devDependencies?.["axe-core"]) errs.push("axe-core devDependency missing");
+    // EDGAR browse-edgar only accepts count ∈ {10,20,…,100,500}; count=5 returned HTTP 400 every day.
+    const nport = await import(pathToFileURL(path.join(ROOT, "scripts/soxl-nport.mjs")).href);
+    let feedUrl = null;
+    try {
+      await nport.fetchLatestSoxlNport({ ua: "smoke-test (no network)", fetchImpl: async (u) => { feedUrl = String(u); return { ok: false, status: 599 }; } });
+    } catch { /* expected: fake 599 */ }
+    const cnt = feedUrl ? Number(new URL(feedUrl).searchParams.get("count")) : NaN;
+    if (![10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 500].includes(cnt)) errs.push(`SOXL N-PORT EDGAR feed count=${cnt} is not an EDGAR-accepted value (HTTP 400)`);
+    // axe findings fixed the same day: episode lists of <article> must not claim role=list; grey count chips / source links / index chips.
+    for (const f of ["gooaye", "whynottv", "xiaojun", "zhang-junan"]) {
+      if (/class="(gy|wn|xj|zj)-list" role="list"/.test(fs.readFileSync(path.join(ROOT, `src/${f}.js`), "utf8"))) errs.push(`${f}.js: episode list of <article> must not be role=list (aria-required-children)`);
+    }
+    const rlCss = fs.readFileSync(path.join(ROOT, "src/research.css"), "utf8");
+    for (const m of rlCss.matchAll(/\.rl-chip-count\s*\{([^}]*)\}/g)) if (/opacity\s*:/.test(m[1])) errs.push(".rl-chip-count must not use opacity (2.9:1 on grey chip)");
+    if (!/\.txf-src-list a \{[^}]*min-height: 24px/.test(fs.readFileSync(path.join(ROOT, "src/txf.css"), "utf8"))) errs.push("txf source links need a 24px target");
+    if (!/\.index-chip \{[^}]*min-height: 24px/.test(fs.readFileSync(path.join(ROOT, "src/style.css"), "utf8"))) errs.push("index chips need a 24px target");
+    const zj = fs.readFileSync(path.join(ROOT, "src/zhang-junan.js"), "utf8");
+    if (/class="zj-(subtabs|series-tabs)" role="tablist"/.test(zj) || (zj.match(/aria-pressed="\$\{/g) || []).length < 2) errs.push("zhang-junan filters are toggle buttons: role=group + aria-pressed (not a tablist without tabs)");
+    if (!/\.jh-yt \{[^}]*min-height: 24px/.test(fs.readFileSync(path.join(ROOT, "src/jensen.css"), "utf8"))) errs.push("jensen source links need a 24px target");
+    if (errs.length) fail(`a11y / N-PORT feed: ${errs.join("; ")}`);
+    else ok(`a11y: options 風險形狀 label no opacity (contrast ${cr([138, 88, 0], [241, 248, 245]).toFixed(2)}:1 on green card); check:live runs axe-core WCAG A/AA per route (serious/critical fail); SOXL N-PORT EDGAR feed count=${cnt}; episode lists not role=list; count chips / txf+jensen source links / index chips AA + 24px; zhang-junan filters role=group + aria-pressed`);
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }

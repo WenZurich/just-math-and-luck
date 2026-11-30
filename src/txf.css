@@ -155,7 +155,7 @@
 .txf-explain { margin: 0; padding-left: 1.15rem; font-size: 0.88rem; line-height: 1.5; }
 .txf-explain li { margin: 0.35rem 0; }
 .txf-src-list { margin: 0; padding-left: 1.15rem; font-size: 0.82rem; line-height: 1.5; }
-.txf-src-list a { color: var(--link, var(--accent)); }
+.txf-src-list a { color: var(--link, var(--accent)); display: inline-block; padding-block: 0.15rem; min-height: 24px; } /* WCAG 2.2 target size: 20px-tall stacked links */
 .txf-footnote { margin: 0.55rem 0 0; font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
 .txf-empty { padding: 1rem; color: var(--text-muted); }
 

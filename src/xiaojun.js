@@ -194,7 +194,7 @@ function paint(root, data, { error } = {}) {
       <a class="pc-link" href="${XIAOJUN_RESEARCH_HASH}">${escapeHtml(t("podcastsGotoResearch"))}</a>
     </p>
 
-    <div class="xj-list" role="list">
+    <div class="xj-list">
       ${
         slice.length
           ? slice.map(episodeCard).join("")
