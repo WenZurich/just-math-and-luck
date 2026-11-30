@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-11-27T10:15:00+08:00",
+    "updated": "2026-11-30T10:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -13942,6 +13942,177 @@
         "mean-reversion",
         "residual-returns",
         "high-turnover",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-higher-moment-tensor-cleaning-russell1000-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Nonlinear Shrinkage for Higher Moments Estimation in Large Portfolios",
+      "titleLocalized": {
+        "zh-Hant": "大型投資組合的高階動差非線性收縮估計",
+        "en": "Nonlinear Shrinkage for Higher Moments Estimation in Large Portfolios",
+        "zh-Hans": "大型投资组合的高阶矩非线性收缩估计",
+        "ja": "大規模ポートフォリオにおける高次モーメントの非線形縮小推定"
+      },
+      "authors": [
+        "Paul Ruelloux",
+        "Christian Bongiorno",
+        "Damien Challet"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "An arXiv paper (2611.27274, q-fin.PM, Nov 2026) on cleaning the noisy 'higher moments' of a large stock portfolio — not just how much stocks move together (covariance) but how often they crash together (cokurtosis, the fourth-moment tail co-movement). It decomposes the standardized co-moment tensors (symmetric HOSVD), keeps only the even-index part of the core, and calibrates the remaining coefficients either by random cross-validation (CV) or by averaging 'oracle' coefficients over past train/test windows (HOAO, a higher-order Average Oracle); portfolio moments then cost O(n²). On historical Russell 1000 constituents 2010–2025 (Norgate daily total returns, ≥US$5m average daily traded value filter), HOAO has the lowest mean correlation and cokurtosis errors of the main estimators; with 50 stocks and 100-day windows it cuts portfolio-volatility error about 50% vs the sample estimator (47% vs CV) and portfolio-kurtosis error about 56% (43% vs CV), and beats the sample cokurtosis error in all 16 years. Variance–fourth-moment portfolios built on it show lower realized out-of-sample volatility and kurtosis. Limits: odd moments (skewness) are wiped out by the method, and separately filtered covariance/cokurtosis are not guaranteed to be jointly consistent. For this site: a risk-estimation tool, not a return signal — at most a display-only 'tail co-crash risk' note on a basket of picks; not alpha.",
+      "summaryLocalized": {
+        "en": "arXiv 2611.27274. Tensor (symmetric HOSVD) filtering of correlation and cokurtosis, keeping the even core and calibrating it by CV or a higher-order Average Oracle (HOAO). Russell 1000 constituents 2010–2025: HOAO lowest correlation/cokurtosis error; at n=50, 100-day windows, portfolio volatility error −50% vs sample (−47% vs CV), kurtosis error −56% (−43% vs CV); lower realized OOS volatility and kurtosis for variance–fourth-moment portfolios. Skewness not filtered. Site use: display-only basket tail-risk idea.",
+        "zh-Hant": "arXiv 論文（2611.27274），作者 Paul Ruelloux、Christian Bongiorno、Damien Challet。主題：大型股票組合的「高階風險」估計很吵——不只是股票一起漲跌（共變異），還有「一起大跌」的尾部同步（共峰度，四階動差）。方法：把標準化後的共動差張量做分解（對稱 HOSVD），只保留偶數部分，再用隨機交叉驗證（CV）或「拿過去多段訓練/測試視窗的最佳係數取平均」（HOAO）來校準；算組合風險只要 O(n²)。樣本：美股 Russell 1000 歷史成分股 2010–2025（每日總報酬，日均成交值至少 500 萬美元）。結果：HOAO 的相關係數與共峰度誤差最低；50 檔股票、100 天視窗時，組合波動度誤差比直接用樣本少約 50%（比 CV 少 47%），組合峰度誤差少約 56%（比 CV 少 43%），16 年每年都比樣本估計準；用它做「同時懲罰波動與尾部」的組合，樣本外波動與峰度都較低。限制：偏態（三階）會被方法抹掉；共變異與共峰度分開清理，不保證彼此一致。對本站：這是估風險的工具，不是選股訊號；最多在選股籃旁顯示「一起大跌風險」說明；不是賺錢訊號。",
+        "zh-Hans": "arXiv 论文（2611.27274）。用张量分解（对称 HOSVD）清理相关系数与共峰度，只保留偶数核心，再用 CV 或高阶 Average Oracle（HOAO）校准。Russell 1000 成分股 2010–2025：HOAO 误差最低；50 档、100 天窗口时组合波动误差比样本少约 50%（比 CV 少 47%），峰度误差少约 56%（比 CV 少 43%）；样本外波动与峰度更低。偏态不处理。对本站：仅作选股篮尾部风险显示的想法。",
+        "ja": "arXiv 論文（2611.27274）。対称 HOSVD によるテンソル分解で相関・共尖度を浄化し、偶数コアを CV または高次 Average Oracle（HOAO）で校正。Russell 1000 構成銘柄 2010–2025：HOAO が最小誤差。50 銘柄・100 日窓でポートフォリオのボラ誤差は標本比約 −50%（CV 比 −47%）、尖度誤差は約 −56%（CV 比 −43%）。サンプル外のボラと尖度も低下。歪度は対象外。本サイト：銘柄バスケットのテール同時下落リスク表示のアイデアのみ。"
+      },
+      "formulas": [
+        "standardized returns y_{i,t}; cokurtosis tensor K_{ijkl} = mean_t(y_i y_j y_k y_l); symmetric HOSVD K ≈ G ×₁U ×₂U ×₃U ×₄U",
+        "even projection: keep only core entries with paired indices (i,i,j,j) → parameterized by one symmetric n×n matrix B, B_ij = G_iijj",
+        "HOAO calibration: B̂ = average over past windows of the oracle B fitted on each train window and scored on its following test window (chronological, no look-ahead)",
+        "portfolio moments: σ_p² = wᵀΣ̂w, kurtosis_p from filtered cokurtosis in O(n²); objective min wᵀΣ̂w + λ·m₄(w) (long-only)",
+        "reported: Russell 1000 2010–2025, n=50, 100-day IS window: volatility MSE −50% vs sample (−47% vs CV), kurtosis MSE −56% (−43% vs CV)",
+        "site idea (watch): display-only estimate of a pick basket's tail co-move (fourth-moment) risk; never feeds ranking while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "股票「一起大跌」的程度很難估，直接用歷史資料算很不準",
+        "用過去多段視窗校準過的清理方法，組合波動與峰度誤差約少一半",
+        "這是估風險的工具，不能用來挑會漲的股票",
+        "本站想法：選股籃旁可顯示「一起大跌風險」說明；只是候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "股票「一起大跌」的程度很難估，直接用歷史資料算很不準",
+          "用過去多段視窗校準過的清理方法，組合波動與峰度誤差約少一半",
+          "這是估風險的工具，不能用來挑會漲的股票",
+          "本站想法：選股籃旁可顯示「一起大跌風險」說明；只是候選"
+        ],
+        "zh-Hans": [
+          "股票“一起大跌”的程度很难估，直接用历史数据算很不准",
+          "用过去多段窗口校准过的清理方法，组合波动与峰度误差约少一半",
+          "这是估风险的工具，不能用来挑会涨的股票",
+          "本站想法：选股篮旁可显示“一起大跌风险”说明；只是候选"
+        ],
+        "en": [
+          "How much stocks crash together is hard to estimate; raw historical numbers are very noisy",
+          "Cleaning calibrated on past windows cut portfolio volatility and kurtosis errors roughly in half",
+          "It is a risk-estimation tool, not a way to pick rising stocks",
+          "Site idea: show a 'crash-together risk' note next to the pick basket; candidate only"
+        ],
+        "ja": [
+          "株が「一緒に暴落する」度合いは推定が難しく、過去データそのままでは不正確",
+          "過去の複数窓で校正した浄化法でボラと尖度の誤差がほぼ半減",
+          "リスク推定の道具であり、上がる銘柄を選ぶものではない",
+          "本サイト案：銘柄バスケット横に「同時暴落リスク」を表示。候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Risk-estimation method (tensor HOSVD filtering of correlation/cokurtosis), not a return signal; requires daily total-return history for the whole basket and a historical calibration loop the site does not run. Kept as watch only for a display-only basket tail co-move risk note. Figures paraphrased from the arXiv abstract (v1), results section and conclusion. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2611.27274",
+        "https://arxiv.org/html/2611.27274v1"
+      ],
+      "tags": [
+        "us",
+        "russell-1000",
+        "higher-moments",
+        "cokurtosis",
+        "covariance-cleaning",
+        "random-matrix",
+        "tail-risk",
+        "portfolio-construction",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-econophysics-neural-covariance-djia-intraday-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Do Econophysics-Inspired Inputs Improve Neural Covariance Forecasting? A Leakage-Free Walk-Forward Study of Intraday DJIA Data",
+      "titleLocalized": {
+        "zh-Hant": "經濟物理學輸入能改善神經網路共變異預測嗎？道瓊成分股盤中資料的無洩漏滾動檢驗",
+        "en": "Do Econophysics-Inspired Inputs Improve Neural Covariance Forecasting? A Leakage-Free Walk-Forward Study of Intraday DJIA Data",
+        "zh-Hans": "经济物理学输入能改善神经网络协方差预测吗？道琼斯成分股盘中数据的无泄漏滚动检验",
+        "ja": "経済物理学的入力はニューラル共分散予測を改善するか？ダウ構成銘柄の日中データによるリークなしウォークフォワード研究"
+      },
+      "authors": [
+        "Gabriele Ranco"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2611.27616, q-fin.CP, Nov 2026) that honestly tests whether fashionable 'econophysics' ingredients — random-matrix-cleaned correlations, Tsallis fat-tail indices, Hawkes self-excitation intensities and a Fokker–Planck-inspired regularizer — help a neural network forecast next-day stock covariance. Data: 1-minute bars for the 29 Dow Jones Industrial Average constituents over 545 trading days; nested walk-forward with 11 folds, 231 out-of-sample days, multiple seeds and explicit leakage controls. The neural models beat static estimators (sample, Ledoit–Wolf, RMT, EVT) but are not significantly better than the simple HAR-RV model (p≈0.15) or an LSTM (p≈0.53); validation always rejected the physics regularizer and removing the RMT/Tsallis/Hawkes inputs changed nothing measurable. In minimum-variance portfolios after 10 bp costs the neural version's Sharpe (≈1.19) is not significantly better, and at 20 bp the higher-turnover models fall behind plain buy-and-hold equal weight (≈1.54). Takeaway: fancy inputs and models often add nothing over a simple strong baseline once leakage and costs are handled. For this site: supports keeping simple volatility measures and a strict no-look-ahead walk-forward check; not alpha.",
+      "summaryLocalized": {
+        "en": "arXiv 2611.27616. PINC neural covariance model with RMT, Tsallis and Hawkes inputs + optional Fokker–Planck regularizer; 1-min data, 29 DJIA stocks, 545 days, nested walk-forward 11 folds / 231 OOS days with leakage controls. Beats static estimators but not HAR-RV (p≈0.15) or LSTM (p≈0.53); regularizer always rejected; ablations show no input gain; min-variance Sharpe after 10 bp ≈1.19 not significant; at 20 bp equal-weight buy-and-hold (≈1.54) wins. Site use: keep simple baselines + leakage checks.",
+        "zh-Hant": "arXiv 論文（2611.27616），作者 Gabriele Ranco。問題：時髦的「經濟物理學」工具——隨機矩陣清理的相關係數、Tsallis 肥尾指數、Hawkes 自我激發強度、以及仿 Fokker–Planck 方程的正則化——真的能幫神經網路預測明天的股票共變異嗎？資料：道瓊 29 檔成分股 1 分鐘資料共 545 個交易日；巢狀滾動驗證 11 段、231 個樣本外交易日、多個隨機種子，並明確防止資料洩漏。結果：神經網路勝過靜態估計（樣本、Ledoit–Wolf、RMT、EVT），但跟簡單的 HAR-RV 模型（p≈0.15）或 LSTM（p≈0.53）相比沒有顯著較好；驗證每次都不選物理正則化；拿掉 RMT/Tsallis/Hawkes 輸入也沒有可測的差別。用來做最小變異組合，扣 10 個基點成本後神經版夏普約 1.19，沒有顯著勝出；成本到 20 個基點時，高週轉模型反而輸給單純買進持有的等權重（約 1.54）。重點：防好洩漏、扣好成本後，花俏輸入常常比不過簡單的強基準。對本站：支持繼續用簡單的波動度指標，並嚴格做「不偷看未來」的滾動檢驗；不是賺錢訊號。",
+        "zh-Hans": "arXiv 论文（2611.27616）。PINC 神经协方差模型加入 RMT、Tsallis、Hawkes 输入与可选 Fokker–Planck 正则；道琼斯 29 档 1 分钟数据 545 天，嵌套滚动 11 段 / 231 个样本外日并防泄漏。胜过静态估计，但不显著优于 HAR-RV（p≈0.15）或 LSTM（p≈0.53）；正则始终被否决；消融无增益；扣 10 基点后最小方差夏普约 1.19 不显著；20 基点时等权买入持有（约 1.54）最好。对本站：保留简单基准与防泄漏检验。",
+        "ja": "arXiv 論文（2611.27616）。RMT・Tsallis・Hawkes 入力と任意の Fokker–Planck 型正則化を持つ PINC ニューラル共分散モデル。ダウ 29 銘柄の 1 分足 545 日、入れ子ウォークフォワード 11 分割・サンプル外 231 日、リーク対策あり。静的推定は上回るが HAR-RV（p≈0.15）や LSTM（p≈0.53）には有意差なし。正則化は常に不採用、アブレーションでも入力の効果なし。10bp 控除後の最小分散シャープ約 1.19 は有意でなく、20bp では等ウェイト買い持ち（約 1.54）が最良。本サイト：単純な基準とリーク検査を維持。"
+      },
+      "formulas": [
+        "target: next-day realized covariance RC_{t+1} from 1-minute returns of N=29 DJIA stocks",
+        "matrix QLIKE loss: L(Σ̂,RC) = (1/N)[ln det Σ̂ + tr(Σ̂⁻¹ RC)]; Σ̂ built to be positive definite",
+        "HAR-RV baseline: RV_{t+1} = c + β_d RV_t + β_w mean(RV_{t−4..t}) + β_m mean(RV_{t−21..t}) + ε",
+        "forecast comparison: Diebold–Mariano test on daily loss differences (Newey–West, Harvey small-sample correction, Holm-adjusted)",
+        "minimum-variance portfolio: w* = argmin wᵀΣ̂w s.t. Σw=1; net return subtracts cost × Σ|Δw| (10 bp and 20 bp per unit traded)",
+        "site idea (watch): keep simple realized-volatility baselines and require nested walk-forward with leakage checks before any new risk model; display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "加了很多「物理學」花招的 AI 模型，預測股票波動並沒有比簡單模型準",
+        "拿掉那些花俏輸入，結果幾乎一樣",
+        "扣交易成本後，簡單買進持有等權重反而最好",
+        "本站想法：維持簡單波動度指標，並嚴格檢查回測沒偷看未來；只是候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "加了很多「物理學」花招的 AI 模型，預測股票波動並沒有比簡單模型準",
+          "拿掉那些花俏輸入，結果幾乎一樣",
+          "扣交易成本後，簡單買進持有等權重反而最好",
+          "本站想法：維持簡單波動度指標，並嚴格檢查回測沒偷看未來；只是候選"
+        ],
+        "zh-Hans": [
+          "加了很多“物理学”花招的 AI 模型，预测股票波动并没有比简单模型准",
+          "拿掉那些花哨输入，结果几乎一样",
+          "扣交易成本后，简单买入持有等权重反而最好",
+          "本站想法：维持简单波动度指标，并严格检查回测没偷看未来；只是候选"
+        ],
+        "en": [
+          "An AI model loaded with 'physics' tricks did not forecast stock volatility better than a simple model",
+          "Removing those fancy inputs left results essentially unchanged",
+          "After trading costs, simple buy-and-hold equal weighting did best",
+          "Site idea: keep simple volatility measures and strictly check backtests for look-ahead; candidate only"
+        ],
+        "ja": [
+          "「物理学」的な工夫を多数入れた AI モデルも、株のボラ予測で単純モデルに勝てなかった",
+          "凝った入力を外しても結果はほぼ同じ",
+          "取引コスト控除後は単純な等ウェイト買い持ちが最良",
+          "本サイト案：単純なボラ指標を維持し、バックテストの先読みを厳しく検査。候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Intraday (1-minute) covariance forecasting on 29 DJIA stocks over 545 days with GPU-trained neural nets — data and setup the site's daily long-only screener does not use; main result is a null/negative finding versus HAR-RV and equal weight. Kept as watch only as methodology support (simple volatility baselines, nested walk-forward, leakage checks). Figures paraphrased from the arXiv abstract (v1) and results section. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2611.27616",
+        "https://arxiv.org/html/2611.27616v1"
+      ],
+      "tags": [
+        "us",
+        "dow-jones",
+        "intraday",
+        "covariance-forecasting",
+        "har-rv",
+        "random-matrix",
+        "walk-forward",
+        "look-ahead-guard",
+        "null-result",
         "methodology"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
