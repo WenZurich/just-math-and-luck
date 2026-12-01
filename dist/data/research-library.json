@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-11-30T10:20:00+08:00",
+    "updated": "2026-12-01T10:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -14113,6 +14113,172 @@
         "walk-forward",
         "look-ahead-guard",
         "null-result",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-accounting-for-news-8k-text-revision-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Accounting for News",
+      "titleLocalized": {
+        "zh-Hant": "替新聞記帳：8-K 文字到底改變了哪些預期",
+        "en": "Accounting for News",
+        "zh-Hans": "替新闻记账：8-K 文字到底改变了哪些预期",
+        "ja": "ニュースの会計：8-K の文章はどの期待を改訂したか"
+      },
+      "authors": [
+        "Ziyao Wang",
+        "Svetlozar T. Rachev",
+        "Frank J. Fabozzi"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2611.36771, q-fin.GN, Nov 2026) arguing that language-model embeddings of news can explain returns but have no economic units. It defines a text's 'meaning' for an outcome as the revision the text causes in that outcome's expected value, holding prior information fixed, so it is measured in the outcome's own units and cannot be rotated like embedding coordinates. Because expectations are linear, an exact accounting identity then splits the event-day price move the text explains into fundamentals (e.g. next-year sales growth), later returns, and valuation. On about a decade of US 8-K filings, the filing text accounts for 5.5% of event-day return variance; returns over the following week add only about a tenth to that piece (mostly in smaller firms), and the text-explained piece carries 28% of the co-movement between event-day returns and next-year sales growth, including sales from quarters that started after the filing. For this site: supports reading original 8-K filings in the news radar and suggests a modest, mostly-same-day price reaction with little week-later drift; display/idea only, not alpha.",
+      "summaryLocalized": {
+        "en": "arXiv 2611.36771. Defines a text's meaning as the revision it induces in an outcome's conditional expectation (in the outcome's units). An exact identity splits the text-explained event-day move into fundamentals, later returns and valuation. US 8-Ks, ~10 years: text explains 5.5% of event-day return variance; next-week returns add ~1/10 (mainly small caps); text part carries 28% of event-day-return × next-year-sales-growth comovement. Site use: supports original-filing news radar; display only.",
+        "zh-Hant": "arXiv 論文（2611.36771），作者 Ziyao Wang、Svetlozar T. Rachev、Frank J. Fabozzi。問題：AI 把新聞轉成向量（embedding）雖然能解釋股價，但那些數字沒有經濟意義。方法：把一段文字的「意思」定義成它讓某個結果（例如當天報酬、明年營收成長、下週報酬）的預期值改變多少，所以單位就是那個結果本身；再用一條精確的會計恆等式，把文字解釋的當天漲跌拆成「基本面」「之後的報酬」「估值」三塊。美股約十年的 8-K 重大公告：公告文字可以解釋事件當天報酬變異的 5.5%；之後一週的報酬只再多補約一成（主要在小型股）；文字解釋的那部分，承載了當天報酬和明年營收成長之間 28% 的連動，連公告之後才開始的季度營收也算進去。對本站：支持消息雷達繼續讀 SEC 原始公告；反應多半當天就完成、一週後追漲空間小；只供參考，不是賺錢訊號。",
+        "zh-Hans": "arXiv 论文（2611.36771）。把文字的“意思”定义为它让某结果预期值改变多少（单位即该结果），再用精确恒等式把文字解释的当天涨跌拆成基本面、之后报酬、估值。美股约十年 8-K：文字解释事件当天报酬变异 5.5%；之后一周只多补约一成（主要小型股）；文字部分承载当天报酬与明年营收成长 28% 的连动。对本站：支持消息雷达读 SEC 原始公告；仅供参考。",
+        "ja": "arXiv 論文（2611.36771）。文章の「意味」を、ある結果の条件付き期待値をどれだけ改訂したか（結果と同じ単位）と定義し、厳密な恒等式で当日の値動きをファンダメンタルズ・その後のリターン・バリュエーションに分解。米国 8-K 約 10 年：文章が当日リターン分散の 5.5% を説明、翌週リターンの上乗せは約 1 割（主に小型株）、当日リターンと翌年売上成長の共変動の 28% を担う。本サイト：一次開示を読むニュースレーダーを支持。表示のみ。"
+      },
+      "formulas": [
+        "anchored concept: c_Y(text) = E[Y | text, I_prior] − E[Y | I_prior], measured in units of outcome Y (event-day return, next-year sales growth, next-week return)",
+        "linear identity: if R_event = a·ΔSales + b·R_later + Valuation, then c_R(text) = a·c_ΔSales(text) + b·c_Rlater(text) + c_Val(text)",
+        "explained share: Var(c_R(text)) / Var(R_event) ≈ 5.5% for 8-K text (paper's estimate)",
+        "site idea (watch): tag 8-K-driven moves as mostly same-day; do not assume week-later drift except possibly in small caps; display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "8-K 公告文字只能解釋當天股價變動的一小部分（約 5.5%）",
+        "公告後一週的追漲幅度很小，主要只出現在小型股",
+        "公告文字的訊息有一部分真的對應到明年營收",
+        "本站想法：消息雷達繼續追 SEC 原始公告，但別期待公告後還能追很久；只是候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "8-K 公告文字只能解釋當天股價變動的一小部分（約 5.5%）",
+          "公告後一週的追漲幅度很小，主要只出現在小型股",
+          "公告文字的訊息有一部分真的對應到明年營收",
+          "本站想法：消息雷達繼續追 SEC 原始公告，但別期待公告後還能追很久；只是候選"
+        ],
+        "zh-Hans": [
+          "8-K 公告文字只能解释当天股价变动的一小部分（约 5.5%）",
+          "公告后一周的追涨幅度很小，主要只出现在小型股",
+          "公告文字的信息有一部分真的对应到明年营收",
+          "本站想法：消息雷达继续追 SEC 原始公告，但别期待公告后还能追很久；只是候选"
+        ],
+        "en": [
+          "8-K filing text explains only a small part (~5.5%) of the event-day price move",
+          "Drift over the following week is small and mostly in small caps",
+          "Part of the text's information really maps to next-year sales",
+          "Site idea: keep tracking original SEC filings, but don't expect long post-filing drift; candidate only"
+        ],
+        "ja": [
+          "8-K の文章が説明できるのは当日値動きのごく一部（約 5.5%）",
+          "翌週のドリフトは小さく、主に小型株のみ",
+          "文章の情報の一部は実際に翌年売上に対応",
+          "本サイト案：SEC 一次開示の追跡は続けるが、開示後の長いドリフトは期待しない。候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Measurement framework for how much 8-K text moves expectations (requires language-model embeddings, a decade of filings and next-year fundamentals), not a tradable signal; main finding is a modest same-day share with little later drift. Kept as watch for news-radar methodology (original filings first). Figures paraphrased from the arXiv abstract (v1) and introduction. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2611.36771",
+        "https://arxiv.org/html/2611.36771v1"
+      ],
+      "tags": [
+        "us",
+        "8-k",
+        "sec-filings",
+        "text-embeddings",
+        "news",
+        "event-study",
+        "post-event-drift",
+        "fundamentals",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-multi-llm-agreement-shared-errors-10k-covenants-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "When Multi-LLM Agreement Misses Shared Errors: Evidence from Debt Covenants in 10-K Filings",
+      "titleLocalized": {
+        "zh-Hant": "多個 AI 意見一致也可能一起錯：10-K 債務條款的證據",
+        "en": "When Multi-LLM Agreement Misses Shared Errors: Evidence from Debt Covenants in 10-K Filings",
+        "zh-Hans": "多个 AI 意见一致也可能一起错：10-K 债务条款的证据",
+        "ja": "複数 LLM の一致が共通の誤りを見逃すとき：10-K 債務コベナンツの証拠"
+      },
+      "authors": [
+        "A. Orhun Gun"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2611.37296, cs.CL cross-listed to q-fin.GN, Nov 2026; accepted to IEEE BigData 2026) testing the common assumption that when several different LLMs agree on an extraction, the answer is probably right. Four open-weight models read the same selected text from a stratified sample of 15,600 SEC 10-K filings under the same rules to extract debt-covenant thresholds. Changing a single shared rule — whether debt exhibits count alongside the 10-K body — raises every model's covenant measure and shrinks the measured growth in covenant-threshold disclosure since the early 2000s by about two fifths, yet disagreement between models barely moves. Reading sampled filings in full, about 1 in 20 filings that all four models labeled negative still stated a qualifying threshold, and all 16 sampled misses traced to rules the models shared (which text they read, which clauses the prompt asked for). Lesson: agreement only certifies accuracy when errors are independent; shared inputs and prompts create shared blind spots that disagreement-triggered review never catches. For this site: supports the cross-model review setup but says it must also vary inputs/rules and spot-check against source documents, not just count agreement; process lesson, not alpha.",
+      "summaryLocalized": {
+        "en": "arXiv 2611.37296 (IEEE BigData 2026). Four open-weight LLMs extract debt-covenant thresholds from 15,600 stratified 10-Ks under shared rules. Flipping one shared rule (count debt exhibits) raises all models' measures and cuts measured disclosure growth ~2/5, but inter-model disagreement barely changes; ~1 in 20 unanimous negatives are wrong, all 16 sampled misses from shared rules. Site use: cross-model review must vary inputs and spot-check sources.",
+        "zh-Hant": "arXiv 論文（2611.37296，已被 IEEE BigData 2026 接受），作者 A. Orhun Gun。問題：大家常用「好幾個不同 AI 答案一樣就算對」來自動整理資料，但這前提是它們犯錯互不相關。實驗：四個開源模型在相同規則下，從 15,600 份分層抽樣的美國 10-K 年報中抓出債務條款門檻。只改一條大家共用的規則——要不要把附件裡的債務文件也算進去——每個模型的數字都一起上升，從 2000 年代初以來的揭露成長幅度少了約五分之二，但模型之間的意見分歧幾乎沒變。人工（另用 AI 完整重讀）抽查發現，四個模型都說「沒有」的年報裡，大約每 20 份就有 1 份其實有寫門檻；抽到的 16 個漏判全部來自共用規則（讀哪段文字、提示問哪些條款）。結論：只在意見不一致時才複查，會漏掉大家一起犯的錯。對本站：支持多模型交叉審查，但必須同時換輸入、換規則，並對照原始文件抽查；這是流程教訓，不是賺錢訊號。",
+        "zh-Hans": "arXiv 论文（2611.37296，IEEE BigData 2026）。四个开源模型在相同规则下从 15,600 份 10-K 抽取债务条款门槛；只改一条共用规则（是否计入附件债务文件），所有模型数字一起上升、揭露成长幅度少约五分之二，但模型分歧几乎不变；四个都说“没有”的约每 20 份错 1 份，抽到的 16 个漏判都来自共用规则。对本站：交叉审查要换输入、换规则并对照原文抽查。",
+        "ja": "arXiv 論文（2611.37296、IEEE BigData 2026 採択）。4 つのオープン LLM が共通ルールで 10-K 15,600 件から債務コベナンツ閾値を抽出。共通ルールを 1 つ変える（債務関連添付を含めるか）と全モデルの値が上がり開示増加幅は約 5 分の 2 縮小、だがモデル間の不一致はほぼ不変。全員一致の「なし」の約 20 件に 1 件が誤り、抽出した 16 件の見逃しは全て共通ルール由来。本サイト：クロスモデル審査は入力・ルールも変え、原文で抽査すべき。"
+      },
+      "formulas": [
+        "consensus rule: accept label if all K models agree; review only if disagreement D = 1 − (share of modal label) > 0",
+        "independence check: P(all wrong) = Π_k p_k only if errors independent; shared rule ⇒ P(all wrong) ≈ p_shared ≫ Π_k p_k",
+        "audit metric: false-negative rate among unanimous negatives = (# unanimous-negative filings with a qualifying threshold) / (# sampled unanimous negatives) ≈ 1/20",
+        "rule-sensitivity test: Δmeasure under a shared-rule flip vs ΔD (disagreement); large Δmeasure with ΔD≈0 flags a shared blind spot",
+        "site idea (watch): in cross-model review of data/news extraction, also perturb inputs/prompts and spot-check unanimous results against the source document; process only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "好幾個 AI 答案一樣，不代表就是對的",
+        "它們讀同一段文字、用同一套規則，就會一起犯同樣的錯",
+        "四個都說「沒有」的年報，約每 20 份就有 1 份其實有",
+        "本站想法：多模型交叉審查還要換輸入、對照原始文件抽查；只是流程候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "好幾個 AI 答案一樣，不代表就是對的",
+          "它們讀同一段文字、用同一套規則，就會一起犯同樣的錯",
+          "四個都說「沒有」的年報，約每 20 份就有 1 份其實有",
+          "本站想法：多模型交叉審查還要換輸入、對照原始文件抽查；只是流程候選"
+        ],
+        "zh-Hans": [
+          "好几个 AI 答案一样，不代表就是对的",
+          "它们读同一段文字、用同一套规则，就会一起犯同样的错",
+          "四个都说“没有”的年报，约每 20 份就有 1 份其实有",
+          "本站想法：多模型交叉审查还要换输入、对照原始文件抽查；只是流程候选"
+        ],
+        "en": [
+          "Several AIs giving the same answer doesn't mean it's right",
+          "If they read the same text under the same rules, they make the same mistakes together",
+          "About 1 in 20 filings all four models called 'none' actually had a threshold",
+          "Site idea: cross-model review should also vary inputs and spot-check source documents; process candidate only"
+        ],
+        "ja": [
+          "複数の AI の答えが同じでも正しいとは限らない",
+          "同じ文章・同じルールで読めば同じ誤りを一緒に犯す",
+          "4 モデル全員が「なし」とした年報の約 20 件に 1 件は実際にあった",
+          "本サイト案：クロスモデル審査は入力も変え、原文で抽査する。プロセス候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Data-extraction reliability study (LLM consensus on 10-K debt covenants), not a return signal. Kept as watch for review-process design (vary inputs/rules, source spot-checks beyond agreement counts). Figures paraphrased from the arXiv abstract (v1). No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2611.37296",
+        "https://arxiv.org/html/2611.37296v1"
+      ],
+      "tags": [
+        "us",
+        "10-k",
+        "sec-filings",
+        "llm",
+        "multi-model-consensus",
+        "cross-model-review",
+        "data-quality",
         "methodology"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
