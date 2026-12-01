@@ -1,10 +1,10 @@
 {
   "name": "櫃買",
-  "date": "2026-11-27",
-  "value": 285.77,
-  "dayAbs": -4.07,
-  "dayPct": -1.4,
+  "date": "2026-11-30",
+  "value": 303.09,
+  "dayAbs": 17.32,
+  "dayPct": 6.06,
   "source": "TPEx OpenAPI tpex_index",
   "sourceUrl": "https://www.tpex.org.tw/zh-tw/mainboard/trading/info/daily-indices.html",
-  "fetchedAt": "2026-11-30T00:13:35.497Z"
+  "fetchedAt": "2026-12-01T00:10:58.136Z"
 }

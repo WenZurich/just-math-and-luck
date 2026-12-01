@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-30T00:11:06.679Z",
+  "asOf": "2026-12-01T00:08:06.848Z",
   "market": "US",
   "twStub": {
     "status": "planned",
@@ -42,9 +42,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 14.1,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 39.62,
-      "forwardPe": 33.91,
-      "marketCap": 5210368901120,
+      "pe": 39.12,
+      "forwardPe": 33.48,
+      "marketCap": 5144392499200,
       "consensusEpsNext": 2.9106,
       "consensusRevNext": 156429989490,
       "whatItDoes": "Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories.",
@@ -66,7 +66,7 @@
       "ok": true,
       "blocker": null,
       "nextEarningsDate": "2027-01-27",
-      "nextEarningsDateIsEstimate": true,
+      "nextEarningsDateIsEstimate": false,
       "lastReport": {
         "period": "-1q",
         "quarter": "2026-09-30",
@@ -90,11 +90,11 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 32.3,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 25.72,
-      "forwardPe": 20.36,
-      "marketCap": 3660000002048,
+      "pe": 25.43,
+      "forwardPe": 20.13,
+      "marketCap": 3618042019840,
       "consensusEpsNext": 4.8549,
-      "consensusRevNext": 96702371680,
+      "consensusRevNext": 96700125050,
       "whatItDoes": "Microsoft Corporation, a technology company, develops and supports a portfolio of technology solutions for individuals and businesses worldwide.",
       "missingFields": [],
       "sources": [
@@ -102,7 +102,7 @@
         "EPS basis check: Yahoo timeseries GAAP diluted EPS; Nasdaq earnings-surprise only when the Yahoo pair looks GAAP-vs-adjusted"
       ],
       "notes": [
-        "下次財報約 2027-01-27（預估日）",
+        "下次財報約 2027-01-27",
         "最近一季（2026-09-30）：EPS 4.89",
         "市場預估下次 EPS 約 4.8549（Yahoo）"
       ],
@@ -113,7 +113,7 @@
       "name": "NVIDIA Corporation",
       "ok": true,
       "blocker": null,
-      "nextEarningsDate": "2026-11-17",
+      "nextEarningsDate": "2027-02-24",
       "nextEarningsDateIsEstimate": false,
       "lastReport": {
         "period": "-1q",
@@ -138,9 +138,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 107.7,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 16.04,
-      "forwardPe": 9.06,
-      "marketCap": 3633882071040,
+      "pe": 16.26,
+      "forwardPe": 9.19,
+      "marketCap": 3683624943616,
       "consensusEpsNext": 2.8796,
       "consensusRevNext": 130826074070,
       "whatItDoes": "NVIDIA Corporation operates as a data center scale AI infrastructure company in the United States, Taiwan, China, Hong Kong, Europe, and internationally. It operates through Compute & Networking, and Graphics segments.",
@@ -150,11 +150,11 @@
         "EPS basis check: Yahoo timeseries GAAP diluted EPS; Nasdaq earnings-surprise only when the Yahoo pair looks GAAP-vs-adjusted"
       ],
       "notes": [
-        "下次財報約 2026-11-17",
+        "下次財報約 2027-02-24",
         "最近一季（2026-10-31）：EPS 2.68",
         "市場預估下次 EPS 約 2.8796（Yahoo）"
       ],
-      "whatToWatch": "關注 2026-11-17 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +103.2%（Yahoo）；獲利成長約 +107.7%（Yahoo earningsGrowth）"
+      "whatToWatch": "關注 2027-02-24 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +103.2%（Yahoo）；獲利成長約 +107.7%（Yahoo earningsGrowth）"
     },
     {
       "ticker": "AMZN",
@@ -162,7 +162,7 @@
       "ok": true,
       "blocker": null,
       "nextEarningsDate": "2027-02-04",
-      "nextEarningsDateIsEstimate": false,
+      "nextEarningsDateIsEstimate": true,
       "lastReport": {
         "period": "-1q",
         "quarter": "2026-09-30",
@@ -186,9 +186,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": -3.1,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 20.54,
-      "forwardPe": 23.26,
-      "marketCap": 2747834564608,
+      "pe": 20.92,
+      "forwardPe": 23.68,
+      "marketCap": 2797791084544,
       "consensusEpsNext": 2.4911,
       "consensusRevNext": 244980536200,
       "whatItDoes": "Amazon.com, Inc. engages in the retail sale of consumer products, advertising, and subscriptions service through online and physical stores in North America and internationally.",
@@ -198,7 +198,7 @@
         "EPS basis check: Yahoo timeseries GAAP diluted EPS; Nasdaq earnings-surprise only when the Yahoo pair looks GAAP-vs-adjusted"
       ],
       "notes": [
-        "下次財報約 2027-02-04",
+        "下次財報約 2027-02-04（預估日）",
         "最近一季（2026-09-30）：EPS 1.89",
         "市場預估下次 EPS 約 2.4911（Yahoo）"
       ],
@@ -239,11 +239,11 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": -25.3,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 14.36,
-      "forwardPe": 17.98,
-      "marketCap": 3380358152192,
+      "pe": 15.31,
+      "forwardPe": 19.16,
+      "marketCap": 3628696862720,
       "consensusEpsNext": 3.2531,
-      "consensusRevNext": 142333501680,
+      "consensusRevNext": 142292541110,
       "whatItDoes": "Alphabet Inc. offers various products and platforms in the United States, Europe, the Middle East, Africa, the Asia-Pacific, Canada, and Latin America.",
       "missingFields": [],
       "sources": [
@@ -264,7 +264,7 @@
       "ok": true,
       "blocker": null,
       "nextEarningsDate": "2027-02-03",
-      "nextEarningsDateIsEstimate": true,
+      "nextEarningsDateIsEstimate": false,
       "lastReport": {
         "period": "-1q",
         "quarter": "2026-09-30",
@@ -288,11 +288,11 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": -25.3,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 14.23,
-      "forwardPe": 17.81,
-      "marketCap": 3349377187840,
+      "pe": 15.16,
+      "forwardPe": 18.94,
+      "marketCap": 3587143106560,
       "consensusEpsNext": 3.2531,
-      "consensusRevNext": 142333501680,
+      "consensusRevNext": 142292541110,
       "whatItDoes": "Alphabet Inc. offers various products and platforms in the United States, Europe, the Middle East, Africa, the Asia-Pacific, Canada, and Latin America.",
       "missingFields": [],
       "sources": [
@@ -301,7 +301,7 @@
       ],
       "notes": [
         "Alphabet Class C；與 GOOGL 同一公司，財報日通常一致",
-        "下次財報約 2027-02-03（預估日）",
+        "下次財報約 2027-02-03",
         "最近一季（2026-09-30）：EPS 2.67",
         "市場預估下次 EPS 約 3.2531（Yahoo）"
       ],
@@ -342,11 +342,11 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 264.8,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 21.46,
-      "forwardPe": 17.63,
-      "marketCap": 1607773454336,
+      "pe": 21.61,
+      "forwardPe": 17.76,
+      "marketCap": 1619302023168,
       "consensusEpsNext": 8.7188,
-      "consensusRevNext": 75180008660,
+      "consensusRevNext": 75180017350,
       "whatItDoes": "Meta Platforms, Inc. engages in the development of products that enable people to connect and share with friends and family through mobile devices, personal computers, virtual reality (VR) headsets, and AI glasses in the…",
       "missingFields": [],
       "sources": [
@@ -366,7 +366,7 @@
       "ok": true,
       "blocker": null,
       "nextEarningsDate": "2027-01-27",
-      "nextEarningsDateIsEstimate": true,
+      "nextEarningsDateIsEstimate": false,
       "lastReport": {
         "period": "-1q",
         "quarter": "2026-09-30",
@@ -390,11 +390,11 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": -43.6,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 439.56,
-      "forwardPe": 184.86,
-      "marketCap": 1581103185920,
+      "pe": 454.65,
+      "forwardPe": 191.21,
+      "marketCap": 1635374596096,
       "consensusEpsNext": 0.5047,
-      "consensusRevNext": 29284898640,
+      "consensusRevNext": 29096946060,
       "whatItDoes": "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems in the United States, China, and internationally.",
       "missingFields": [],
       "sources": [
@@ -402,7 +402,7 @@
         "EPS basis check: Yahoo timeseries GAAP diluted EPS; Nasdaq earnings-surprise only when the Yahoo pair looks GAAP-vs-adjusted"
       ],
       "notes": [
-        "下次財報約 2027-01-27（預估日）",
+        "下次財報約 2027-01-27",
         "最近一季（2026-09-30）：EPS 0.48",
         "市場預估下次 EPS 約 0.5047（Yahoo）"
       ],
@@ -440,9 +440,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 215.3,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 39.89,
-      "forwardPe": 16.16,
-      "marketCap": 1490995511296,
+      "pe": 41.42,
+      "forwardPe": 16.77,
+      "marketCap": 1548088115200,
       "consensusEpsNext": 3.8302,
       "consensusRevNext": 34906205760,
       "whatItDoes": "Broadcom Inc. designs, develops, and supplies various semiconductor devices and infrastructure software solutions internationally.",
@@ -458,7 +458,7 @@
       ],
       "whatToWatch": "關注 2026-12-09 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +85.5%（Yahoo）；獲利成長約 +215.3%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 9,
+      "daysToEarnings": 8,
       "pool": "mega_cap"
     },
     {
@@ -491,9 +491,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 15,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 52.35,
-      "forwardPe": 43.81,
-      "marketCap": 486471860224,
+      "pe": 51.49,
+      "forwardPe": 43.09,
+      "marketCap": 478460051456,
       "consensusEpsNext": 4.9036,
       "consensusRevNext": 74519076690,
       "whatItDoes": "Costco Wholesale Corporation, together with its subsidiaries, engages in the operation of membership warehouses in the United States, Puerto Rico, Canada, Mexico, Japan, the United Kingdom, Korea, Australia, Taiwan, Chin…",
@@ -509,7 +509,7 @@
       ],
       "whatToWatch": "關注 2026-12-10 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +11.1%（Yahoo）；獲利成長約 +15%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 10,
+      "daysToEarnings": 9,
       "pool": "mega_cap"
     },
     {
@@ -542,9 +542,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 54.5,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 16.28,
-      "forwardPe": 9.69,
-      "marketCap": 334000062464,
+      "pe": 16.78,
+      "forwardPe": 9.99,
+      "marketCap": 344319688704,
       "consensusEpsNext": 1.89,
       "consensusRevNext": 21325430780,
       "whatItDoes": "Oracle Corporation offers products and services that build, run and support enterprise information technology frameworks worldwide.",
@@ -560,7 +560,7 @@
       ],
       "whatToWatch": "關注 2026-12-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +29.6%（Yahoo）；獲利成長約 +54.5%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 14,
+      "daysToEarnings": 13,
       "pool": "mega_cap"
     },
     {
@@ -593,9 +593,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 118.9,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 18.04,
-      "forwardPe": 12.36,
-      "marketCap": 163126837248,
+      "pe": 17.61,
+      "forwardPe": 12.07,
+      "marketCap": 159299878912,
       "consensusEpsNext": 3.4464,
       "consensusRevNext": 11462939140,
       "whatItDoes": "Salesforce, Inc. provides customer relationship management technology services that connect companies and customers together in the United States, Europe, and the Asia Pacific.",
@@ -611,7 +611,7 @@
       ],
       "whatToWatch": "關注 2026-12-02 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.8%（Yahoo）；獲利成長約 +118.9%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 2,
+      "daysToEarnings": 1,
       "pool": "mega_cap"
     },
     {
@@ -645,8 +645,8 @@
       "epsYoYPct": null,
       "epsYoYSource": null,
       "pe": null,
-      "forwardPe": 89.42,
-      "marketCap": 97475117056,
+      "forwardPe": 94.23,
+      "marketCap": 102738886656,
       "consensusEpsNext": 0.5976,
       "consensusRevNext": 1654470430,
       "whatItDoes": "Snowflake Inc. provides a cloud-based data platform for various organizations in the United States and internationally.",
@@ -666,7 +666,7 @@
       ],
       "whatToWatch": "關注 2026-12-02 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +35.1%（Yahoo）；本益比暫缺，勿硬套估值",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 2,
+      "daysToEarnings": 1,
       "pool": "mega_cap"
     },
     {
@@ -699,9 +699,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 89.3,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 71.56,
-      "forwardPe": 22.46,
-      "marketCap": 80500801536,
+      "pe": 72.81,
+      "forwardPe": 22.85,
+      "marketCap": 81903583232,
       "consensusEpsNext": 4.1293,
       "consensusRevNext": 2561772130,
       "whatItDoes": "Synopsys, Inc. provides design IP solutions in the semiconductor and electronics industries. It operates in two segments, Design Automation and Design IP.",
@@ -717,7 +717,7 @@
       ],
       "whatToWatch": "關注 2026-12-08 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +42.4%（Yahoo）；獲利成長約 +89.3%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 8,
+      "daysToEarnings": 7,
       "pool": "mega_cap"
     },
     {
@@ -751,8 +751,8 @@
       "epsYoYPct": null,
       "epsYoYSource": null,
       "pe": null,
-      "forwardPe": 28.85,
-      "marketCap": 7141150720,
+      "forwardPe": 29.25,
+      "marketCap": 7241378304,
       "consensusEpsNext": -0.0289,
       "consensusRevNext": 33164664380,
       "whatItDoes": "NIO Inc. designs, develops, manufactures, and sells smart electric vehicles in China, Europe, and internationally. It offers five and six-seater electric SUVs, as well as smart electric sedans.",
@@ -772,7 +772,7 @@
       ],
       "whatToWatch": "關注 2026-12-01 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +69.1%（Yahoo）；本益比暫缺，勿硬套估值",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 1,
+      "daysToEarnings": 0,
       "pool": "most_actives"
     },
     {
@@ -802,8 +802,8 @@
       "epsYoYPct": null,
       "epsYoYSource": null,
       "pe": null,
-      "forwardPe": 179.34,
-      "marketCap": 1228127076352,
+      "forwardPe": 186.46,
+      "marketCap": 1422879096832,
       "consensusEpsNext": 1.16,
       "consensusRevNext": 16870000000,
       "whatItDoes": "Anthropic, PBC develops and maintains advanced artificial intelligence (AI) models in the United States and internationally.",
@@ -858,11 +858,11 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 1059.5,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 8.09,
-      "forwardPe": 3.16,
-      "marketCap": 734245748736,
-      "consensusEpsNext": 38.2464,
-      "consensusRevNext": 61756168190,
+      "pe": 8.63,
+      "forwardPe": 3.38,
+      "marketCap": 783626731520,
+      "consensusEpsNext": 38.2531,
+      "consensusRevNext": 61757870260,
       "whatItDoes": "Micron Technology, Inc. engages in the provision of semiconductor memory and storage products in the United States, Taiwan, Mainland China, other Asia Pacific countries, Japan, Europe, and internationally.",
       "missingFields": [],
       "sources": [
@@ -872,12 +872,12 @@
       "notes": [
         "下次財報約 2026-12-17",
         "最近一季（2026-08-31）：EPS 33.42",
-        "市場預估下次 EPS 約 38.2464（Yahoo）"
+        "市場預估下次 EPS 約 38.2531（Yahoo）"
       ],
       "whatToWatch": "關注 2026-12-17 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +379.3%（Yahoo）；獲利成長約 +1059.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 17,
-      "pool": "mega_cap+most_actives"
+      "daysToEarnings": 16,
+      "pool": "mega_cap"
     },
     {
       "ticker": "NKE",
@@ -909,9 +909,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": -2.1,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 17.94,
-      "forwardPe": 27.24,
-      "marketCap": 55431725056,
+      "pe": 17.44,
+      "forwardPe": 26.47,
+      "marketCap": 53872152576,
       "consensusEpsNext": 0.3836,
       "consensusRevNext": 11099301000,
       "whatItDoes": "NIKE, Inc., together with its subsidiaries, designs, develops, markets, and sells athletic footwear, apparel, equipment, accessories, and services for men, women, and kids in North America, Europe, the Middle East, Afric…",
@@ -927,7 +927,7 @@
       ],
       "whatToWatch": "關注 2026-12-17 前後的營收與 EPS 是否達預估；近期營收 YoY 約 -4.3%（Yahoo）；獲利成長約 -2.1%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 17,
+      "daysToEarnings": 16,
       "pool": "mega_cap"
     },
     {
@@ -960,9 +960,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 9.9,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 13.29,
-      "forwardPe": 12.63,
-      "marketCap": 857655672832,
+      "pe": 13.26,
+      "forwardPe": 12.6,
+      "marketCap": 855929520128,
       "consensusEpsNext": 5.8597,
       "consensusRevNext": 51069960500,
       "whatItDoes": "JPMorgan Chase & Co. operates as a bank and financial holding company in the United States, rest of North America, Europe, the Middle East, Africa, the Asia Pacific, Latin America, and the Caribbean.",
@@ -978,7 +978,7 @@
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.2%（Yahoo）；獲利成長約 +9.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 45,
+      "daysToEarnings": 44,
       "pool": "mega_cap"
     },
     {
@@ -1011,9 +1011,9 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 8.2,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 13.55,
-      "forwardPe": 12.53,
-      "marketCap": 267092934656,
+      "pe": 13.65,
+      "forwardPe": 12.62,
+      "marketCap": 269046743040,
       "consensusEpsNext": 2.9693,
       "consensusRevNext": 20365350470,
       "whatItDoes": "Morgan Stanley, a financial holding company, provides various financial products and services to corporations, governments, financial institutions, and individuals in the Americas, Asia, Europe, the Middle East, and Afri…",
@@ -1029,6 +1029,57 @@
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.8%（Yahoo）；獲利成長約 +8.2%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
+      "daysToEarnings": 44,
+      "pool": "mega_cap"
+    },
+    {
+      "ticker": "BAC",
+      "name": "Bank of America Corporation",
+      "ok": true,
+      "blocker": null,
+      "nextEarningsDate": "2027-01-15",
+      "nextEarningsDateIsEstimate": false,
+      "lastReport": {
+        "period": "-1q",
+        "quarter": "2026-09-30",
+        "currency": "USD",
+        "epsGaap": 0.91,
+        "epsGaapSource": "Yahoo timeseries quarterlyDilutedEPS (GAAP)",
+        "epsGaapCheck": {
+          "value": 0.91,
+          "approx": false,
+          "source": "Yahoo timeseries quarterlyDilutedEPS (GAAP)"
+        },
+        "epsActual": 0.91,
+        "epsEstimate": 1.1067,
+        "epsSurprisePct": -17.77,
+        "epsActualSource": "Yahoo earningsHistory (epsActual/epsEstimate)",
+        "epsEstimateSource": "Yahoo earningsHistory (epsActual/epsEstimate)",
+        "epsBasis": "provider-pair (equals GAAP)",
+        "epsBasisNote": null
+      },
+      "revenueYoYPct": 3.4,
+      "revenueYoYSource": "Yahoo financialData.revenueGrowth",
+      "epsYoYPct": -12.5,
+      "epsYoYSource": "Yahoo financialData.earningsGrowth",
+      "pe": 11.47,
+      "forwardPe": 9.39,
+      "marketCap": 335626174464,
+      "consensusEpsNext": 1.1228,
+      "consensusRevNext": 30235461020,
+      "whatItDoes": "Bank of America Corporation, through its subsidiaries, provides various financial products and services for individual consumers, small and middle-market businesses, institutional investors, large corporations, and gover…",
+      "missingFields": [],
+      "sources": [
+        "Yahoo Finance quoteSummary (calendarEvents, earningsHistory, financialData, summaryDetail, summaryProfile)",
+        "EPS basis check: Yahoo timeseries GAAP diluted EPS; Nasdaq earnings-surprise only when the Yahoo pair looks GAAP-vs-adjusted"
+      ],
+      "notes": [
+        "下次財報約 2027-01-15",
+        "最近一季（2026-09-30）：EPS 0.91",
+        "市場預估下次 EPS 約 1.1228（Yahoo）"
+      ],
+      "whatToWatch": "關注 2027-01-15 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +3.4%（Yahoo）；獲利成長約 -12.5%（Yahoo earningsGrowth）",
+      "selectionTag": "calendar_highlight_within_45d",
       "daysToEarnings": 45,
       "pool": "mega_cap"
     }
@@ -1040,6 +1091,6 @@
     "fallbackWindowDays": 45,
     "mostActivesOk": true,
     "mostActivesError": null,
-    "count": 12
+    "count": 13
   }
 }
