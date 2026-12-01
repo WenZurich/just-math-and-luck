@@ -4,6 +4,7 @@
  * Others: RSS show-note teasers only (notesQuality !== "listened").
  * Candidate / watch; math gate CLOSED. Not investment advice.
  */
+import "./whynottv.css"; // lazy show chunk carries its own CSS
 import { escapeHtml } from "./glossary.js";
 import { t } from "./i18n.js";
 

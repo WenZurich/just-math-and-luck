@@ -4,6 +4,7 @@
  * Source: Terry × 哥吉拉 YouTube interview (public audio → STT listened). Figures labeled 受訪者自述.
  * Math gate CLOSED — not wired into live screener or paper trading.
  */
+import "./godzilla.css"; // lazy show chunk carries its own CSS
 import { escapeHtml } from "./glossary.js";
 import { t } from "./i18n.js";
 

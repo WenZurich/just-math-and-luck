@@ -392,6 +392,7 @@ const zhHant = {
   podcastsGooayeApple: "Apple Podcasts",
   podcastsCatMenu: "分類選單",
   podcastsCategories: "名人podcast分類",
+  podcastsShowLoadFailed: "這個節目的內容沒有載入成功，請確認網路後按重試。",
   podcastsMenuLead: "先選分類再進入內容——不把長文全部攤在同一頁。",
   podcastsOpenCategory: "開啟此分類",
   podcastsLatestEpisode: "最新一集：{title}",

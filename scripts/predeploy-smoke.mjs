@@ -1034,9 +1034,9 @@ async function main() {
   if (!gyJs.includes("initGooaye") || !gyJs.includes("gooaye-episodes.json") || !gyJs.includes("gy-ep-points")) {
     fail("gooaye.js missing episode list / data URL wiring");
   } else ok("gooaye.js episode list + data URL");
-  if (!mainJs.includes("gooaye.css")) {
-    fail("main.js missing gooaye.css import");
-  } else ok("gooaye.css imported");
+  if (!gyJs.includes('import "./gooaye.css"')) {
+    fail("gooaye.js missing gooaye.css import (lazy show chunk carries its own CSS)");
+  } else ok("gooaye.css imported by its lazy chunk");
   const gyDataPath = path.join(ROOT, "public/data/gooaye-episodes.json");
   if (!fs.existsSync(gyDataPath)) fail("missing public/data/gooaye-episodes.json");
   else {
@@ -1124,9 +1124,37 @@ async function main() {
   if (!mainJs.includes('id="jensen"') || !/jensen:\s*"podcasts"/.test(mainJs)) {
     fail("podcasts view should keep #jensen anchor and alias");
   } else ok("jensen anchor + alias");
-  if (!mainJs.includes("jensen.css")) {
-    fail("main.js missing jensen.css import");
-  } else ok("jensen.css imported");
+  if (!fs.readFileSync(jhJsPath, "utf8").includes('import "./jensen.css"')) {
+    fail("jensen.js missing jensen.css import (lazy show chunk carries its own CSS)");
+  } else ok("jensen.css imported by its lazy chunk");
+  {
+    // Load speed (2026-12-01): 名人podcast shows are lazy chunks — not in the entry bundle.
+    const errs = [];
+    const pcSrc = fs.readFileSync(path.join(ROOT, "src/podcasts.js"), "utf8");
+    const shows = ["godzilla", "jensen", "gooaye", "xiaojun", "whynottv", "zhang-junan"];
+    for (const sh of shows) {
+      if (new RegExp(`^import[^;]*from\\s*"\\./${sh}\\.js"`, "m").test(pcSrc)) errs.push(`podcasts.js statically imports ${sh}.js`);
+      if (!pcSrc.includes(`import("./${sh}.js")`)) errs.push(`podcasts.js missing lazy import("./${sh}.js")`);
+      if (mainJs.includes(`"./${sh}.css"`)) errs.push(`main.js still imports ${sh}.css into the entry bundle`);
+      if (/import [^;]*from "\.\/(godzilla|jensen|gooaye|xiaojun|whynottv|zhang-junan)\.js"/.test(mainJs)) errs.push("main.js statically imports a show module");
+      const js = fs.readFileSync(path.join(ROOT, `src/${sh}.js`), "utf8");
+      if (!js.includes(`import "./${sh}.css"`)) errs.push(`${sh}.js must import its own CSS`);
+    }
+    if (!/activeCategory !== cat/.test(pcSrc)) errs.push("lazy show mount must ignore a stale tab (activeCategory guard)");
+    if (!pcSrc.includes("podcastsShowLoadFailed") || !pcSrc.includes("showLoads.delete")) errs.push("lazy show load failure needs a retry message and a retryable cache");
+    const pcCss = fs.readFileSync(path.join(ROOT, "src/podcasts.css"), "utf8");
+    for (const sel of [".pc-badge-library", ".gz-disclaimer", ".jh-disclaimer", ".gz-root", ".jh-root", ".pc-show-loading", ".pc-show-retry"]) {
+      if (!pcCss.includes(sel + " {") && !pcCss.includes(sel + "{")) errs.push(`podcasts.css missing shell rule ${sel}`);
+    }
+    for (const sh of shows) {
+      if (/\.pc-badge-library\s*\{/.test(fs.readFileSync(path.join(ROOT, `src/${sh}.css`), "utf8"))) errs.push(`${sh}.css redefines .pc-badge-library (menu badge would recolor after that show loads)`);
+    }
+    for (const lang of ["en", "zh-Hans", "ja"]) {
+      if (!fs.readFileSync(path.join(ROOT, `src/i18n/${lang}.js`), "utf8").includes("podcastsShowLoadFailed")) errs.push(`i18n ${lang} missing podcastsShowLoadFailed`);
+    }
+    if (errs.length) fail(`podcast lazy shows: ${errs.join("; ")}`);
+    else ok("load speed: 6 名人podcast shows are lazy JS+CSS chunks (not in entry bundle), stale-tab guard, retry, shell CSS in podcasts.css");
+  }
   {
     const i18nGz = readI18nSources();
     if (!i18nGz.includes("navPodcasts") || !i18nGz.includes("名人podcast") || !i18nGz.includes("godzillaDisclaimer")) {

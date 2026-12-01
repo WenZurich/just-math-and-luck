@@ -6,10 +6,6 @@
 .pc-card-head-whynottv {
   background: linear-gradient(135deg, var(--surface-2) 0%, var(--warn-bg) 100%);
 }
-.pc-badge-library {
-  background: var(--warn);
-  color: var(--surface);
-}
 
 .wn-disclaimer {
   margin: 0 0 0.85rem;

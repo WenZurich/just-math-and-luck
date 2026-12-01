@@ -6,10 +6,6 @@
 .pc-card-head-zhang-junan {
   background: linear-gradient(135deg, var(--surface-2) 0%, var(--accent-soft) 100%);
 }
-.pc-badge-library {
-  background: var(--accent);
-  color: var(--surface);
-}
 
 .zj-disclaimer {
   margin: 0 0 0.85rem;

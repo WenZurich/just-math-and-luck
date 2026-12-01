@@ -278,3 +278,64 @@
   background: var(--accent);
 }
 .pc-panel { min-height: 2rem; }
+
+/* Show shells rendered by podcasts.js before the lazy show chunk (and its CSS) arrives —
+   kept here so the featured cards / menu badges don't shift or recolor when it loads. */
+.pc-badge-library {
+  background: var(--accent);
+  color: var(--surface);
+}
+.godzilla-section { padding-bottom: 1.25rem; }
+.gz-root { min-height: 4rem; display: grid; gap: 1rem; }
+
+.gz-disclaimer {
+  margin: 0.5rem 0 0.85rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--border));
+  background: color-mix(in srgb, var(--warn-bg) 90%, white);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.jh-root { min-height: 3rem; display: grid; gap: 0.95rem; }
+
+.jh-disclaimer {
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--border));
+  background: color-mix(in srgb, var(--warn-bg) 90%, white);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.pc-show-loading {
+  margin: 0;
+  padding: 0.75rem 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.pc-show-error {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.pc-show-error p { margin: 0; }
+.pc-show-retry {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

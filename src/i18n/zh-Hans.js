@@ -296,6 +296,7 @@ export default {
   podcastsGooayeApple: "Apple Podcasts",
   podcastsCatMenu: "分类菜单",
   podcastsCategories: "名人podcast分类",
+  podcastsShowLoadFailed: "这个节目的内容没有加载成功，请确认网络后按重试。",
   podcastsMenuLead: "先选分类再进入内容——不把长文全部摊在同一页。",
   podcastsOpenCategory: "打开此分类",
   podcastsLatestEpisode: "最新一集：{title}",

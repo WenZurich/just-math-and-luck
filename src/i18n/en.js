@@ -312,6 +312,7 @@ export default {
   podcastsGooayeApple: "Apple Podcasts",
   podcastsCatMenu: "Categories",
   podcastsCategories: "Celebrity podcast categories",
+  podcastsShowLoadFailed: "This show didn\u2019t load. Check your connection and tap Retry.",
   podcastsMenuLead: "Pick a category first — long essays stay off the landing page.",
   podcastsOpenCategory: "Open category",
   podcastsLatestEpisode: "Latest: {title}",

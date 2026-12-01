@@ -296,6 +296,7 @@ export default {
   podcastsGooayeApple: "Apple Podcasts",
   podcastsCatMenu: "カテゴリ",
   podcastsCategories: "著名人podcastカテゴリ",
+  podcastsShowLoadFailed: "この番組を読み込めませんでした。接続を確認して再試行を押してください。",
   podcastsMenuLead: "先にカテゴリを選んでから本文へ——長い記事を一覧に並べません。",
   podcastsOpenCategory: "このカテゴリを開く",
   podcastsLatestEpisode: "最新回：{title}",

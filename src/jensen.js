@@ -4,6 +4,7 @@
  * Math gate CLOSED — candidate/watch; not live screener.
  * YouTube owner blocks embeds → link-out card (embedAllowed: false).
  */
+import "./jensen.css"; // lazy show chunk carries its own CSS
 import { escapeHtml } from "./glossary.js";
 import { t } from "./i18n.js";
 

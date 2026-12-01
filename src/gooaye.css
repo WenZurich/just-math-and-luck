@@ -6,10 +6,6 @@
 .pc-card-head-gooaye {
   background: linear-gradient(135deg, var(--surface-2) 0%, var(--accent-soft) 100%);
 }
-.pc-badge-library {
-  background: var(--accent);
-  color: var(--surface);
-}
 
 .gy-disclaimer {
   margin: 0 0 0.85rem;

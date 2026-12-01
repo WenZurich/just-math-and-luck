@@ -4,12 +4,86 @@
  */
 import { escapeHtml } from "./glossary.js";
 import { t } from "./i18n.js";
-import { initGodzilla } from "./godzilla.js";
-import { initJensen } from "./jensen.js";
-import { gooayeDetailHtml, initGooaye } from "./gooaye.js";
-import { xiaojunDetailHtml, initXiaojun } from "./xiaojun.js";
-import { whynottvDetailHtml, initWhynottv } from "./whynottv.js";
-import { zhangJunanDetailHtml, initZhangJunan } from "./zhang-junan.js";
+
+/**
+ * Load speed: each show (哥吉拉 / 黃仁勳 / 股癌 / 張小珺 / WhynotTV / 張濬安) is its own
+ * JS+CSS chunk, fetched the first time that show's tab opens. The 名人podcast menu,
+ * tabs and featured card shells stay in this module, so 今日 and every other page no
+ * longer download/parse ~50KB of show code and ~40KB of show CSS they never use.
+ * Each loader resolves to { html?: () => string, init: (selector) => any, root }.
+ */
+const SHOW_LOADERS = {
+  godzilla: () => import("./godzilla.js").then((m) => ({ init: m.initGodzilla, root: "#gz-root" })),
+  jensen: () => import("./jensen.js").then((m) => ({ init: m.initJensen, root: "#jh-root" })),
+  gooaye: () =>
+    import("./gooaye.js").then((m) => ({ html: m.gooayeDetailHtml, init: m.initGooaye, root: "#gy-root" })),
+  xiaojun: () =>
+    import("./xiaojun.js").then((m) => ({ html: m.xiaojunDetailHtml, init: m.initXiaojun, root: "#xj-root" })),
+  whynottv: () =>
+    import("./whynottv.js").then((m) => ({ html: m.whynottvDetailHtml, init: m.initWhynottv, root: "#wn-root" })),
+  "zhang-junan": () =>
+    import("./zhang-junan.js").then((m) => ({
+      html: m.zhangJunanDetailHtml,
+      init: m.initZhangJunan,
+      root: "#zj-root",
+    })),
+};
+/** Loading line shown while a library show's chunk downloads (same copy the show uses for its data). */
+const SHOW_LOADING_KEY = {
+  gooaye: "gooayeLoading",
+  xiaojun: "xiaojunLoading",
+  whynottv: "whynottvLoading",
+  "zhang-junan": "zhangJunanLoading",
+};
+const showLoads = new Map();
+
+function loadShow(catId) {
+  const load = SHOW_LOADERS[catId];
+  if (!load) return Promise.resolve(null);
+  if (!showLoads.has(catId)) {
+    showLoads.set(
+      catId,
+      load().catch((err) => {
+        showLoads.delete(catId); // allow retry (e.g. back online)
+        throw err;
+      })
+    );
+  }
+  return showLoads.get(catId);
+}
+
+function showLoadingHtml(catId) {
+  return `<p class="pc-show-loading" role="status">${escapeHtml(t(SHOW_LOADING_KEY[catId] || "loading"))}</p>`;
+}
+
+/** Fetch the show chunk, then paint/init it — only if the user is still on that tab. */
+function mountShow(root, cat, panel) {
+  loadShow(cat)
+    .then((show) => {
+      if (!show || activeCategory !== cat || !panel.isConnected) return;
+      if (show.html) panel.innerHTML = show.html();
+      show.init(show.root);
+    })
+    .catch((err) => {
+      console.warn(`podcast show ${cat} load failed`, err);
+      if (activeCategory !== cat || !panel.isConnected) return;
+      const sel = showRootFor(cat);
+      const slot = (sel && panel.querySelector(sel)) || panel;
+      slot.innerHTML = `
+        <div class="pc-show-error" role="alert">
+          <p>${escapeHtml(t("podcastsShowLoadFailed"))}</p>
+          <button type="button" class="pc-show-retry">${escapeHtml(t("lookupRetry"))}</button>
+        </div>`;
+      slot.querySelector(".pc-show-retry")?.addEventListener("click", () => {
+        paintPodcasts(root, cat, { syncUrl: false });
+      });
+    });
+}
+
+/** Featured cards keep their header while the chunk loads; only their body slot shows the error. */
+function showRootFor(cat) {
+  return cat === "godzilla" ? "#gz-root" : cat === "jensen" ? "#jh-root" : null;
+}
 
 /** Host/show categories from current content only. */
 export const PODCAST_CATEGORIES = [
@@ -183,7 +257,7 @@ function featuredGodzillaCard() {
       </header>
       <div class="pc-card-body">
         <p class="gz-disclaimer" role="note">${escapeHtml(t("godzillaDisclaimer"))}</p>
-        <div id="gz-root" class="gz-root"></div>
+        <div id="gz-root" class="gz-root">${showLoadingHtml("godzilla")}</div>
       </div>
     </article>`;
 }
@@ -204,7 +278,7 @@ function featuredJensenCard() {
       </header>
       <div class="pc-card-body">
         <p class="jh-disclaimer" role="note">${escapeHtml(t("jensenDisclaimer"))}</p>
-        <div id="jh-root" class="jh-root"></div>
+        <div id="jh-root" class="jh-root">${showLoadingHtml("jensen")}</div>
       </div>
     </article>`;
 }
@@ -253,10 +327,9 @@ function tabsHtml(active) {
 function detailHtml(catId) {
   if (catId === "godzilla") return featuredGodzillaCard();
   if (catId === "jensen") return featuredJensenCard();
-  if (catId === "gooaye") return gooayeDetailHtml();
-  if (catId === "xiaojun") return xiaojunDetailHtml();
-  if (catId === "whynottv") return whynottvDetailHtml();
-  if (catId === "zhang-junan") return zhangJunanDetailHtml();
+  // Library shows: their own shell (gooayeDetailHtml / xiaojunDetailHtml / whynottvDetailHtml /
+  // zhangJunanDetailHtml) arrives with the show chunk; until then a one-line loading status.
+  if (SHOW_LOADING_KEY[catId]) return showLoadingHtml(catId);
   return `
     <div class="pc-menu" role="group" aria-label="${escapeHtml(t("podcastsCatMenu"))}">
       <p class="pc-menu-lead">${escapeHtml(t("podcastsMenuLead"))}</p>
@@ -298,12 +371,9 @@ function paintPodcasts(root, catId, { syncUrl = true } = {}) {
   });
 
   if (cat === "menu") hydrateLatest(root);
-  if (cat === "godzilla") initGodzilla("#gz-root");
-  if (cat === "jensen") initJensen("#jh-root");
-  if (cat === "gooaye") initGooaye("#gy-root");
-  if (cat === "xiaojun") initXiaojun("#xj-root");
-  if (cat === "whynottv") initWhynottv("#wn-root");
-  if (cat === "zhang-junan") initZhangJunan("#zj-root");
+  // initGodzilla / initJensen / initGooaye / initXiaojun / initWhynottv / initZhangJunan run from the lazy show chunk.
+  const panel = root.querySelector(".pc-panel");
+  if (panel && SHOW_LOADERS[cat]) mountShow(root, cat, panel);
 }
 
 export function renderPodcastsSection() {

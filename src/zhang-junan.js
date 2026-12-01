@@ -4,6 +4,7 @@
  * Title-only: catalogued when public body unavailable/deleted.
  * Candidate / watch; math gate CLOSED. Not investment advice.
  */
+import "./zhang-junan.css"; // lazy show chunk carries its own CSS
 import { escapeHtml } from "./glossary.js";
 import { t } from "./i18n.js";
 
