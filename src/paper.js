@@ -438,6 +438,8 @@ function renderTradeTable(title, trades, currency, { showSessionRealized = false
  * (today's fills are already listed above; if the newest day is older than today it opens) so
  * the phone page is not a 9,000px wall of cards.
  */
+const TRADE_HISTORY_RECENT = 10;
+
 function renderTradeHistory(all, currency, asOfDate) {
   if (!all.length) return "";
   const byDate = new Map();
@@ -447,8 +449,7 @@ function renderTradeHistory(all, currency, asOfDate) {
     byDate.get(d).push(tr);
   }
   const days = [...byDate.entries()];
-  const groups = days
-    .map(([date, trades], i) => {
+  const dayRow = ([date, trades], i) => {
       const buys = trades.filter((tr) => String(tr.side || "").toUpperCase() === "BUY").length;
       const converts = trades.filter((tr) => String(tr.side || "").toUpperCase() === "CONVERT").length;
       const sells = trades.length - buys - converts;
@@ -483,13 +484,59 @@ function renderTradeHistory(all, currency, asOfDate) {
         </div>
         <div class="mobile-list">${tradeCards(trades, currency)}</div>
       </details>`;
-    })
-    .join("");
+  };
+  // 2026-12-02: only the latest TRADE_HISTORY_RECENT days stay in the main list; older days
+  // fold into one 「更早的 N 個交易日」 block grouped by month, so the 模擬 page does not grow by
+  // one row per trading day forever (42 days on 12/02 ≈ 2,100px on a phone).
+  const recent = days.slice(0, TRADE_HISTORY_RECENT);
+  const older = days.slice(TRADE_HISTORY_RECENT);
+  const recentHtml = recent.map(dayRow).join("");
+  let olderHtml = "";
+  if (older.length) {
+    const byMonth = new Map();
+    for (const day of older) {
+      const m = /^\d{4}-\d{2}/.test(day[0]) ? day[0].slice(0, 7) : "—";
+      if (!byMonth.has(m)) byMonth.set(m, []);
+      byMonth.get(m).push(day);
+    }
+    const months = [...byMonth.entries()]
+      .map(([month, mDays]) => {
+        const mSells = mDays.flatMap(([, trades]) =>
+          trades.filter((tr) => ["SELL", "CONVERT"].includes(String(tr.side || "").toUpperCase())),
+        );
+        const mAgg = mSells.length ? sumSellRealizedPnl(mSells) : null;
+        const mPnl =
+          mAgg && mAgg.ok
+            ? `<span class="tm-pnl ${pctClass(mAgg.sum)}">${escapeHtml(t("histMonthRealized"))} ${fmtSignedMoney(mAgg.sum, currency)}</span>`
+            : "";
+        return `
+        <div class="trade-month">
+          <h5 class="trade-month-head">
+            <span class="tm-month">${escapeHtml(month)}</span>
+            <span class="tm-count">${escapeHtml(t("histMonthDays", { n: String(mDays.length) }))}</span>
+            ${mPnl}
+          </h5>
+          ${mDays.map((day) => dayRow(day, -1)).join("")}
+        </div>`;
+      })
+      .join("");
+    const from = older[older.length - 1][0];
+    const to = older[0][0];
+    olderHtml = `
+      <details class="trade-older">
+        <summary>
+          <span class="to-label">${escapeHtml(t("histOlderDays", { n: String(older.length) }))}</span>
+          <span class="to-range">${escapeHtml(from)} → ${escapeHtml(to)}</span>
+        </summary>
+        ${months}
+      </details>`;
+  }
   return `
     <div class="paper-table-block paper-history">
       <h4>${escapeHtml(t("tradeHistory"))}</h4>
       <p class="paper-history-hint">${escapeHtml(t("tradeHistoryHint", { n: String(days.length), total: String(all.length) }))}</p>
-      ${groups}
+      ${recentHtml}
+      ${olderHtml}
     </div>`;
 }
 

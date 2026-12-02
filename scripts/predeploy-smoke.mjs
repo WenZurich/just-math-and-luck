@@ -1908,6 +1908,12 @@ async function main() {
     }
     if (!/function renderTradeHistory/.test(paperSrc) || !/<details class="trade-day"/.test(paperSrc)) fail("paper.js trade history should be grouped by day (details.trade-day)");
     else ok("paper trade history grouped by trading day");
+    // 2026-12-02: only the latest 10 days stay in the main list; older days fold by month.
+    if (!/const TRADE_HISTORY_RECENT = 10;/.test(paperSrc) || !/<details class="trade-older">/.test(paperSrc) || !/class="trade-month"/.test(paperSrc)) fail("paper.js trade history should keep 10 recent days and fold older days by month (details.trade-older / .trade-month)");
+    for (const [loc, src] of Object.entries({ zh: fs.readFileSync(path.join(ROOT, "src/i18n.js"), "utf8"), en: fs.readFileSync(path.join(ROOT, "src/i18n/en.js"), "utf8"), ja: fs.readFileSync(path.join(ROOT, "src/i18n/ja.js"), "utf8"), hans: fs.readFileSync(path.join(ROOT, "src/i18n/zh-Hans.js"), "utf8") })) {
+      for (const k of ["histOlderDays", "histMonthDays", "histMonthRealized"]) if (!new RegExp(`\\b${k}:`).test(src)) fail(`i18n ${loc} missing ${k}`);
+    }
+    ok("paper trade history: latest 10 days + older days folded by month (4 locales)");
     if (!/function fmtSignedMoney/.test(paperSrc) || /fmtMoney\(r\.value/.test(paperSrc)) fail("realized P&L must use signed money (+NT$ / −NT$), not NT$-");
     else ok("realized P&L uses signed money format");
     {

@@ -3971,6 +3971,66 @@ a.macro-chip:focus-visible { box-shadow: none; border-color: var(--accent); }
   .trade-day > summary::after { transition: none; }
 }
 
+/* 模擬交易：最近 10 個交易日之外收進「更早的 N 個交易日」，依月份分組（2026-12-02） */
+.trade-older {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border, rgba(0,0,0,0.1));
+  border-radius: var(--radius, 10px);
+  background: var(--surface-2, var(--surface, transparent));
+}
+.trade-older > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  min-height: 44px;
+  padding: 0.7rem 2.2rem 0.7rem 0.85rem;
+  position: relative;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.trade-older > summary::-webkit-details-marker { display: none; }
+.trade-older > summary::after {
+  content: "";
+  position: absolute;
+  right: 0.95rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  opacity: 0.55;
+  transition: transform 0.18s ease;
+}
+.trade-older[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+.trade-older > summary:focus-visible {
+  outline: 2px solid var(--accent, #2563eb);
+  outline-offset: -2px;
+}
+.trade-older .to-range { font-family: var(--mono); font-weight: 400; color: var(--text-muted); }
+.trade-older[open] > summary { border-bottom: 1px solid var(--border, rgba(0,0,0,0.1)); }
+.trade-month { padding: 0.6rem 0.6rem 0.1rem; }
+.trade-month + .trade-month { border-top: 1px solid var(--border, rgba(0,0,0,0.1)); }
+.trade-month-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.trade-month-head .tm-month { font-family: var(--mono); }
+.trade-month-head .tm-count { color: var(--text-muted); font-weight: 400; }
+.trade-month-head .tm-pnl { font-family: var(--mono); margin-left: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .trade-older > summary::after { transition: none; }
+}
+
+
 /* —— 選股理由：plain-language bullet list (src/why-plain.js) —— */
 .why-list {
   list-style: none;
