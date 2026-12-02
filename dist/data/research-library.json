@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-01T10:20:00+08:00",
+    "updated": "2026-12-02T09:30:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -14279,6 +14279,172 @@
         "multi-model-consensus",
         "cross-model-review",
         "data-quality",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-earnings-after-hours-price-discovery-sp1500-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Earnings Price Discovery Outside Regular Hours: Evidence from S&P 1500 Releases, 2016-2026",
+      "titleLocalized": {
+        "zh-Hant": "財報行情在盤後就定價了嗎：S&P 1500 財報 2016–2026 的證據",
+        "en": "Earnings Price Discovery Outside Regular Hours: Evidence from S&P 1500 Releases, 2016-2026",
+        "zh-Hans": "财报行情在盘后就定价了吗：S&P 1500 财报 2016–2026 的证据",
+        "ja": "決算の価格発見は時間外で進んだか：S&P 1500 決算 2016–2026 の証拠"
+      },
+      "authors": [
+        "Philipp D. Dubach"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2611.39750, q-fin.TR cross-listed to q-fin.PM/q-fin.ST, Nov 2026; JEL G14, M41) asking whether the growth of extended-hours trading means more of the price reaction to earnings now happens before the regular open. It studies 29,907 S&P 1500 earnings releases from Dec 2016 to Sep 2026 using free 1-minute bars plus official opening prices. For after-close releases, the after-hours session carries about 0.42 of the event return, and that share has essentially no trend (+0.0007/yr, s.e. 0.0052; decade change +0.04, not significant, 95% upper bound ~0.10). After-hours volume share stays around 7–10% even though its share of trades nearly doubles. A naive bar-based measure suggests the next-morning share doubled, but about half of that is stale early-year pre-market prices; measured to the official open the rise is only ~0.02 and insignificant. The share priced by the open dipped in 2020–2023 and recovered, and in 2024–2026 sits 0.05–0.07 above 2016–2019, similar to non-earnings days. Small and large firms behave alike, and the open predicts the close as well in 2026 as in 2017. For this site: when judging an earnings gap, anchor on the official open rather than thin pre-market prints, and do not assume extended-hours prices have become much more informative; data-hygiene lesson, not a new alpha.",
+      "summaryLocalized": {
+        "en": "arXiv 2611.39750. 29,907 S&P 1500 earnings releases (Dec 2016–Sep 2026), 1-minute bars + official opens. For after-close releases the after-hours session carries ~0.42 of the event return with no significant trend (decade change +0.04, 95% upper bound ~0.10). After-hours volume share stays 7–10% while trade-count share nearly doubles. The apparent doubling of the next-morning share is half stale pre-market prices; to the official open it rises only ~0.02. Site use: anchor earnings gaps on the official open, not thin pre-market prints.",
+        "zh-Hant": "arXiv 論文（2611.39750），作者 Philipp D. Dubach。問題：美股盤前盤後交易這十年越來越熱，財報消息的價格反應是不是越來越多在正式開盤前就完成？資料：2016 年 12 月到 2026 年 9 月 S&P 1500 公司共 29,907 次財報，用免費的 1 分鐘 K 線加上官方開盤價。結果：收盤後公布的財報，盤後時段大約反映了整個事件報酬的 0.42，而且十年來幾乎沒有變（每年 +0.0007，十年合計 +0.04，不顯著，95% 信賴上限約 0.10）。盤後成交量占比一直在 7–10%，但成交筆數占比幾乎翻倍（多是小單）。只看 K 線會以為隔天早上盤前反映的比例翻倍，但其中一半是早年盤前報價太久沒更新造成的假象；改用官方開盤價量，只多了約 0.02、不顯著。大小型股趨勢一樣，開盤價預測當天收盤的能力 2026 年跟 2017 年差不多。對本站：判斷財報跳空要以官方開盤價為準，不要被稀疏的盤前報價誤導；這是資料衛生教訓，不是賺錢訊號。",
+        "zh-Hans": "arXiv 论文（2611.39750）。2016/12–2026/09 S&P 1500 共 29,907 次财报，1 分钟 K 线加官方开盘价。收盘后公布的财报，盘后时段约反映事件报酬的 0.42，十年几乎不变（+0.04，不显著，95% 上限约 0.10）。盘后成交量占比维持 7–10%，成交笔数占比近乎翻倍。看似隔早盘前比例翻倍，一半是早年盘前报价陈旧；以官方开盘价衡量只多约 0.02。对本站：财报跳空以官方开盘价为准。",
+        "ja": "arXiv 論文（2611.39750）。2016/12–2026/09 の S&P 1500 決算 29,907 件を 1 分足と公式始値で分析。引け後発表では時間外取引がイベントリターンの約 0.42 を占め、10 年間で有意な上昇なし（+0.04、95% 上限約 0.10）。時間外の出来高シェアは 7–10% のまま、約定件数シェアはほぼ倍増。翌朝シェアの見かけの倍増は半分が古いプレマーケット価格によるもので、公式始値基準では約 0.02 の上昇のみ。本サイト：決算ギャップは公式始値を基準に。"
+      },
+      "formulas": [
+        "event return (after-close release t): R_event = ln(P_close,t+1 / P_close,t)",
+        "after-hours share: S_AH = ln(P_AH_end,t / P_close,t) / R_event (paper's estimate ≈ 0.42 for after-close releases; pooled via regression of after-hours return on event return)",
+        "share priced by the open: S_open = ln(P_officialOpen,t+1 / P_close,t) / R_event — use the official open, not the last pre-market bar (stale-price bias)",
+        "trend test: S_i = α + β·(year_i − 2016) + ε; β ≈ +0.0007/yr (s.e. 0.0052), not significant",
+        "site idea (watch): earnings-gap display should anchor on the official open price; treat thin pre-market prints as stale; display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "收盤後公布財報，盤後時段大約反映了四成的價格反應，十年來沒什麼變",
+        "盤後成交筆數變多了，但成交量占比還是只有 7–10%",
+        "盤前報價常常是舊的，看起來的變化有一半是假象",
+        "本站想法：財報跳空以官方開盤價為準；只是候選，不改選股"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "收盤後公布財報，盤後時段大約反映了四成的價格反應，十年來沒什麼變",
+          "盤後成交筆數變多了，但成交量占比還是只有 7–10%",
+          "盤前報價常常是舊的，看起來的變化有一半是假象",
+          "本站想法：財報跳空以官方開盤價為準；只是候選，不改選股"
+        ],
+        "zh-Hans": [
+          "收盘后公布财报，盘后时段大约反映了四成的价格反应，十年来没什么变",
+          "盘后成交笔数变多了，但成交量占比还是只有 7–10%",
+          "盘前报价常常是旧的，看起来的变化有一半是假象",
+          "本站想法：财报跳空以官方开盘价为准；只是候选，不改选股"
+        ],
+        "en": [
+          "For after-close earnings, the after-hours session prices about 40% of the reaction, little changed in a decade",
+          "After-hours trade counts grew, but volume share is still only 7–10%",
+          "Pre-market quotes are often stale; half the apparent change is an artifact",
+          "Site idea: anchor earnings gaps on the official open; candidate only, no screener change"
+        ],
+        "ja": [
+          "引け後決算では時間外が反応の約 4 割を織り込み、10 年でほぼ不変",
+          "時間外の約定件数は増えたが出来高シェアは 7–10% のまま",
+          "プレマーケット価格は古いことが多く、見かけの変化の半分は錯覚",
+          "本サイト：決算ギャップは公式始値基準；候補のみ、スクリーナー変更なし"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Market-microstructure / data-hygiene study (share of earnings reaction priced after hours vs at the official open), not a return signal. Kept as watch for earnings-gap display (anchor on official open, distrust stale pre-market prints). Figures paraphrased from the arXiv abstract (v1). No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2611.39750",
+        "https://arxiv.org/html/2611.39750v1"
+      ],
+      "tags": [
+        "us",
+        "earnings",
+        "after-hours",
+        "pre-market",
+        "price-discovery",
+        "official-open",
+        "sp1500",
+        "microstructure",
+        "data-quality"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-unanimously-bullish-correlated-llm-trading-signals-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree",
+      "titleLocalized": {
+        "zh-Hant": "一致看多：多個 AI 交易訊號的共同偏差，以及逐筆與投組評分為何結論不同",
+        "en": "Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree",
+        "zh-Hans": "一致看多：多个 AI 交易信号的共同偏差，以及逐笔与投组评分为何结论不同",
+        "ja": "全員強気：独立した LLM 売買シグナルの相関バイアスと、コール単位とポートフォリオ評価が食い違う理由"
+      },
+      "authors": [
+        "Qiyu Zhang"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2611.38503, cs.AI cross-listed to cs.LG and q-fin.TR, Nov 2026) testing whether multi-LLM trading systems really get independent votes. On a live ledger of daily calls from three commercial LLMs on large US stocks, when all three covered the same stock about 97% of calls in calm markets (and ~96% after a drop) were unanimous Buys. Their errors correlate at about 0.96, so the three behave like ~1.03 effective voters; the majority is right ~59.9% of the time versus ~64.9% expected from independent voters, and a correlated-jury result gives the loss in closed form. The all-Buy outcome beats the market's own up-rate by only a few points, and a shared bias pushes that gap toward zero. The author then scores a role-split policy (enter on a game-theoretic combination, exit when one model dissents) two ways: per call it shows low beta (0.69) and its exits are indistinguishable from random exits on the same dates (p=0.16); as a dollar portfolio its invested capital has beta ~1.63 and a large, undeflated, in-sample alpha that mostly comes from two stocks and matches its entry source. Lesson: model agreement is not independent evidence, and per-call vs portfolio scoring can reverse a verdict. For this site: discount AI-consensus signals, measure effective voters, and evaluate any strategy on the portfolio ledger with deflation; process lesson, not alpha.",
+      "summaryLocalized": {
+        "en": "arXiv 2611.38503. Live daily calls from three LLMs on large US stocks: when all three cover a stock ~97% (calm) / ~96% (after a fall) of calls are unanimous Buys. Error correlation ~0.96 ⇒ ~1.03 effective voters; majority accuracy 59.9% vs 64.9% for independent voters. A role-split policy looks low-beta per call (0.69, exits ≈ random, p=0.16) but its dollar portfolio has beta 1.63 and an undeflated in-sample alpha mostly from two stocks. Site use: discount AI consensus; score strategies on the portfolio ledger.",
+        "zh-Hant": "arXiv 論文（2611.38503），作者 Qiyu Zhang。問題：把好幾個大型語言模型的買賣建議合起來用，前提是它們犯錯互相獨立。資料：三個商用 AI 每天對美國大型股給出買賣建議的實盤紀錄。結果：三個都有評到同一檔時，平穩市況約 97%、下跌後約 96% 都是三個一致「買」。它們的錯誤相關係數約 0.96，等於三個加起來只像 1.03 個獨立投票者；多數決正確率 59.9%，比獨立投票應有的 64.9% 低，作者用「相關陪審團」公式算出這個損失。一致看多比大盤本身上漲的機率只高幾個百分點，共同偏差越強這個優勢越趨近零。作者再用兩種方式評同一個「分工」策略（綜合三者進場、任一個唱反調就出場）：逐筆看 beta 只有 0.69，出場時機跟同日隨機出場分不出來（p=0.16）；換成實際投入資金的投組看，beta 約 1.63，alpha 很大但沒做多重檢定折減、且是樣本內，大部分來自兩檔股票。結論：AI 意見一致不是獨立證據；逐筆評分和投組評分可能給出相反結論。對本站：AI 共識訊號要打折、要算有效投票數，策略要用模擬投組帳本並做折減來評；這是流程教訓，不是賺錢訊號。",
+        "zh-Hans": "arXiv 论文（2611.38503）。三个商用 AI 对美国大型股每日买卖建议的实盘纪录：三个都评同一档时，平稳市况约 97%、下跌后约 96% 是一致“买”。错误相关约 0.96，相当于只有 1.03 个独立投票者；多数决正确率 59.9%，低于独立时的 64.9%。分工策略逐笔看 beta 0.69、出场与随机无异（p=0.16），按资金投组看 beta 1.63、样本内未折减 alpha 多来自两档股票。对本站：AI 共识要打折，策略用投组帐本评估。",
+        "ja": "arXiv 論文（2611.38503）。3 つの商用 LLM による米大型株の日次売買コールの実運用記録：3 モデルが同じ銘柄を扱うと平穏時約 97%、下落後約 96% が全員一致の買い。誤り相関約 0.96 で実効投票者は約 1.03、多数決の正答率 59.9%（独立なら 64.9%）。役割分担ポリシーはコール単位では β 0.69・エグジットはランダムと区別不能（p=0.16）だが、投下資金ポートフォリオでは β 1.63、未調整のサンプル内 α は主に 2 銘柄由来。本サイト：AI の合意は割り引き、戦略はポートフォリオ台帳で評価。"
+      },
+      "formulas": [
+        "effective voters (equicorrelated errors): N_eff = N / (1 + (N − 1)·ρ); N=3, ρ≈0.96 ⇒ N_eff ≈ 1.03",
+        "independent majority accuracy (N=3, accuracy p): P_maj = p³ + 3p²(1 − p); compare with observed majority accuracy (59.9% vs 64.9% in the paper)",
+        "unanimity rate: U = (# stock-days all models give the same call) / (# stock-days all models cover); ~0.97 Buy in calm markets",
+        "dollar-portfolio beta vs per-call beta: β_port = Cov(R_port, R_mkt)/Var(R_mkt) on daily invested-capital returns, not averaged per call",
+        "site idea (watch): when combining AI/model signals, report N_eff and evaluate on the paper-portfolio ledger with deflated Sharpe; display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "三個 AI 幾乎總是一起說「買」，等於只有一個人在投票",
+        "大家犯同樣的錯，多數決反而比獨立時更不準",
+        "同一個策略逐筆看跟用真實資金投組看，結論可能相反",
+        "本站想法：AI 共識要打折，策略用模擬投組帳本評估；只是候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "三個 AI 幾乎總是一起說「買」，等於只有一個人在投票",
+          "大家犯同樣的錯，多數決反而比獨立時更不準",
+          "同一個策略逐筆看跟用真實資金投組看，結論可能相反",
+          "本站想法：AI 共識要打折，策略用模擬投組帳本評估；只是候選"
+        ],
+        "zh-Hans": [
+          "三个 AI 几乎总是一起说“买”，等于只有一个人在投票",
+          "大家犯同样的错，多数决反而比独立时更不准",
+          "同一个策略逐笔看跟用真实资金投组看，结论可能相反",
+          "本站想法：AI 共识要打折，策略用模拟投组帐本评估；只是候选"
+        ],
+        "en": [
+          "Three AIs almost always say 'Buy' together — effectively one voter",
+          "Shared mistakes make the majority vote less accurate than independent voters would be",
+          "The same strategy can look different scored per call vs as a real-dollar portfolio",
+          "Site idea: discount AI consensus and evaluate on the paper-portfolio ledger; candidate only"
+        ],
+        "ja": [
+          "3 つの AI はほぼ常に一緒に「買い」と言い、実質 1 票",
+          "同じ誤りを共有すると多数決は独立時より不正確に",
+          "同じ戦略でもコール単位と実資金ポートフォリオで結論が逆になり得る",
+          "本サイト：AI の合意は割り引き、模擬ポートフォリオ台帳で評価；候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Evaluation/process study of correlated multi-LLM trading signals (effective voters, per-call vs portfolio scoring); reported alpha is in-sample and not deflated, so not a return signal. Kept as watch for cross-model review and paper-ledger evaluation design. Figures paraphrased from the arXiv abstract (v1). No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2611.38503",
+        "https://arxiv.org/html/2611.38503v1"
+      ],
+      "tags": [
+        "us",
+        "llm",
+        "multi-model-consensus",
+        "correlated-errors",
+        "effective-voters",
+        "backtest-evaluation",
+        "portfolio-scoring",
+        "cross-model-review",
         "methodology"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
