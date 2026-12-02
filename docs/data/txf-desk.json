@@ -2,24 +2,24 @@
   "market": "TW",
   "desk": "txf",
   "titleZh": "台指期",
-  "asOf": "2026-12-01T09:41:44+08:00",
+  "asOf": "2026-12-02T08:07:53+08:00",
   "sessionDate": "2026-11-30",
   "spot": {
     "nameZh": "發行量加權股價指數（TAIEX）",
     "nameEn": "TAIEX",
-    "last": 41119.55,
-    "change": 1811.47,
-    "changePct": 4.61,
-    "sessionDate": "2026-11-30",
+    "last": 41540.04,
+    "change": 420.49,
+    "changePct": 1.02,
+    "sessionDate": "2026-12-01",
     "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&type=IND"
   },
   "basis": {
     "nearMonth": "202612",
     "futuresLast": 41282,
     "futuresSettle": 41250,
-    "spotLast": 41119.55,
-    "basisPoints": 162.45,
-    "basisPct": 0.3951,
+    "spotLast": 41540.04,
+    "basisPoints": -258.04,
+    "basisPct": -0.6212,
     "noteZh": "基差 = 近月期貨最新價 − 現貨加權指數（正值＝期貨相對現貨溢價）"
   },
   "contracts": {
@@ -550,75 +550,75 @@
     }
   },
   "institutional": {
-    "asOf": "2026-11-30",
+    "asOf": "2026-12-01",
     "byContract": {
       "TX": [
         {
           "partyZh": "自營商",
-          "tradingVolumeLong": 5424,
-          "tradingVolumeShort": 5810,
-          "tradingVolumeNet": -386,
-          "openInterestLong": 2262,
-          "openInterestShort": 6209,
-          "openInterestNet": -3947
+          "tradingVolumeLong": 4086,
+          "tradingVolumeShort": 3983,
+          "tradingVolumeNet": 103,
+          "openInterestLong": 2393,
+          "openInterestShort": 6282,
+          "openInterestNet": -3889
         },
         {
           "partyZh": "投信",
-          "tradingVolumeLong": 2280,
-          "tradingVolumeShort": 475,
-          "tradingVolumeNet": 1805,
-          "openInterestLong": 109232,
-          "openInterestShort": 3072,
-          "openInterestNet": 106160
+          "tradingVolumeLong": 720,
+          "tradingVolumeShort": 569,
+          "tradingVolumeNet": 151,
+          "openInterestLong": 109296,
+          "openInterestShort": 2985,
+          "openInterestNet": 106311
         },
         {
           "partyZh": "外資及陸資",
-          "tradingVolumeLong": 68310,
-          "tradingVolumeShort": 70764,
-          "tradingVolumeNet": -2454,
-          "openInterestLong": 8387,
-          "openInterestShort": 118370,
-          "openInterestNet": -109983
+          "tradingVolumeLong": 61910,
+          "tradingVolumeShort": 62478,
+          "tradingVolumeNet": -568,
+          "openInterestLong": 8143,
+          "openInterestShort": 118727,
+          "openInterestNet": -110584
         }
       ],
       "MTX": [
         {
           "partyZh": "自營商",
-          "tradingVolumeLong": 10509,
-          "tradingVolumeShort": 11478,
-          "tradingVolumeNet": -969,
-          "openInterestLong": 3892,
-          "openInterestShort": 5105,
-          "openInterestNet": -1213
+          "tradingVolumeLong": 8977,
+          "tradingVolumeShort": 9350,
+          "tradingVolumeNet": -373,
+          "openInterestLong": 2720,
+          "openInterestShort": 4191,
+          "openInterestNet": -1471
         },
         {
           "partyZh": "投信",
-          "tradingVolumeLong": 11,
+          "tradingVolumeLong": 4,
           "tradingVolumeShort": 0,
-          "tradingVolumeNet": 11,
+          "tradingVolumeNet": 4,
           "openInterestLong": 96,
-          "openInterestShort": 125,
-          "openInterestNet": -29
+          "openInterestShort": 121,
+          "openInterestNet": -25
         },
         {
           "partyZh": "外資及陸資",
-          "tradingVolumeLong": 168189,
-          "tradingVolumeShort": 165155,
-          "tradingVolumeNet": 3034,
-          "openInterestLong": 8402,
-          "openInterestShort": 1660,
-          "openInterestNet": 6742
+          "tradingVolumeLong": 142574,
+          "tradingVolumeShort": 143241,
+          "tradingVolumeNet": -667,
+          "openInterestLong": 8240,
+          "openInterestShort": 2089,
+          "openInterestNet": 6151
         }
       ],
       "TMF": [
         {
           "partyZh": "自營商",
-          "tradingVolumeLong": 25655,
-          "tradingVolumeShort": 21789,
-          "tradingVolumeNet": 3866,
-          "openInterestLong": 715,
-          "openInterestShort": 31678,
-          "openInterestNet": -30963
+          "tradingVolumeLong": 21551,
+          "tradingVolumeShort": 21314,
+          "tradingVolumeNet": 237,
+          "openInterestLong": 2398,
+          "openInterestShort": 32799,
+          "openInterestNet": -30401
         },
         {
           "partyZh": "投信",
@@ -631,12 +631,12 @@
         },
         {
           "partyZh": "外資及陸資",
-          "tradingVolumeLong": 283975,
-          "tradingVolumeShort": 268876,
-          "tradingVolumeNet": 15099,
-          "openInterestLong": 15287,
-          "openInterestShort": 2132,
-          "openInterestNet": 13155
+          "tradingVolumeLong": 243923,
+          "tradingVolumeShort": 246840,
+          "tradingVolumeNet": -2917,
+          "openInterestLong": 13135,
+          "openInterestShort": 2617,
+          "openInterestNet": 10518
         }
       ]
     },
@@ -644,13 +644,13 @@
     "sourcePage": "https://www.taifex.com.tw/cht/3/futContractsDate"
   },
   "putCallRatio": {
-    "asOf": "2026-11-30",
-    "putVolume": 120277,
-    "callVolume": 123283,
-    "putCallVolumeRatioPct": 97.56,
-    "putOI": 68306,
-    "callOI": 113015,
-    "putCallOIRatioPct": 60.44,
+    "asOf": "2026-12-01",
+    "putVolume": 176268,
+    "callVolume": 152162,
+    "putCallVolumeRatioPct": 115.84,
+    "putOI": 92929,
+    "callOI": 128328,
+    "putCallOIRatioPct": 72.42,
     "source": "https://openapi.taifex.com.tw/v1/PutCallRatio",
     "noteZh": "期交所公告之臺指選擇權 Put/Call 彙總（非個別履約價）"
   },
@@ -682,7 +682,7 @@
       "MTX": 50,
       "TMF": 10
     },
-    "marginsAsOf": "2026-11-30",
+    "marginsAsOf": "2026-12-01",
     "currency": "TWD",
     "settlement": "cash",
     "noteZh": "模擬／紙上交易可用：點數差 × 契約乘數 × 口數＝損益（新臺幣）；保證金用 official initial／maintenance。數字皆來自公開來源快照，非即時成交。"

@@ -614,6 +614,10 @@ async function main() {
           if (d > eb.SIBLING_SURPRISE_TOL_PP) fail(`GOOGL/GOOG surprise diverge ${gl.epsSurprisePct}% vs ${gc.epsSurprisePct}%`);
           else ok(`GOOGL/GOOG same quarter ${gl.quarter}: ${gl.epsActual} vs ${gl.epsEstimate} (${gl.epsSurprisePct}%) on both`);
         }
+        const feSrc = fs.readFileSync(path.join(ROOT, "scripts/fetch-earnings.mjs"), "utf8");
+        if (!/fetchSecGaapEps/.test(feSrc) || !/EarningsPerShareDiluted/.test(feSrc) || !/companyfacts/.test(feSrc)) {
+          fail("fetch-earnings should fall back to SEC companyfacts EarningsPerShareDiluted when Yahoo GAAP timeseries is empty");
+        } else ok("fetch-earnings SEC GAAP diluted EPS fallback");
         // Self-tests on the resolver (synthetic inputs shaped like the 2026-10-28 Alphabet / 2026-10-21 Meta rows).
         const Y = eb.SRC_YAHOO, N = eb.SRC_NASDAQ, q = "2026-09-30";
         const gaapA = { value: 26170 / 12309, approx: true, source: "ni/sh" };

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fetch US Magnificent 7 + high-attention earnings digest (Yahoo public APIs only).
+ * Fetch US Magnificent 7 + high-attention earnings digest (Yahoo public APIs,
+ * with SEC companyfacts GAAP diluted EPS fallback when Yahoo timeseries is empty).
  * Writes public/data/earnings-digest.json (+ docs/data/ when present).
  *
  * Manual: npm run fetch-earnings
@@ -11,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { SEC_UA } from "./sec-contact.mjs";
 import {
   resolveEpsPair,
   surprisePct,
@@ -267,7 +269,66 @@ async function fetchGaapEps(session, ticker, quarter, incomeHist) {
   if (net != null && shares) {
     return { value: net / shares, approx: true, source: "Yahoo net income ÷ latest diluted shares (GAAP check only)" };
   }
+  const sec = await fetchSecGaapEps(ticker, quarter);
+  if (sec) {
+    console.log(`  GAAP fallback SEC ${ticker} ${quarter} ${sec.value}`);
+    return sec;
+  }
   return null;
+}
+
+function cik10ForTicker(ticker) {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/company-profiles.json"), "utf8"));
+    const cik = j?.us?.[String(ticker).toUpperCase()]?.cik;
+    if (!cik) return null;
+    const digits = String(cik).replace(/\D/g, "");
+    return digits ? digits.padStart(10, "0") : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Official GAAP diluted EPS from SEC companyfacts, used when Yahoo timeseries is empty. Never invents numbers. */
+async function fetchSecGaapEps(ticker, quarter) {
+  if (!SEC_UA || !quarter) return null;
+  const cik = cik10ForTicker(ticker);
+  if (!cik) return null;
+  try {
+    const res = await fetch(
+      `https://data.sec.gov/api/xbrl/companyconcept/CIK${cik}/us-gaap/EarningsPerShareDiluted.json`,
+      { headers: { "User-Agent": SEC_UA, Accept: "application/json" } }
+    );
+    if (!res.ok) return null;
+    const units = (await res.json())?.units || {};
+    const series = units["USD/shares"] || units.USD || [];
+    const byEnd = new Map();
+    for (const x of series) {
+      if (x?.end == null || x?.start == null || !Number.isFinite(x.val)) continue;
+      const start = Date.parse(x.start);
+      const end = Date.parse(x.end);
+      if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+      const days = (end - start) / 86_400_000;
+      if (days < 70 || days > 110) continue; // skip annual / YTD cumulative
+      const date = String(x.end).slice(0, 10);
+      const formScore = /10-K|10-Q/.test(x.form || "") ? 2 : 0;
+      const prev = byEnd.get(date);
+      if (!prev || formScore > prev.formScore) {
+        byEnd.set(date, { date, value: x.val, form: x.form, accn: x.accn, formScore });
+      }
+    }
+    const hit = byEnd.get(quarter);
+    if (!hit || !Number.isFinite(hit.value)) return null;
+    const form = hit.form ? `, ${hit.form}` : "";
+    const accn = hit.accn ? ` ${hit.accn}` : "";
+    return {
+      value: hit.value,
+      approx: false,
+      source: `SEC companyfacts us-gaap EarningsPerShareDiluted (GAAP${form}${accn})`,
+    };
+  } catch {
+    return null;
+  }
 }
 
 /** Nasdaq/Zacks earnings-surprise: same-provider (actual, consensus) pairs. */
@@ -511,7 +572,7 @@ async function fetchTicker(session, ticker, nameHint) {
     missingFields,
     sources: [
       "Yahoo Finance quoteSummary (calendarEvents, earningsHistory, financialData, summaryDetail, summaryProfile)",
-      "EPS basis check: Yahoo timeseries GAAP diluted EPS; Nasdaq earnings-surprise only when the Yahoo pair looks GAAP-vs-adjusted",
+      "EPS basis check: Yahoo timeseries GAAP diluted EPS, with SEC companyfacts EarningsPerShareDiluted fallback when the timeseries is empty; Nasdaq earnings-surprise only when the Yahoo pair looks GAAP-vs-adjusted",
     ],
   };
   row.notes = buildNotes(row);
