@@ -4509,3 +4509,28 @@ html.marquee-static .macro-strip .index-marquee-group--clone {
 @media print {
   .why-all-btn { display: none; }
 }
+
+/* 模擬 衍生性（台指期／選擇權）：到期結算改成重點卡片，不再印原始網址；手機補上成交卡片（2026-12-03） */
+.deriv-settle {
+  margin: 0 0 0.85rem;
+  padding: 0.7rem 0.85rem 0.6rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--bg-card);
+}
+.deriv-settle .ds-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.45rem; }
+.deriv-settle .ds-title { font-weight: 650; font-size: 0.9rem; }
+.deriv-settle .ds-date { font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted); }
+.deriv-settle .ds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.45rem 1rem; margin: 0; }
+.deriv-settle .ds-item { min-width: 0; }
+.deriv-settle dt { font-size: 0.72rem; color: var(--text-muted); }
+.deriv-settle dd { margin: 0.1rem 0 0; font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; }
+.deriv-settle dd .ds-sub { font-weight: 400; font-size: 0.75rem; color: var(--text-muted); margin-left: 0.3rem; }
+.deriv-settle .ds-src { margin: 0.5rem 0 0; font-size: 0.78rem; color: var(--text-muted); }
+.deriv-settle .ds-src a { display: inline-block; min-height: 24px; line-height: 24px; color: var(--accent); }
+.paper-deriv .pos-scroll[hidden] { display: none !important; }
+.deriv-empty { margin: 0 0 0.6rem; padding: 0.6rem 0.75rem; border: 1px dashed var(--border); border-radius: var(--radius-sm, 8px); color: var(--text-muted); font-size: 0.85rem; }
+.deriv-fill-card .ticker { font-family: var(--mono); font-weight: 700; }
+.deriv-fill-card .pc-fill { text-align: left; white-space: normal; }
+.deriv-fill-card .pc-why { margin: 0; }

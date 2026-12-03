@@ -2786,6 +2786,40 @@ async function main() {
     else ok(`a11y: options 風險形狀 label no opacity (contrast ${cr([138, 88, 0], [241, 248, 245]).toFixed(2)}:1 on green card); check:live runs axe-core WCAG A/AA per route (serious/critical fail); SOXL N-PORT EDGAR feed count=${cnt}; episode lists not role=list; count chips / txf+jensen source links / index chips AA + 24px; zhang-junan filters role=group + aria-pressed`);
   }
 
+
+  // 2026-12-03 模擬 衍生性: settlement card (no raw URL, signed P&L, source link), phone fill cards, plain copy in 4 locales.
+  {
+    const errs = [];
+    const { settleCardHtml, signMoneyText } = await import(pathToFileURL(path.join(ROOT, "src/paper-derivatives.js")).href);
+    const live = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/paper-derivatives.json"), "utf8"));
+    let checked = 0;
+    for (const m of ["US", "TW"]) {
+      const settle = [...(live[m]?.trades || [])].reverse().find((tr) => tr.reason === "expiry-settle");
+      const html = settleCardHtml(live[m], m);
+      if (!settle) { if (html) errs.push(`${m}: settle card without a settle trade`); continue; }
+      checked++;
+      const text = html.replace(/<[^>]+>/g, " ");
+      if (/https?:\/\//.test(text)) errs.push(`${m}: settle card prints a raw URL as text`);
+      if (/(NT|US)\$-\d/.test(html)) errs.push(`${m}: settle card prints NT$-/US$- (sign must lead the currency)`);
+      if (settle.sourceUrl && !html.includes(`href="${settle.sourceUrl.replace(/&/g, "&amp;")}"`)) errs.push(`${m}: settle card must link the official source`);
+      if (settle.realizedPnl < 0 && !html.includes("−")) errs.push(`${m}: negative realized P&L must show −`);
+    }
+    if (signMoneyText("實現損益 NT$-404,200，US$-35.00") !== "實現損益 −NT$404,200，−US$35.00") errs.push("signMoneyText");
+    if (signMoneyText("NT$701,000") !== "NT$701,000") errs.push("signMoneyText must not touch positives");
+    const pd = fs.readFileSync(path.join(ROOT, "src/paper-derivatives.js"), "utf8");
+    const fills = pd.slice(pd.indexOf("function renderDerivFills"), pd.indexOf("export function renderDerivOverlay"));
+    if (!/class="mobile-list"/.test(fills)) errs.push("derivative fills need phone cards (.table-wrap is hidden under 720px)");
+    if (/fmtMoney\((m\.realizedPnl|upnl|optUpnl|u|r\.value),/.test(pd)) errs.push("P&L in derivatives must use fmtSignedMoney");
+    if (!/\.deriv-settle \.ds-src a \{[^}]*min-height: 24px/.test(fs.readFileSync(path.join(ROOT, "src/style.css"), "utf8"))) errs.push("settle source link needs a 24px target");
+    const keys = ["paperDerivSettleTitle", "paperDerivSettleSrcTw", "paperDerivSettleSrcOpt", "paperDerivPnlNote", "paperDerivSettleSide", "paperDerivSettleBuyN", "paperDerivSettleLongN"];
+    for (const f of ["src/i18n.js", "src/i18n/en.js", "src/i18n/ja.js", "src/i18n/zh-Hans.js"]) {
+      const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+      for (const k of keys) if (!new RegExp(`\\b${k}:`).test(src)) errs.push(`${f} missing ${k}`);
+    }
+    if (errs.length) fail(`模擬 衍生性: ${errs.join("; ")}`);
+    else ok(`模擬 衍生性: ${checked} settle card(s) from live ledger — no raw URL, −NT$/−US$ sign, official source link; phone fill cards; signed P&L; plain copy x4 locales`);
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }

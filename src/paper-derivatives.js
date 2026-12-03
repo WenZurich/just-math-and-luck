@@ -111,6 +111,16 @@ function fmtMoney(n, currency) {
   return `${prefix}${fmtNum(n, digits)}`;
 }
 
+/** P&L money: sign in front of the currency (+NT$12,800 / −NT$404,200), never NT$-404,200 — same as the stock book. */
+function fmtSignedMoney(n, currency) {
+  if (n == null || Number.isNaN(n)) return "—";
+  const digits = currency === "TWD" ? 0 : 2;
+  const prefix = currency === "USD" ? "US$" : currency === "TWD" ? "NT$" : "";
+  const abs = fmtNum(Math.abs(n), digits);
+  if (abs === fmtNum(0, digits)) return `${prefix}${abs}`;
+  return `${n > 0 ? "+" : "−"}${prefix}${abs}`;
+}
+
 function pctClass(n) {
   if (n == null || Number.isNaN(n)) return "flat";
   if (n > 0) return "up";
@@ -214,16 +224,98 @@ function mergeDisplay(user, server) {
   return out;
 }
 
+/** Strip raw URLs from a server summary (fallback only; the card below links the source instead). */
+function stripUrls(text) {
+  return String(text || "")
+    .replace(/(來源|来源|Source|出典)\s*[:：]?\s*https?:\/\/\S+?(?=[。．.]?(\s|$))[。．.]?/g, "")
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+/** Latest official expiry settlement in this book, laid out as a small key-value card (no raw URLs, signed P&L). */
+export function settleCardHtml(book, market) {
+  const trades = book?.trades || [];
+  const settle = [...trades].reverse().find((tr) => tr.reason === "expiry-settle");
+  if (!settle) return "";
+  const currency = market === "US" ? "USD" : "TWD";
+  const isOpt = settle.asset === "option";
+  const sameContract = (tr) =>
+    isOpt
+      ? tr.underlying === settle.underlying &&
+        tr.expiry === settle.expiry &&
+        tr.strike === settle.strike &&
+        String(tr.right).toLowerCase() === String(settle.right).toLowerCase()
+      : tr.code === settle.code && tr.month === settle.month;
+  const open = trades.find((tr) => tr !== settle && tr.reason !== "expiry-settle" && sameContract(tr));
+  const openLong = open ? String(open.side || "").toUpperCase() === "BUY" : null;
+  const qty = Number(settle.qty) || 0;
+  const contract = isOpt
+    ? `${settle.underlying} ${String(settle.right || "").toUpperCase()} ${settle.strike} · ${settle.expiry}`
+    : `${settle.code} ${settle.month}${settle.name ? ` ${settle.name}` : ""}`;
+  const sideTxt =
+    openLong == null ? "" : ` · ${t(isOpt ? (openLong ? "paperDerivSettleBuyN" : "paperDerivSettleSellN") : openLong ? "paperDerivSettleLongN" : "paperDerivSettleShortN", { n: String(qty) })}`;
+  const rows = [];
+  rows.push([t("paperDerivContract"), `${escapeHtml(contract)}${escapeHtml(sideTxt)}`]);
+  if (open) {
+    const entry = isOpt ? open.premium : open.price;
+    if (isFiniteNumber(entry)) {
+      rows.push([
+        t(isOpt ? "paperDerivSettleEntryPremium" : "paperDerivSettleEntry"),
+        `${escapeHtml(isOpt ? `US$${fmtNum(entry, 2)}` : fmtNum(entry, 0))} <span class="ds-sub">${escapeHtml(open.date || "")}</span>`,
+      ]);
+    }
+  }
+  if (isOpt) {
+    if (isFiniteNumber(settle.officialClose)) {
+      rows.push([t("paperDerivSettleClose"), escapeHtml(`US$${fmtNum(settle.officialClose, 2)}`)]);
+    }
+  } else {
+    const px = settle.officialSettlement ?? settle.price;
+    if (isFiniteNumber(px)) rows.push([t("paperDerivSettlePrice"), escapeHtml(fmtNum(px, 0))]);
+  }
+  if (isFiniteNumber(settle.realizedPnl)) {
+    rows.push([
+      t("realizedPnl"),
+      `<strong class="${pctClass(settle.realizedPnl)}">${fmtSignedMoney(settle.realizedPnl, currency)}</strong>`,
+    ]);
+  }
+  if (!isOpt && isFiniteNumber(settle.marginReleased)) {
+    rows.push([t("paperDerivSettleMarginBack"), escapeHtml(fmtMoney(settle.marginReleased, currency))]);
+  }
+  const url = /^https:\/\//.test(settle.sourceUrl || "") ? settle.sourceUrl : "";
+  const srcLabel = t(isOpt ? "paperDerivSettleSrcOpt" : "paperDerivSettleSrcTw");
+  return `
+    <section class="deriv-settle" aria-label="${escapeHtml(t("paperDerivSettleTitle"))}">
+      <div class="ds-head">
+        <span class="ds-title">${escapeHtml(t("paperDerivSettleTitle"))}</span>
+        <span class="ds-date">${escapeHtml(settle.date || "")}</span>
+      </div>
+      <dl class="ds-grid">
+        ${rows.map(([k, v]) => `<div class="ds-item"><dt>${escapeHtml(k)}</dt><dd>${v}</dd></div>`).join("")}
+      </dl>
+      ${
+        url
+          ? `<p class="ds-src">${escapeHtml(t("paperDerivSettleSrc"))}<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(srcLabel)}</a></p>`
+          : ""
+      }
+    </section>`;
+}
+
 function serverBanner(state, market) {
   const book = state?.[market];
   if (!book) return "";
+  const card = settleCardHtml(book, market);
+  if (card) {
+    return `<p class="paper-deriv-server">${escapeHtml(t("paperDerivServerBook"))}</p>${card}`;
+  }
   const lang = getLang();
   const summary = lang === "en" || lang === "ja" ? book.summaryEn || book.summaryZh : book.summaryZh || book.summaryEn;
   if (!summary && !state.noteZh) return "";
   const note = lang === "en" || lang === "ja" ? state.noteEn || state.noteZh : state.noteZh || state.noteEn;
   return `<p class="paper-deriv-server">${escapeHtml(t("paperDerivServerBook"))}${
-    summary ? ` ${escapeHtml(summary)}` : ""
-  }${note ? ` ${escapeHtml(note)}` : ""}</p>`;
+    summary ? ` ${escapeHtml(stripUrls(summary))}` : ""
+  }${note ? ` ${escapeHtml(stripUrls(note))}` : ""}</p>`;
 }
 
 function fillMetaHtml(p) {
@@ -760,7 +852,7 @@ function renderUsOptionRows(positions, paper) {
         <td class="num">${fmtNum(p.avgPremium, 2)}</td>
         <td class="num">${fmtNum(p.markPremium, 2)}</td>
         <td class="num">${fmtMoney(mv, "USD")}</td>
-        <td class="num ${pctClass(u)}">${fmtMoney(u, "USD")}</td>
+        <td class="num ${pctClass(u)}">${fmtSignedMoney(u, "USD")}</td>
         <td class="num">${escapeHtml(p.markSource || "—")}</td>
         <td class="num">${escapeHtml((p.markAsOf || "").slice(0, 16) || "—")}</td>
         <td class="num">×${US_OPTION_MULTIPLIER}</td>
@@ -794,7 +886,7 @@ function renderTwFutRows(positions) {
         <td class="num">${escapeHtml(side)} ${Math.abs(p.qtySigned)}${escapeHtml(t("paperDerivContracts"))}</td>
         <td class="num">${fmtNum(p.avgPrice, 0)}</td>
         <td class="num">${fmtNum(p.mark, 0)}</td>
-        <td class="num ${pctClass(u)}">${fmtMoney(u, "TWD")}</td>
+        <td class="num ${pctClass(u)}">${fmtSignedMoney(u, "TWD")}</td>
         <td class="num">${fmtMoney(hold, "TWD")}</td>
         <td class="num">NT$${p.multiplier}/pt</td>
         <td class="num">${escapeHtml(p.markSource || "—")}</td>
@@ -880,48 +972,94 @@ function renderTwTicket(txf) {
 }
 
 
+/** Display-only: ledger notes written as "NT$-404,200" read as "−NT$404,200" (the stored text is untouched). */
+export function signMoneyText(text) {
+  return String(text || "").replace(/(NT|US)\$-(?=\d)/g, "−$1$");
+}
+
+function derivFillRow(tr, currency) {
+  const side = String(tr.side || "").toUpperCase();
+  const isOpen = side === "BUY" || tr.reason === "server-open" || tr.reason === "user-open";
+  const label =
+    tr.asset === "option"
+      ? `${tr.underlying || ""} ${String(tr.right || "").toUpperCase()} ${tr.strike ?? ""} ${tr.expiry || ""}`
+      : `${tr.code || ""} ${tr.month || ""}`;
+  const px = tr.premium != null ? tr.premium : tr.price;
+  let rpHtml = "—";
+  let rpCls = "flat";
+  if (isOpen || side === "BUY") {
+    rpHtml = escapeHtml(t("realizedOpenOnly"));
+  } else {
+    const r = resolveTradeRealizedPnl({ ...tr, side: side === "SELL" || side === "CLOSE" ? "SELL" : tr.side });
+    if (r.status === "ok" && isFiniteNumber(r.value)) {
+      rpHtml = fmtSignedMoney(r.value, currency);
+      rpCls = pctClass(r.value);
+    } else if (r.status === "missing-cost") {
+      rpHtml = escapeHtml(t("costMissing"));
+    } else {
+      rpHtml = escapeHtml(t("realizedOpenOnly"));
+    }
+  }
+  const sideTxt =
+    tr.reason === "expiry-settle"
+      ? t("paperDerivSettleSide")
+      : side === "BUY"
+        ? t("buy")
+        : side === "SELL"
+          ? t("sell")
+          : side;
+  return {
+    date: tr.date || "",
+    label: label.trim() || "—",
+    sideTxt,
+    qty: tr.qty?.toLocaleString(numberLocale()) ?? "—",
+    pxTxt: fmtNum(px, currency === "TWD" ? 0 : 2),
+    rpHtml,
+    rpCls,
+    showRp: !(isOpen || side === "BUY"),
+    why: signMoneyText(tr.reasonText || tr.reason || ""),
+  };
+}
+
 function renderDerivFills(trades, currency) {
-  const rows = [...(trades || [])].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, 20);
+  const rows = [...(trades || [])]
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    .slice(0, 20)
+    .map((tr) => derivFillRow(tr, currency));
   if (!rows.length) return "";
   const body = rows
-    .map((tr) => {
-      const side = String(tr.side || "").toUpperCase();
-      const isOpen = side === "BUY" || tr.reason === "server-open" || tr.reason === "user-open";
-      const label =
-        tr.asset === "option"
-          ? `${tr.underlying || ""} ${String(tr.right || "").toUpperCase()} ${tr.strike ?? ""} ${tr.expiry || ""}`
-          : `${tr.code || ""} ${tr.month || ""}`;
-      const px = tr.premium != null ? tr.premium : tr.price;
-      let rpHtml = "—";
-      let rpCls = "flat";
-      if (isOpen || side === "BUY") {
-        rpHtml = escapeHtml(t("realizedOpenOnly"));
-      } else {
-        const r = resolveTradeRealizedPnl({ ...tr, side: side === "SELL" || side === "CLOSE" ? "SELL" : tr.side });
-        if (r.status === "ok" && isFiniteNumber(r.value)) {
-          rpHtml = fmtMoney(r.value, currency);
-          rpCls = pctClass(r.value);
-        } else if (r.status === "missing-cost") {
-          rpHtml = escapeHtml(t("costMissing"));
-        } else {
-          rpHtml = escapeHtml(t("realizedOpenOnly"));
-        }
-      }
-      return `<tr>
-        <td>${escapeHtml(tr.date || "")}</td>
-        <td>${escapeHtml(label.trim() || "—")}</td>
-        <td>${escapeHtml(side === "BUY" ? t("buy") : side === "SELL" ? t("sell") : side)}</td>
-        <td class="num">${tr.qty?.toLocaleString(numberLocale()) ?? "—"}</td>
-        <td class="num">${fmtNum(px, currency === "TWD" ? 0 : 2)}</td>
-        <td class="num ${rpCls}">${rpHtml}</td>
-        <td class="why-cell">${escapeHtml(tr.reasonText || tr.reason || "")}</td>
-      </tr>`;
-    })
+    .map(
+      (r) => `<tr>
+        <td>${escapeHtml(r.date)}</td>
+        <td>${escapeHtml(r.label)}</td>
+        <td>${escapeHtml(r.sideTxt)}</td>
+        <td class="num">${r.qty}</td>
+        <td class="num">${r.pxTxt}</td>
+        <td class="num ${r.rpCls}">${r.rpHtml}</td>
+        <td class="why-cell">${escapeHtml(r.why)}</td>
+      </tr>`
+    )
+    .join("");
+  // Phones: .table-wrap is hidden under 720px, so the same fills also render as cards (was: heading only, no rows).
+  const cards = rows
+    .map(
+      (r) => `
+      <div class="list-card paper-card deriv-fill-card">
+        <div class="pc-row">
+          <span class="ticker">${escapeHtml(r.label)}</span>
+          <span class="pc-name">${escapeHtml(r.date)}</span>
+        </div>
+        <div class="pc-row">
+          <span class="pc-fill">${escapeHtml(r.sideTxt)} ${r.qty}${escapeHtml(t("paperDerivContracts"))} <span class="pc-at">@</span> ${r.pxTxt}</span>
+          ${r.showRp ? `<span class="pc-pnl"><span class="${r.rpCls}"><span class="pc-lbl">${escapeHtml(t("realizedPnl"))} </span>${r.rpHtml}</span></span>` : ""}
+        </div>
+        ${r.why ? `<p class="pc-why">${escapeHtml(r.why)}</p>` : ""}
+      </div>`
+    )
     .join("");
   return `
     <div class="paper-deriv-fills">
       <h5>${escapeHtml(t("paperDerivFills"))}</h5>
-      <p class="paper-deriv-open-note">${escapeHtml(t("realizedOpenOnly"))} ≠ ${escapeHtml(t("realizedPnl"))}</p>
       <div class="table-wrap">
         <table class="stock-table paper-table">
           <thead>
@@ -938,6 +1076,7 @@ function renderDerivFills(trades, currency) {
           <tbody>${body}</tbody>
         </table>
       </div>
+      <div class="mobile-list">${cards}</div>
     </div>`;
 }
 
@@ -970,12 +1109,13 @@ export function renderDerivOverlay(market, paper, state, { optSnap, txf }) {
         <div class="paper-deriv-kpis">
           <div><div class="k-label">${escapeHtml(t("paperDerivFreeCash"))}</div><div class="k-val">${fmtMoney(free, "USD")}</div></div>
           <div><div class="k-label">${escapeHtml(t("paperDerivOptMv"))}</div><div class="k-val">${fmtMoney(optMv, "USD")}</div></div>
-          <div><div class="k-label">${escapeHtml(t("unrealizedPnl"))}</div><div class="k-val ${pctClass(optUpnl)}">${fmtMoney(optUpnl, "USD")}</div></div>
-          <div><div class="k-label">${escapeHtml(t("realizedPnl"))}</div><div class="k-val ${pctClass(m.realizedPnl)}">${fmtMoney(m.realizedPnl, "USD")}</div></div>
+          <div><div class="k-label">${escapeHtml(t("unrealizedPnl"))}</div><div class="k-val ${pctClass(optUpnl)}">${fmtSignedMoney(optUpnl, "USD")}</div></div>
+          <div><div class="k-label">${escapeHtml(t("realizedPnl"))}</div><div class="k-val ${pctClass(m.realizedPnl)}">${fmtSignedMoney(m.realizedPnl, "USD")}</div></div>
         </div>
         ${renderUsTicket(optSnap)}
-        <p class="paper-deriv-open-note">${escapeHtml(t("unrealizedPnl"))} · ${escapeHtml(t("realizedOpenOnly"))}</p>
-        <div class="pos-scroll" role="region" tabindex="0" aria-label="${escapeHtml(t("paperDerivContract"))}">
+        <p class="paper-deriv-open-note">${escapeHtml(t("paperDerivPnlNote"))}</p>
+        ${optPos.length ? "" : `<p class="deriv-empty">${escapeHtml(t("paperDerivNoOptPos"))}</p>`}
+        <div class="pos-scroll" role="region" tabindex="0" aria-label="${escapeHtml(t("paperDerivContract"))}"${optPos.length ? "" : " hidden"}>
           <table class="pos-table deriv-table">
             <thead><tr>
               <th>${escapeHtml(t("paperDerivContract"))}</th>
@@ -1018,12 +1158,13 @@ export function renderDerivOverlay(market, paper, state, { optSnap, txf }) {
       <div class="paper-deriv-kpis">
         <div><div class="k-label">${escapeHtml(t("paperDerivFreeCash"))}</div><div class="k-val">${fmtMoney(free, "TWD")}</div></div>
         <div><div class="k-label">${escapeHtml(t("paperDerivMarginHold"))}</div><div class="k-val">${fmtMoney(m.marginHold, "TWD")}</div></div>
-        <div><div class="k-label">${escapeHtml(t("unrealizedPnl"))}</div><div class="k-val ${pctClass(upnl)}">${fmtMoney(upnl, "TWD")}</div></div>
-        <div><div class="k-label">${escapeHtml(t("realizedPnl"))}</div><div class="k-val ${pctClass(m.realizedPnl)}">${fmtMoney(m.realizedPnl, "TWD")}</div></div>
+        <div><div class="k-label">${escapeHtml(t("unrealizedPnl"))}</div><div class="k-val ${pctClass(upnl)}">${fmtSignedMoney(upnl, "TWD")}</div></div>
+        <div><div class="k-label">${escapeHtml(t("realizedPnl"))}</div><div class="k-val ${pctClass(m.realizedPnl)}">${fmtSignedMoney(m.realizedPnl, "TWD")}</div></div>
       </div>
       ${renderTwTicket(txf)}
-      <p class="paper-deriv-open-note">${escapeHtml(t("unrealizedPnl"))} · ${escapeHtml(t("realizedOpenOnly"))}</p>
-      <div class="pos-scroll" role="region" tabindex="0" aria-label="${escapeHtml(t("paperDerivContract"))}">
+      <p class="paper-deriv-open-note">${escapeHtml(t("paperDerivPnlNote"))}</p>
+      ${futPos.length ? "" : `<p class="deriv-empty">${escapeHtml(t("paperDerivNoFutPos"))}</p>`}
+      <div class="pos-scroll" role="region" tabindex="0" aria-label="${escapeHtml(t("paperDerivContract"))}"${futPos.length ? "" : " hidden"}>
         <table class="pos-table deriv-table pos-table">
           <thead><tr>
             <th>${escapeHtml(t("paperDerivContract"))}</th>
