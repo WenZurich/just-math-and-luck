@@ -105,7 +105,10 @@ export const EXIT_TEXT = {
   "off-list": "離開當日名單且未實現虧損",
   "take-profit": "停利：未實現報酬 ≥ +12%（賣一半或全數）",
 };
-const MAX_TRADES = 400;
+// Do not cap/slice the fill ledger. A hard cap of 400 dropped eight 2026-09-15
+// opening BUYs on 2026-12-03 (US book 396→408), which broke avg-cost replay
+// in math-guards. The site already folds older trade days in the UI.
+const MAX_TRADES = Infinity;
 const WINDOWS = [
   { key: "week", days: 7, title: "週" },
   { key: "month", days: 30, title: "月" },
