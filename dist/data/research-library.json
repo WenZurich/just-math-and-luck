@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-02T09:30:00+08:00",
+    "updated": "2026-12-03T09:08:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -14445,6 +14445,173 @@
         "backtest-evaluation",
         "portfolio-scoring",
         "cross-model-review",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-preregistered-technical-analysis-script-premises-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Testing the Premises Behind Popular Technical-Analysis Scripts under Pre-Registration",
+      "titleLocalized": {
+        "zh-Hant": "用事先登記的方式檢驗熱門技術分析腳本背後的假設",
+        "en": "Testing the Premises Behind Popular Technical-Analysis Scripts under Pre-Registration",
+        "zh-Hans": "用事先登记的方式检验热门技术分析脚本背后的假设",
+        "ja": "人気テクニカル分析スクリプトの前提を事前登録で検証する"
+      },
+      "authors": [
+        "Henry Zhang"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.02302, q-fin.TR cross-listed to q-fin.ST, Dec 2026) that tests the shared, falsifiable premises behind the most popular retail charting scripts (Fibonacci retracements, regression channels, moving-average ribbons, recency-weighted support, pivot-anchored channels), plus eight textbook oscillator claims, the volatility-squeeze idea, a 232-cell grid of single-condition daily rules and an HMM regime trading system. Each test used conventional parameters, one frozen rule and no parameter search, was pre-registered, run through one open-source engine with nine fixed gates, and compared with simply being long. Data: daily bars for SPY, QQQ, IWM, NVDA, AAPL, MSFT, AMZN, GOOGL, META, TSLA, AVGO and IBIT from April 2019 to August 2026 split into discovery / validation / holdout; the rule grid used eight ETFs. Result: across 696 pre-registered cells nothing was promoted. The one premise that passed all nine discovery gates (buy a rising regression channel at its lower band) lost about 22 bps per session in validation; every drawn-construct premise trailed buy-and-hold in validation; the 0.618 Fibonacci level was beaten by its neighbouring levels; the squeeze preceded moves about half an ordinary session; and the grid's discovery passers were one feature in both directions, an artifact of a period when being invested paid. For this site: chart-pattern signals should not enter the screener without a frozen pre-registered test vs buy-and-hold; methodology lesson, not alpha.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.02302. Pre-registered tests of the shared premises behind popular retail TA scripts (Fibonacci, regression channels, MA ribbons, support levels, pivot channels), oscillators, squeeze, a 232-cell rule grid and an HMM regime system, on 12 US tickers/ETFs (daily, Apr 2019–Aug 2026) with nine fixed gates vs buy-and-hold. 696 cells, nothing promoted; the only all-gate discovery passer lost ~22 bps/session in validation; 0.618 Fibonacci beaten by its neighbours. Site use: no chart-pattern signal without a frozen test vs being long.",
+        "zh-Hant": "arXiv 論文（2612.02302），作者 Henry Zhang。問題：散戶看盤平台上最熱門的技術分析腳本（費波納契回撤、回歸通道、均線帶、近期支撐、樞紐點通道）到底有沒有用？作者不逐一測腳本，而是抽出它們共同、可被否證的假設，用慣用參數、一條凍結規則、不做參數搜尋去測，另外加測八個教科書震盪指標說法、波動收斂（squeeze）、232 格單一條件日線規則，以及一套隱馬可夫（HMM）行情狀態交易系統。全部事先登記，用同一個開源引擎、固定九道關卡，並與「直接買進持有」比較。資料：SPY、QQQ、IWM、NVDA、AAPL、MSFT、AMZN、GOOGL、META、TSLA、AVGO、IBIT 2019/4–2026/8 日線，分成發現、驗證、保留三段。結果：696 格全部沒過。唯一通過九關的「上升回歸通道碰下緣買進」在驗證期每個交易日平均虧約 22 bps；所有畫線類假設在驗證期都輸給買進持有；0.618 費波納契位置反而輸給左右相鄰的位置；squeeze 之後的波動只有平常一天的一半左右；規則格子裡的通過者其實只是同一個特徵的正反兩面，來自「有持股就賺」的時段。對本站：畫線型訊號不能直接進選股，必須先做凍結、事先登記、對比買進持有的測試；這是方法教訓，不是賺錢訊號。",
+        "zh-Hans": "arXiv 论文（2612.02302）。用事先登记、固定九道关卡、对比买进持有的方式，检验热门散户技术分析脚本（斐波那契、回归通道、均线带、支撑、枢纽通道）的共同假设，以及震荡指标、squeeze、232 格规则与 HMM 系统；12 档美股/ETF 日线 2019/4–2026/8。696 格全部未过；唯一通过发现关卡的规则验证期每日亏约 22 bps；0.618 输给相邻位置。对本站：画线型讯号必须先做冻结测试。",
+        "ja": "arXiv 論文（2612.02302）。人気の個人向けテクニカル分析スクリプト（フィボナッチ、回帰チャネル、移動平均リボン、サポート、ピボットチャネル）の共通前提、オシレーター、スクイーズ、232 セルのルール、HMM システムを、事前登録・固定 9 ゲート・バイアンドホールド比較で検証（米 12 銘柄／ETF 日足 2019/4–2026/8）。696 セルすべて不採用；唯一発見段階を通過したルールは検証で 1 セッション約 22 bps の損失；0.618 は隣接水準に劣後。本サイト：チャート系シグナルは凍結テスト必須。"
+      },
+      "formulas": [
+        "frozen-rule test: fix rule + conventional parameters before data; no parameter search; evaluate discovery → validation → holdout splits in time order",
+        "excess vs being long: edge_bps = mean_session(r_rule) − mean_session(r_long) on the same symbols/sessions; reject if edge ≤ 0 in validation",
+        "benchmark-relative payoff (follow-up campaign): r_rel(t,h) = r_symbol(t→t+h) − r_SPY(t→t+h)",
+        "multiple-testing awareness: with K pre-registered cells, expected false discoveries ≈ K·α under the null; 696 cells tested, 0 promoted",
+        "site idea (watch): any TA/chart signal must pass a frozen walk-forward test vs buy-and-hold before display; display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "熱門畫線指標（費波納契、通道、均線帶）事先登記測試後都沒有贏過直接持有",
+        "唯一過關的規則，到驗證期就開始虧錢",
+        "0.618 這條線沒有比旁邊的位置更神奇",
+        "本站想法：技術訊號要先做凍結測試、對比買進持有；只是候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "熱門畫線指標（費波納契、通道、均線帶）事先登記測試後都沒有贏過直接持有",
+          "唯一過關的規則，到驗證期就開始虧錢",
+          "0.618 這條線沒有比旁邊的位置更神奇",
+          "本站想法：技術訊號要先做凍結測試、對比買進持有；只是候選"
+        ],
+        "zh-Hans": [
+          "热门画线指标（斐波那契、通道、均线带）事先登记测试后都没有赢过直接持有",
+          "唯一过关的规则，到验证期就开始亏钱",
+          "0.618 这条线没有比旁边的位置更神奇",
+          "本站想法：技术讯号要先做冻结测试、对比买进持有；只是候选"
+        ],
+        "en": [
+          "Popular drawn TA tools (Fibonacci, channels, MA ribbons) did not beat simply holding under pre-registered tests",
+          "The one rule that passed discovery lost money in validation",
+          "The 0.618 level was no better than its neighbouring levels",
+          "Site idea: TA signals need a frozen test vs buy-and-hold first; candidate only"
+        ],
+        "ja": [
+          "人気の描画系指標（フィボナッチ、チャネル、MA リボン）は事前登録テストで保有を上回らず",
+          "発見段階を通過した唯一のルールは検証で損失",
+          "0.618 は隣接水準より優れていなかった",
+          "本サイト：テクニカルシグナルはまず凍結テストでバイアンドホールドと比較；候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Pre-registered null-result study of retail technical-analysis premises on US large caps/ETFs; no rule survived validation, so it is a testing-discipline reference, not a return signal. Kept as watch for frozen walk-forward / buy-and-hold comparison design. Figures paraphrased from the arXiv abstract and HTML (v1). No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.02302",
+        "https://arxiv.org/html/2612.02302v1"
+      ],
+      "tags": [
+        "us",
+        "technical-analysis",
+        "fibonacci",
+        "regression-channel",
+        "pre-registration",
+        "null-result",
+        "buy-and-hold-benchmark",
+        "hmm-regime",
+        "backtest-evaluation",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-factor-construction-premium-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "The construction premium",
+      "titleLocalized": {
+        "zh-Hant": "建構溢酬：同一個因子，做法不同報酬就不同",
+        "en": "The construction premium",
+        "zh-Hans": "构建溢酬：同一个因子，做法不同报酬就不同",
+        "ja": "構築プレミアム：同じ特性でも作り方で α が変わる"
+      },
+      "authors": [
+        "Christoph Scheuch",
+        "Stefan Voigt"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.01559, q-fin.PM, Dec 2026) showing that factors sorting on the same stock characteristic earn different alphas depending on construction choices (weighting, breakpoints, size filters, rebalancing frequency and so on). Using the Tidy Finance Factor Library (characteristics from the Open Source Asset Pricing data, US stock returns from CRSP), the authors build 23,040 specifications for each of 170 characteristics and use a Bayesian hierarchical model to split a factor's alpha into the characteristic's own alpha and a construction premium for each choice. Out of sample, factors with the largest construction premium earn a CAPM alpha about 3.5% per year above those with the smallest (Sharpe ratio 1.56; about 3.2% per year vs the Fama-French five factors). Examples from the paper: equal weighting raises alpha for most characteristics, and keeping stocks below the 20th NYSE size percentile raises alpha versus dropping them. But the premium comes from microcaps and frequent trading: trading costs absorb the microcap part, and absorb the frequent-trading part when the characteristic changes fast. For this site: a backtest's edge can be a by-product of construction choices; fix weighting, size filter and rebalance rules before testing and charge realistic costs; methodology lesson, not a new signal.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.01559. 23,040 construction specifications × 170 characteristics (CRSP, Open Source Asset Pricing via the Tidy Finance Factor Library); a Bayesian hierarchical model separates characteristic alpha from each choice's construction premium. Out of sample, top- vs bottom-premium factors differ by ~3.5%/yr CAPM alpha (Sharpe 1.56), but the premium lives in microcaps and frequent trades and is largely eaten by trading costs. Site use: pre-fix construction choices and charge costs before trusting a factor backtest.",
+        "zh-Hant": "arXiv 論文（2612.01559），作者 Christoph Scheuch、Stefan Voigt。問題：同一個選股特徵（例如價值、動能）做成因子時，權重、分組門檻、是否保留小型股、多久換股等「做法」不同，alpha 就會不同。資料：Tidy Finance 因子庫（特徵來自 Open Source Asset Pricing、美股報酬來自 CRSP），170 個特徵、每個做 23,040 種組法。方法：貝氏階層模型把因子報酬拆成「特徵本身的 alpha」和「每個做法選擇帶來的建構溢酬」。結果：樣本外，建構溢酬最大的因子比最小的每年 CAPM alpha 多約 3.5%（Sharpe 1.56；對 Fama-French 五因子約多 3.2%）。例如等權重讓多數特徵 alpha 變高，保留 NYSE 市值 20 百分位以下的小股也會提高 alpha。但這個溢酬主要來自微型股和頻繁交易：交易成本會吃掉微型股那部分，特徵變化快時也會吃掉頻繁換股那部分。對本站：回測的優勢可能只是組法造成的，測試前要先固定權重、市值門檻、換股頻率並算進實際成本；這是方法教訓，不是新訊號。",
+        "zh-Hans": "arXiv 论文（2612.01559）。170 个特征 × 23,040 种组法（CRSP、Open Source Asset Pricing，经 Tidy Finance 因子库），贝氏阶层模型拆出特征 alpha 与组法的构建溢酬。样本外，溢酬最大与最小的因子每年 CAPM alpha 差约 3.5%（Sharpe 1.56），但主要来自微型股与频繁交易，多被交易成本吃掉。对本站：回测前先固定组法并计入成本。",
+        "ja": "arXiv 論文（2612.01559）。170 特性 × 23,040 構築仕様（CRSP、Open Source Asset Pricing、Tidy Finance Factor Library）をベイズ階層モデルで特性 α と各選択の構築プレミアムに分解。サンプル外で上位と下位の差は CAPM α 年約 3.5%（Sharpe 1.56）だが、主にマイクロキャップと高頻度売買由来で取引コストに大半が消える。本サイト：構築ルールを事前固定しコストを計上してから評価。"
+      },
+      "formulas": [
+        "decomposition (paper idea): α(characteristic c, specification s) ≈ α_c + Σ_k premium(choice_k(s)) + error, pooled with a Bayesian hierarchical prior",
+        "construction spread: Δα = α_CAPM(top construction-premium factors) − α_CAPM(bottom); paper reports ≈ 3.5%/yr out of sample, Sharpe 1.56",
+        "net alpha after costs: α_net = α_gross − turnover × (half-spread + impact); microcap / fast-rebalance premium largely vanishes",
+        "site idea (watch): freeze weighting, size cut (e.g. drop < 20th NYSE size percentile), and rebalance frequency before any backtest; report gross and net; display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "同一個選股邏輯，換個做法（等權、留小股、常換股）alpha 就能差很多",
+        "多出來的報酬大多來自微型股和頻繁交易",
+        "算進交易成本後，這些額外報酬大部分會消失",
+        "本站想法：回測前先固定做法、算成本，避免被組法騙；只是候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "同一個選股邏輯，換個做法（等權、留小股、常換股）alpha 就能差很多",
+          "多出來的報酬大多來自微型股和頻繁交易",
+          "算進交易成本後，這些額外報酬大部分會消失",
+          "本站想法：回測前先固定做法、算成本，避免被組法騙；只是候選"
+        ],
+        "zh-Hans": [
+          "同一个选股逻辑，换个做法（等权、留小股、常换股）alpha 就能差很多",
+          "多出来的报酬大多来自微型股和频繁交易",
+          "算进交易成本后，这些额外报酬大部分会消失",
+          "本站想法：回测前先固定做法、算成本，避免被组法骗；只是候选"
+        ],
+        "en": [
+          "The same stock-picking idea can earn very different alpha depending on construction (equal weights, keeping small caps, frequent rebalancing)",
+          "Most of the extra return comes from microcaps and frequent trading",
+          "After trading costs, most of that extra return disappears",
+          "Site idea: fix construction rules and charge costs before backtesting; candidate only"
+        ],
+        "ja": [
+          "同じ銘柄選択ロジックでも構築方法（等加重、小型株保持、頻繁な入替）で α が大きく変わる",
+          "上乗せリターンの多くはマイクロキャップと高頻度売買から",
+          "取引コスト計上後はその大半が消える",
+          "本サイト：バックテスト前に構築ルールを固定しコストを計上；候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Cross-sectional US factor-construction study (CRSP); the construction premium is concentrated in microcaps and frequent trades and largely absorbed by trading costs, so it is a backtest-design reference, not a return signal. Kept as watch for fixing construction choices and net-of-cost reporting. Figures paraphrased from the arXiv abstract and HTML (v1). No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.01559",
+        "https://arxiv.org/html/2612.01559v1"
+      ],
+      "tags": [
+        "us",
+        "factor-investing",
+        "factor-construction",
+        "bayesian-hierarchical",
+        "microcaps",
+        "trading-costs",
+        "crsp",
+        "backtest-evaluation",
         "methodology"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
