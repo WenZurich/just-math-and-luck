@@ -1,0 +1,155 @@
+{
+  "sessionSource": {
+    "TW": "加權指數收盤先比 Yahoo ^TWII；Yahoo 該日 close 為空時改用證交所 MI_5MINS_HIST 官方收盤"
+  },
+  "scanAsOf": "2026-12-04T00:08:21Z",
+  "date": "2026-12-04",
+  "sessions": {
+    "US": "2026-12-03",
+    "TW": "2026-12-03"
+  },
+  "note": "只補持有中、但當天掃描沒有的股票；掃描有報價的一律用掃描價。抓不到就列在 missing，當天不對該檔做買賣。",
+  "quotes": [
+    {
+      "ticker": "AAPL",
+      "name": "Apple",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 346.85,
+      "dayPct": -1.17,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "LLY",
+      "name": "Eli Lilly",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 1390.95,
+      "dayPct": -1.39,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "NFLX",
+      "name": "Netflix",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 59.78,
+      "dayPct": -0.7,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "APP",
+      "name": "AppLovin",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 400.83,
+      "dayPct": -5.1,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 627.51,
+      "dayPct": -2.91,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "SMCI",
+      "name": "Super Micro",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 25.93,
+      "dayPct": 1.37,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "AMZN",
+      "name": "Amazon",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 258.78,
+      "dayPct": -1.41,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "SNOW",
+      "name": "Snowflake",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 283.61,
+      "dayPct": -5.07,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "CLS",
+      "name": "Celestica",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 230.19,
+      "dayPct": 0.13,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 181.77,
+      "dayPct": -1.13,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "HOOD",
+      "name": "Robinhood",
+      "market": "US",
+      "session": "2026-12-03",
+      "price": 73.2,
+      "dayPct": -2.94,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "2881.TW",
+      "name": "富邦金",
+      "market": "TW",
+      "session": "2026-12-03",
+      "price": 136,
+      "dayPct": -1.45,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "2882.TW",
+      "name": "國泰金",
+      "market": "TW",
+      "session": "2026-12-03",
+      "price": 100.5,
+      "dayPct": -1.47,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "3231.TW",
+      "name": "緯創",
+      "market": "TW",
+      "session": "2026-12-03",
+      "price": 167,
+      "dayPct": 1.21,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    }
+  ],
+  "missing": []
+}

@@ -808,10 +808,14 @@ function buildUltraShort(universe, ohlcvMap) {
     if (!(m.price > 10)) continue;
     if (!(m.avgVol5 != null && m.avgVol5 > TW_MIN_AVG_VOL_SHARES)) continue;
     if (m.rsi == null || m.rsiPrev == null) continue;
-    // RSI rising while below 50 (golden-cross proxy)
-    const rsiRisingBelow50 = m.rsi > m.rsiPrev && m.rsi < 50;
+    // Use the same 2-decimal figures the page publishes, so a raw RSI of
+    // 49.996 cannot appear as 50 and fail the live "RSI < 50 and rising" guard.
+    const rsi = round(m.rsi, 2);
+    const rsiPrev = round(m.rsiPrev, 2);
+    const ampPct = m.ampPct == null ? null : round(m.ampPct, 2);
+    const rsiRisingBelow50 = rsi > rsiPrev && rsi < 50;
     if (!rsiRisingBelow50) continue;
-    if (m.ampPct == null || !(m.ampPct > 3)) continue;
+    if (ampPct == null || !(ampPct > 3)) continue;
     hits.push({
       ticker: u.ticker,
       name: u.name || chart.name,
@@ -820,9 +824,9 @@ function buildUltraShort(universe, ohlcvMap) {
       metrics: {
         price: round(m.price, 2),
         dayPct: round(m.dayPct, 2),
-        rsi: round(m.rsi, 2),
-        rsiPrev: round(m.rsiPrev, 2),
-        ampPct: round(m.ampPct, 2),
+        rsi,
+        rsiPrev,
+        ampPct,
         avgVol5Shares: Math.round(m.avgVol5),
         avgVol5Zhang: round(sharesToZhang(m.avgVol5), 1),
         pct5d: round(m.pct5d, 2),

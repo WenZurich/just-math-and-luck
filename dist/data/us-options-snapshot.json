@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03T00:10:40.502Z",
+  "asOf": "2026-12-04T00:10:27.744Z",
   "market": "US",
   "source": "Yahoo Finance public quoteSummary + fundamentals-timeseries + options + chart (crumb session); YoY trend from quarterly timeseries (SEC companyfacts fallback). Never invents numbers.",
   "trendBasis": "year_over_year: latest quarter vs the same quarter last year; requires ≥5 quarterly points; ±8% = flat; no silent fallback to a 3-quarters-earlier compare",
@@ -48,551 +48,18 @@
   "sessionBlocker": null,
   "tickers": [
     {
-      "ticker": "APP",
-      "name": "AppLovin",
-      "price": 422.37,
-      "dayPct": -1.27,
-      "screens": [
-        "A"
-      ],
-      "fundamentals": {
-        "trailingPE": 27.18,
-        "forwardPE": 20.17,
-        "priceToBook": 42.42,
-        "roe": 2.1009,
-        "debtToEquity": 106.59,
-        "profitMargin": 0.6589,
-        "grossMargin": 0.8878,
-        "revenueTrend": {
-          "label": "up",
-          "pct": 55.5,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-09-30",
-          "yearAgoQuarter": "2025-09-30",
-          "latestValue": 2184815000,
-          "yearAgoValue": 1405045000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "earningsTrend": {
-          "label": "up",
-          "pct": 72.21,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-09-30",
-          "yearAgoQuarter": "2025-09-30",
-          "latestValue": 1438902000,
-          "yearAgoValue": 835545000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "quartersAvailable": 5,
-        "trendBasis": "yoy"
-      },
-      "quality": {
-        "score": 0.7,
-        "scoreRaw": 7,
-        "scoreMax": 10,
-        "gate": "pass",
-        "notes": [
-          "pe_elevated",
-          "pb_high",
-          "roe_strong",
-          "debt_ok",
-          "rev_up",
-          "earn_up"
-        ],
-        "missingFields": []
-      },
-      "options": {
-        "asOfUnderlying": 422.37,
-        "expiration": "2026-12-31",
-        "expirationUnix": 1798675200,
-        "atmStrikeCall": 420,
-        "atmStrikePut": 425,
-        "atmIv": 0.5766,
-        "atmIvCall": 0.5992,
-        "atmIvPut": 0.554,
-        "historicalVol": 1.1603,
-        "ivHvRatio": 0.497,
-        "callVolume": 507,
-        "putVolume": 429,
-        "putCallVolumeRatio": 0.846,
-        "callOpenInterest": 740,
-        "putOpenInterest": 735,
-        "putCallOiRatio": 0.993,
-        "contractCounts": {
-          "calls": 58,
-          "puts": 46
-        },
-        "missingFields": [],
-        "paperChain": {
-          "expiration": "2026-12-31",
-          "expirationUnix": 1798675200,
-          "underlyingPrice": 422.37,
-          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
-          "multiplier": 100,
-          "calls": [
-            {
-              "contractSymbol": "APP261231C00385000",
-              "strike": 385,
-              "premium": 30.89,
-              "lastPrice": 30.89,
-              "bid": 46.2,
-              "ask": 55.9,
-              "volume": 5,
-              "openInterest": 4,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231C00390000",
-              "strike": 390,
-              "premium": 58.98,
-              "lastPrice": 58.98,
-              "bid": 43.2,
-              "ask": 52.7,
-              "volume": 1,
-              "openInterest": 4,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231C00395000",
-              "strike": 395,
-              "premium": 48.81,
-              "lastPrice": 48.81,
-              "bid": 39.3,
-              "ask": 49.2,
-              "volume": 3,
-              "openInterest": 20,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231C00400000",
-              "strike": 400,
-              "premium": 46.31,
-              "lastPrice": 46.31,
-              "bid": 37.2,
-              "ask": 46.1,
-              "volume": 4,
-              "openInterest": 20,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231C00405000",
-              "strike": 405,
-              "premium": 37.57,
-              "lastPrice": 37.57,
-              "bid": 33.5,
-              "ask": 43.1,
-              "volume": 1,
-              "openInterest": 10,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231C00410000",
-              "strike": 410,
-              "premium": 43.14,
-              "lastPrice": 43.14,
-              "bid": 30.9,
-              "ask": 40.2,
-              "volume": 7,
-              "openInterest": 8,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231C00415000",
-              "strike": 415,
-              "premium": 42.11,
-              "lastPrice": 42.11,
-              "bid": 28.2,
-              "ask": 37.6,
-              "volume": 6,
-              "openInterest": 20,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231C00420000",
-              "strike": 420,
-              "premium": 34,
-              "lastPrice": 34,
-              "bid": 25.6,
-              "ask": 33.5,
-              "volume": 25,
-              "openInterest": 29,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231C00425000",
-              "strike": 425,
-              "premium": 32.22,
-              "lastPrice": 32.22,
-              "bid": 23.1,
-              "ask": 31.1,
-              "volume": 3,
-              "openInterest": 9,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231C00430000",
-              "strike": 430,
-              "premium": 25.14,
-              "lastPrice": 25.14,
-              "bid": 21.1,
-              "ask": 28.8,
-              "volume": 4,
-              "openInterest": 31,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231C00435000",
-              "strike": 435,
-              "premium": 23.64,
-              "lastPrice": 23.64,
-              "bid": 18.6,
-              "ask": 26.7,
-              "volume": 4,
-              "openInterest": 20,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231C00440000",
-              "strike": 440,
-              "premium": 21.65,
-              "lastPrice": 21.65,
-              "bid": 17,
-              "ask": 24.7,
-              "volume": 3,
-              "openInterest": 69,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231C00445000",
-              "strike": 445,
-              "premium": 20.63,
-              "lastPrice": 20.63,
-              "bid": 16,
-              "ask": 22.8,
-              "volume": 1,
-              "openInterest": 9,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231C00450000",
-              "strike": 450,
-              "premium": 18.3,
-              "lastPrice": 18.3,
-              "bid": 15.3,
-              "ask": 20,
-              "volume": 132,
-              "openInterest": 54,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231C00455000",
-              "strike": 455,
-              "premium": 20.5,
-              "lastPrice": 20.5,
-              "bid": 11.4,
-              "ask": 19.4,
-              "volume": 1,
-              "openInterest": 2,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231C00460000",
-              "strike": 460,
-              "premium": 16.7,
-              "lastPrice": 16.7,
-              "bid": 10,
-              "ask": 17.9,
-              "volume": 3,
-              "openInterest": 13,
-              "inTheMoney": false
-            }
-          ],
-          "puts": [
-            {
-              "contractSymbol": "APP261231P00360000",
-              "strike": 360,
-              "premium": 8.1,
-              "lastPrice": 8.1,
-              "bid": 2.65,
-              "ask": 11,
-              "volume": 1,
-              "openInterest": 5,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00365000",
-              "strike": 365,
-              "premium": 10.15,
-              "lastPrice": 10.15,
-              "bid": 3.5,
-              "ask": 11.6,
-              "volume": 1,
-              "openInterest": 2,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00370000",
-              "strike": 370,
-              "premium": 8.05,
-              "lastPrice": 8.05,
-              "bid": 7.2,
-              "ask": 12.3,
-              "volume": 2,
-              "openInterest": 6,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00375000",
-              "strike": 375,
-              "premium": 10.5,
-              "lastPrice": 10.5,
-              "bid": 5.7,
-              "ask": 13.9,
-              "volume": 2,
-              "openInterest": 3,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00380000",
-              "strike": 380,
-              "premium": 10.8,
-              "lastPrice": 10.8,
-              "bid": 7,
-              "ask": 15.2,
-              "volume": 3,
-              "openInterest": 66,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00385000",
-              "strike": 385,
-              "premium": 13.71,
-              "lastPrice": 13.71,
-              "bid": 8.4,
-              "ask": 16.6,
-              "volume": 1,
-              "openInterest": 5,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00390000",
-              "strike": 390,
-              "premium": 13,
-              "lastPrice": 13,
-              "bid": 10,
-              "ask": 18.1,
-              "volume": 127,
-              "openInterest": 126,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00400000",
-              "strike": 400,
-              "premium": 16.62,
-              "lastPrice": 16.62,
-              "bid": 14.1,
-              "ask": 20.8,
-              "volume": 27,
-              "openInterest": 53,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00405000",
-              "strike": 405,
-              "premium": 34,
-              "lastPrice": 34,
-              "bid": 15.4,
-              "ask": 23.4,
-              "volume": null,
-              "openInterest": 10,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00410000",
-              "strike": 410,
-              "premium": 26.3,
-              "lastPrice": 26.3,
-              "bid": 17.5,
-              "ask": 25.4,
-              "volume": 3,
-              "openInterest": 6,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00415000",
-              "strike": 415,
-              "premium": 29.8,
-              "lastPrice": 29.8,
-              "bid": 19.8,
-              "ask": 27.8,
-              "volume": 2,
-              "openInterest": 3,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP261231P00425000",
-              "strike": 425,
-              "premium": 23.2,
-              "lastPrice": 23.2,
-              "bid": 24.7,
-              "ask": 30.7,
-              "volume": 6,
-              "openInterest": 24,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231P00440000",
-              "strike": 440,
-              "premium": 58.3,
-              "lastPrice": 58.3,
-              "bid": 32.3,
-              "ask": 42.2,
-              "volume": null,
-              "openInterest": 3,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231P00445000",
-              "strike": 445,
-              "premium": 60.6,
-              "lastPrice": 60.6,
-              "bid": 36,
-              "ask": 45.6,
-              "volume": 1,
-              "openInterest": 1,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231P00450000",
-              "strike": 450,
-              "premium": 64.2,
-              "lastPrice": 64.2,
-              "bid": 38.4,
-              "ask": 48.4,
-              "volume": 2,
-              "openInterest": 4,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "APP261231P00475000",
-              "strike": 475,
-              "premium": 85.9,
-              "lastPrice": 85.9,
-              "bid": 59,
-              "ask": 66.4,
-              "volume": null,
-              "openInterest": 1,
-              "inTheMoney": true
-            }
-          ]
-        }
-      },
-      "blockers": [],
-      "setups": [
-        {
-          "id": "covered-call",
-          "outlook": "mild_bull_or_flat",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "upside_capped",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": false,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "protective-put",
-          "outlook": "own_shares_want_floor",
-          "volBias": [
-            "iv_fair",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "premium_cost",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "vertical-spread",
-          "outlook": "directional_defined_risk",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "defined_max_loss",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "calendar-diagonal",
-          "outlook": "time_and_vol_view",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair",
-            "iv_only"
-          ],
-          "plainRisk": "timing_and_iv_change",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "straddle-strangle",
-          "outlook": "big_move_either_way",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair"
-          ],
-          "plainRisk": "needs_large_move",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "butterfly",
-          "outlook": "pin_near_strike",
-          "volBias": [
-            "iv_rich",
-            "iv_fair"
-          ],
-          "plainRisk": "narrow_profit_zone",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": false,
-          "ivNote": "iv_present"
-        }
-      ]
-    },
-    {
       "ticker": "ZS",
       "name": "Zscaler",
-      "price": 264.94,
-      "dayPct": 2.73,
+      "price": 302.75,
+      "dayPct": 14.27,
       "screens": [
-        "A"
+        "A",
+        "B"
       ],
       "fundamentals": {
         "trailingPE": null,
-        "forwardPE": 46.57,
-        "priceToBook": 16.63,
+        "forwardPE": 53.22,
+        "priceToBook": 19,
         "roe": -0.0331,
         "debtToEquity": 66.23,
         "profitMargin": -0.0225,
@@ -640,22 +107,22 @@
         "missingFields": []
       },
       "options": {
-        "asOfUnderlying": 264.94,
+        "asOfUnderlying": 302.75,
         "expiration": "2026-12-31",
         "expirationUnix": 1798675200,
-        "atmStrikeCall": 265,
-        "atmStrikePut": 265,
-        "atmIv": 0.5506,
-        "atmIvCall": 0.5688,
-        "atmIvPut": 0.5323,
-        "historicalVol": 0.8328,
-        "ivHvRatio": 0.661,
-        "callVolume": 136,
-        "putVolume": 113,
-        "putCallVolumeRatio": 0.831,
-        "callOpenInterest": 597,
-        "putOpenInterest": 527,
-        "putCallOiRatio": 0.883,
+        "atmStrikeCall": 300,
+        "atmStrikePut": 280,
+        "atmIv": 0.6374,
+        "atmIvCall": 0.6403,
+        "atmIvPut": 0.6344,
+        "historicalVol": 0.939,
+        "ivHvRatio": 0.679,
+        "callVolume": 213,
+        "putVolume": 91,
+        "putCallVolumeRatio": 0.427,
+        "callOpenInterest": 599,
+        "putOpenInterest": 554,
+        "putCallOiRatio": 0.925,
         "contractCounts": {
           "calls": 28,
           "puts": 25
@@ -664,17 +131,17 @@
         "paperChain": {
           "expiration": "2026-12-31",
           "expirationUnix": 1798675200,
-          "underlyingPrice": 264.94,
+          "underlyingPrice": 302.75,
           "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
           "multiplier": 100,
           "calls": [
             {
               "contractSymbol": "ZS261231C00215000",
               "strike": 215,
-              "premium": 22.3,
-              "lastPrice": 22.3,
-              "bid": 51,
-              "ask": 54.35,
+              "premium": 89.15,
+              "lastPrice": 89.15,
+              "bid": 87.45,
+              "ask": 90.8,
               "volume": 1,
               "openInterest": 2,
               "inTheMoney": true
@@ -684,8 +151,8 @@
               "strike": 220,
               "premium": 45,
               "lastPrice": 45,
-              "bid": 46.5,
-              "ask": 50,
+              "bid": 82.65,
+              "ask": 86.05,
               "volume": 8,
               "openInterest": 47,
               "inTheMoney": true
@@ -695,8 +162,8 @@
               "strike": 225,
               "premium": 41.7,
               "lastPrice": 41.7,
-              "bid": 42.2,
-              "ask": 45.8,
+              "bid": 78,
+              "ask": 81.35,
               "volume": 1,
               "openInterest": 23,
               "inTheMoney": true
@@ -706,10 +173,10 @@
               "strike": 230,
               "premium": 28.22,
               "lastPrice": 28.22,
-              "bid": 38.15,
-              "ask": 41.7,
+              "bid": 73.25,
+              "ask": 76.75,
               "volume": 1,
-              "openInterest": 52,
+              "openInterest": 53,
               "inTheMoney": true
             },
             {
@@ -717,10 +184,10 @@
               "strike": 235,
               "premium": 25.04,
               "lastPrice": 25.04,
-              "bid": 34.55,
-              "ask": 37.85,
+              "bid": 68.65,
+              "ask": 72.1,
               "volume": 17,
-              "openInterest": 22,
+              "openInterest": 9,
               "inTheMoney": true
             },
             {
@@ -728,8 +195,8 @@
               "strike": 240,
               "premium": 29.68,
               "lastPrice": 29.68,
-              "bid": 30.85,
-              "ask": 34,
+              "bid": 64.2,
+              "ask": 67.6,
               "volume": 2,
               "openInterest": 9,
               "inTheMoney": true
@@ -739,8 +206,8 @@
               "strike": 245,
               "premium": 23.9,
               "lastPrice": 23.9,
-              "bid": 27.3,
-              "ask": 30.65,
+              "bid": 59.8,
+              "ask": 63.35,
               "volume": 1,
               "openInterest": 1,
               "inTheMoney": true
@@ -750,19 +217,19 @@
               "strike": 250,
               "premium": 21.8,
               "lastPrice": 21.8,
-              "bid": 23.9,
-              "ask": 27.25,
+              "bid": 55.5,
+              "ask": 58.95,
               "volume": 2,
-              "openInterest": 55,
+              "openInterest": 57,
               "inTheMoney": true
             },
             {
               "contractSymbol": "ZS261231C00255000",
               "strike": 255,
-              "premium": 20,
-              "lastPrice": 20,
-              "bid": 20.75,
-              "ask": 24.05,
+              "premium": 52.92,
+              "lastPrice": 52.92,
+              "bid": 51.35,
+              "ask": 54.75,
               "volume": 1,
               "openInterest": 7,
               "inTheMoney": true
@@ -770,11 +237,11 @@
             {
               "contractSymbol": "ZS261231C00260000",
               "strike": 260,
-              "premium": 18.35,
-              "lastPrice": 18.35,
-              "bid": 17.7,
-              "ask": 21.1,
-              "volume": 5,
+              "premium": 45.45,
+              "lastPrice": 45.45,
+              "bid": 47.25,
+              "ask": 50.75,
+              "volume": 1,
               "openInterest": 13,
               "inTheMoney": true
             },
@@ -783,66 +250,66 @@
               "strike": 265,
               "premium": 16.9,
               "lastPrice": 16.9,
-              "bid": 15.45,
-              "ask": 18.35,
+              "bid": 43.35,
+              "ask": 46.55,
               "volume": 3,
               "openInterest": 6,
-              "inTheMoney": false
+              "inTheMoney": true
             },
             {
               "contractSymbol": "ZS261231C00270000",
               "strike": 270,
-              "premium": 11,
-              "lastPrice": 11,
-              "bid": 12.7,
-              "ask": 15.55,
-              "volume": 1,
+              "premium": 44.27,
+              "lastPrice": 44.27,
+              "bid": 39.8,
+              "ask": 42.95,
+              "volume": 26,
               "openInterest": 21,
-              "inTheMoney": false
+              "inTheMoney": true
             },
             {
               "contractSymbol": "ZS261231C00275000",
               "strike": 275,
-              "premium": 9.2,
-              "lastPrice": 9.2,
-              "bid": 10.45,
-              "ask": 13.6,
+              "premium": 37.28,
+              "lastPrice": 37.28,
+              "bid": 36.05,
+              "ask": 39,
               "volume": 3,
               "openInterest": 157,
-              "inTheMoney": false
+              "inTheMoney": true
             },
             {
               "contractSymbol": "ZS261231C00280000",
               "strike": 280,
-              "premium": 9,
-              "lastPrice": 9,
-              "bid": 8.75,
-              "ask": 11.75,
-              "volume": 12,
-              "openInterest": 63,
-              "inTheMoney": false
+              "premium": 38.9,
+              "lastPrice": 38.9,
+              "bid": 32.75,
+              "ask": 35.7,
+              "volume": 24,
+              "openInterest": 65,
+              "inTheMoney": true
             },
             {
               "contractSymbol": "ZS261231C00285000",
               "strike": 285,
-              "premium": 5.95,
-              "lastPrice": 5.95,
-              "bid": 8.2,
-              "ask": 10,
-              "volume": 6,
-              "openInterest": 12,
-              "inTheMoney": false
+              "premium": 27.89,
+              "lastPrice": 27.89,
+              "bid": 29.55,
+              "ask": 32.65,
+              "volume": 5,
+              "openInterest": 18,
+              "inTheMoney": true
             },
             {
               "contractSymbol": "ZS261231C00300000",
               "strike": 300,
-              "premium": 4.3,
-              "lastPrice": 4.3,
-              "bid": 3.7,
-              "ask": 6,
-              "volume": 3,
-              "openInterest": 16,
-              "inTheMoney": false
+              "premium": 22.64,
+              "lastPrice": 22.64,
+              "bid": 21.1,
+              "ask": 24.3,
+              "volume": 51,
+              "openInterest": 18,
+              "inTheMoney": true
             }
           ],
           "puts": [
@@ -852,7 +319,7 @@
               "premium": 1.45,
               "lastPrice": 1.45,
               "bid": 0,
-              "ask": 2.33,
+              "ask": 2.2,
               "volume": 2,
               "openInterest": 5,
               "inTheMoney": false
@@ -863,7 +330,7 @@
               "premium": 1.59,
               "lastPrice": 1.59,
               "bid": 0,
-              "ask": 2.4,
+              "ask": 2.19,
               "volume": 5,
               "openInterest": 4,
               "inTheMoney": false
@@ -874,7 +341,7 @@
               "premium": 2.04,
               "lastPrice": 2.04,
               "bid": 0,
-              "ask": 2.5,
+              "ask": 2.27,
               "volume": 5,
               "openInterest": 23,
               "inTheMoney": false
@@ -885,7 +352,7 @@
               "premium": 7.69,
               "lastPrice": 7.69,
               "bid": 0,
-              "ask": 2.43,
+              "ask": 2.32,
               "volume": 3,
               "openInterest": 4,
               "inTheMoney": false
@@ -893,44 +360,44 @@
             {
               "contractSymbol": "ZS261231P00195000",
               "strike": 195,
-              "premium": 0.9,
-              "lastPrice": 0.9,
+              "premium": 3.31,
+              "lastPrice": 3.31,
               "bid": 0,
-              "ask": 2.45,
-              "volume": 2,
+              "ask": 2.39,
+              "volume": 1,
               "openInterest": 6,
               "inTheMoney": false
             },
             {
               "contractSymbol": "ZS261231P00200000",
               "strike": 200,
-              "premium": 1.44,
-              "lastPrice": 1.44,
-              "bid": 0.48,
-              "ask": 2.59,
-              "volume": 1,
+              "premium": 0.5,
+              "lastPrice": 0.5,
+              "bid": 0.1,
+              "ask": 1.87,
+              "volume": 14,
               "openInterest": 59,
               "inTheMoney": false
             },
             {
               "contractSymbol": "ZS261231P00205000",
               "strike": 205,
-              "premium": 1.72,
-              "lastPrice": 1.72,
-              "bid": 0.59,
-              "ask": 1.71,
-              "volume": 1,
+              "premium": 1.29,
+              "lastPrice": 1.29,
+              "bid": 0,
+              "ask": 2.58,
+              "volume": 4,
               "openInterest": 2,
               "inTheMoney": false
             },
             {
               "contractSymbol": "ZS261231P00210000",
               "strike": 210,
-              "premium": 2.2,
-              "lastPrice": 2.2,
-              "bid": 1.04,
-              "ask": 2.46,
-              "volume": 11,
+              "premium": 1.35,
+              "lastPrice": 1.35,
+              "bid": 0,
+              "ask": 2.7,
+              "volume": 3,
               "openInterest": 15,
               "inTheMoney": false
             },
@@ -939,8 +406,8 @@
               "strike": 215,
               "premium": 2.87,
               "lastPrice": 2.87,
-              "bid": 1.46,
-              "ask": 3.05,
+              "bid": 0,
+              "ask": 2.15,
               "volume": 1,
               "openInterest": 5,
               "inTheMoney": false
@@ -948,21 +415,21 @@
             {
               "contractSymbol": "ZS261231P00220000",
               "strike": 220,
-              "premium": 3.45,
-              "lastPrice": 3.45,
-              "bid": 1.99,
-              "ask": 3.6,
-              "volume": 23,
+              "premium": 0.82,
+              "lastPrice": 0.82,
+              "bid": 0,
+              "ask": 1,
+              "volume": 5,
               "openInterest": 271,
               "inTheMoney": false
             },
             {
               "contractSymbol": "ZS261231P00225000",
               "strike": 225,
-              "premium": 4.6,
-              "lastPrice": 4.6,
-              "bid": 2.65,
-              "ask": 4.5,
+              "premium": 1.58,
+              "lastPrice": 1.58,
+              "bid": 0.8,
+              "ask": 3.35,
               "volume": 3,
               "openInterest": 11,
               "inTheMoney": false
@@ -970,10 +437,10 @@
             {
               "contractSymbol": "ZS261231P00230000",
               "strike": 230,
-              "premium": 9.42,
-              "lastPrice": 9.42,
-              "bid": 3.25,
-              "ask": 5.75,
+              "premium": 0.04,
+              "lastPrice": 0.04,
+              "bid": 0.49,
+              "ask": 3.55,
               "volume": 1,
               "openInterest": 11,
               "inTheMoney": false
@@ -981,46 +448,46 @@
             {
               "contractSymbol": "ZS261231P00260000",
               "strike": 260,
-              "premium": 14.2,
-              "lastPrice": 14.2,
-              "bid": 12,
-              "ask": 15.05,
+              "premium": 5.14,
+              "lastPrice": 5.14,
+              "bid": 4.15,
+              "ask": 6.7,
               "volume": 4,
-              "openInterest": 5,
+              "openInterest": 9,
               "inTheMoney": false
             },
             {
               "contractSymbol": "ZS261231P00265000",
               "strike": 265,
-              "premium": 18.15,
-              "lastPrice": 18.15,
-              "bid": 14.25,
-              "ask": 17.5,
-              "volume": 2,
+              "premium": 6.05,
+              "lastPrice": 6.05,
+              "bid": 5.2,
+              "ask": 7.7,
+              "volume": 10,
               "openInterest": 2,
-              "inTheMoney": true
+              "inTheMoney": false
             },
             {
               "contractSymbol": "ZS261231P00270000",
               "strike": 270,
-              "premium": 37.95,
-              "lastPrice": 37.95,
-              "bid": 17.6,
-              "ask": 20.2,
-              "volume": null,
+              "premium": 7.78,
+              "lastPrice": 7.78,
+              "bid": 6.9,
+              "ask": 9,
+              "volume": 4,
               "openInterest": 1,
-              "inTheMoney": true
+              "inTheMoney": false
             },
             {
               "contractSymbol": "ZS261231P00280000",
               "strike": 280,
-              "premium": 26.9,
-              "lastPrice": 26.9,
-              "bid": 22.75,
-              "ask": 26.05,
-              "volume": 24,
-              "openInterest": 17,
-              "inTheMoney": true
+              "premium": 10.55,
+              "lastPrice": 10.55,
+              "bid": 10,
+              "ask": 12,
+              "volume": 1,
+              "openInterest": 40,
+              "inTheMoney": false
             }
           ]
         }
@@ -1118,15 +585,16 @@
     {
       "ticker": "PANW",
       "name": "Palo Alto Networks",
-      "price": 404.58,
-      "dayPct": 1.76,
+      "price": 461.91,
+      "dayPct": 14.17,
       "screens": [
-        "A"
+        "A",
+        "B"
       ],
       "fundamentals": {
-        "trailingPE": 722.46,
-        "forwardPE": 82.2,
-        "priceToBook": 11.56,
+        "trailingPE": 810.37,
+        "forwardPE": 93.84,
+        "priceToBook": 13.2,
         "roe": 0.0244,
         "debtToEquity": 9.46,
         "profitMargin": 0.0365,
@@ -1174,22 +642,22 @@
         "missingFields": []
       },
       "options": {
-        "asOfUnderlying": 404.58,
+        "asOfUnderlying": 461.91,
         "expiration": "2026-12-31",
         "expirationUnix": 1798675200,
-        "atmStrikeCall": 405,
-        "atmStrikePut": 400,
-        "atmIv": 0.5518,
-        "atmIvCall": 0.5703,
-        "atmIvPut": 0.5332,
-        "historicalVol": 0.7293,
-        "ivHvRatio": 0.757,
-        "callVolume": 545,
-        "putVolume": 403,
-        "putCallVolumeRatio": 0.739,
-        "callOpenInterest": 2107,
-        "putOpenInterest": 1718,
-        "putCallOiRatio": 0.815,
+        "atmStrikeCall": 460,
+        "atmStrikePut": 460,
+        "atmIv": 0.6073,
+        "atmIvCall": 0.6288,
+        "atmIvPut": 0.5857,
+        "historicalVol": 0.8477,
+        "ivHvRatio": 0.716,
+        "callVolume": 919,
+        "putVolume": 810,
+        "putCallVolumeRatio": 0.881,
+        "callOpenInterest": 2407,
+        "putOpenInterest": 1894,
+        "putCallOiRatio": 0.787,
         "contractCounts": {
           "calls": 41,
           "puts": 53
@@ -1198,2443 +666,361 @@
         "paperChain": {
           "expiration": "2026-12-31",
           "expirationUnix": 1798675200,
-          "underlyingPrice": 404.58,
+          "underlyingPrice": 461.91,
           "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
           "multiplier": 100,
           "calls": [
             {
-              "contractSymbol": "PANW261231C00365000",
-              "strike": 365,
-              "premium": 45.35,
-              "lastPrice": 45.35,
-              "bid": 47.6,
-              "ask": 53.5,
-              "volume": 82,
-              "openInterest": 38,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PANW261231C00370000",
-              "strike": 370,
-              "premium": 39.65,
-              "lastPrice": 39.65,
-              "bid": 44.25,
-              "ask": 49.8,
-              "volume": 1,
-              "openInterest": 28,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PANW261231C00375000",
-              "strike": 375,
-              "premium": 35.65,
-              "lastPrice": 35.65,
-              "bid": 40.75,
-              "ask": 46.3,
-              "volume": 3,
-              "openInterest": 20,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PANW261231C00380000",
-              "strike": 380,
-              "premium": 37.88,
-              "lastPrice": 37.88,
-              "bid": 38,
-              "ask": 42.9,
-              "volume": 46,
-              "openInterest": 37,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PANW261231C00385000",
-              "strike": 385,
-              "premium": 28.77,
-              "lastPrice": 28.77,
-              "bid": 35.6,
-              "ask": 39.7,
-              "volume": 3,
-              "openInterest": 12,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PANW261231C00390000",
-              "strike": 390,
-              "premium": 29.5,
-              "lastPrice": 29.5,
-              "bid": 31.7,
-              "ask": 36.65,
-              "volume": 1,
-              "openInterest": 11,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PANW261231C00395000",
-              "strike": 395,
-              "premium": 31.35,
-              "lastPrice": 31.35,
-              "bid": 28.7,
-              "ask": 34.2,
-              "volume": 13,
-              "openInterest": 166,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PANW261231C00400000",
-              "strike": 400,
-              "premium": 27.05,
-              "lastPrice": 27.05,
-              "bid": 26.5,
-              "ask": 31.15,
-              "volume": 34,
-              "openInterest": 193,
-              "inTheMoney": true
-            },
-            {
               "contractSymbol": "PANW261231C00405000",
               "strike": 405,
-              "premium": 24.15,
-              "lastPrice": 24.15,
-              "bid": 23.1,
-              "ask": 28.35,
-              "volume": 16,
-              "openInterest": 24,
-              "inTheMoney": false
+              "premium": 73.97,
+              "lastPrice": 73.97,
+              "bid": 64.25,
+              "ask": 71.1,
+              "volume": 11,
+              "openInterest": 29,
+              "inTheMoney": true
             },
             {
               "contractSymbol": "PANW261231C00410000",
               "strike": 410,
-              "premium": 22.15,
-              "lastPrice": 22.15,
-              "bid": 21.55,
-              "ask": 25.35,
-              "volume": 21,
-              "openInterest": 28,
-              "inTheMoney": false
+              "premium": 71.19,
+              "lastPrice": 71.19,
+              "bid": 61.85,
+              "ask": 66.7,
+              "volume": 27,
+              "openInterest": 29,
+              "inTheMoney": true
             },
             {
               "contractSymbol": "PANW261231C00415000",
               "strike": 415,
               "premium": 16.92,
               "lastPrice": 16.92,
-              "bid": 18.45,
-              "ask": 23.8,
+              "bid": 56.95,
+              "ask": 63.5,
               "volume": 5,
               "openInterest": 14,
-              "inTheMoney": false
+              "inTheMoney": true
             },
             {
               "contractSymbol": "PANW261231C00420000",
               "strike": 420,
-              "premium": 18.07,
-              "lastPrice": 18.07,
-              "bid": 17.3,
-              "ask": 20.9,
+              "premium": 57.1,
+              "lastPrice": 57.1,
+              "bid": 54.35,
+              "ask": 59.45,
               "volume": 8,
               "openInterest": 62,
-              "inTheMoney": false
+              "inTheMoney": true
             },
             {
               "contractSymbol": "PANW261231C00425000",
               "strike": 425,
-              "premium": 14.5,
-              "lastPrice": 14.5,
-              "bid": 15.25,
-              "ask": 18.75,
-              "volume": 1,
+              "premium": 55.1,
+              "lastPrice": 55.1,
+              "bid": 51.05,
+              "ask": 55.85,
+              "volume": 7,
               "openInterest": 10,
-              "inTheMoney": false
+              "inTheMoney": true
             },
             {
               "contractSymbol": "PANW261231C00430000",
               "strike": 430,
-              "premium": 15.7,
-              "lastPrice": 15.7,
-              "bid": 14,
-              "ask": 17.15,
+              "premium": 50.35,
+              "lastPrice": 50.35,
+              "bid": 47.4,
+              "ask": 52.8,
               "volume": 11,
-              "openInterest": 49,
-              "inTheMoney": false
+              "openInterest": 58,
+              "inTheMoney": true
             },
             {
               "contractSymbol": "PANW261231C00435000",
               "strike": 435,
-              "premium": 11.48,
-              "lastPrice": 11.48,
-              "bid": 11.2,
-              "ask": 16.5,
-              "volume": 3,
+              "premium": 51.25,
+              "lastPrice": 51.25,
+              "bid": 44.3,
+              "ask": 49.6,
+              "volume": 13,
               "openInterest": 29,
-              "inTheMoney": false
+              "inTheMoney": true
             },
             {
               "contractSymbol": "PANW261231C00440000",
               "strike": 440,
-              "premium": 10.63,
-              "lastPrice": 10.63,
-              "bid": 10.85,
-              "ask": 13.55,
-              "volume": 193,
-              "openInterest": 29,
+              "premium": 44.06,
+              "lastPrice": 44.06,
+              "bid": 41.85,
+              "ask": 46.7,
+              "volume": 21,
+              "openInterest": 211,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "PANW261231C00445000",
+              "strike": 445,
+              "premium": 43.74,
+              "lastPrice": 43.74,
+              "bid": 38.15,
+              "ask": 43.65,
+              "volume": 9,
+              "openInterest": 42,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "PANW261231C00450000",
+              "strike": 450,
+              "premium": 39.3,
+              "lastPrice": 39.3,
+              "bid": 35.3,
+              "ask": 40.95,
+              "volume": 41,
+              "openInterest": 409,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "PANW261231C00455000",
+              "strike": 455,
+              "premium": 36,
+              "lastPrice": 36,
+              "bid": 33.35,
+              "ask": 38.3,
+              "volume": 260,
+              "openInterest": 576,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "PANW261231C00460000",
+              "strike": 460,
+              "premium": 35.15,
+              "lastPrice": 35.15,
+              "bid": 30.1,
+              "ask": 35.8,
+              "volume": 36,
+              "openInterest": 31,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "PANW261231C00465000",
+              "strike": 465,
+              "premium": 31.13,
+              "lastPrice": 31.13,
+              "bid": 28.9,
+              "ask": 32.1,
+              "volume": 217,
+              "openInterest": 22,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "PANW261231C00475000",
+              "strike": 475,
+              "premium": 30.8,
+              "lastPrice": 30.8,
+              "bid": 23.25,
+              "ask": 28.1,
+              "volume": 34,
+              "openInterest": 14,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "PANW261231C00480000",
+              "strike": 480,
+              "premium": 28.18,
+              "lastPrice": 28.18,
+              "bid": 22.4,
+              "ask": 24.35,
+              "volume": 20,
+              "openInterest": 20,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "PANW261231C00490000",
+              "strike": 490,
+              "premium": 21.93,
+              "lastPrice": 21.93,
+              "bid": 17.4,
+              "ask": 20,
+              "volume": 11,
+              "openInterest": 25,
               "inTheMoney": false
             }
           ],
           "puts": [
             {
-              "contractSymbol": "PANW261231P00340000",
-              "strike": 340,
-              "premium": 4.9,
-              "lastPrice": 4.9,
-              "bid": 3,
-              "ask": 5.95,
-              "volume": 11,
-              "openInterest": 67,
-              "inTheMoney": false
-            },
-            {
               "contractSymbol": "PANW261231P00345000",
               "strike": 345,
-              "premium": 5.54,
-              "lastPrice": 5.54,
-              "bid": 2.89,
-              "ask": 7.85,
+              "premium": 1.25,
+              "lastPrice": 1.25,
+              "bid": 0.01,
+              "ask": 4.9,
               "volume": 9,
-              "openInterest": 98,
+              "openInterest": 104,
               "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00350000",
               "strike": 350,
-              "premium": 6.39,
-              "lastPrice": 6.39,
-              "bid": 4.55,
-              "ask": 9.5,
-              "volume": 12,
-              "openInterest": 138,
+              "premium": 1.99,
+              "lastPrice": 1.99,
+              "bid": 1.5,
+              "ask": 2.88,
+              "volume": 28,
+              "openInterest": 139,
               "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00355000",
               "strike": 355,
-              "premium": 7.6,
-              "lastPrice": 7.6,
-              "bid": 4.3,
-              "ask": 7.9,
-              "volume": 2,
+              "premium": 2.05,
+              "lastPrice": 2.05,
+              "bid": 2,
+              "ask": 3.3,
+              "volume": 3,
               "openInterest": 75,
               "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00360000",
               "strike": 360,
-              "premium": 8.35,
-              "lastPrice": 8.35,
-              "bid": 5.6,
-              "ask": 11,
+              "premium": 2.36,
+              "lastPrice": 2.36,
+              "bid": 2.13,
+              "ask": 3.5,
               "volume": 8,
-              "openInterest": 20,
+              "openInterest": 18,
               "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00365000",
               "strike": 365,
-              "premium": 9.35,
-              "lastPrice": 9.35,
-              "bid": 7.55,
-              "ask": 12,
-              "volume": 4,
-              "openInterest": 224,
+              "premium": 2.67,
+              "lastPrice": 2.67,
+              "bid": 1.53,
+              "ask": 4.95,
+              "volume": 18,
+              "openInterest": 225,
               "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00370000",
               "strike": 370,
-              "premium": 11.65,
-              "lastPrice": 11.65,
-              "bid": 8.5,
-              "ask": 11.85,
-              "volume": 50,
-              "openInterest": 9,
+              "premium": 3.15,
+              "lastPrice": 3.15,
+              "bid": 1.78,
+              "ask": 5.35,
+              "volume": 58,
+              "openInterest": 26,
               "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00375000",
               "strike": 375,
-              "premium": 15.55,
-              "lastPrice": 15.55,
-              "bid": 9.7,
-              "ask": 14,
-              "volume": 3,
-              "openInterest": 10,
+              "premium": 4.15,
+              "lastPrice": 4.15,
+              "bid": 1.97,
+              "ask": 5.9,
+              "volume": 16,
+              "openInterest": 9,
               "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00380000",
               "strike": 380,
-              "premium": 16,
-              "lastPrice": 16,
-              "bid": 12.15,
-              "ask": 17.4,
-              "volume": 21,
+              "premium": 4.27,
+              "lastPrice": 4.27,
+              "bid": 2.55,
+              "ask": 5.65,
+              "volume": 18,
               "openInterest": 47,
               "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00400000",
               "strike": 400,
-              "premium": 22.25,
-              "lastPrice": 22.25,
-              "bid": 19.5,
-              "ask": 24.25,
-              "volume": 13,
-              "openInterest": 45,
+              "premium": 8,
+              "lastPrice": 8,
+              "bid": 5.35,
+              "ask": 9.7,
+              "volume": 85,
+              "openInterest": 54,
               "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00410000",
               "strike": 410,
-              "premium": 27.65,
-              "lastPrice": 27.65,
-              "bid": 24,
-              "ask": 29.5,
-              "volume": 5,
+              "premium": 9,
+              "lastPrice": 9,
+              "bid": 8.6,
+              "ask": 11.2,
+              "volume": 33,
               "openInterest": 5,
-              "inTheMoney": true
+              "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00415000",
               "strike": 415,
-              "premium": 36.15,
-              "lastPrice": 36.15,
-              "bid": 26.8,
-              "ask": 32.5,
-              "volume": 96,
-              "openInterest": 3,
-              "inTheMoney": true
+              "premium": 10.82,
+              "lastPrice": 10.82,
+              "bid": 9.95,
+              "ask": 14.05,
+              "volume": 24,
+              "openInterest": 99,
+              "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00425000",
               "strike": 425,
-              "premium": 69,
-              "lastPrice": 69,
-              "bid": 33.4,
-              "ask": 39,
-              "volume": null,
+              "premium": 12.89,
+              "lastPrice": 12.89,
+              "bid": 11.6,
+              "ask": 17.1,
+              "volume": 3,
               "openInterest": 1,
-              "inTheMoney": true
+              "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00430000",
               "strike": 430,
-              "premium": 77.3,
-              "lastPrice": 77.3,
-              "bid": 36.2,
-              "ask": 41.75,
-              "volume": null,
+              "premium": 17,
+              "lastPrice": 17,
+              "bid": 13.8,
+              "ask": 18.8,
+              "volume": 11,
               "openInterest": 1,
-              "inTheMoney": true
+              "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00435000",
               "strike": 435,
-              "premium": 100.68,
-              "lastPrice": 100.68,
-              "bid": 39.05,
-              "ask": 44.9,
-              "volume": null,
+              "premium": 15.76,
+              "lastPrice": 15.76,
+              "bid": 15.25,
+              "ask": 20.55,
+              "volume": 9,
               "openInterest": 1,
-              "inTheMoney": true
+              "inTheMoney": false
             },
             {
               "contractSymbol": "PANW261231P00460000",
               "strike": 460,
-              "premium": 131.46,
-              "lastPrice": 131.46,
-              "bid": 58.2,
-              "ask": 64.1,
-              "volume": null,
+              "premium": 28.84,
+              "lastPrice": 28.84,
+              "bid": 27.1,
+              "ask": 30.6,
+              "volume": 71,
               "openInterest": 1,
-              "inTheMoney": true
-            }
-          ]
-        }
-      },
-      "blockers": [],
-      "setups": [
-        {
-          "id": "covered-call",
-          "outlook": "mild_bull_or_flat",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "upside_capped",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": false,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "protective-put",
-          "outlook": "own_shares_want_floor",
-          "volBias": [
-            "iv_fair",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "premium_cost",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "vertical-spread",
-          "outlook": "directional_defined_risk",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "defined_max_loss",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "calendar-diagonal",
-          "outlook": "time_and_vol_view",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair",
-            "iv_only"
-          ],
-          "plainRisk": "timing_and_iv_change",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "straddle-strangle",
-          "outlook": "big_move_either_way",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair"
-          ],
-          "plainRisk": "needs_large_move",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "butterfly",
-          "outlook": "pin_near_strike",
-          "volBias": [
-            "iv_rich",
-            "iv_fair"
-          ],
-          "plainRisk": "narrow_profit_zone",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": false,
-          "ivNote": "iv_present"
-        }
-      ]
-    },
-    {
-      "ticker": "OKTA",
-      "name": "Okta",
-      "price": 210.34,
-      "dayPct": 1.97,
-      "screens": [
-        "A",
-        "B"
-      ],
-      "fundamentals": {
-        "trailingPE": 126.71,
-        "forwardPE": 47.26,
-        "priceToBook": 5.27,
-        "roe": 0.0431,
-        "debtToEquity": 0.76,
-        "profitMargin": 0.0963,
-        "grossMargin": 0.7813,
-        "revenueTrend": {
-          "label": "up",
-          "pct": 10.58,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-07-31",
-          "yearAgoQuarter": "2025-07-31",
-          "latestValue": 805000000,
-          "yearAgoValue": 728000000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "earningsTrend": {
-          "label": "up",
-          "pct": 73.13,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-07-31",
-          "yearAgoQuarter": "2025-07-31",
-          "latestValue": 116000000,
-          "yearAgoValue": 67000000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "quartersAvailable": 5,
-        "trendBasis": "yoy"
-      },
-      "quality": {
-        "score": 0.5,
-        "scoreRaw": 5,
-        "scoreMax": 10,
-        "gate": "watch",
-        "notes": [
-          "pe_stretched",
-          "pb_high",
-          "roe_weak",
-          "debt_low",
-          "rev_up",
-          "earn_up"
-        ],
-        "missingFields": []
-      },
-      "options": {
-        "asOfUnderlying": 210.34,
-        "expiration": "2026-12-31",
-        "expirationUnix": 1798675200,
-        "atmStrikeCall": 210,
-        "atmStrikePut": 210,
-        "atmIv": 0.6329,
-        "atmIvCall": 0.6602,
-        "atmIvPut": 0.6056,
-        "historicalVol": 0.8025,
-        "ivHvRatio": 0.789,
-        "callVolume": 393,
-        "putVolume": 235,
-        "putCallVolumeRatio": 0.598,
-        "callOpenInterest": 688,
-        "putOpenInterest": 631,
-        "putCallOiRatio": 0.917,
-        "contractCounts": {
-          "calls": 22,
-          "puts": 19
-        },
-        "missingFields": [],
-        "paperChain": {
-          "expiration": "2026-12-31",
-          "expirationUnix": 1798675200,
-          "underlyingPrice": 210.34,
-          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
-          "multiplier": 100,
-          "calls": [
-            {
-              "contractSymbol": "OKTA261231C00165000",
-              "strike": 165,
-              "premium": 55,
-              "lastPrice": 55,
-              "bid": 46.35,
-              "ask": 49.65,
-              "volume": 2,
-              "openInterest": 3,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "OKTA261231C00175000",
-              "strike": 175,
-              "premium": 37.9,
-              "lastPrice": 37.9,
-              "bid": 37.95,
-              "ask": 41.05,
-              "volume": 1,
-              "openInterest": 3,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "OKTA261231C00180000",
-              "strike": 180,
-              "premium": 49.08,
-              "lastPrice": 49.08,
-              "bid": 33.45,
-              "ask": 37.05,
-              "volume": 2,
-              "openInterest": 1,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "OKTA261231C00185000",
-              "strike": 185,
-              "premium": 38.15,
-              "lastPrice": 38.15,
-              "bid": 29.55,
-              "ask": 33.2,
-              "volume": null,
-              "openInterest": 1,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "OKTA261231C00195000",
-              "strike": 195,
-              "premium": 19.05,
-              "lastPrice": 19.05,
-              "bid": 23,
-              "ask": 26,
-              "volume": 10,
-              "openInterest": 2,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "OKTA261231C00200000",
-              "strike": 200,
-              "premium": 30.5,
-              "lastPrice": 30.5,
-              "bid": 20.1,
-              "ask": 22.6,
-              "volume": 1,
-              "openInterest": 9,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "OKTA261231C00205000",
-              "strike": 205,
-              "premium": 11.05,
-              "lastPrice": 11.05,
-              "bid": 16.75,
-              "ask": 20,
-              "volume": 11,
-              "openInterest": 6,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "OKTA261231C00210000",
-              "strike": 210,
-              "premium": 15.54,
-              "lastPrice": 15.54,
-              "bid": 14.2,
-              "ask": 17.3,
-              "volume": 16,
-              "openInterest": 9,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "OKTA261231C00215000",
-              "strike": 215,
-              "premium": 14.4,
-              "lastPrice": 14.4,
-              "bid": 11.85,
-              "ask": 15.05,
-              "volume": 6,
-              "openInterest": 14,
               "inTheMoney": false
             },
             {
-              "contractSymbol": "OKTA261231C00220000",
-              "strike": 220,
-              "premium": 11.26,
-              "lastPrice": 11.26,
-              "bid": 9.75,
-              "ask": 12.9,
-              "volume": 12,
-              "openInterest": 30,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231C00225000",
-              "strike": 225,
-              "premium": 10.5,
-              "lastPrice": 10.5,
-              "bid": 7.8,
-              "ask": 11.2,
-              "volume": 11,
-              "openInterest": 4,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231C00230000",
-              "strike": 230,
-              "premium": 9.3,
-              "lastPrice": 9.3,
-              "bid": 6.55,
-              "ask": 9.55,
-              "volume": 27,
-              "openInterest": 256,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231C00240000",
-              "strike": 240,
-              "premium": 5.65,
-              "lastPrice": 5.65,
-              "bid": 4,
-              "ask": 6.9,
-              "volume": 6,
-              "openInterest": 5,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231C00245000",
-              "strike": 245,
-              "premium": 5.12,
-              "lastPrice": 5.12,
-              "bid": 3.1,
-              "ask": 5.75,
-              "volume": 5,
-              "openInterest": 13,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231C00250000",
-              "strike": 250,
-              "premium": 4,
-              "lastPrice": 4,
-              "bid": 2.64,
-              "ask": 5.05,
-              "volume": 260,
-              "openInterest": 259,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231C00255000",
-              "strike": 255,
-              "premium": 7.68,
-              "lastPrice": 7.68,
-              "bid": 1.39,
-              "ask": 4.1,
-              "volume": 1,
-              "openInterest": 16,
-              "inTheMoney": false
-            }
-          ],
-          "puts": [
-            {
-              "contractSymbol": "OKTA261231P00135000",
-              "strike": 135,
-              "premium": 1.64,
-              "lastPrice": 1.64,
-              "bid": 0,
-              "ask": 2.23,
-              "volume": null,
-              "openInterest": 105,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00140000",
-              "strike": 140,
-              "premium": 1.3,
-              "lastPrice": 1.3,
-              "bid": 0,
-              "ask": 2.26,
-              "volume": 1,
-              "openInterest": 303,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00145000",
-              "strike": 145,
-              "premium": 2.85,
-              "lastPrice": 2.85,
-              "bid": 0,
-              "ask": 2.4,
-              "volume": null,
-              "openInterest": 24,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00150000",
-              "strike": 150,
-              "premium": 1.13,
-              "lastPrice": 1.13,
-              "bid": 0,
-              "ask": 2.27,
-              "volume": 2,
-              "openInterest": 11,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00155000",
-              "strike": 155,
-              "premium": 0.83,
-              "lastPrice": 0.83,
-              "bid": 0,
-              "ask": 1.72,
-              "volume": 8,
-              "openInterest": 37,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00160000",
-              "strike": 160,
-              "premium": 0.91,
-              "lastPrice": 0.91,
-              "bid": 0.56,
-              "ask": 1.73,
-              "volume": 6,
-              "openInterest": 14,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00165000",
-              "strike": 165,
-              "premium": 1.5,
-              "lastPrice": 1.5,
-              "bid": 1.07,
-              "ask": 2.16,
-              "volume": 23,
-              "openInterest": 17,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00170000",
-              "strike": 170,
-              "premium": 1.86,
-              "lastPrice": 1.86,
-              "bid": 1.16,
-              "ask": 2.85,
-              "volume": 73,
-              "openInterest": 26,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00175000",
-              "strike": 175,
-              "premium": 2.5,
-              "lastPrice": 2.5,
-              "bid": 1.68,
-              "ask": 3.5,
-              "volume": 13,
-              "openInterest": 17,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00180000",
-              "strike": 180,
-              "premium": 3.3,
-              "lastPrice": 3.3,
-              "bid": 2.52,
-              "ask": 4.3,
-              "volume": 6,
-              "openInterest": 9,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00185000",
-              "strike": 185,
-              "premium": 3.75,
-              "lastPrice": 3.75,
-              "bid": 3.3,
-              "ask": 5.7,
-              "volume": 56,
-              "openInterest": 11,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00190000",
-              "strike": 190,
-              "premium": 4.8,
-              "lastPrice": 4.8,
-              "bid": 4.65,
-              "ask": 7.4,
-              "volume": 2,
-              "openInterest": 4,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00195000",
-              "strike": 195,
-              "premium": 6.38,
-              "lastPrice": 6.38,
-              "bid": 5.9,
-              "ask": 9.05,
-              "volume": 4,
-              "openInterest": 3,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00200000",
-              "strike": 200,
-              "premium": 10.34,
-              "lastPrice": 10.34,
-              "bid": 7.85,
-              "ask": 10.9,
-              "volume": 20,
-              "openInterest": 17,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00205000",
-              "strike": 205,
-              "premium": 14.54,
-              "lastPrice": 14.54,
-              "bid": 10.25,
-              "ask": 13.1,
-              "volume": 16,
-              "openInterest": 17,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "OKTA261231P00210000",
-              "strike": 210,
-              "premium": 11.9,
-              "lastPrice": 11.9,
-              "bid": 12.65,
-              "ask": 15.6,
-              "volume": 3,
-              "openInterest": 10,
-              "inTheMoney": false
-            }
-          ]
-        }
-      },
-      "blockers": [],
-      "setups": [
-        {
-          "id": "covered-call",
-          "outlook": "mild_bull_or_flat",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "upside_capped",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": false,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "protective-put",
-          "outlook": "own_shares_want_floor",
-          "volBias": [
-            "iv_fair",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "premium_cost",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "vertical-spread",
-          "outlook": "directional_defined_risk",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "defined_max_loss",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "calendar-diagonal",
-          "outlook": "time_and_vol_view",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair",
-            "iv_only"
-          ],
-          "plainRisk": "timing_and_iv_change",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "straddle-strangle",
-          "outlook": "big_move_either_way",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair"
-          ],
-          "plainRisk": "needs_large_move",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "butterfly",
-          "outlook": "pin_near_strike",
-          "volBias": [
-            "iv_rich",
-            "iv_fair"
-          ],
-          "plainRisk": "narrow_profit_zone",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": false,
-          "ivNote": "iv_present"
-        }
-      ]
-    },
-    {
-      "ticker": "CRWD",
-      "name": "CrowdStrike",
-      "price": 239.25,
-      "dayPct": 2.7,
-      "screens": [
-        "A"
-      ],
-      "fundamentals": {
-        "trailingPE": 1993.75,
-        "forwardPE": 144.35,
-        "priceToBook": 41.7,
-        "roe": 0.0233,
-        "debtToEquity": 13.83,
-        "profitMargin": 0.0168,
-        "grossMargin": 0.7539,
-        "revenueTrend": {
-          "label": "up",
-          "pct": 25.83,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-07-31",
-          "yearAgoQuarter": "2025-07-31",
-          "latestValue": 1470897000,
-          "yearAgoValue": 1168952000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "earningsTrend": {
-          "label": "up",
-          "pct": 107.56,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-07-31",
-          "yearAgoQuarter": "2025-07-31",
-          "latestValue": 5306000,
-          "yearAgoValue": -70153000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "quartersAvailable": 5,
-        "trendBasis": "yoy"
-      },
-      "quality": {
-        "score": 0.5,
-        "scoreRaw": 5,
-        "scoreMax": 10,
-        "gate": "watch",
-        "notes": [
-          "pe_stretched",
-          "pb_high",
-          "roe_weak",
-          "debt_low",
-          "rev_up",
-          "earn_up"
-        ],
-        "missingFields": []
-      },
-      "options": {
-        "asOfUnderlying": 239.25,
-        "expiration": "2026-12-31",
-        "expirationUnix": 1798675200,
-        "atmStrikeCall": 240,
-        "atmStrikePut": 240,
-        "atmIv": 0.5553,
-        "atmIvCall": 0.5887,
-        "atmIvPut": 0.5218,
-        "historicalVol": 0.7318,
-        "ivHvRatio": 0.759,
-        "callVolume": 2205,
-        "putVolume": 949,
-        "putCallVolumeRatio": 0.43,
-        "callOpenInterest": 6224,
-        "putOpenInterest": 4748,
-        "putCallOiRatio": 0.763,
-        "contractCounts": {
-          "calls": 38,
-          "puts": 38
-        },
-        "missingFields": [],
-        "paperChain": {
-          "expiration": "2026-12-31",
-          "expirationUnix": 1798675200,
-          "underlyingPrice": 239.25,
-          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
-          "multiplier": 100,
-          "calls": [
-            {
-              "contractSymbol": "CRWD261231C00200000",
-              "strike": 200,
-              "premium": 39.86,
-              "lastPrice": 39.86,
-              "bid": 38.75,
-              "ask": 46.8,
-              "volume": 4,
-              "openInterest": 64,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231C00205000",
-              "strike": 205,
-              "premium": 29.35,
-              "lastPrice": 29.35,
-              "bid": 34.5,
-              "ask": 41.65,
-              "volume": 1,
-              "openInterest": 37,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231C00210000",
-              "strike": 210,
-              "premium": 32.3,
-              "lastPrice": 32.3,
-              "bid": 30.45,
-              "ask": 38,
-              "volume": 3,
-              "openInterest": 47,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231C00215000",
-              "strike": 215,
-              "premium": 22.78,
-              "lastPrice": 22.78,
-              "bid": 27.25,
-              "ask": 33.2,
-              "volume": 1,
-              "openInterest": 231,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231C00220000",
-              "strike": 220,
-              "premium": 26.63,
-              "lastPrice": 26.63,
-              "bid": 23.7,
-              "ask": 29.55,
-              "volume": 25,
-              "openInterest": 74,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231C00225000",
-              "strike": 225,
-              "premium": 23.68,
-              "lastPrice": 23.68,
-              "bid": 20.95,
-              "ask": 25.9,
-              "volume": 108,
-              "openInterest": 63,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231C00230000",
-              "strike": 230,
-              "premium": 18.81,
-              "lastPrice": 18.81,
-              "bid": 17.5,
-              "ask": 22.9,
-              "volume": 333,
-              "openInterest": 110,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231C00235000",
-              "strike": 235,
-              "premium": 17.15,
-              "lastPrice": 17.15,
-              "bid": 15.55,
-              "ask": 19.1,
-              "volume": 74,
-              "openInterest": 230,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231C00240000",
-              "strike": 240,
-              "premium": 15.55,
-              "lastPrice": 15.55,
-              "bid": 14.75,
-              "ask": 16.2,
-              "volume": 37,
-              "openInterest": 144,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231C00245000",
-              "strike": 245,
-              "premium": 11.75,
-              "lastPrice": 11.75,
-              "bid": 11.45,
-              "ask": 13.5,
-              "volume": 248,
-              "openInterest": 1289,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231C00250000",
-              "strike": 250,
-              "premium": 11,
-              "lastPrice": 11,
-              "bid": 7.5,
-              "ask": 13.3,
-              "volume": 93,
-              "openInterest": 823,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231C00255000",
-              "strike": 255,
-              "premium": 8.5,
-              "lastPrice": 8.5,
-              "bid": 7.4,
-              "ask": 10,
-              "volume": 85,
-              "openInterest": 82,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231C00260000",
-              "strike": 260,
-              "premium": 7.6,
-              "lastPrice": 7.6,
-              "bid": 6.65,
-              "ask": 8.35,
-              "volume": 594,
-              "openInterest": 573,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231C00265000",
-              "strike": 265,
-              "premium": 6.22,
-              "lastPrice": 6.22,
-              "bid": 6.05,
-              "ask": 7,
-              "volume": 50,
-              "openInterest": 317,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231C00270000",
-              "strike": 270,
-              "premium": 5.3,
-              "lastPrice": 5.3,
-              "bid": 4.9,
-              "ask": 5.7,
-              "volume": 47,
-              "openInterest": 339,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231C00275000",
-              "strike": 275,
-              "premium": 4.35,
-              "lastPrice": 4.35,
-              "bid": 3.9,
-              "ask": 4.8,
-              "volume": 6,
-              "openInterest": 119,
-              "inTheMoney": false
-            }
-          ],
-          "puts": [
-            {
-              "contractSymbol": "CRWD261231P00200000",
-              "strike": 200,
-              "premium": 2.76,
-              "lastPrice": 2.76,
-              "bid": 2.65,
-              "ask": 3.05,
-              "volume": 72,
-              "openInterest": 228,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231P00205000",
-              "strike": 205,
-              "premium": 3.9,
-              "lastPrice": 3.9,
-              "bid": 2.85,
-              "ask": 3.95,
-              "volume": 67,
-              "openInterest": 104,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231P00210000",
-              "strike": 210,
-              "premium": 4.18,
-              "lastPrice": 4.18,
-              "bid": 3.65,
-              "ask": 5.2,
-              "volume": 51,
-              "openInterest": 166,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231P00215000",
-              "strike": 215,
-              "premium": 5.33,
-              "lastPrice": 5.33,
-              "bid": 4.9,
-              "ask": 6.35,
-              "volume": 28,
-              "openInterest": 132,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231P00220000",
-              "strike": 220,
-              "premium": 7.48,
-              "lastPrice": 7.48,
-              "bid": 5.6,
-              "ask": 9.05,
+              "contractSymbol": "PANW261231P00500000",
+              "strike": 500,
+              "premium": 48.8,
+              "lastPrice": 48.8,
+              "bid": 50.35,
+              "ask": 55.65,
               "volume": 26,
-              "openInterest": 145,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231P00225000",
-              "strike": 225,
-              "premium": 9.72,
-              "lastPrice": 9.72,
-              "bid": 8.15,
-              "ask": 11.3,
-              "volume": 9,
-              "openInterest": 36,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231P00230000",
-              "strike": 230,
-              "premium": 12.31,
-              "lastPrice": 12.31,
-              "bid": 8.1,
-              "ask": 14.15,
-              "volume": 3,
-              "openInterest": 35,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231P00235000",
-              "strike": 235,
-              "premium": 12.98,
-              "lastPrice": 12.98,
-              "bid": 12.1,
-              "ask": 13.85,
-              "volume": 402,
-              "openInterest": 315,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "CRWD261231P00240000",
-              "strike": 240,
-              "premium": 15.7,
-              "lastPrice": 15.7,
-              "bid": 13.15,
-              "ask": 15.7,
-              "volume": 4,
-              "openInterest": 48,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231P00245000",
-              "strike": 245,
-              "premium": 23.32,
-              "lastPrice": 23.32,
-              "bid": 16.55,
-              "ask": 20.7,
-              "volume": 1,
-              "openInterest": 49,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231P00250000",
-              "strike": 250,
-              "premium": 22.55,
-              "lastPrice": 22.55,
-              "bid": 18.3,
-              "ask": 24.4,
-              "volume": 2,
-              "openInterest": 39,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231P00255000",
-              "strike": 255,
-              "premium": 29.57,
-              "lastPrice": 29.57,
-              "bid": 22.15,
-              "ask": 27.6,
-              "volume": 1,
-              "openInterest": 2,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231P00260000",
-              "strike": 260,
-              "premium": 48.6,
-              "lastPrice": 48.6,
-              "bid": 24.95,
-              "ask": 31.15,
-              "volume": 5,
-              "openInterest": 14,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231P00265000",
-              "strike": 265,
-              "premium": 63.5,
-              "lastPrice": 63.5,
-              "bid": 29,
-              "ask": 34.9,
-              "volume": null,
-              "openInterest": 2,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231P00270000",
-              "strike": 270,
-              "premium": 68.47,
-              "lastPrice": 68.47,
-              "bid": 33,
-              "ask": 38.75,
-              "volume": 9,
-              "openInterest": 3,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "CRWD261231P00275000",
-              "strike": 275,
-              "premium": 73.18,
-              "lastPrice": 73.18,
-              "bid": 36.9,
-              "ask": 42.25,
-              "volume": null,
-              "openInterest": 1,
-              "inTheMoney": true
-            }
-          ]
-        }
-      },
-      "blockers": [],
-      "setups": [
-        {
-          "id": "covered-call",
-          "outlook": "mild_bull_or_flat",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "upside_capped",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": false,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "protective-put",
-          "outlook": "own_shares_want_floor",
-          "volBias": [
-            "iv_fair",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "premium_cost",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "vertical-spread",
-          "outlook": "directional_defined_risk",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "defined_max_loss",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "calendar-diagonal",
-          "outlook": "time_and_vol_view",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair",
-            "iv_only"
-          ],
-          "plainRisk": "timing_and_iv_change",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "straddle-strangle",
-          "outlook": "big_move_either_way",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair"
-          ],
-          "plainRisk": "needs_large_move",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "butterfly",
-          "outlook": "pin_near_strike",
-          "volBias": [
-            "iv_rich",
-            "iv_fair"
-          ],
-          "plainRisk": "narrow_profit_zone",
-          "shown": true,
-          "volRegime": "iv_cheap",
-          "volAligned": false,
-          "ivNote": "iv_present"
-        }
-      ]
-    },
-    {
-      "ticker": "FTNT",
-      "name": "Fortinet",
-      "price": 147.84,
-      "dayPct": 1.61,
-      "screens": [
-        "A"
-      ],
-      "fundamentals": {
-        "trailingPE": 48.31,
-        "forwardPE": 37.89,
-        "priceToBook": 48.33,
-        "roe": 1.5308,
-        "debtToEquity": 24.95,
-        "profitMargin": 0.2896,
-        "grossMargin": 0.7975,
-        "revenueTrend": {
-          "label": "up",
-          "pct": 20.49,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-09-30",
-          "yearAgoQuarter": "2025-09-30",
-          "latestValue": 2078400000,
-          "yearAgoValue": 1724900000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "earningsTrend": {
-          "label": "up",
-          "pct": 34.1,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-09-30",
-          "yearAgoQuarter": "2025-09-30",
-          "latestValue": 635500000,
-          "yearAgoValue": 473900000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "quartersAvailable": 5,
-        "trendBasis": "yoy"
-      },
-      "quality": {
-        "score": 0.7,
-        "scoreRaw": 7,
-        "scoreMax": 10,
-        "gate": "pass",
-        "notes": [
-          "pe_stretched",
-          "pb_high",
-          "roe_strong",
-          "debt_low",
-          "rev_up",
-          "earn_up"
-        ],
-        "missingFields": []
-      },
-      "options": {
-        "asOfUnderlying": 147.84,
-        "expiration": "2026-12-31",
-        "expirationUnix": 1798675200,
-        "atmStrikeCall": 150,
-        "atmStrikePut": 150,
-        "atmIv": 0.5039,
-        "atmIvCall": 0.5072,
-        "atmIvPut": 0.5006,
-        "historicalVol": 0.4856,
-        "ivHvRatio": 1.038,
-        "callVolume": 69,
-        "putVolume": 101,
-        "putCallVolumeRatio": 1.464,
-        "callOpenInterest": 361,
-        "putOpenInterest": 347,
-        "putCallOiRatio": 0.961,
-        "contractCounts": {
-          "calls": 14,
-          "puts": 13
-        },
-        "missingFields": [],
-        "paperChain": {
-          "expiration": "2026-12-31",
-          "expirationUnix": 1798675200,
-          "underlyingPrice": 147.84,
-          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
-          "multiplier": 100,
-          "calls": [
-            {
-              "contractSymbol": "FTNT261231C00100000",
-              "strike": 100,
-              "premium": 32.82,
-              "lastPrice": 32.82,
-              "bid": 46.15,
-              "ask": 50.35,
-              "volume": 2,
-              "openInterest": 2,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231C00110000",
-              "strike": 110,
-              "premium": 22.5,
-              "lastPrice": 22.5,
-              "bid": 36.5,
-              "ask": 40.35,
-              "volume": 1,
-              "openInterest": 1,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231C00115000",
-              "strike": 115,
-              "premium": 18.2,
-              "lastPrice": 18.2,
-              "bid": 31.5,
-              "ask": 35.5,
-              "volume": 1,
-              "openInterest": 1,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231C00120000",
-              "strike": 120,
-              "premium": 14.95,
-              "lastPrice": 14.95,
-              "bid": 26.85,
-              "ask": 30.8,
-              "volume": 1,
-              "openInterest": 1,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231C00125000",
-              "strike": 125,
-              "premium": 16.8,
-              "lastPrice": 16.8,
-              "bid": 22.75,
-              "ask": 26.2,
-              "volume": 1,
-              "openInterest": 6,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231C00130000",
-              "strike": 130,
-              "premium": 17.35,
-              "lastPrice": 17.35,
-              "bid": 18.3,
-              "ask": 21.75,
-              "volume": 4,
-              "openInterest": 23,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231C00135000",
-              "strike": 135,
-              "premium": 14.48,
-              "lastPrice": 14.48,
-              "bid": 14.45,
-              "ask": 17.05,
-              "volume": 5,
-              "openInterest": 10,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231C00140000",
-              "strike": 140,
-              "premium": 12.15,
-              "lastPrice": 12.15,
-              "bid": 10.75,
-              "ask": 13.85,
-              "volume": 1,
-              "openInterest": 21,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231C00145000",
-              "strike": 145,
-              "premium": 8.7,
-              "lastPrice": 8.7,
-              "bid": 8.4,
-              "ask": 10.1,
-              "volume": 5,
-              "openInterest": 105,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231C00150000",
-              "strike": 150,
-              "premium": 6.15,
-              "lastPrice": 6.15,
-              "bid": 5.65,
-              "ask": 7.45,
-              "volume": 12,
-              "openInterest": 98,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231C00155000",
-              "strike": 155,
-              "premium": 4.35,
-              "lastPrice": 4.35,
-              "bid": 4,
-              "ask": 4.8,
-              "volume": 11,
-              "openInterest": 23,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231C00160000",
-              "strike": 160,
-              "premium": 3,
-              "lastPrice": 3,
-              "bid": 1.57,
-              "ask": 3.6,
-              "volume": 9,
-              "openInterest": 34,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231C00165000",
-              "strike": 165,
-              "premium": 2.05,
-              "lastPrice": 2.05,
-              "bid": 0.48,
-              "ask": 3.05,
-              "volume": 12,
-              "openInterest": 24,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231C00170000",
-              "strike": 170,
-              "premium": 0.9,
-              "lastPrice": 0.9,
-              "bid": 0.6,
-              "ask": 2.42,
-              "volume": 4,
-              "openInterest": 12,
-              "inTheMoney": false
-            }
-          ],
-          "puts": [
-            {
-              "contractSymbol": "FTNT261231P00085000",
-              "strike": 85,
-              "premium": 0.29,
-              "lastPrice": 0.29,
-              "bid": 0,
-              "ask": 2.13,
-              "volume": 1,
-              "openInterest": 2,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00100000",
-              "strike": 100,
-              "premium": 0.13,
-              "lastPrice": 0.13,
-              "bid": 0,
-              "ask": 1.15,
-              "volume": 1,
-              "openInterest": 27,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00105000",
-              "strike": 105,
-              "premium": 0.2,
-              "lastPrice": 0.2,
-              "bid": 0,
-              "ask": 0.69,
-              "volume": 2,
-              "openInterest": 3,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00110000",
-              "strike": 110,
-              "premium": 0.34,
-              "lastPrice": 0.34,
-              "bid": 0,
-              "ask": 1.1,
-              "volume": 4,
-              "openInterest": 27,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00115000",
-              "strike": 115,
-              "premium": 0.43,
-              "lastPrice": 0.43,
-              "bid": 0,
-              "ask": 0.98,
-              "volume": 7,
-              "openInterest": 23,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00120000",
-              "strike": 120,
-              "premium": 0.68,
-              "lastPrice": 0.68,
-              "bid": 0.15,
-              "ask": 1.18,
-              "volume": 6,
-              "openInterest": 145,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00125000",
-              "strike": 125,
-              "premium": 1.05,
-              "lastPrice": 1.05,
-              "bid": 0.44,
-              "ask": 2.21,
-              "volume": 12,
-              "openInterest": 16,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00130000",
-              "strike": 130,
-              "premium": 2.18,
-              "lastPrice": 2.18,
-              "bid": 0.73,
-              "ask": 2.5,
-              "volume": 21,
-              "openInterest": 44,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00135000",
-              "strike": 135,
-              "premium": 2.76,
-              "lastPrice": 2.76,
-              "bid": 1.87,
-              "ask": 3,
-              "volume": 11,
-              "openInterest": 25,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00140000",
-              "strike": 140,
-              "premium": 4.45,
-              "lastPrice": 4.45,
-              "bid": 2.4,
-              "ask": 4.65,
-              "volume": 1,
-              "openInterest": 10,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00145000",
-              "strike": 145,
-              "premium": 6.5,
-              "lastPrice": 6.5,
-              "bid": 4.85,
-              "ask": 6.95,
-              "volume": 29,
-              "openInterest": 15,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "FTNT261231P00150000",
-              "strike": 150,
-              "premium": 10,
-              "lastPrice": 10,
-              "bid": 6.45,
-              "ask": 9.5,
-              "volume": 1,
-              "openInterest": 4,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "FTNT261231P00155000",
-              "strike": 155,
-              "premium": 12.4,
-              "lastPrice": 12.4,
-              "bid": 9.55,
-              "ask": 12.4,
-              "volume": 5,
-              "openInterest": 6,
-              "inTheMoney": true
-            }
-          ]
-        }
-      },
-      "blockers": [],
-      "setups": [
-        {
-          "id": "covered-call",
-          "outlook": "mild_bull_or_flat",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "upside_capped",
-          "shown": true,
-          "volRegime": "iv_fair",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "protective-put",
-          "outlook": "own_shares_want_floor",
-          "volBias": [
-            "iv_fair",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "premium_cost",
-          "shown": true,
-          "volRegime": "iv_fair",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "vertical-spread",
-          "outlook": "directional_defined_risk",
-          "volBias": [
-            "iv_fair",
-            "iv_rich",
-            "iv_cheap",
-            "iv_only",
-            "unknown"
-          ],
-          "plainRisk": "defined_max_loss",
-          "shown": true,
-          "volRegime": "iv_fair",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "calendar-diagonal",
-          "outlook": "time_and_vol_view",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair",
-            "iv_only"
-          ],
-          "plainRisk": "timing_and_iv_change",
-          "shown": true,
-          "volRegime": "iv_fair",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "straddle-strangle",
-          "outlook": "big_move_either_way",
-          "volBias": [
-            "iv_cheap",
-            "iv_fair"
-          ],
-          "plainRisk": "needs_large_move",
-          "shown": true,
-          "volRegime": "iv_fair",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        },
-        {
-          "id": "butterfly",
-          "outlook": "pin_near_strike",
-          "volBias": [
-            "iv_rich",
-            "iv_fair"
-          ],
-          "plainRisk": "narrow_profit_zone",
-          "shown": true,
-          "volRegime": "iv_fair",
-          "volAligned": true,
-          "ivNote": "iv_present"
-        }
-      ]
-    },
-    {
-      "ticker": "PLTR",
-      "name": "Palantir",
-      "price": 183.84,
-      "dayPct": 1.82,
-      "screens": [
-        "A"
-      ],
-      "fundamentals": {
-        "trailingPE": 120.95,
-        "forwardPE": 71.64,
-        "priceToBook": 39.44,
-        "roe": 0.4091,
-        "debtToEquity": 1.99,
-        "profitMargin": 0.5034,
-        "grossMargin": 0.8474,
-        "revenueTrend": {
-          "label": "up",
-          "pct": 95.87,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-09-30",
-          "yearAgoQuarter": "2025-09-30",
-          "latestValue": 2313411000,
-          "yearAgoValue": 1181092000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "earningsTrend": {
-          "label": "up",
-          "pct": 137.18,
-          "incomplete": false,
-          "basis": "yoy",
-          "latestQuarter": "2026-09-30",
-          "yearAgoQuarter": "2025-09-30",
-          "latestValue": 1128012000,
-          "yearAgoValue": 475599000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
-        },
-        "quartersAvailable": 5,
-        "trendBasis": "yoy"
-      },
-      "quality": {
-        "score": 0.7,
-        "scoreRaw": 7,
-        "scoreMax": 10,
-        "gate": "pass",
-        "notes": [
-          "pe_stretched",
-          "pb_high",
-          "roe_strong",
-          "debt_low",
-          "rev_up",
-          "earn_up"
-        ],
-        "missingFields": []
-      },
-      "options": {
-        "asOfUnderlying": 183.84,
-        "expiration": "2026-12-31",
-        "expirationUnix": 1798675200,
-        "atmStrikeCall": 185,
-        "atmStrikePut": 185,
-        "atmIv": 0.4845,
-        "atmIvCall": 0.5028,
-        "atmIvPut": 0.4661,
-        "historicalVol": 0.741,
-        "ivHvRatio": 0.654,
-        "callVolume": 2905,
-        "putVolume": 1625,
-        "putCallVolumeRatio": 0.559,
-        "callOpenInterest": 11551,
-        "putOpenInterest": 7297,
-        "putCallOiRatio": 0.632,
-        "contractCounts": {
-          "calls": 31,
-          "puts": 28
-        },
-        "missingFields": [],
-        "paperChain": {
-          "expiration": "2026-12-31",
-          "expirationUnix": 1798675200,
-          "underlyingPrice": 183.84,
-          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
-          "multiplier": 100,
-          "calls": [
-            {
-              "contractSymbol": "PLTR261231C00145000",
-              "strike": 145,
-              "premium": 34,
-              "lastPrice": 34,
-              "bid": 38.55,
-              "ask": 42.05,
-              "volume": 1,
-              "openInterest": 45,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231C00150000",
-              "strike": 150,
-              "premium": 35.6,
-              "lastPrice": 35.6,
-              "bid": 34.85,
-              "ask": 36.55,
-              "volume": 60,
-              "openInterest": 255,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231C00155000",
-              "strike": 155,
-              "premium": 29.03,
-              "lastPrice": 29.03,
-              "bid": 30.4,
-              "ask": 31.95,
-              "volume": 8,
-              "openInterest": 210,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231C00160000",
-              "strike": 160,
-              "premium": 26.68,
-              "lastPrice": 26.68,
-              "bid": 26.25,
-              "ask": 27.35,
-              "volume": 30,
-              "openInterest": 168,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231C00165000",
-              "strike": 165,
-              "premium": 21.23,
-              "lastPrice": 21.23,
-              "bid": 22.45,
-              "ask": 23.15,
-              "volume": 22,
-              "openInterest": 359,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231C00170000",
-              "strike": 170,
-              "premium": 19,
-              "lastPrice": 19,
-              "bid": 18.65,
-              "ask": 19.3,
-              "volume": 30,
-              "openInterest": 482,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231C00175000",
-              "strike": 175,
-              "premium": 15.41,
-              "lastPrice": 15.41,
-              "bid": 15.2,
-              "ask": 15.75,
-              "volume": 62,
-              "openInterest": 736,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231C00180000",
-              "strike": 180,
-              "premium": 12.24,
-              "lastPrice": 12.24,
-              "bid": 12.15,
-              "ask": 12.35,
-              "volume": 169,
-              "openInterest": 1188,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231C00185000",
-              "strike": 185,
-              "premium": 9.7,
-              "lastPrice": 9.7,
-              "bid": 9.35,
-              "ask": 9.85,
-              "volume": 195,
-              "openInterest": 733,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231C00190000",
-              "strike": 190,
-              "premium": 7.38,
-              "lastPrice": 7.38,
-              "bid": 7.15,
-              "ask": 7.5,
-              "volume": 106,
-              "openInterest": 928,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231C00195000",
-              "strike": 195,
-              "premium": 5.55,
-              "lastPrice": 5.55,
-              "bid": 5.25,
-              "ask": 5.7,
-              "volume": 85,
-              "openInterest": 893,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231C00200000",
-              "strike": 200,
-              "premium": 4.05,
-              "lastPrice": 4.05,
-              "bid": 3.85,
-              "ask": 4.05,
-              "volume": 549,
-              "openInterest": 1530,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231C00205000",
-              "strike": 205,
-              "premium": 2.9,
-              "lastPrice": 2.9,
-              "bid": 2.75,
-              "ask": 2.95,
-              "volume": 703,
-              "openInterest": 1005,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231C00210000",
-              "strike": 210,
-              "premium": 2.04,
-              "lastPrice": 2.04,
-              "bid": 1.94,
-              "ask": 2.05,
-              "volume": 300,
-              "openInterest": 553,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231C00215000",
-              "strike": 215,
-              "premium": 1.4,
-              "lastPrice": 1.4,
-              "bid": 1.35,
-              "ask": 1.45,
-              "volume": 187,
-              "openInterest": 678,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231C00220000",
-              "strike": 220,
-              "premium": 1.09,
-              "lastPrice": 1.09,
-              "bid": 0.89,
-              "ask": 1.07,
-              "volume": 225,
-              "openInterest": 505,
-              "inTheMoney": false
-            }
-          ],
-          "puts": [
-            {
-              "contractSymbol": "PLTR261231P00135000",
-              "strike": 135,
-              "premium": 0.48,
-              "lastPrice": 0.48,
-              "bid": 0.42,
-              "ask": 0.51,
-              "volume": 136,
-              "openInterest": 1018,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00140000",
-              "strike": 140,
-              "premium": 0.66,
-              "lastPrice": 0.66,
-              "bid": 0.58,
-              "ask": 0.7,
-              "volume": 89,
-              "openInterest": 273,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00145000",
-              "strike": 145,
-              "premium": 0.97,
-              "lastPrice": 0.97,
-              "bid": 0.76,
-              "ask": 0.9,
-              "volume": 41,
-              "openInterest": 466,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00150000",
-              "strike": 150,
-              "premium": 1.15,
-              "lastPrice": 1.15,
-              "bid": 1.1,
-              "ask": 1.27,
-              "volume": 163,
-              "openInterest": 682,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00155000",
-              "strike": 155,
-              "premium": 1.6,
-              "lastPrice": 1.6,
-              "bid": 1.49,
-              "ask": 1.7,
-              "volume": 178,
-              "openInterest": 900,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00160000",
-              "strike": 160,
-              "premium": 2.14,
-              "lastPrice": 2.14,
-              "bid": 2.2,
-              "ask": 2.33,
-              "volume": 88,
-              "openInterest": 374,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00165000",
-              "strike": 165,
-              "premium": 3.36,
-              "lastPrice": 3.36,
-              "bid": 3.05,
-              "ask": 3.35,
-              "volume": 56,
-              "openInterest": 285,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00170000",
-              "strike": 170,
-              "premium": 4.3,
-              "lastPrice": 4.3,
-              "bid": 4.25,
-              "ask": 4.45,
-              "volume": 387,
-              "openInterest": 765,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00175000",
-              "strike": 175,
-              "premium": 5.84,
-              "lastPrice": 5.84,
-              "bid": 5.75,
-              "ask": 6.05,
-              "volume": 78,
-              "openInterest": 319,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00180000",
-              "strike": 180,
-              "premium": 7.77,
-              "lastPrice": 7.77,
-              "bid": 7.5,
-              "ask": 7.95,
-              "volume": 60,
-              "openInterest": 207,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "PLTR261231P00185000",
-              "strike": 185,
-              "premium": 9.95,
-              "lastPrice": 9.95,
-              "bid": 9.95,
-              "ask": 10.25,
-              "volume": 34,
-              "openInterest": 142,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231P00190000",
-              "strike": 190,
-              "premium": 13.5,
-              "lastPrice": 13.5,
-              "bid": 12.05,
-              "ask": 13.35,
-              "volume": 1,
-              "openInterest": 50,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231P00195000",
-              "strike": 195,
-              "premium": 16.25,
-              "lastPrice": 16.25,
-              "bid": 15.1,
-              "ask": 16.7,
-              "volume": 1,
-              "openInterest": 5,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231P00200000",
-              "strike": 200,
-              "premium": 19.75,
-              "lastPrice": 19.75,
-              "bid": 18.85,
-              "ask": 20.45,
-              "volume": 4,
-              "openInterest": 21,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231P00205000",
-              "strike": 205,
-              "premium": 48.75,
-              "lastPrice": 48.75,
-              "bid": 22.45,
-              "ask": 23.9,
-              "volume": 8,
-              "openInterest": 4,
-              "inTheMoney": true
-            },
-            {
-              "contractSymbol": "PLTR261231P00210000",
-              "strike": 210,
-              "premium": 53.77,
-              "lastPrice": 53.77,
-              "bid": 25.7,
-              "ask": 29.3,
-              "volume": null,
               "openInterest": 1,
               "inTheMoney": true
             }
@@ -3734,15 +1120,16 @@
     {
       "ticker": "QLYS",
       "name": "Qualys",
-      "price": 211.24,
-      "dayPct": 1.86,
+      "price": 243.7,
+      "dayPct": 15.37,
       "screens": [
-        "A"
+        "A",
+        "B"
       ],
       "fundamentals": {
-        "trailingPE": 35.74,
-        "forwardPE": 24.2,
-        "priceToBook": 11.41,
+        "trailingPE": 40.62,
+        "forwardPE": 27.92,
+        "priceToBook": 13.16,
         "roe": 0.3628,
         "debtToEquity": 7.92,
         "profitMargin": 0.2959,
@@ -3790,19 +1177,19 @@
         "missingFields": []
       },
       "options": {
-        "asOfUnderlying": 211.24,
+        "asOfUnderlying": 243.7,
         "expiration": "2027-01-15",
         "expirationUnix": 1799971200,
-        "atmStrikeCall": 210,
-        "atmStrikePut": 180,
-        "atmIv": 0.6078,
-        "atmIvCall": 0.6103,
-        "atmIvPut": 0.6052,
-        "historicalVol": 0.9001,
-        "ivHvRatio": 0.675,
-        "callVolume": 26,
+        "atmStrikeCall": 240,
+        "atmStrikePut": 290,
+        "atmIv": 0.5692,
+        "atmIvCall": 0.611,
+        "atmIvPut": 0.5273,
+        "historicalVol": 1.0259,
+        "ivHvRatio": 0.555,
+        "callVolume": 131,
         "putVolume": 5,
-        "putCallVolumeRatio": 0.192,
+        "putCallVolumeRatio": 0.038,
         "callOpenInterest": 101,
         "putOpenInterest": 6,
         "putCallOiRatio": 0.059,
@@ -3814,7 +1201,7 @@
         "paperChain": {
           "expiration": "2027-01-15",
           "expirationUnix": 1799971200,
-          "underlyingPrice": 211.24,
+          "underlyingPrice": 243.7,
           "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
           "multiplier": 100,
           "calls": [
@@ -3823,8 +1210,8 @@
               "strike": 135,
               "premium": 55,
               "lastPrice": 55,
-              "bid": 76.5,
-              "ask": 79.1,
+              "bid": 108.1,
+              "ask": 112.1,
               "volume": null,
               "openInterest": 1,
               "inTheMoney": true
@@ -3834,8 +1221,8 @@
               "strike": 160,
               "premium": 33.8,
               "lastPrice": 33.8,
-              "bid": 53.2,
-              "ask": 56.3,
+              "bid": 83.9,
+              "ask": 87.4,
               "volume": null,
               "openInterest": 1,
               "inTheMoney": true
@@ -3843,10 +1230,10 @@
             {
               "contractSymbol": "QLYS270115C00190000",
               "strike": 190,
-              "premium": 27.3,
-              "lastPrice": 27.3,
-              "bid": 29.7,
-              "ask": 31.9,
+              "premium": 47.8,
+              "lastPrice": 47.8,
+              "bid": 56.6,
+              "ask": 59.8,
               "volume": 2,
               "openInterest": 12,
               "inTheMoney": true
@@ -3856,8 +1243,8 @@
               "strike": 195,
               "premium": 29.1,
               "lastPrice": 29.1,
-              "bid": 26,
-              "ask": 29,
+              "bid": 52.3,
+              "ask": 55.5,
               "volume": 2,
               "openInterest": 8,
               "inTheMoney": true
@@ -3867,8 +1254,8 @@
               "strike": 200,
               "premium": 23.97,
               "lastPrice": 23.97,
-              "bid": 22.8,
-              "ask": 25.8,
+              "bid": 48.1,
+              "ask": 51.3,
               "volume": 3,
               "openInterest": 47,
               "inTheMoney": true
@@ -3878,8 +1265,8 @@
               "strike": 210,
               "premium": 13.27,
               "lastPrice": 13.27,
-              "bid": 17.2,
-              "ask": 19.6,
+              "bid": 40.1,
+              "ask": 43.3,
               "volume": 3,
               "openInterest": 3,
               "inTheMoney": true
@@ -3887,33 +1274,33 @@
             {
               "contractSymbol": "QLYS270115C00220000",
               "strike": 220,
-              "premium": 11.7,
-              "lastPrice": 11.7,
-              "bid": 12.5,
-              "ask": 15.2,
-              "volume": 1,
+              "premium": 26.1,
+              "lastPrice": 26.1,
+              "bid": 32.7,
+              "ask": 36,
+              "volume": 2,
               "openInterest": 10,
-              "inTheMoney": false
+              "inTheMoney": true
             },
             {
               "contractSymbol": "QLYS270115C00240000",
               "strike": 240,
-              "premium": 9.1,
-              "lastPrice": 9.1,
-              "bid": 5.5,
-              "ask": 8.6,
-              "volume": 14,
+              "premium": 20.2,
+              "lastPrice": 20.2,
+              "bid": 20.2,
+              "ask": 24,
+              "volume": 5,
               "openInterest": 17,
-              "inTheMoney": false
+              "inTheMoney": true
             },
             {
               "contractSymbol": "QLYS270115C00250000",
               "strike": 250,
-              "premium": 4.65,
-              "lastPrice": 4.65,
-              "bid": 3.6,
-              "ask": 7.2,
-              "volume": 1,
+              "premium": 15.8,
+              "lastPrice": 15.8,
+              "bid": 15.5,
+              "ask": 19,
+              "volume": 114,
               "openInterest": 2,
               "inTheMoney": false
             }
@@ -3924,8 +1311,8 @@
               "strike": 160,
               "premium": 3.6,
               "lastPrice": 3.6,
-              "bid": 0.1,
-              "ask": 3.7,
+              "bid": 0,
+              "ask": 3.3,
               "volume": 2,
               "openInterest": 2,
               "inTheMoney": false
@@ -3935,8 +1322,8 @@
               "strike": 175,
               "premium": 5,
               "lastPrice": 5,
-              "bid": 2.85,
-              "ask": 5.6,
+              "bid": 0,
+              "ask": 4.6,
               "volume": 1,
               "openInterest": 1,
               "inTheMoney": false
@@ -3944,10 +1331,10 @@
             {
               "contractSymbol": "QLYS270115P00180000",
               "strike": 180,
-              "premium": 6.17,
-              "lastPrice": 6.17,
-              "bid": 3.8,
-              "ask": 6.7,
+              "premium": 2.94,
+              "lastPrice": 2.94,
+              "bid": 0.35,
+              "ask": 4.5,
               "volume": 1,
               "openInterest": 2,
               "inTheMoney": false
@@ -3957,10 +1344,2628 @@
               "strike": 290,
               "premium": 96,
               "lastPrice": 96,
-              "bid": 77.7,
-              "ask": 80.1,
+              "bid": 48.6,
+              "ask": 52.6,
               "volume": 1,
               "openInterest": 1,
+              "inTheMoney": true
+            }
+          ]
+        }
+      },
+      "blockers": [],
+      "setups": [
+        {
+          "id": "covered-call",
+          "outlook": "mild_bull_or_flat",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "upside_capped",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": false,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "protective-put",
+          "outlook": "own_shares_want_floor",
+          "volBias": [
+            "iv_fair",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "premium_cost",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "vertical-spread",
+          "outlook": "directional_defined_risk",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "defined_max_loss",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "calendar-diagonal",
+          "outlook": "time_and_vol_view",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair",
+            "iv_only"
+          ],
+          "plainRisk": "timing_and_iv_change",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "straddle-strangle",
+          "outlook": "big_move_either_way",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair"
+          ],
+          "plainRisk": "needs_large_move",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "butterfly",
+          "outlook": "pin_near_strike",
+          "volBias": [
+            "iv_rich",
+            "iv_fair"
+          ],
+          "plainRisk": "narrow_profit_zone",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": false,
+          "ivNote": "iv_present"
+        }
+      ]
+    },
+    {
+      "ticker": "CRWD",
+      "name": "CrowdStrike",
+      "price": 271.62,
+      "dayPct": 13.53,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "fundamentals": {
+        "trailingPE": 2263.5,
+        "forwardPE": 163.89,
+        "priceToBook": 47.35,
+        "roe": 0.0233,
+        "debtToEquity": 13.83,
+        "profitMargin": 0.0168,
+        "grossMargin": 0.7539,
+        "revenueTrend": {
+          "label": "up",
+          "pct": 25.83,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-07-31",
+          "yearAgoQuarter": "2025-07-31",
+          "latestValue": 1470897000,
+          "yearAgoValue": 1168952000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "earningsTrend": {
+          "label": "up",
+          "pct": 107.56,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-07-31",
+          "yearAgoQuarter": "2025-07-31",
+          "latestValue": 5306000,
+          "yearAgoValue": -70153000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "quartersAvailable": 5,
+        "trendBasis": "yoy"
+      },
+      "quality": {
+        "score": 0.5,
+        "scoreRaw": 5,
+        "scoreMax": 10,
+        "gate": "watch",
+        "notes": [
+          "pe_stretched",
+          "pb_high",
+          "roe_weak",
+          "debt_low",
+          "rev_up",
+          "earn_up"
+        ],
+        "missingFields": []
+      },
+      "options": {
+        "asOfUnderlying": 271.62,
+        "expiration": "2026-12-31",
+        "expirationUnix": 1798675200,
+        "atmStrikeCall": 270,
+        "atmStrikePut": 270,
+        "atmIv": 0.6157,
+        "atmIvCall": 0.6493,
+        "atmIvPut": 0.5821,
+        "historicalVol": 0.8545,
+        "ivHvRatio": 0.721,
+        "callVolume": 3321,
+        "putVolume": 2939,
+        "putCallVolumeRatio": 0.885,
+        "callOpenInterest": 7138,
+        "putOpenInterest": 5098,
+        "putCallOiRatio": 0.714,
+        "contractCounts": {
+          "calls": 38,
+          "puts": 38
+        },
+        "missingFields": [],
+        "paperChain": {
+          "expiration": "2026-12-31",
+          "expirationUnix": 1798675200,
+          "underlyingPrice": 271.62,
+          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
+          "multiplier": 100,
+          "calls": [
+            {
+              "contractSymbol": "CRWD261231C00235000",
+              "strike": 235,
+              "premium": 44.5,
+              "lastPrice": 44.5,
+              "bid": 38.6,
+              "ask": 46.3,
+              "volume": 10,
+              "openInterest": 242,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231C00240000",
+              "strike": 240,
+              "premium": 39.07,
+              "lastPrice": 39.07,
+              "bid": 35.85,
+              "ask": 41.35,
+              "volume": 37,
+              "openInterest": 155,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231C00245000",
+              "strike": 245,
+              "premium": 35.82,
+              "lastPrice": 35.82,
+              "bid": 31.75,
+              "ask": 37.45,
+              "volume": 1282,
+              "openInterest": 1335,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231C00250000",
+              "strike": 250,
+              "premium": 28.6,
+              "lastPrice": 28.6,
+              "bid": 30.9,
+              "ask": 31.5,
+              "volume": 134,
+              "openInterest": 850,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231C00255000",
+              "strike": 255,
+              "premium": 31.21,
+              "lastPrice": 31.21,
+              "bid": 25.3,
+              "ask": 30.5,
+              "volume": 40,
+              "openInterest": 122,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231C00260000",
+              "strike": 260,
+              "premium": 25.35,
+              "lastPrice": 25.35,
+              "bid": 22.3,
+              "ask": 27.05,
+              "volume": 115,
+              "openInterest": 1023,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231C00265000",
+              "strike": 265,
+              "premium": 22.8,
+              "lastPrice": 22.8,
+              "bid": 19.75,
+              "ask": 25.05,
+              "volume": 30,
+              "openInterest": 361,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231C00270000",
+              "strike": 270,
+              "premium": 19.73,
+              "lastPrice": 19.73,
+              "bid": 18.25,
+              "ask": 22.2,
+              "volume": 175,
+              "openInterest": 371,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231C00275000",
+              "strike": 275,
+              "premium": 17.45,
+              "lastPrice": 17.45,
+              "bid": 15.45,
+              "ask": 19.25,
+              "volume": 115,
+              "openInterest": 121,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231C00280000",
+              "strike": 280,
+              "premium": 16.37,
+              "lastPrice": 16.37,
+              "bid": 12.5,
+              "ask": 16,
+              "volume": 178,
+              "openInterest": 162,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231C00285000",
+              "strike": 285,
+              "premium": 14.75,
+              "lastPrice": 14.75,
+              "bid": 12.5,
+              "ask": 16.05,
+              "volume": 49,
+              "openInterest": 772,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231C00290000",
+              "strike": 290,
+              "premium": 10.15,
+              "lastPrice": 10.15,
+              "bid": 8.8,
+              "ask": 14.25,
+              "volume": 134,
+              "openInterest": 128,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231C00295000",
+              "strike": 295,
+              "premium": 10.55,
+              "lastPrice": 10.55,
+              "bid": 7.45,
+              "ask": 11.3,
+              "volume": 82,
+              "openInterest": 16,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231C00300000",
+              "strike": 300,
+              "premium": 9,
+              "lastPrice": 9,
+              "bid": 7.35,
+              "ask": 9.65,
+              "volume": 288,
+              "openInterest": 127,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231C00305000",
+              "strike": 305,
+              "premium": 8.1,
+              "lastPrice": 8.1,
+              "bid": 6.5,
+              "ask": 8.3,
+              "volume": 26,
+              "openInterest": 45,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231C00310000",
+              "strike": 310,
+              "premium": 7,
+              "lastPrice": 7,
+              "bid": 3.9,
+              "ask": 8.55,
+              "volume": 56,
+              "openInterest": 17,
+              "inTheMoney": false
+            }
+          ],
+          "puts": [
+            {
+              "contractSymbol": "CRWD261231P00215000",
+              "strike": 215,
+              "premium": 2.03,
+              "lastPrice": 2.03,
+              "bid": 1.8,
+              "ask": 3.15,
+              "volume": 40,
+              "openInterest": 137,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00220000",
+              "strike": 220,
+              "premium": 2.2,
+              "lastPrice": 2.2,
+              "bid": 2.39,
+              "ask": 2.9,
+              "volume": 100,
+              "openInterest": 158,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00225000",
+              "strike": 225,
+              "premium": 3.5,
+              "lastPrice": 3.5,
+              "bid": 3.05,
+              "ask": 3.4,
+              "volume": 48,
+              "openInterest": 40,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00230000",
+              "strike": 230,
+              "premium": 4.29,
+              "lastPrice": 4.29,
+              "bid": 3.45,
+              "ask": 4.95,
+              "volume": 54,
+              "openInterest": 35,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00235000",
+              "strike": 235,
+              "premium": 4.95,
+              "lastPrice": 4.95,
+              "bid": 3,
+              "ask": 5.9,
+              "volume": 71,
+              "openInterest": 518,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00240000",
+              "strike": 240,
+              "premium": 5.6,
+              "lastPrice": 5.6,
+              "bid": 3.1,
+              "ask": 8.95,
+              "volume": 113,
+              "openInterest": 50,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00245000",
+              "strike": 245,
+              "premium": 6.75,
+              "lastPrice": 6.75,
+              "bid": 6.6,
+              "ask": 8.85,
+              "volume": 25,
+              "openInterest": 49,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00250000",
+              "strike": 250,
+              "premium": 9,
+              "lastPrice": 9,
+              "bid": 8.7,
+              "ask": 9.05,
+              "volume": 99,
+              "openInterest": 41,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00255000",
+              "strike": 255,
+              "premium": 9.8,
+              "lastPrice": 9.8,
+              "bid": 9.65,
+              "ask": 11.05,
+              "volume": 107,
+              "openInterest": 2,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00260000",
+              "strike": 260,
+              "premium": 12.07,
+              "lastPrice": 12.07,
+              "bid": 11.8,
+              "ask": 13.2,
+              "volume": 173,
+              "openInterest": 14,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00265000",
+              "strike": 265,
+              "premium": 14.07,
+              "lastPrice": 14.07,
+              "bid": 13.6,
+              "ask": 15.1,
+              "volume": 35,
+              "openInterest": 2,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00270000",
+              "strike": 270,
+              "premium": 18.65,
+              "lastPrice": 18.65,
+              "bid": 13.95,
+              "ask": 19.25,
+              "volume": 101,
+              "openInterest": 3,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "CRWD261231P00275000",
+              "strike": 275,
+              "premium": 19.36,
+              "lastPrice": 19.36,
+              "bid": 17.3,
+              "ask": 22.5,
+              "volume": 24,
+              "openInterest": 1,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231P00285000",
+              "strike": 285,
+              "premium": 25.2,
+              "lastPrice": 25.2,
+              "bid": 23.2,
+              "ask": 27.85,
+              "volume": 38,
+              "openInterest": 1,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231P00290000",
+              "strike": 290,
+              "premium": 27.21,
+              "lastPrice": 27.21,
+              "bid": 25.5,
+              "ask": 31.9,
+              "volume": 17,
+              "openInterest": 13,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "CRWD261231P00295000",
+              "strike": 295,
+              "premium": 29.42,
+              "lastPrice": 29.42,
+              "bid": 30.3,
+              "ask": 34.85,
+              "volume": 2,
+              "openInterest": 0,
+              "inTheMoney": true
+            }
+          ]
+        }
+      },
+      "blockers": [],
+      "setups": [
+        {
+          "id": "covered-call",
+          "outlook": "mild_bull_or_flat",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "upside_capped",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": false,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "protective-put",
+          "outlook": "own_shares_want_floor",
+          "volBias": [
+            "iv_fair",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "premium_cost",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "vertical-spread",
+          "outlook": "directional_defined_risk",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "defined_max_loss",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "calendar-diagonal",
+          "outlook": "time_and_vol_view",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair",
+            "iv_only"
+          ],
+          "plainRisk": "timing_and_iv_change",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "straddle-strangle",
+          "outlook": "big_move_either_way",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair"
+          ],
+          "plainRisk": "needs_large_move",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "butterfly",
+          "outlook": "pin_near_strike",
+          "volBias": [
+            "iv_rich",
+            "iv_fair"
+          ],
+          "plainRisk": "narrow_profit_zone",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": false,
+          "ivNote": "iv_present"
+        }
+      ]
+    },
+    {
+      "ticker": "FTNT",
+      "name": "Fortinet",
+      "price": 164.58,
+      "dayPct": 11.32,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "fundamentals": {
+        "trailingPE": 53.78,
+        "forwardPE": 42.18,
+        "priceToBook": 53.8,
+        "roe": 1.5308,
+        "debtToEquity": 24.95,
+        "profitMargin": 0.2896,
+        "grossMargin": 0.7975,
+        "revenueTrend": {
+          "label": "up",
+          "pct": 20.49,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-09-30",
+          "yearAgoQuarter": "2025-09-30",
+          "latestValue": 2078400000,
+          "yearAgoValue": 1724900000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "earningsTrend": {
+          "label": "up",
+          "pct": 34.1,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-09-30",
+          "yearAgoQuarter": "2025-09-30",
+          "latestValue": 635500000,
+          "yearAgoValue": 473900000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "quartersAvailable": 5,
+        "trendBasis": "yoy"
+      },
+      "quality": {
+        "score": 0.7,
+        "scoreRaw": 7,
+        "scoreMax": 10,
+        "gate": "pass",
+        "notes": [
+          "pe_stretched",
+          "pb_high",
+          "roe_strong",
+          "debt_low",
+          "rev_up",
+          "earn_up"
+        ],
+        "missingFields": []
+      },
+      "options": {
+        "asOfUnderlying": 164.58,
+        "expiration": "2026-12-31",
+        "expirationUnix": 1798675200,
+        "atmStrikeCall": 165,
+        "atmStrikePut": 155,
+        "atmIv": 0.5121,
+        "atmIvCall": 0.5144,
+        "atmIvPut": 0.5098,
+        "historicalVol": 0.5961,
+        "ivHvRatio": 0.859,
+        "callVolume": 167,
+        "putVolume": 137,
+        "putCallVolumeRatio": 0.82,
+        "callOpenInterest": 388,
+        "putOpenInterest": 391,
+        "putCallOiRatio": 1.008,
+        "contractCounts": {
+          "calls": 14,
+          "puts": 13
+        },
+        "missingFields": [],
+        "paperChain": {
+          "expiration": "2026-12-31",
+          "expirationUnix": 1798675200,
+          "underlyingPrice": 164.58,
+          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
+          "multiplier": 100,
+          "calls": [
+            {
+              "contractSymbol": "FTNT261231C00100000",
+              "strike": 100,
+              "premium": 32.82,
+              "lastPrice": 32.82,
+              "bid": 63.2,
+              "ask": 67,
+              "volume": 2,
+              "openInterest": 2,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00110000",
+              "strike": 110,
+              "premium": 22.5,
+              "lastPrice": 22.5,
+              "bid": 53.3,
+              "ask": 57.2,
+              "volume": 1,
+              "openInterest": 1,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00115000",
+              "strike": 115,
+              "premium": 18.2,
+              "lastPrice": 18.2,
+              "bid": 48.4,
+              "ask": 52.25,
+              "volume": 1,
+              "openInterest": 1,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00120000",
+              "strike": 120,
+              "premium": 48.09,
+              "lastPrice": 48.09,
+              "bid": 43.8,
+              "ask": 47.2,
+              "volume": 1,
+              "openInterest": 1,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00125000",
+              "strike": 125,
+              "premium": 16.8,
+              "lastPrice": 16.8,
+              "bid": 39.25,
+              "ask": 42.35,
+              "volume": 1,
+              "openInterest": 6,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00130000",
+              "strike": 130,
+              "premium": 17.35,
+              "lastPrice": 17.35,
+              "bid": 34.6,
+              "ask": 37,
+              "volume": 4,
+              "openInterest": 23,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00135000",
+              "strike": 135,
+              "premium": 29.75,
+              "lastPrice": 29.75,
+              "bid": 29.15,
+              "ask": 32.2,
+              "volume": 3,
+              "openInterest": 10,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00140000",
+              "strike": 140,
+              "premium": 29.65,
+              "lastPrice": 29.65,
+              "bid": 24.65,
+              "ask": 28.4,
+              "volume": 3,
+              "openInterest": 21,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00145000",
+              "strike": 145,
+              "premium": 23.83,
+              "lastPrice": 23.83,
+              "bid": 20.7,
+              "ask": 23.5,
+              "volume": 10,
+              "openInterest": 107,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00150000",
+              "strike": 150,
+              "premium": 19.37,
+              "lastPrice": 19.37,
+              "bid": 16.8,
+              "ask": 19.6,
+              "volume": 39,
+              "openInterest": 106,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00155000",
+              "strike": 155,
+              "premium": 16.12,
+              "lastPrice": 16.12,
+              "bid": 13.6,
+              "ask": 16.2,
+              "volume": 26,
+              "openInterest": 30,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00160000",
+              "strike": 160,
+              "premium": 14.76,
+              "lastPrice": 14.76,
+              "bid": 10.55,
+              "ask": 13,
+              "volume": 29,
+              "openInterest": 36,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "FTNT261231C00165000",
+              "strike": 165,
+              "premium": 10.75,
+              "lastPrice": 10.75,
+              "bid": 7.9,
+              "ask": 10.4,
+              "volume": 21,
+              "openInterest": 32,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231C00170000",
+              "strike": 170,
+              "premium": 7.5,
+              "lastPrice": 7.5,
+              "bid": 6.25,
+              "ask": 8.25,
+              "volume": 26,
+              "openInterest": 12,
+              "inTheMoney": false
+            }
+          ],
+          "puts": [
+            {
+              "contractSymbol": "FTNT261231P00085000",
+              "strike": 85,
+              "premium": 0.29,
+              "lastPrice": 0.29,
+              "bid": 0,
+              "ask": 2.16,
+              "volume": 1,
+              "openInterest": 2,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00100000",
+              "strike": 100,
+              "premium": 0.13,
+              "lastPrice": 0.13,
+              "bid": 0,
+              "ask": 2.18,
+              "volume": 1,
+              "openInterest": 27,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00105000",
+              "strike": 105,
+              "premium": 0.2,
+              "lastPrice": 0.2,
+              "bid": 0,
+              "ask": 2.23,
+              "volume": 2,
+              "openInterest": 3,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00110000",
+              "strike": 110,
+              "premium": 0.34,
+              "lastPrice": 0.34,
+              "bid": 0,
+              "ask": 0.68,
+              "volume": 4,
+              "openInterest": 27,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00115000",
+              "strike": 115,
+              "premium": 0.16,
+              "lastPrice": 0.16,
+              "bid": 0,
+              "ask": 0.8,
+              "volume": 3,
+              "openInterest": 24,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00120000",
+              "strike": 120,
+              "premium": 0.19,
+              "lastPrice": 0.19,
+              "bid": 0.01,
+              "ask": 0.71,
+              "volume": 7,
+              "openInterest": 139,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00125000",
+              "strike": 125,
+              "premium": 0.4,
+              "lastPrice": 0.4,
+              "bid": 0.06,
+              "ask": 0.8,
+              "volume": 11,
+              "openInterest": 22,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00130000",
+              "strike": 130,
+              "premium": 0.5,
+              "lastPrice": 0.5,
+              "bid": 0.16,
+              "ask": 1.05,
+              "volume": 10,
+              "openInterest": 63,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00135000",
+              "strike": 135,
+              "premium": 0.79,
+              "lastPrice": 0.79,
+              "bid": 0.38,
+              "ask": 1.35,
+              "volume": 34,
+              "openInterest": 21,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00140000",
+              "strike": 140,
+              "premium": 1.22,
+              "lastPrice": 1.22,
+              "bid": 0.74,
+              "ask": 1.94,
+              "volume": 6,
+              "openInterest": 10,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00145000",
+              "strike": 145,
+              "premium": 1.77,
+              "lastPrice": 1.77,
+              "bid": 1.11,
+              "ask": 2.96,
+              "volume": 40,
+              "openInterest": 43,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00150000",
+              "strike": 150,
+              "premium": 2.95,
+              "lastPrice": 2.95,
+              "bid": 2.74,
+              "ask": 3.5,
+              "volume": 10,
+              "openInterest": 4,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "FTNT261231P00155000",
+              "strike": 155,
+              "premium": 4.75,
+              "lastPrice": 4.75,
+              "bid": 4.15,
+              "ask": 5,
+              "volume": 8,
+              "openInterest": 6,
+              "inTheMoney": false
+            }
+          ]
+        }
+      },
+      "blockers": [],
+      "setups": [
+        {
+          "id": "covered-call",
+          "outlook": "mild_bull_or_flat",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "upside_capped",
+          "shown": true,
+          "volRegime": "iv_fair",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "protective-put",
+          "outlook": "own_shares_want_floor",
+          "volBias": [
+            "iv_fair",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "premium_cost",
+          "shown": true,
+          "volRegime": "iv_fair",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "vertical-spread",
+          "outlook": "directional_defined_risk",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "defined_max_loss",
+          "shown": true,
+          "volRegime": "iv_fair",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "calendar-diagonal",
+          "outlook": "time_and_vol_view",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair",
+            "iv_only"
+          ],
+          "plainRisk": "timing_and_iv_change",
+          "shown": true,
+          "volRegime": "iv_fair",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "straddle-strangle",
+          "outlook": "big_move_either_way",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair"
+          ],
+          "plainRisk": "needs_large_move",
+          "shown": true,
+          "volRegime": "iv_fair",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "butterfly",
+          "outlook": "pin_near_strike",
+          "volBias": [
+            "iv_rich",
+            "iv_fair"
+          ],
+          "plainRisk": "narrow_profit_zone",
+          "shown": true,
+          "volRegime": "iv_fair",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        }
+      ]
+    },
+    {
+      "ticker": "OKTA",
+      "name": "Okta",
+      "price": 232.17,
+      "dayPct": 10.38,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "fundamentals": {
+        "trailingPE": 139.86,
+        "forwardPE": 52.12,
+        "priceToBook": 5.82,
+        "roe": 0.0536,
+        "debtToEquity": 0.72,
+        "profitMargin": 0.1182,
+        "grossMargin": 0.7886,
+        "revenueTrend": {
+          "label": "up",
+          "pct": 10.58,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-07-31",
+          "yearAgoQuarter": "2025-07-31",
+          "latestValue": 805000000,
+          "yearAgoValue": 728000000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "earningsTrend": {
+          "label": "up",
+          "pct": 73.13,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-07-31",
+          "yearAgoQuarter": "2025-07-31",
+          "latestValue": 116000000,
+          "yearAgoValue": 67000000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "quartersAvailable": 5,
+        "trendBasis": "yoy"
+      },
+      "quality": {
+        "score": 0.5,
+        "scoreRaw": 5,
+        "scoreMax": 10,
+        "gate": "watch",
+        "notes": [
+          "pe_stretched",
+          "pb_high",
+          "roe_weak",
+          "debt_low",
+          "rev_up",
+          "earn_up"
+        ],
+        "missingFields": []
+      },
+      "options": {
+        "asOfUnderlying": 232.17,
+        "expiration": "2026-12-31",
+        "expirationUnix": 1798675200,
+        "atmStrikeCall": 230,
+        "atmStrikePut": 210,
+        "atmIv": 0.6573,
+        "atmIvCall": 0.6713,
+        "atmIvPut": 0.6433,
+        "historicalVol": 0.8625,
+        "ivHvRatio": 0.762,
+        "callVolume": 445,
+        "putVolume": 129,
+        "putCallVolumeRatio": 0.29,
+        "callOpenInterest": 665,
+        "putOpenInterest": 737,
+        "putCallOiRatio": 1.108,
+        "contractCounts": {
+          "calls": 22,
+          "puts": 19
+        },
+        "missingFields": [],
+        "paperChain": {
+          "expiration": "2026-12-31",
+          "expirationUnix": 1798675200,
+          "underlyingPrice": 232.17,
+          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
+          "multiplier": 100,
+          "calls": [
+            {
+              "contractSymbol": "OKTA261231C00195000",
+              "strike": 195,
+              "premium": 19.05,
+              "lastPrice": 19.05,
+              "bid": 39.35,
+              "ask": 43.25,
+              "volume": 10,
+              "openInterest": 11,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "OKTA261231C00200000",
+              "strike": 200,
+              "premium": 46.27,
+              "lastPrice": 46.27,
+              "bid": 35.7,
+              "ask": 39.15,
+              "volume": 1,
+              "openInterest": 9,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "OKTA261231C00205000",
+              "strike": 205,
+              "premium": 35,
+              "lastPrice": 35,
+              "bid": 31.95,
+              "ask": 35.05,
+              "volume": 5,
+              "openInterest": 17,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "OKTA261231C00210000",
+              "strike": 210,
+              "premium": 34.1,
+              "lastPrice": 34.1,
+              "bid": 28.4,
+              "ask": 31.5,
+              "volume": 14,
+              "openInterest": 15,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "OKTA261231C00215000",
+              "strike": 215,
+              "premium": 33.16,
+              "lastPrice": 33.16,
+              "bid": 25,
+              "ask": 28.15,
+              "volume": 20,
+              "openInterest": 19,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "OKTA261231C00220000",
+              "strike": 220,
+              "premium": 31.05,
+              "lastPrice": 31.05,
+              "bid": 21.8,
+              "ask": 25,
+              "volume": 25,
+              "openInterest": 28,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "OKTA261231C00225000",
+              "strike": 225,
+              "premium": 26.41,
+              "lastPrice": 26.41,
+              "bid": 18.9,
+              "ask": 22.2,
+              "volume": 1,
+              "openInterest": 11,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "OKTA261231C00230000",
+              "strike": 230,
+              "premium": 20.6,
+              "lastPrice": 20.6,
+              "bid": 16.9,
+              "ask": 19.55,
+              "volume": 261,
+              "openInterest": 259,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "OKTA261231C00240000",
+              "strike": 240,
+              "premium": 17,
+              "lastPrice": 17,
+              "bid": 12.35,
+              "ask": 15.25,
+              "volume": 9,
+              "openInterest": 6,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231C00245000",
+              "strike": 245,
+              "premium": 16.14,
+              "lastPrice": 16.14,
+              "bid": 10.5,
+              "ask": 13.3,
+              "volume": 12,
+              "openInterest": 14,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231C00250000",
+              "strike": 250,
+              "premium": 10.5,
+              "lastPrice": 10.5,
+              "bid": 8.7,
+              "ask": 10.5,
+              "volume": 18,
+              "openInterest": 184,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231C00255000",
+              "strike": 255,
+              "premium": 9.18,
+              "lastPrice": 9.18,
+              "bid": 7.75,
+              "ask": 10.1,
+              "volume": 42,
+              "openInterest": 16,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231C00260000",
+              "strike": 260,
+              "premium": 9.2,
+              "lastPrice": 9.2,
+              "bid": 5.7,
+              "ask": 8.8,
+              "volume": 7,
+              "openInterest": 24,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231C00265000",
+              "strike": 265,
+              "premium": 2.01,
+              "lastPrice": 2.01,
+              "bid": 4.8,
+              "ask": 7.6,
+              "volume": 2,
+              "openInterest": 16,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231C00270000",
+              "strike": 270,
+              "premium": 8.05,
+              "lastPrice": 8.05,
+              "bid": 3.8,
+              "ask": 6.5,
+              "volume": 3,
+              "openInterest": 7,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231C00275000",
+              "strike": 275,
+              "premium": 3.85,
+              "lastPrice": 3.85,
+              "bid": 2.98,
+              "ask": 5.85,
+              "volume": 5,
+              "openInterest": 18,
+              "inTheMoney": false
+            }
+          ],
+          "puts": [
+            {
+              "contractSymbol": "OKTA261231P00135000",
+              "strike": 135,
+              "premium": 1.64,
+              "lastPrice": 1.64,
+              "bid": 0,
+              "ask": 2.15,
+              "volume": null,
+              "openInterest": 105,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00140000",
+              "strike": 140,
+              "premium": 1.3,
+              "lastPrice": 1.3,
+              "bid": 0,
+              "ask": 2.17,
+              "volume": 1,
+              "openInterest": 303,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00145000",
+              "strike": 145,
+              "premium": 2.85,
+              "lastPrice": 2.85,
+              "bid": 0,
+              "ask": 2.2,
+              "volume": null,
+              "openInterest": 24,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00150000",
+              "strike": 150,
+              "premium": 1.13,
+              "lastPrice": 1.13,
+              "bid": 0,
+              "ask": 2.26,
+              "volume": 2,
+              "openInterest": 12,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00155000",
+              "strike": 155,
+              "premium": 0.83,
+              "lastPrice": 0.83,
+              "bid": 0,
+              "ask": 2.35,
+              "volume": 8,
+              "openInterest": 37,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00160000",
+              "strike": 160,
+              "premium": 1.25,
+              "lastPrice": 1.25,
+              "bid": 0,
+              "ask": 2.45,
+              "volume": 1,
+              "openInterest": 16,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00165000",
+              "strike": 165,
+              "premium": 0.47,
+              "lastPrice": 0.47,
+              "bid": 0.16,
+              "ask": 2.64,
+              "volume": 1,
+              "openInterest": 13,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00170000",
+              "strike": 170,
+              "premium": 0.62,
+              "lastPrice": 0.62,
+              "bid": 0.25,
+              "ask": 2.7,
+              "volume": 12,
+              "openInterest": 67,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00175000",
+              "strike": 175,
+              "premium": 1.69,
+              "lastPrice": 1.69,
+              "bid": 0.51,
+              "ask": 2.58,
+              "volume": 6,
+              "openInterest": 24,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00180000",
+              "strike": 180,
+              "premium": 1.45,
+              "lastPrice": 1.45,
+              "bid": 0.67,
+              "ask": 2.77,
+              "volume": 17,
+              "openInterest": 13,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00185000",
+              "strike": 185,
+              "premium": 2.12,
+              "lastPrice": 2.12,
+              "bid": 1.51,
+              "ask": 2.98,
+              "volume": 3,
+              "openInterest": 64,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00190000",
+              "strike": 190,
+              "premium": 1.89,
+              "lastPrice": 1.89,
+              "bid": 1.91,
+              "ask": 3.85,
+              "volume": 3,
+              "openInterest": 5,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00195000",
+              "strike": 195,
+              "premium": 2.45,
+              "lastPrice": 2.45,
+              "bid": 3,
+              "ask": 4.85,
+              "volume": 5,
+              "openInterest": 5,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00200000",
+              "strike": 200,
+              "premium": 4.1,
+              "lastPrice": 4.1,
+              "bid": 2.99,
+              "ask": 5.75,
+              "volume": 57,
+              "openInterest": 21,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00205000",
+              "strike": 205,
+              "premium": 5.66,
+              "lastPrice": 5.66,
+              "bid": 4.15,
+              "ask": 7,
+              "volume": 5,
+              "openInterest": 13,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "OKTA261231P00210000",
+              "strike": 210,
+              "premium": 7.05,
+              "lastPrice": 7.05,
+              "bid": 5.75,
+              "ask": 8.3,
+              "volume": 6,
+              "openInterest": 9,
+              "inTheMoney": false
+            }
+          ]
+        }
+      },
+      "blockers": [],
+      "setups": [
+        {
+          "id": "covered-call",
+          "outlook": "mild_bull_or_flat",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "upside_capped",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": false,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "protective-put",
+          "outlook": "own_shares_want_floor",
+          "volBias": [
+            "iv_fair",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "premium_cost",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "vertical-spread",
+          "outlook": "directional_defined_risk",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "defined_max_loss",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "calendar-diagonal",
+          "outlook": "time_and_vol_view",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair",
+            "iv_only"
+          ],
+          "plainRisk": "timing_and_iv_change",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "straddle-strangle",
+          "outlook": "big_move_either_way",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair"
+          ],
+          "plainRisk": "needs_large_move",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "butterfly",
+          "outlook": "pin_near_strike",
+          "volBias": [
+            "iv_rich",
+            "iv_fair"
+          ],
+          "plainRisk": "narrow_profit_zone",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": false,
+          "ivNote": "iv_present"
+        }
+      ]
+    },
+    {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "price": 490.43,
+      "dayPct": 7.14,
+      "screens": [
+        "A"
+      ],
+      "fundamentals": {
+        "trailingPE": 104.79,
+        "forwardPE": 27.86,
+        "priceToBook": 11.76,
+        "roe": 0.1196,
+        "debtToEquity": 13.47,
+        "profitMargin": 0.1677,
+        "grossMargin": 0.56,
+        "revenueTrend": {
+          "label": "up",
+          "pct": 44.68,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-09-30",
+          "yearAgoQuarter": "2025-09-30",
+          "latestValue": 13377000000,
+          "yearAgoValue": 9246000000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "earningsTrend": {
+          "label": "up",
+          "pct": 95.33,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-09-30",
+          "yearAgoQuarter": "2025-09-30",
+          "latestValue": 2428000000,
+          "yearAgoValue": 1243000000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "quartersAvailable": 5,
+        "trendBasis": "yoy"
+      },
+      "quality": {
+        "score": 0.6,
+        "scoreRaw": 6,
+        "scoreMax": 10,
+        "gate": "watch",
+        "notes": [
+          "pe_stretched",
+          "pb_high",
+          "roe_ok",
+          "debt_low",
+          "rev_up",
+          "earn_up"
+        ],
+        "missingFields": []
+      },
+      "options": {
+        "asOfUnderlying": 490.43,
+        "expiration": "2026-12-31",
+        "expirationUnix": 1798675200,
+        "atmStrikeCall": 490,
+        "atmStrikePut": 490,
+        "atmIv": 0.6596,
+        "atmIvCall": 0.6699,
+        "atmIvPut": 0.6492,
+        "historicalVol": 1.3218,
+        "ivHvRatio": 0.499,
+        "callVolume": 4747,
+        "putVolume": 2464,
+        "putCallVolumeRatio": 0.519,
+        "callOpenInterest": 12369,
+        "putOpenInterest": 12716,
+        "putCallOiRatio": 1.028,
+        "contractCounts": {
+          "calls": 81,
+          "puts": 80
+        },
+        "missingFields": [],
+        "paperChain": {
+          "expiration": "2026-12-31",
+          "expirationUnix": 1798675200,
+          "underlyingPrice": 490.43,
+          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
+          "multiplier": 100,
+          "calls": [
+            {
+              "contractSymbol": "AMD261231C00455000",
+              "strike": 455,
+              "premium": 51.4,
+              "lastPrice": 51.4,
+              "bid": 54.4,
+              "ask": 59,
+              "volume": 26,
+              "openInterest": 121,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231C00460000",
+              "strike": 460,
+              "premium": 50.05,
+              "lastPrice": 50.05,
+              "bid": 51.2,
+              "ask": 56,
+              "volume": 42,
+              "openInterest": 535,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231C00465000",
+              "strike": 465,
+              "premium": 46,
+              "lastPrice": 46,
+              "bid": 48.25,
+              "ask": 52.75,
+              "volume": 15,
+              "openInterest": 291,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231C00470000",
+              "strike": 470,
+              "premium": 48.47,
+              "lastPrice": 48.47,
+              "bid": 45.2,
+              "ask": 49.8,
+              "volume": 55,
+              "openInterest": 134,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231C00475000",
+              "strike": 475,
+              "premium": 40.08,
+              "lastPrice": 40.08,
+              "bid": 42.25,
+              "ask": 47.05,
+              "volume": 67,
+              "openInterest": 116,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231C00480000",
+              "strike": 480,
+              "premium": 40.87,
+              "lastPrice": 40.87,
+              "bid": 40.7,
+              "ask": 43.95,
+              "volume": 213,
+              "openInterest": 95,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231C00485000",
+              "strike": 485,
+              "premium": 40,
+              "lastPrice": 40,
+              "bid": 36.6,
+              "ask": 41.55,
+              "volume": 50,
+              "openInterest": 55,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231C00490000",
+              "strike": 490,
+              "premium": 37.19,
+              "lastPrice": 37.19,
+              "bid": 34.1,
+              "ask": 38.8,
+              "volume": 74,
+              "openInterest": 87,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231C00495000",
+              "strike": 495,
+              "premium": 33.78,
+              "lastPrice": 33.78,
+              "bid": 32.15,
+              "ask": 35.35,
+              "volume": 37,
+              "openInterest": 118,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231C00500000",
+              "strike": 500,
+              "premium": 31.88,
+              "lastPrice": 31.88,
+              "bid": 31,
+              "ask": 32.75,
+              "volume": 443,
+              "openInterest": 1002,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231C00505000",
+              "strike": 505,
+              "premium": 30.29,
+              "lastPrice": 30.29,
+              "bid": 27.65,
+              "ask": 30.95,
+              "volume": 38,
+              "openInterest": 53,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231C00510000",
+              "strike": 510,
+              "premium": 28,
+              "lastPrice": 28,
+              "bid": 26.9,
+              "ask": 28.75,
+              "volume": 61,
+              "openInterest": 161,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231C00515000",
+              "strike": 515,
+              "premium": 24.44,
+              "lastPrice": 24.44,
+              "bid": 25.4,
+              "ask": 27.4,
+              "volume": 14,
+              "openInterest": 393,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231C00520000",
+              "strike": 520,
+              "premium": 21.47,
+              "lastPrice": 21.47,
+              "bid": 21.5,
+              "ask": 25.2,
+              "volume": 308,
+              "openInterest": 222,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231C00525000",
+              "strike": 525,
+              "premium": 21.44,
+              "lastPrice": 21.44,
+              "bid": 20.4,
+              "ask": 24.05,
+              "volume": 135,
+              "openInterest": 79,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231C00530000",
+              "strike": 530,
+              "premium": 18.5,
+              "lastPrice": 18.5,
+              "bid": 18.45,
+              "ask": 21.8,
+              "volume": 64,
+              "openInterest": 231,
+              "inTheMoney": false
+            }
+          ],
+          "puts": [
+            {
+              "contractSymbol": "AMD261231P00455000",
+              "strike": 455,
+              "premium": 21,
+              "lastPrice": 21,
+              "bid": 19.15,
+              "ask": 21.95,
+              "volume": 12,
+              "openInterest": 332,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231P00460000",
+              "strike": 460,
+              "premium": 21.2,
+              "lastPrice": 21.2,
+              "bid": 20.85,
+              "ask": 23.05,
+              "volume": 72,
+              "openInterest": 172,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231P00465000",
+              "strike": 465,
+              "premium": 23.82,
+              "lastPrice": 23.82,
+              "bid": 22.7,
+              "ask": 25,
+              "volume": 41,
+              "openInterest": 99,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231P00470000",
+              "strike": 470,
+              "premium": 25.91,
+              "lastPrice": 25.91,
+              "bid": 24.7,
+              "ask": 27.7,
+              "volume": 120,
+              "openInterest": 225,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231P00475000",
+              "strike": 475,
+              "premium": 28.23,
+              "lastPrice": 28.23,
+              "bid": 26.45,
+              "ask": 29.95,
+              "volume": 62,
+              "openInterest": 63,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231P00480000",
+              "strike": 480,
+              "premium": 31.2,
+              "lastPrice": 31.2,
+              "bid": 29.4,
+              "ask": 31.85,
+              "volume": 102,
+              "openInterest": 95,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231P00485000",
+              "strike": 485,
+              "premium": 33.55,
+              "lastPrice": 33.55,
+              "bid": 31,
+              "ask": 34.95,
+              "volume": 28,
+              "openInterest": 25,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231P00490000",
+              "strike": 490,
+              "premium": 34.43,
+              "lastPrice": 34.43,
+              "bid": 32.85,
+              "ask": 36.95,
+              "volume": 21,
+              "openInterest": 117,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "AMD261231P00495000",
+              "strike": 495,
+              "premium": 37.32,
+              "lastPrice": 37.32,
+              "bid": 36.05,
+              "ask": 40.1,
+              "volume": 14,
+              "openInterest": 83,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231P00500000",
+              "strike": 500,
+              "premium": 40.05,
+              "lastPrice": 40.05,
+              "bid": 38.25,
+              "ask": 42.3,
+              "volume": 25,
+              "openInterest": 167,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231P00505000",
+              "strike": 505,
+              "premium": 45.8,
+              "lastPrice": 45.8,
+              "bid": 41.55,
+              "ask": 45.8,
+              "volume": 5,
+              "openInterest": 44,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231P00510000",
+              "strike": 510,
+              "premium": 45.94,
+              "lastPrice": 45.94,
+              "bid": 42.95,
+              "ask": 48.75,
+              "volume": 2,
+              "openInterest": 49,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231P00515000",
+              "strike": 515,
+              "premium": 49.22,
+              "lastPrice": 49.22,
+              "bid": 47.6,
+              "ask": 51.8,
+              "volume": 1,
+              "openInterest": 66,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231P00520000",
+              "strike": 520,
+              "premium": 53.13,
+              "lastPrice": 53.13,
+              "bid": 50.35,
+              "ask": 55.25,
+              "volume": 5,
+              "openInterest": 36,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231P00525000",
+              "strike": 525,
+              "premium": 55.37,
+              "lastPrice": 55.37,
+              "bid": 53.8,
+              "ask": 57.95,
+              "volume": 2,
+              "openInterest": 42,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "AMD261231P00530000",
+              "strike": 530,
+              "premium": 76.72,
+              "lastPrice": 76.72,
+              "bid": 56.9,
+              "ask": 61.5,
+              "volume": 1,
+              "openInterest": 43,
+              "inTheMoney": true
+            }
+          ]
+        }
+      },
+      "blockers": [],
+      "setups": [
+        {
+          "id": "covered-call",
+          "outlook": "mild_bull_or_flat",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "upside_capped",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": false,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "protective-put",
+          "outlook": "own_shares_want_floor",
+          "volBias": [
+            "iv_fair",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "premium_cost",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "vertical-spread",
+          "outlook": "directional_defined_risk",
+          "volBias": [
+            "iv_fair",
+            "iv_rich",
+            "iv_cheap",
+            "iv_only",
+            "unknown"
+          ],
+          "plainRisk": "defined_max_loss",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "calendar-diagonal",
+          "outlook": "time_and_vol_view",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair",
+            "iv_only"
+          ],
+          "plainRisk": "timing_and_iv_change",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "straddle-strangle",
+          "outlook": "big_move_either_way",
+          "volBias": [
+            "iv_cheap",
+            "iv_fair"
+          ],
+          "plainRisk": "needs_large_move",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": true,
+          "ivNote": "iv_present"
+        },
+        {
+          "id": "butterfly",
+          "outlook": "pin_near_strike",
+          "volBias": [
+            "iv_rich",
+            "iv_fair"
+          ],
+          "plainRisk": "narrow_profit_zone",
+          "shown": true,
+          "volRegime": "iv_cheap",
+          "volAligned": false,
+          "ivNote": "iv_present"
+        }
+      ]
+    },
+    {
+      "ticker": "MU",
+      "name": "Micron",
+      "price": 761.1,
+      "dayPct": 5.78,
+      "screens": [
+        "A"
+      ],
+      "fundamentals": {
+        "trailingPE": 10.24,
+        "forwardPE": 3.73,
+        "priceToBook": 6.22,
+        "roe": 0.8826,
+        "debtToEquity": 3.74,
+        "profitMargin": 0.638,
+        "grossMargin": 0.8072,
+        "revenueTrend": {
+          "label": "up",
+          "pct": 379.27,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-08-31",
+          "yearAgoQuarter": "2025-08-31",
+          "latestValue": 54229000000,
+          "yearAgoValue": 11315000000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "earningsTrend": {
+          "label": "up",
+          "pct": 1077.79,
+          "incomplete": false,
+          "basis": "yoy",
+          "latestQuarter": "2026-08-31",
+          "yearAgoQuarter": "2025-08-31",
+          "latestValue": 37701000000,
+          "yearAgoValue": 3201000000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries"
+        },
+        "quartersAvailable": 5,
+        "trendBasis": "yoy"
+      },
+      "quality": {
+        "score": 0.9,
+        "scoreRaw": 9,
+        "scoreMax": 10,
+        "gate": "pass",
+        "notes": [
+          "pe_ok",
+          "pb_high",
+          "roe_strong",
+          "debt_low",
+          "rev_up",
+          "earn_up"
+        ],
+        "missingFields": []
+      },
+      "options": {
+        "asOfUnderlying": 761.1,
+        "expiration": "2026-12-31",
+        "expirationUnix": 1798675200,
+        "atmStrikeCall": 760,
+        "atmStrikePut": 760,
+        "atmIv": 0.751,
+        "atmIvCall": 0.7746,
+        "atmIvPut": 0.7274,
+        "historicalVol": 1.3887,
+        "ivHvRatio": 0.541,
+        "callVolume": 5729,
+        "putVolume": 3746,
+        "putCallVolumeRatio": 0.654,
+        "callOpenInterest": 13649,
+        "putOpenInterest": 11193,
+        "putCallOiRatio": 0.82,
+        "contractCounts": {
+          "calls": 127,
+          "puts": 120
+        },
+        "missingFields": [],
+        "paperChain": {
+          "expiration": "2026-12-31",
+          "expirationUnix": 1798675200,
+          "underlyingPrice": 761.1,
+          "asOfPremiumSource": "Yahoo options last/bid/ask (public)",
+          "multiplier": 100,
+          "calls": [
+            {
+              "contractSymbol": "MU261231C00725000",
+              "strike": 725,
+              "premium": 85,
+              "lastPrice": 85,
+              "bid": 80.75,
+              "ask": 86.95,
+              "volume": 17,
+              "openInterest": 268,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231C00730000",
+              "strike": 730,
+              "premium": 78.09,
+              "lastPrice": 78.09,
+              "bid": 79.1,
+              "ask": 85.6,
+              "volume": 25,
+              "openInterest": 249,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231C00735000",
+              "strike": 735,
+              "premium": 77.95,
+              "lastPrice": 77.95,
+              "bid": 76.25,
+              "ask": 82.15,
+              "volume": 51,
+              "openInterest": 244,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231C00740000",
+              "strike": 740,
+              "premium": 73.85,
+              "lastPrice": 73.85,
+              "bid": 74.5,
+              "ask": 78.5,
+              "volume": 112,
+              "openInterest": 227,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231C00745000",
+              "strike": 745,
+              "premium": 73.25,
+              "lastPrice": 73.25,
+              "bid": 70.9,
+              "ask": 76.6,
+              "volume": 64,
+              "openInterest": 80,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231C00750000",
+              "strike": 750,
+              "premium": 72.07,
+              "lastPrice": 72.07,
+              "bid": 68.65,
+              "ask": 73,
+              "volume": 224,
+              "openInterest": 263,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231C00755000",
+              "strike": 755,
+              "premium": 66.47,
+              "lastPrice": 66.47,
+              "bid": 64.8,
+              "ask": 71.9,
+              "volume": 110,
+              "openInterest": 60,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231C00760000",
+              "strike": 760,
+              "premium": 66.41,
+              "lastPrice": 66.41,
+              "bid": 62.2,
+              "ask": 68.85,
+              "volume": 143,
+              "openInterest": 155,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231C00765000",
+              "strike": 765,
+              "premium": 64,
+              "lastPrice": 64,
+              "bid": 60.1,
+              "ask": 66,
+              "volume": 69,
+              "openInterest": 29,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231C00770000",
+              "strike": 770,
+              "premium": 63,
+              "lastPrice": 63,
+              "bid": 58.15,
+              "ask": 63.1,
+              "volume": 89,
+              "openInterest": 186,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231C00775000",
+              "strike": 775,
+              "premium": 56.8,
+              "lastPrice": 56.8,
+              "bid": 56.15,
+              "ask": 60.85,
+              "volume": 100,
+              "openInterest": 71,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231C00780000",
+              "strike": 780,
+              "premium": 56.56,
+              "lastPrice": 56.56,
+              "bid": 53.8,
+              "ask": 58.8,
+              "volume": 29,
+              "openInterest": 70,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231C00785000",
+              "strike": 785,
+              "premium": 52.67,
+              "lastPrice": 52.67,
+              "bid": 51.45,
+              "ask": 56.85,
+              "volume": 23,
+              "openInterest": 47,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231C00790000",
+              "strike": 790,
+              "premium": 51.88,
+              "lastPrice": 51.88,
+              "bid": 49.5,
+              "ask": 54.5,
+              "volume": 11,
+              "openInterest": 118,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231C00795000",
+              "strike": 795,
+              "premium": 50.15,
+              "lastPrice": 50.15,
+              "bid": 47.95,
+              "ask": 52.55,
+              "volume": 16,
+              "openInterest": 53,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231C00800000",
+              "strike": 800,
+              "premium": 48.5,
+              "lastPrice": 48.5,
+              "bid": 45.45,
+              "ask": 49,
+              "volume": 418,
+              "openInterest": 859,
+              "inTheMoney": false
+            }
+          ],
+          "puts": [
+            {
+              "contractSymbol": "MU261231P00725000",
+              "strike": 725,
+              "premium": 44.8,
+              "lastPrice": 44.8,
+              "bid": 42.8,
+              "ask": 47.45,
+              "volume": 927,
+              "openInterest": 32,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231P00730000",
+              "strike": 730,
+              "premium": 47,
+              "lastPrice": 47,
+              "bid": 43.75,
+              "ask": 50.45,
+              "volume": 12,
+              "openInterest": 35,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231P00735000",
+              "strike": 735,
+              "premium": 50.05,
+              "lastPrice": 50.05,
+              "bid": 47,
+              "ask": 52.6,
+              "volume": 20,
+              "openInterest": 77,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231P00740000",
+              "strike": 740,
+              "premium": 52,
+              "lastPrice": 52,
+              "bid": 48.7,
+              "ask": 53.2,
+              "volume": 296,
+              "openInterest": 26,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231P00745000",
+              "strike": 745,
+              "premium": 56.19,
+              "lastPrice": 56.19,
+              "bid": 51.3,
+              "ask": 56.1,
+              "volume": 5,
+              "openInterest": 15,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231P00750000",
+              "strike": 750,
+              "premium": 55.73,
+              "lastPrice": 55.73,
+              "bid": 53.3,
+              "ask": 58.25,
+              "volume": 46,
+              "openInterest": 52,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231P00755000",
+              "strike": 755,
+              "premium": 61.78,
+              "lastPrice": 61.78,
+              "bid": 55.35,
+              "ask": 60.05,
+              "volume": 21,
+              "openInterest": 21,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231P00760000",
+              "strike": 760,
+              "premium": 63.64,
+              "lastPrice": 63.64,
+              "bid": 58.4,
+              "ask": 62.55,
+              "volume": 164,
+              "openInterest": 38,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "MU261231P00765000",
+              "strike": 765,
+              "premium": 65.73,
+              "lastPrice": 65.73,
+              "bid": 60.9,
+              "ask": 65.55,
+              "volume": 15,
+              "openInterest": 19,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231P00770000",
+              "strike": 770,
+              "premium": 67.88,
+              "lastPrice": 67.88,
+              "bid": 63.25,
+              "ask": 68.3,
+              "volume": 14,
+              "openInterest": 27,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231P00775000",
+              "strike": 775,
+              "premium": 72.39,
+              "lastPrice": 72.39,
+              "bid": 65.8,
+              "ask": 71.5,
+              "volume": 47,
+              "openInterest": 27,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231P00780000",
+              "strike": 780,
+              "premium": 71,
+              "lastPrice": 71,
+              "bid": 68.5,
+              "ask": 73.9,
+              "volume": 3,
+              "openInterest": 23,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231P00785000",
+              "strike": 785,
+              "premium": 90.4,
+              "lastPrice": 90.4,
+              "bid": 71.2,
+              "ask": 77.2,
+              "volume": 4,
+              "openInterest": 27,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231P00790000",
+              "strike": 790,
+              "premium": 96.29,
+              "lastPrice": 96.29,
+              "bid": 74.75,
+              "ask": 78.65,
+              "volume": 24,
+              "openInterest": 38,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231P00795000",
+              "strike": 795,
+              "premium": 84.35,
+              "lastPrice": 84.35,
+              "bid": 76.75,
+              "ask": 82.65,
+              "volume": 4,
+              "openInterest": 41,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "MU261231P00800000",
+              "strike": 800,
+              "premium": 82.25,
+              "lastPrice": 82.25,
+              "bid": 80.95,
+              "ask": 86.25,
+              "volume": 26,
+              "openInterest": 38,
               "inTheMoney": true
             }
           ]
