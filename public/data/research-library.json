@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-03T09:08:00+08:00",
+    "updated": "2026-12-04T10:09:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -14611,6 +14611,175 @@
         "microcaps",
         "trading-costs",
         "crsp",
+        "backtest-evaluation",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-rl-active-weights-sector-etf-information-ratio-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Reinforcement Learning of Active Weights for Portfolio Optimization",
+      "titleLocalized": {
+        "zh-Hant": "用強化學習只學「相對大盤的加減碼」：美股產業 ETF 主動權重",
+        "en": "Reinforcement Learning of Active Weights for Portfolio Optimization",
+        "zh-Hans": "用强化学习只学“相对大盘的加减码”：美股行业 ETF 主动权重",
+        "ja": "強化学習でベンチマーク比の「アクティブウェイト」だけを学ぶ：米セクター ETF"
+      },
+      "authors": [
+        "Joshua Rosaler",
+        "Keiko Kimura",
+        "Hanyi Chen",
+        "Guanchao Feng",
+        "Dan Mbanga"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "An arXiv paper (2612.04137, q-fin.CP / q-fin.PM, Dec 2026) in which a reinforcement-learning agent (PPO) outputs active weights — tilts versus a benchmark — instead of full portfolio weights, and is rewarded with a 'differential information ratio', the active-management version of Moody & Saffell's differential Sharpe ratio. Proof of concept: the 11 SPDR GICS sector ETFs, monthly rebalancing with turnover capped at 5% of the portfolio per rebalance, Yahoo Finance daily prices, rolling 8-year training windows from 2010 (pre-launch XLRE/XLC backfilled with constituent proxies for training only), and an out-of-sample test from 2018-07-01 to 2026-09-25. Against SPY the agent reports, net of costs, an annualised information ratio about 0.59 and active return about 1.87% (active mean-variance: about 0.08 and 0.15%); against an equal-weight sector benchmark about 0.69 and 1.73% (active MVO slightly negative). Features are ordinary (short/12-1 momentum, volatility, beta to the benchmark); IT and Energy contribute most of the active return. For this site: framing a model as 'tilts vs benchmark' with information ratio as the target is a clean evaluation idea, but this is one small-universe study by its authors; candidate only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.04137. PPO agent learns active weights vs a benchmark with a differential-information-ratio reward; 11 SPDR sector ETFs, monthly rebalance, 5% turnover cap, OOS 2018-07 to 2026-09. Net of costs vs SPY: IR ~0.59, active return ~1.87%/yr (active MVO ~0.08 / 0.15%); vs equal-weight: IR ~0.69, ~1.73%/yr. Site use: evaluate tilts vs benchmark by information ratio; single small-universe study, candidate only.",
+        "zh-Hant": "arXiv 論文（2612.04137），作者 Joshua Rosaler、Keiko Kimura、Hanyi Chen、Guanchao Feng、Dan Mbanga。做法：強化學習（PPO）不直接決定整個投組，只學「相對基準多買或少買多少」（主動權重），獎勵用作者提出的「差分資訊比率」，直接針對資訊比率（超額報酬 ÷ 追蹤誤差）優化。資料：11 檔 SPDR 美股產業 ETF（Yahoo Finance 日價），每月調整、每次最多換 5% 部位；滾動 8 年訓練（從 2010 年起，XLRE、XLC 上市前用成分股代理，只用在訓練），樣本外 2018-07-01 到 2026-09-25。結果（扣成本、年化）：對 SPY 資訊比率約 0.59、超額報酬約 1.87%（傳統主動均值-變異數約 0.08、0.15%）；對等權產業組合約 0.69、1.73%（均值-變異數略為負）。特徵都很普通（短期與 12-1 動能、波動、對基準的 beta），超額主要來自科技與能源。對本站：把模型定位成「相對大盤的加減碼」並用資訊比率評估是乾淨的想法，但這只是作者的單一小宇宙研究；只是候選。",
+        "zh-Hans": "arXiv 论文（2612.04137）。PPO 只学相对基准的主动权重，奖励为差分信息比率；11 档 SPDR 行业 ETF、每月调仓、换手上限 5%，样本外 2018-07 至 2026-09。扣成本对 SPY：信息比率约 0.59、超额约 1.87%/年（主动均值-方差约 0.08、0.15%）；对等权约 0.69、1.73%。对本站：用信息比率评估相对大盘的加减码；单一小宇宙研究，仅候选。",
+        "ja": "arXiv 論文（2612.04137）。PPO がベンチマーク比のアクティブウェイトのみを学習し、報酬は差分インフォメーションレシオ。SPDR セクター ETF 11 本、月次リバランス、回転率上限 5%、サンプル外 2018-07〜2026-09。コスト控除後 SPY 比で IR 約 0.59、超過約 1.87%/年（アクティブ平均分散は約 0.08・0.15%）、等加重比で約 0.69・1.73%。本サイト：ベンチマーク比の傾斜を IR で評価する発想；小規模な単一研究で候補のみ。"
+      },
+      "formulas": [
+        "active weight: a_t = w_t − b_t, Σ_i a_t,i = 0; agent outputs a_t (tilts), benchmark weights b_t given",
+        "information ratio: IR = mean(r_p − r_b) / std(r_p − r_b), annualised; active return = r_p − r_b, tracking error = std(r_p − r_b)",
+        "reward (paper idea): differential information ratio = per-step increment of IR via exponential moving estimates of active-return mean and second moment (generalises Moody & Saffell's differential Sharpe ratio)",
+        "turnover cap: Σ_i |w_t,i − w_{t−1,i}| ≤ 5% per monthly rebalance; report IR net and gross of costs",
+        "site idea (watch): score any sector-tilt rule by net IR vs SPY / equal-weight on a frozen post-period test; display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "不要讓 AI 從零決定整個投組，只讓它學「比大盤多買/少買哪些產業」，任務簡單很多",
+        "作者用 11 檔美股產業 ETF、每月換股且限制每次最多換 5%，約 8 年樣本外測試",
+        "扣成本後對 SPY 每年多約 1.9%（資訊比率約 0.59），傳統均值-變異數做法只多約 0.15%",
+        "只是單一研究、小宇宙；本站只當「相對大盤偏重哪類」的研究候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "不要讓 AI 從零決定整個投組，只讓它學「比大盤多買/少買哪些產業」，任務簡單很多",
+          "作者用 11 檔美股產業 ETF、每月換股且限制每次最多換 5%，約 8 年樣本外測試",
+          "扣成本後對 SPY 每年多約 1.9%（資訊比率約 0.59），傳統均值-變異數做法只多約 0.15%",
+          "只是單一研究、小宇宙；本站只當「相對大盤偏重哪類」的研究候選"
+        ],
+        "zh-Hans": [
+          "不要让 AI 从零决定整个投组，只让它学“比大盘多买/少买哪些行业”，任务简单很多",
+          "作者用 11 档美股行业 ETF、每月换仓且每次最多换 5%，约 8 年样本外测试",
+          "扣成本后对 SPY 每年多约 1.9%（信息比率约 0.59），传统均值-方差做法只多约 0.15%",
+          "只是单一研究、小宇宙；本站只当“相对大盘偏重哪类”的研究候选"
+        ],
+        "en": [
+          "Let the AI learn only tilts vs the market (which sectors to over/underweight) instead of the whole portfolio — a much easier task",
+          "Tested on 11 US sector ETFs, monthly rebalancing, at most 5% turnover each time, ~8 years out of sample",
+          "Net of costs it beat SPY by ~1.9%/yr (information ratio ~0.59); classic mean-variance tilts added only ~0.15%",
+          "One small-universe study; for this site a research candidate for sector tilts only"
+        ],
+        "ja": [
+          "ポートフォリオ全体ではなく市場比の傾斜（どのセクターを厚く／薄く）だけを AI に学ばせると課題が簡単になる",
+          "米セクター ETF 11 本、月次リバランス、毎回最大 5% 入替、約 8 年のサンプル外検証",
+          "コスト控除後 SPY 比で年約 1.9% 上回る（IR 約 0.59）、従来の平均分散は約 0.15%",
+          "小規模な単一研究；本サイトではセクター傾斜の研究候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Single proof-of-concept study on 11 US sector ETFs (monthly, 5% turnover cap, OOS 2018-07-01 to 2026-09-25) by the authors; PPO results depend on seeds/model selection and the universe is tiny, so it is an evaluation-framing reference (active weights + information ratio), not a signal. Figures paraphrased from the arXiv abstract and HTML (v1, Table 2). No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.04137",
+        "https://arxiv.org/html/2612.04137v1"
+      ],
+      "tags": [
+        "us",
+        "reinforcement-learning",
+        "ppo",
+        "active-management",
+        "information-ratio",
+        "sector-etf",
+        "sector-rotation",
+        "benchmark-relative",
+        "turnover-cap"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-llm-memorization-look-ahead-bias-scaling-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Scaling Past Memorization",
+      "titleLocalized": {
+        "zh-Hant": "資料越多就不會偷看答案嗎？AI 模型的記憶與前視偏誤",
+        "en": "Scaling Past Memorization",
+        "zh-Hans": "数据越多就不会偷看答案吗？AI 模型的记忆与前视偏误",
+        "ja": "データを増やせば記憶は消えるか：AI モデルの記憶とルックアヘッドバイアス"
+      },
+      "authors": [
+        "Bradford Levy",
+        "Humzah Merchant"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.03106, cs.AI / q-fin.GN / q-fin.PM, Dec 2026) asking whether modern AI models still carry informational look-ahead bias — memorised facts from after the date being 'tested' — now that they are trained on far more data per parameter. A controlled pre-training experiment (1B- and 8B-parameter models) finds that content seen once fades to near zero, but memorisation depends strongly on how often and how recently it was seen: the fitted scaling law says offsetting a doubling of exposures needs roughly eight times more training data. An observational study of more than 160 open-weight checkpoints finds memorisation of firm press releases, Reuters articles, historical market and macro data, and forecasting answers; accuracy drops after each model's knowledge cutoff (forecasting declines roughly 0.1–1.4 percentage points in a staggered difference-in-differences design). Extrapolation implies far more data is needed to erase memorised US macro indicators than firm financial statements; for return forecasting the scaling effects are insignificant. For this site: any LLM-assisted pick or news signal backtested on dates before the model's cutoff can look too good; evaluate only after the cutoff. Methodology lesson, not a signal.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.03106. Controlled pre-training (1B/8B) plus 160+ open-weight checkpoints: more data per parameter reduces memorisation only slowly; repeated content (macro trends, major events, headline results) stays memorised. Post-cutoff forecasting accuracy falls ~0.1–1.4 pp (staggered DiD). Site use: test any LLM-based signal only on post-cutoff dates.",
+        "zh-Hant": "arXiv 論文（2612.03106），作者 Bradford Levy（芝加哥大學 Booth）、Humzah Merchant（布朗大學）。問題：現在的 AI 模型每個參數吃的訓練資料多很多，還會不會「偷看答案」——也就是記得測試日期之後才發生的事（前視偏誤）？方法：一是自己控制預訓練（10 億與 80 億參數模型）；二是觀察 160 多個開源模型版本。結果：只看過一次的內容幾乎會忘光，但重複看過、最近看過的就忘不掉；擬合的規律顯示，曝光次數多一倍，要多約 8 倍資料才抵得掉。模型確實記得公司新聞稿、路透社文章、歷史行情與總經數據；過了知識截止日後，預測準確度下降約 0.1–1.4 個百分點。要抹掉對美國總經數據的記憶，比抹掉個別公司財報需要多得多的資料；報酬預測方面的規模效果則不顯著。對本站：任何用 AI 做的選股或新聞訊號，若在模型截止日之前回測，成績可能太好看；只能用截止日之後的資料驗證。這是方法教訓，不是新訊號。",
+        "zh-Hans": "arXiv 论文（2612.03106）。控制预训练（10 亿/80 亿参数）加 160 多个开源模型版本：每参数数据越多记忆减少得很慢；重复出现的内容（总经趋势、大事件、财报头条）仍会被记住。截止日后预测准确度下降约 0.1–1.4 个百分点。对本站：AI 讯号只用截止日之后的样本验证。",
+        "ja": "arXiv 論文（2612.03106）。制御実験（1B/8B パラメータ）と 160 超のオープンウェイト・チェックポイントで、パラメータ当たりデータを増やしても記憶の減少は遅く、繰り返し現れる内容（マクロ動向、大事件、決算の見出し）は記憶されやすい。知識カットオフ後の予測精度は約 0.1〜1.4pt 低下。本サイト：LLM ベースのシグナルはカットオフ後の期間のみで検証。"
+      },
+      "formulas": [
+        "look-ahead check: Δacc = accuracy(dates before model cutoff) − accuracy(dates after cutoff); paper reports forecasting Δ ≈ 0.1–1.4 pp via staggered DiD",
+        "scaling (paper fit): offsetting a 2× exposure count needs ≈ 8× more training data at fixed model size",
+        "site rule idea: any LLM-derived feature f(t) is evaluated only on t > model_cutoff + buffer; report pre- vs post-cutoff performance side by side",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "AI 模型會「背」到訓練資料裡的歷史，例如財報數字、總經數據、大新聞",
+        "資料越多、背得越少，但很慢；重複出現的大趨勢最難忘掉",
+        "用 AI 回測知識截止日以前的行情，成績可能太好看",
+        "本站想法：AI 輔助的選股訊號只看模型截止日之後的樣本；只是候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "AI 模型會「背」到訓練資料裡的歷史，例如財報數字、總經數據、大新聞",
+          "資料越多、背得越少，但很慢；重複出現的大趨勢最難忘掉",
+          "用 AI 回測知識截止日以前的行情，成績可能太好看",
+          "本站想法：AI 輔助的選股訊號只看模型截止日之後的樣本；只是候選"
+        ],
+        "zh-Hans": [
+          "AI 模型会“背”到训练资料里的历史，例如财报数字、总经数据、大新闻",
+          "资料越多、背得越少，但很慢；重复出现的大趋势最难忘掉",
+          "用 AI 回测知识截止日以前的行情，成绩可能太好看",
+          "本站想法：AI 辅助的选股讯号只看模型截止日之后的样本；只是候选"
+        ],
+        "en": [
+          "AI models memorise history from their training data — earnings figures, macro data, big news",
+          "More training data reduces this only slowly; often-repeated big themes are the hardest to forget",
+          "Backtesting an AI on dates before its knowledge cutoff can look too good",
+          "Site idea: judge AI-assisted signals only on dates after the model's cutoff; candidate only"
+        ],
+        "ja": [
+          "AI モデルは学習データ中の歴史（決算数値、マクロデータ、大ニュース）を記憶する",
+          "データを増やしても減り方は遅く、繰り返し出る大きなテーマほど忘れにくい",
+          "知識カットオフ前の期間で AI をバックテストすると成績が良く見えすぎる",
+          "本サイト：AI 補助シグナルはカットオフ後の期間だけで評価；候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Methodology paper on informational look-ahead bias in LLMs (controlled pre-training + 160+ open-weight checkpoints); it is an evaluation guardrail for any LLM/news-derived feature (post-cutoff testing), not a return signal. Figures paraphrased from the arXiv abstract and HTML (v1, conclusion). No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.03106",
+        "https://arxiv.org/html/2612.03106v1"
+      ],
+      "tags": [
+        "us",
+        "llm",
+        "look-ahead-bias",
+        "memorization",
+        "scaling-laws",
+        "knowledge-cutoff",
         "backtest-evaluation",
         "methodology"
       ],
