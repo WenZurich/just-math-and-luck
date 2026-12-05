@@ -150,6 +150,14 @@ async function checkView(page, where, view) {
   return r;
 }
 
+/** 台股 card must carry the official TWSE/TPEx figures block (also on the offline card); 美股 never. */
+function checkTwFund(where, market, q, r) {
+  if (market === "TW") {
+    if (r.twFund < 4) fail(where, `lookup TW ${q}: 官方數字（證交所／櫃買中心） block has ${r.twFund} metrics (need ≥4)`);
+    else if (/NaN|undefined|null|資料不足/.test(r.twFundText)) fail(where, `lookup TW ${q}: 官方數字 block shows NaN/undefined/資料不足`);
+  } else if (r.twFund) fail(where, `lookup ${market} ${q}: TW-only 官方數字 block leaked onto a US card`);
+}
+
 async function checkLookup(page, where, { market, q }) {
   await page.click(`[data-lk-market="${market}"]`);
   await page.fill("[data-lk-input]", q);
@@ -166,8 +174,11 @@ async function checkLookup(page, where, { market, q }) {
       unreach: Boolean(root.querySelector(".lk-unreach")), retry: Boolean(root.querySelector("[data-lk-retry]")),
       officialLinks: root.querySelectorAll(".lk-ofil-link").length,
       biz: root.querySelector(".lk-biz")?.innerText?.trim() || "",
+      twFund: root.querySelectorAll(".lk-twfund .lk-metric").length,
+      twFundText: root.querySelector(".lk-twfund")?.innerText || "",
       badge: root.querySelector(".lk-badge")?.className || "", textLen: (root.innerText || "").trim().length };
   });
+  checkTwFund(where, market, q, r);
   if (r.unreach) {
     // The page says the quote relay refused/timed out. That is only acceptable when the relay is
     // provably blocking THIS checker's network (probe at start); then the stored-data card must still be useful.

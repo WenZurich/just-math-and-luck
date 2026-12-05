@@ -568,6 +568,34 @@ async function main() {
         const lkSrc = fs.readFileSync(path.join(ROOT, "src/lookup.js"), "utf8");
         if (/metric\(t\("earningsNextDate"\)/.test(lkSrc)) fail("lookup.js must route earnings dates through earningsDateMetric");
       }
+      // 2026-12-05: 查股 台股 official TWSE/TPEx figures (P/E·殖利率·淨值比, 月營收, 累計 EPS) — copied as published.
+      {
+        const lk = await import(pathToFileURL(path.join(ROOT, "src/lookup.js")).href);
+        const tf = await import(pathToFileURL(path.join(ROOT, "scripts/fetch-tw-fundamentals.mjs")).href);
+        const fund = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/tw-fundamentals.json"), "utf8"));
+        const docsFund = fs.readFileSync(path.join(ROOT, "docs/data/tw-fundamentals.json"), "utf8");
+        const tsmc = lk.twFundRow("2330.TW", fund);
+        const otc = lk.twFundRow("5483", fund);
+        const html = tsmc ? lk.paintTwOfficial(tsmc) : "";
+        const vDate = fund?.sources?.valuation?.L?.period;
+        const ageDays = vDate ? (Date.now() - Date.parse(vDate + "T00:00:00+08:00")) / 864e5 : 99;
+        const daily = fs.readFileSync(path.join(ROOT, "scripts/daily-scan.mjs"), "utf8");
+        if (fund.market !== "TW" || Object.keys(fund.rows || {}).length < 1500) fail(`tw-fundamentals.json: expected ≥1500 TW companies, got ${Object.keys(fund.rows || {}).length}`);
+        else if (docsFund !== fs.readFileSync(path.join(ROOT, "public/data/tw-fundamentals.json"), "utf8")) fail("tw-fundamentals.json: docs/data copy differs from public/data");
+        else if (ageDays > 6) fail(`tw-fundamentals.json: TWSE valuation date ${vDate} older than 6 days`);
+        else if (!tsmc || tsmc.b !== "L" || !(tsmc.pe > 0) || !(tsmc.rev > 0) || tsmc.eps == null) fail(`twFundRow 2330: ${JSON.stringify(tsmc)}`);
+        else if (!otc || otc.b !== "O") fail(`twFundRow 5483 (上櫃) missing/wrong board: ${JSON.stringify(otc)}`);
+        else if (lk.twFundRow("NVDA", fund) !== null || lk.twFundRow("AAPL", fund) !== null) fail("twFundRow: US ticker must never match TW data");
+        else if (!/lk-twfund/.test(html) || (html.match(/class="lk-metric( lk-metric-wide)?"/g) || []).length < 6) fail("paintTwOfficial 2330: block/metrics missing");
+        else if (!/class="lk-twfund-sub">[^<]*%/.test(html)) fail("paintTwOfficial: revenue YoY/MoM second line missing");
+        else if (/NaN|undefined|null|資料不足/.test(html.replace(/<[^>]+>/g, ""))) fail("paintTwOfficial: NaN/undefined/資料不足 in output");
+        else if (!html.includes("https://openapi.twse.com.tw/") || !html.includes(`NT$${tsmc.eps.toFixed(2)}`)) fail("paintTwOfficial: official source link or verbatim EPS missing");
+        else if (lk.fmtTwdThousand(586890319) !== "5,868.9 億元" && lk.fmtTwdThousand(586890319) !== "5,868.90 億元") fail(`fmtTwdThousand 千元→億元 wrong: ${lk.fmtTwdThousand(586890319)}`);
+        else if (lk.fmtTwdThousand(4485617293) !== "4.49 兆元") fail(`fmtTwdThousand 千元→兆元 wrong: ${lk.fmtTwdThousand(4485617293)}`);
+        else if (tf.rocYmd("1151204") !== "2026-12-04" || tf.rocYm("11510") !== "2026-10" || tf.ratio("0.00") !== null || tf.num("-") !== null) fail("fetch-tw-fundamentals ROC date / blank parsing wrong");
+        else if (!/fetch-tw-fundamentals\.mjs/.test(daily)) fail("daily-scan must refresh tw-fundamentals.json");
+        else ok(`查股 台股: official TWSE/TPEx figures (${Object.keys(fund.rows).length} cos, valuation ${vDate}, revenue ${fund.sources?.revenue?.L?.period}, EPS ${fund.sources?.eps?.L?.period}); 2330 ${tsmc.pe}x / EPS NT$${tsmc.eps}; US never matched; 千元→億/兆 exact`);
+      }
       // Same-day after-close report already in (e.g. MSFT 10/28 seen 10/29 Taipei): 已公布, not 今天公布.
       {
         const { sameDayResultIn, scheduleGroups, whatItDoesText } = await import(pathToFileURL(path.join(ROOT, "src/earnings.js")).href);

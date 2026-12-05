@@ -363,3 +363,37 @@
   .lk-unreach { grid-template-columns: 1fr; }
   .lk-retry { grid-column: 1; grid-row: auto; justify-self: start; }
 }
+
+/* 官方數字（證交所／櫃買中心）— 台股 only; official exchange figures, readable on a 390px phone. */
+.lk-twfund {
+  border-left: 3px solid var(--accent, #1d4ed8);
+  padding-left: 12px;
+}
+.lk-twfund-lead,
+.lk-twfund-src {
+  margin: 4px 0 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted, #4b5563);
+}
+.lk-twfund-src a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+  text-decoration: underline;
+}
+.lk-twfund .lk-mv .lk-mono {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lk-twfund-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted, #4b5563);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 720px) {
+  .lk-twfund .lk-metric-wide { grid-column: span 2; }
+}

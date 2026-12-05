@@ -931,6 +931,23 @@ async function main() {
     }
   }
 
+  // Official TW fundamentals (TWSE/TPEx OpenAPI P/E·殖利率·淨值比, 月營收, 累計 EPS) for 查股 台股 card.
+  // Display-only data file; not read by any picking math. SKIP_TW_FUNDAMENTALS=1 to skip; keeps last-good on failure.
+  if (process.env.SKIP_TW_FUNDAMENTALS !== "1") {
+    try {
+      const { spawnSync } = await import("node:child_process");
+      console.log("\n▶ fetch-tw-fundamentals…");
+      const tf = spawnSync(process.execPath, [join(__dirname, "fetch-tw-fundamentals.mjs")], {
+        stdio: "inherit",
+        cwd: ROOT,
+        timeout: 300000,
+      });
+      if (tf.status !== 0) console.warn("fetch-tw-fundamentals exited", tf.status);
+    } catch (e) {
+      console.warn("fetch-tw-fundamentals skipped:", e?.message || e);
+    }
+  }
+
 console.log("\nWrote latest.json");
   console.log("Top5:", top5.map((t) => `${t.ticker} ${t.dayPct}%`).join(", "));
   console.log("US", usPicks.length, "TW", twPicks.length);

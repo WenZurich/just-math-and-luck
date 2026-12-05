@@ -5,13 +5,19 @@
  * Never invents numbers; missing fields omitted. Local earnings-digest used only as fill-in.
  */
 import { escapeHtml } from "./glossary.js";
-import { t, numberLocale } from "./i18n.js";
+import { t, numberLocale, getLang } from "./i18n.js";
 import { fetchViaRelayChain } from "./relay.js";
 
 const DIGEST_URL = "./data/earnings-digest.json";
 /** Official company-profile snapshot (TWSE/TPEx OpenAPI + MOPS 主要經營業務 + SEC SIC), refreshed by the daily scan. */
 const PROFILES_URL = "./data/company-profiles.json";
 const MOPS_T05ST03 = "https://mops.twse.com.tw/mops/#/web/t05st03";
+/** Official TWSE / TPEx OpenAPI fundamentals (P/E, monthly revenue, YTD EPS), baked by the daily scan; TW only. */
+const TW_FUND_URL = "./data/tw-fundamentals.json";
+const TW_FUND_SRC = {
+  L: { href: "https://openapi.twse.com.tw/", key: "lookupTwFundSrcTwse" },
+  O: { href: "https://www.tpex.org.tw/openapi/", key: "lookupTwFundSrcTpex" },
+};
 const TW_OPENAPI_DOC = "https://openapi.twse.com.tw/";
 const YAHOO_HOSTS = [
   "https://query2.finance.yahoo.com",
@@ -39,6 +45,8 @@ let digestCache = null;
 let digestPromise = null;
 let profilesCache = null;
 let profilesPromise = null;
+let twFundCache = null;
+let twFundPromise = null;
 let cikMapCache = null;
 let cikMapPromise = null;
 
@@ -523,6 +531,101 @@ async function loadProfiles() {
   return profilesPromise;
 }
 
+/** Lazy: only a 台股 lookup downloads the official TW fundamentals file (~100 KB gzip). */
+async function loadTwFund() {
+  if (twFundCache) return twFundCache;
+  if (twFundPromise) return twFundPromise;
+  twFundPromise = (async () => {
+    try {
+      const res = await fetch(TW_FUND_URL, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      twFundCache = await res.json();
+    } catch {
+      twFundCache = { rows: {} };
+    }
+    return twFundCache;
+  })();
+  return twFundPromise;
+}
+
+/** One company's official TW row (TWSE 上市 or TPEx 上櫃), or null. US tickers never match. */
+export function twFundRow(display, fund = twFundCache) {
+  const code = String(display || "").replace(/\.TWO?$/i, "").trim();
+  if (!/^\d{4,6}[A-Z]?$/.test(code)) return null;
+  const r = fund?.rows?.[code];
+  if (!r || (r.pe == null && r.rev == null && r.eps == null && r.dy == null && r.pb == null)) return null;
+  return { code, ...r, asOf: fund?.asOf || null };
+}
+
+/** 千元 (NT$ thousand, as TWSE/TPEx publish) → 「586.89 億元」 / 「4.49 兆元」. */
+export function fmtTwdThousand(k) {
+  if (k == null || !Number.isFinite(Number(k))) return null;
+  const yuan = Number(k) * 1000;
+  if (getLang() === "en") return fmtMcap(yuan, "TWD");
+  if (Math.abs(yuan) >= 1e12) return t("lookupTwFundTrillion", { n: fmtNum(yuan / 1e12, 2) });
+  if (Math.abs(yuan) >= 1e8) return t("lookupTwFundHundredMillion", { n: fmtNum(yuan / 1e8, 2) });
+  return t("lookupTwFundTenThousand", { n: fmtNum(yuan / 1e4, 0) });
+}
+
+/** "2026-10" → 「2026 年 10 月」 via i18n. */
+function fmtYm(ym) {
+  const m = /^(\d{4})-(\d{2})$/.exec(ym || "");
+  return m ? t("lookupTwFundYm", { y: m[1], m: Number(m[2]) }) : "";
+}
+
+/** Revenue tile: amount on its own line, the official YoY / MoM % as a quieter second line. */
+function wideMetric(label, main, subs) {
+  if (!main) return "";
+  const sub = subs.length ? `<span class="lk-twfund-sub">${escapeHtml(subs.join(" · "))}</span>` : "";
+  return `<div class="lk-metric lk-metric-wide">
+    <div class="lk-ml">${escapeHtml(label)}</div>
+    <div class="lk-mv"><span class="lk-mono">${escapeHtml(String(main))}</span>${sub}</div>
+  </div>`;
+}
+
+/** 官方財報數字 block for 台股 (official exchange data; shown even when Yahoo is down). */
+export function paintTwOfficial(f) {
+  if (!f) return "";
+  const src = TW_FUND_SRC[f.b] || TW_FUND_SRC.L;
+  const pct = (n) => (n == null ? null : fmtPct(n, 2));
+  const rows = [];
+  if (f.rev != null) {
+    const bits = [];
+    if (f.revYoy != null) bits.push(t("lookupTwFundYoy", { p: pct(f.revYoy) }));
+    if (f.revMom != null) bits.push(t("lookupTwFundMom", { p: pct(f.revMom) }));
+    rows.push(wideMetric(t("lookupTwFundRev", { ym: fmtYm(f.rm) }), fmtTwdThousand(f.rev), bits));
+  }
+  if (f.cumRev != null) {
+    const mo = /^\d{4}-(\d{2})$/.exec(f.rm || "");
+    const bits = [];
+    if (f.cumYoy != null) bits.push(t("lookupTwFundYoy", { p: pct(f.cumYoy) }));
+    rows.push(wideMetric(t("lookupTwFundCumRev", { m: mo ? Number(mo[1]) : "" }), fmtTwdThousand(f.cumRev), bits));
+  }
+  const ytd = f.ey && f.eq ? t("lookupTwFundYtd", { y: f.ey, q: f.eq }) : "";
+  if (f.eps != null) rows.push(metric(t("lookupTwFundEps", { ytd }), val(`NT$${fmtNum(f.eps, 2)}`)));
+  if (f.ytdNi != null) rows.push(metric(t("lookupTwFundNi", { ytd }), val(fmtTwdThousand(f.ytdNi))));
+  if (f.pe != null) rows.push(metric(t("lookupTwFundPe"), val(t("lookupTwFundTimes", { n: fmtNum(f.pe, 2) }))));
+  if (f.dy != null) rows.push(metric(t("lookupDivYield"), val(`${fmtNum(f.dy, 2)}%`)));
+  if (f.pb != null) rows.push(metric(t("lookupTwFundPb"), val(t("lookupTwFundTimes", { n: fmtNum(f.pb, 2) }))));
+  if (!rows.length) return "";
+  const valNote = f.vd && (f.pe != null || f.dy != null || f.pb != null) ? t("lookupTwFundValNote", { d: f.vd }) : "";
+  return `<section class="lk-block lk-twfund" aria-label="${escapeHtml(t("lookupTwFundTitle"))}">
+      <h4 class="lk-h4">${escapeHtml(t("lookupTwFundTitle"))}</h4>
+      <p class="lk-twfund-lead">${escapeHtml(t("lookupTwFundLead"))}</p>
+      <div class="lk-metrics">${rows.join("")}</div>
+      <p class="lk-twfund-src">${valNote ? `${escapeHtml(valNote)} ` : ""}${escapeHtml(t("lookupBizSourceLabel"))}<a href="${escapeHtml(src.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t(src.key))}</a></p>
+    </section>`;
+}
+
+/** A Yahoo block whose fields all came back empty is dropped instead of printing a bare heading. */
+function blockIfAny(label, inner) {
+  if (!String(inner || "").trim()) return "";
+  return `<section class="lk-block" aria-label="${escapeHtml(label)}">
+        <h4 class="lk-h4">${escapeHtml(label)}</h4>
+        <div class="lk-metrics">${inner}</div>
+      </section>`;
+}
+
 /**
  * Official 「公司在做什麼」 fallback — only official fields, never invented.
  * TW: MOPS 主要經營業務 (snapshot) → else TWSE/TPEx basics (name, 上市/上櫃, 產業類別).
@@ -997,7 +1100,9 @@ export function buildOfflineCard(norm, { profiles = profilesCache, digest = dige
         asOf: digest?.asOf || null,
       }
     : null;
-  return { market, symbol, display: norm.display, name, known, business, businessSource, links, earnings };
+  const twFund = market === "TW" ? twFundRow(norm.display) : null;
+  if (twFund) known = true;
+  return { market, symbol, display: norm.display, name, known, business, businessSource, links, earnings, twFund };
 }
 
 function digestMatchIn(dig, symbol) {
@@ -1013,7 +1118,7 @@ export async function lookupStock(input, marketHint = "US") {
     return { ok: false, error: norm.error || "invalid", snapshot: null };
   }
 
-  await Promise.all([loadDigest(), loadProfiles()]);
+  await Promise.all([loadDigest(), loadProfiles(), norm.market === "TW" ? loadTwFund() : null]);
 
   const trySymbols = [norm.symbol];
   if (norm.alt) trySymbols.push(norm.alt);
@@ -1116,6 +1221,10 @@ export async function lookupStock(input, marketHint = "US") {
       if (!snapshot.industry && off.industry) snapshot.industry = off.industry;
       sources.push(t(off.srcKey));
     }
+  }
+  if (norm.market === "TW") {
+    snapshot.twFund = twFundRow(norm.display);
+    if (snapshot.twFund) sources.push(t(TW_FUND_SRC[snapshot.twFund.b]?.key || "lookupTwFundSrcTwse"));
   }
   snapshot.sources = sources;
 
@@ -1280,6 +1389,7 @@ function paintUnreachable(root, result) {
         </div>
       </header>
       ${biz}
+      ${c.market === "TW" ? paintTwOfficial(c.twFund) : ""}
       ${earn}
       ${filings}
       <p class="lk-disclaimer" role="note">${escapeHtml(t("lookupDisclaimer"))}</p>
@@ -1356,48 +1466,41 @@ function paintResult(root, result) {
         ${biz || bizFallback}
       </section>
 
-      <section class="lk-block" aria-label="${escapeHtml(t("lookupQuoteStats"))}">
-        <h4 class="lk-h4">${escapeHtml(t("lookupQuoteStats"))}</h4>
-        <div class="lk-metrics">
-          ${metric(t("lookupPrevClose"), val(fmtPrice(s.previousClose, s.currency)))}
-          ${metric(t("lookupVolume"), val(fmtVol(s.volume)))}
-          ${metric(t("lookupDayRange"), s.dayLow != null && s.dayHigh != null
-            ? val(`${fmtPrice(s.dayLow, s.currency)} – ${fmtPrice(s.dayHigh, s.currency)}`)
-            : null)}
-          ${metric(t("lookup52w"), s.fiftyTwoWeekLow != null && s.fiftyTwoWeekHigh != null
-            ? val(`${fmtPrice(s.fiftyTwoWeekLow, s.currency)} – ${fmtPrice(s.fiftyTwoWeekHigh, s.currency)}`)
-            : null)}
-          ${metric(t("lookupMarketCap"), val(fmtMcap(s.marketCap, s.currency)))}
-          ${metric(t("earningsPe"), val(fmtNum(s.pe, 1)))}
-          ${metric(t("earningsForwardPe"), val(fmtNum(s.forwardPe, 1)))}
-          ${metric(t("lookupEps"), val(fmtNum(s.epsTrailing, 2)))}
-          ${metric(t("lookupBeta"), val(fmtNum(s.beta, 2)))}
-          ${metric(t("lookupDivYield"), val(fmtPct(s.dividendYield, 2)))}
-        </div>
-      </section>
+      ${blockIfAny(t("lookupQuoteStats"), [
+        metric(t("lookupPrevClose"), val(fmtPrice(s.previousClose, s.currency))),
+        metric(t("lookupVolume"), val(fmtVol(s.volume))),
+        metric(t("lookupDayRange"), s.dayLow != null && s.dayHigh != null
+          ? val(`${fmtPrice(s.dayLow, s.currency)} – ${fmtPrice(s.dayHigh, s.currency)}`)
+          : null),
+        metric(t("lookup52w"), s.fiftyTwoWeekLow != null && s.fiftyTwoWeekHigh != null
+          ? val(`${fmtPrice(s.fiftyTwoWeekLow, s.currency)} – ${fmtPrice(s.fiftyTwoWeekHigh, s.currency)}`)
+          : null),
+        metric(t("lookupMarketCap"), val(fmtMcap(s.marketCap, s.currency))),
+        metric(t("earningsPe"), val(fmtNum(s.pe, 1))),
+        metric(t("earningsForwardPe"), val(fmtNum(s.forwardPe, 1))),
+        metric(t("lookupEps"), val(fmtNum(s.epsTrailing, 2))),
+        metric(t("lookupBeta"), val(fmtNum(s.beta, 2))),
+        metric(t("lookupDivYield"), val(fmtPct(s.dividendYield, 2))),
+      ].join(""))}
 
-      <section class="lk-block" aria-label="${escapeHtml(t("lookupFinancials"))}">
-        <h4 class="lk-h4">${escapeHtml(t("lookupFinancials"))}</h4>
-        <div class="lk-metrics">
-          ${metric(t("lookupRevenue"), val(fmtMcap(s.revenue, s.currency)))}
-          ${metric(t("earningsRevYoy"), val(fmtPct(s.revenueGrowth, 1)))}
-          ${metric(t("earningsEpsYoy"), val(fmtPct(s.earningsGrowth, 1)))}
-          ${metric(t("lookupGrossMargin"), val(fmtPct(s.grossMargins, 1)))}
-          ${metric(t("lookupProfitMargin"), val(fmtPct(s.profitMargins, 1)))}
-        </div>
-      </section>
+      ${s.market === "TW" ? paintTwOfficial(s.twFund) : ""}
 
-      <section class="lk-block" aria-label="${escapeHtml(t("lookupEarnings"))}">
-        <h4 class="lk-h4">${escapeHtml(t("lookupEarnings"))}</h4>
-        <div class="lk-metrics">
-          ${(() => { const m = earningsDateMetric(s.nextEarningsDate); return m ? metric(m.label, val(m.text)) : ""; })()}
-          ${metric(t("lookupEpsConsensus"), val(fmtNum(s.nextEarningsEstimate, 2)))}
-          ${metric(t("earningsLastEps"), s.lastEpsActual != null
-            ? val(`${fmtNum(s.lastEpsActual, 2)}${s.lastEpsQuarter ? ` · ${s.lastEpsQuarter}` : ""}`)
-            : null)}
-          ${metric(t("lookupEpsSurprise"), val(fmtPct(s.lastEpsSurprisePct, 1)))}
-        </div>
-      </section>
+      ${blockIfAny(t("lookupFinancials"), [
+        metric(t("lookupRevenue"), val(fmtMcap(s.revenue, s.currency))),
+        metric(t("earningsRevYoy"), val(fmtPct(s.revenueGrowth, 1))),
+        metric(t("earningsEpsYoy"), val(fmtPct(s.earningsGrowth, 1))),
+        metric(t("lookupGrossMargin"), val(fmtPct(s.grossMargins, 1))),
+        metric(t("lookupProfitMargin"), val(fmtPct(s.profitMargins, 1))),
+      ].join(""))}
+
+      ${blockIfAny(t("lookupEarnings"), [
+        (() => { const m = earningsDateMetric(s.nextEarningsDate); return m ? metric(m.label, val(m.text)) : ""; })(),
+        metric(t("lookupEpsConsensus"), val(fmtNum(s.nextEarningsEstimate, 2))),
+        metric(t("earningsLastEps"), s.lastEpsActual != null
+          ? val(`${fmtNum(s.lastEpsActual, 2)}${s.lastEpsQuarter ? ` · ${s.lastEpsQuarter}` : ""}`)
+          : null),
+        metric(t("lookupEpsSurprise"), val(fmtPct(s.lastEpsSurprisePct, 1))),
+      ].join(""))}
 
       ${paintOfficialFilings(s.filings)}
 
