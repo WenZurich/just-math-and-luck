@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-05T01:43:05.418Z",
+  "asOf": "2026-12-06T01:40:42.950Z",
   "market": "US",
   "twStub": {
     "status": "planned",
@@ -385,7 +385,7 @@
       "pe": 451.26,
       "forwardPe": 189.78,
       "marketCap": 1623200104448,
-      "consensusEpsNext": 0.5047,
+      "consensusEpsNext": 0.5033,
       "consensusRevNext": 29097152960,
       "whatItDoes": "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems in the United States, China, and internationally.",
       "missingFields": [],
@@ -396,7 +396,7 @@
       "notes": [
         "下次財報約 2027-01-27",
         "最近一季（2026-09-30）：EPS 0.48",
-        "市場預估下次 EPS 約 0.5047（Yahoo）"
+        "市場預估下次 EPS 約 0.5033（Yahoo）"
       ],
       "whatToWatch": "關注 2027-01-27 前後的營收與 EPS 是否達預估；近期營收 YoY 約 -0.2%（Yahoo）；獲利成長約 -43.6%（Yahoo earningsGrowth）"
     }
@@ -446,7 +446,7 @@
       ],
       "whatToWatch": "關注 2026-12-09 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +85.5%（Yahoo）；獲利成長約 +215.3%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 4,
+      "daysToEarnings": 3,
       "pool": "mega_cap"
     },
     {
@@ -493,7 +493,7 @@
       ],
       "whatToWatch": "關注 2026-12-17 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +379.3%（Yahoo）；獲利成長約 +1059.5%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 12,
+      "daysToEarnings": 11,
       "pool": "mega_cap"
     },
     {
@@ -525,8 +525,8 @@
       "pe": 52.7,
       "forwardPe": 44.1,
       "marketCap": 489675653120,
-      "consensusEpsNext": 4.9117,
-      "consensusRevNext": 74809121540,
+      "consensusEpsNext": 4.9123,
+      "consensusRevNext": 74846942970,
       "whatItDoes": "Costco Wholesale Corporation, together with its subsidiaries, engages in the operation of membership warehouses in the United States, Puerto Rico, Canada, Mexico, Japan, the United Kingdom, Korea, Australia, Taiwan, Chin…",
       "missingFields": [],
       "sources": [
@@ -536,11 +536,11 @@
       "notes": [
         "下次財報約 2026-12-10",
         "最近一季（2026-08-31）：EPS 6.75",
-        "市場預估下次 EPS 約 4.9117（Yahoo）"
+        "市場預估下次 EPS 約 4.9123（Yahoo）"
       ],
       "whatToWatch": "關注 2026-12-10 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +11.1%（Yahoo）；獲利成長約 +15%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 5,
+      "daysToEarnings": 4,
       "pool": "mega_cap"
     },
     {
@@ -591,7 +591,7 @@
       ],
       "whatToWatch": "關注 2026-12-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +29.6%（Yahoo）；獲利成長約 +54.5%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 9,
+      "daysToEarnings": 8,
       "pool": "mega_cap+most_actives"
     },
     {
@@ -642,7 +642,7 @@
       ],
       "whatToWatch": "關注 2026-12-08 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +42.4%（Yahoo）；獲利成長約 +89.3%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 3,
+      "daysToEarnings": 2,
       "pool": "mega_cap"
     },
     {
@@ -693,7 +693,7 @@
       ],
       "whatToWatch": "關注 2026-12-17 前後的營收與 EPS 是否達預估；近期營收 YoY 約 -4.3%（Yahoo）；獲利成長約 -2.1%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 12,
+      "daysToEarnings": 11,
       "pool": "mega_cap"
     },
     {
@@ -795,7 +795,7 @@
       ],
       "whatToWatch": "關注 2027-01-12 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +4801.3%（Yahoo）；獲利成長約 +27.7%（Yahoo earningsGrowth）；本益比暫缺，勿硬套估值",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 38,
+      "daysToEarnings": 37,
       "pool": "most_actives"
     },
     {
@@ -831,8 +831,8 @@
       "pe": 13.33,
       "forwardPe": 12.38,
       "marketCap": 844085526528,
-      "consensusEpsNext": 5.8438,
-      "consensusRevNext": 51055329400,
+      "consensusEpsNext": 5.843,
+      "consensusRevNext": 51055147590,
       "whatItDoes": "JPMorgan Chase & Co. operates as a bank and financial holding company in the United States, rest of North America, Europe, the Middle East, Africa, the Asia Pacific, Latin America, and the Caribbean.",
       "missingFields": [],
       "sources": [
@@ -842,11 +842,11 @@
       "notes": [
         "下次財報約 2027-01-14",
         "最近一季（2026-09-30）：EPS 5.75",
-        "市場預估下次 EPS 約 5.8438（Yahoo）"
+        "市場預估下次 EPS 約 5.843（Yahoo）"
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.2%（Yahoo）；獲利成長約 +9.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 40,
+      "daysToEarnings": 39,
       "pool": "mega_cap"
     },
     {
@@ -882,8 +882,8 @@
       "pe": 13.47,
       "forwardPe": 12.46,
       "marketCap": 265561145344,
-      "consensusEpsNext": 2.9649,
-      "consensusRevNext": 20365350470,
+      "consensusEpsNext": 2.9563,
+      "consensusRevNext": 20361895930,
       "whatItDoes": "Morgan Stanley, a financial holding company, provides various financial products and services to corporations, governments, financial institutions, and individuals in the Americas, Asia, Europe, the Middle East, and Afri…",
       "missingFields": [],
       "sources": [
@@ -893,11 +893,11 @@
       "notes": [
         "下次財報約 2027-01-14",
         "最近一季（2026-09-30）：EPS 3.03",
-        "市場預估下次 EPS 約 2.9649（Yahoo）"
+        "市場預估下次 EPS 約 2.9563（Yahoo）"
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.8%（Yahoo）；獲利成長約 +8.2%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 40,
+      "daysToEarnings": 39,
       "pool": "mega_cap"
     },
     {
@@ -930,7 +930,7 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": -12.5,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 11.41,
+      "pe": 11.17,
       "forwardPe": 9.05,
       "marketCap": 322929786880,
       "consensusEpsNext": 1.1166,
@@ -948,7 +948,7 @@
       ],
       "whatToWatch": "關注 2027-01-15 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +3.4%（Yahoo）；獲利成長約 -12.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 41,
+      "daysToEarnings": 40,
       "pool": "mega_cap"
     },
     {
@@ -999,7 +999,7 @@
       ],
       "whatToWatch": "關注 2027-01-19 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +11.8%（Yahoo）；獲利成長約 +47.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 45,
+      "daysToEarnings": 44,
       "pool": "mega_cap"
     },
     {
@@ -1046,7 +1046,7 @@
       ],
       "whatToWatch": "關注 2027-01-19 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +23.3%（Yahoo）；獲利成長約 +38.8%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 45,
+      "daysToEarnings": 44,
       "pool": "mega_cap"
     }
   ],

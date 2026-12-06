@@ -615,6 +615,16 @@ async function main() {
         if (missingZh.length) console.log(`WARN: 讀財報 no 繁中 company one-liner for ${missingZh.join(", ")} (shows Yahoo English; add to src/earnings-zh.js)`);
         else ok(`讀財報 繁中 company one-liners cover all ${all.length} cards`);
         if (whatItDoesText(all[0] || {}, "en").zh) fail("whatItDoesText: English UI must keep Yahoo text");
+        {
+          const { renderCard } = await import(pathToFileURL(path.join(ROOT, "src/earnings.js")).href);
+          const up = renderCard({ ticker: "UPX", nextEarningsDate: "2099-01-28", consensusEpsNext: 2.9106, revenueYoYPct: 11.7, epsYoYPct: 14.1, lastReport: { quarter: "2098-09-30", epsActual: 2.1 } });
+          const noEst = renderCard({ ticker: "NOE", nextEarningsDate: "2099-01-28", lastReport: { quarter: "2098-09-30", epsActual: 7.4 } });
+          const rep = renderCard({ ticker: "REP", nextEarningsDate: "2000-01-02", consensusEpsNext: 9.99, lastReport: { quarter: "1999-12-31", epsActual: 1.5, epsEstimate: 1.4, epsSurprisePct: 7.1 } });
+          if (!/2\.91/.test(up) || !/2\.10/.test(up) || /er-watch/.test(up)) fail("讀財報 upcoming card: EPS estimate tile (with last actual) required, no repeated 下一步 paragraph");
+          else if (!/7\.40/.test(noEst) || /er-watch/.test(noEst)) fail("讀財報 card without consensus must keep 上次 EPS tile and no empty paragraph");
+          else if (!/er-watch/.test(rep) || /9\.99/.test(rep)) fail("讀財報 reported card must keep the result paragraph and never show next-quarter consensus");
+          else ok("讀財報: upcoming cards show 這次 EPS 預估 tile (上季實際 reference) instead of a repeated paragraph; reported cards keep the result text");
+        }
         const zhSrc = fs.readFileSync(path.join(ROOT, "src/earnings-zh.js"), "utf8");
         if (/\d+(\.\d+)?\s*(%|億|萬|美元)/.test(zhSrc)) fail("earnings-zh.js must not contain numbers/metrics (descriptions only)");
         else ok("earnings-zh.js: plain descriptions, no numbers");

@@ -195,3 +195,6 @@
   .er-sched-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
   .er-sched-row:nth-child(2) { border-top: 0; }
 }
+
+/* 2026-12-06: EPS estimate tile — the "上季實際" reference line is secondary, not accent */
+.er-sub.er-sub-muted { color: var(--text-muted); font-family: var(--font); font-weight: 600; font-size: 0.74rem; }

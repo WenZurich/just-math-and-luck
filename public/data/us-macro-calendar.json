@@ -1,38 +1,22 @@
 {
-  "asOf": "2026-12-05T01:43:05.412Z",
+  "asOf": "2026-12-06T01:40:35.207Z",
   "market": "US",
   "timezone": "America/New_York",
   "timezoneLabel": "US ET",
   "window": {
-    "from": "2026-12-04",
-    "to": "2027-01-08"
+    "from": "2026-12-05",
+    "to": "2027-01-09"
   },
   "source": {
     "name": "XOOMAR",
     "url": "https://xoomar.com/api/markets/calendar",
     "docs": "https://xoomar.com/markets/api/calendar",
-    "remoteUpdatedAt": "2026-12-04T13:32:01.696Z",
+    "remoteUpdatedAt": "2026-12-03T17:30:05.827Z",
     "attribution": "Credit XOOMAR with a link to the dataset page on xoomar.com when you republish this data",
     "license": "https://xoomar.com/terms"
   },
   "stale": false,
   "events": [
-    {
-      "id": "nfp-2026-12-04T13:30:00.000Z",
-      "eventKey": "nfp",
-      "eventName": "Nonfarm Payrolls (Employment Situation)",
-      "shortName": "NFP",
-      "importance": "high",
-      "highImpact": true,
-      "scheduledAt": "2026-12-04T13:30:00.000Z",
-      "dayEt": "2026-12-04",
-      "periodLabel": "November 2026",
-      "source": "bls",
-      "officialUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
-      "actual": "-6.0000",
-      "previous": "144.0000",
-      "unit": "thousands, monthly change"
-    },
     {
       "id": "fomcDecision-2026-12-09T19:00:00.000Z",
       "eventKey": "fomcDecision",

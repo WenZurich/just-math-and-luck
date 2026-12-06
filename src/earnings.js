@@ -215,22 +215,13 @@ function plainWatch(row, timing) {
     parts.push(t("earningsNextUnknown"));
     return parts.join("");
   }
-  if (timing.state === "upcoming" || timing.state === "today") {
-    parts.push(
-      timing.state === "today"
-        ? t("earningsWatchToday")
-        : t("earningsWatchUpcoming", { date: row.nextEarningsDate, n: timing.days })
-    );
-    if (row.consensusEpsNext != null) parts.push(t("earningsWatchConsensus", { e: fmtNum(row.consensusEpsNext, 2) }));
-    const rev = fmtPct(row.revenueYoYPct);
-    const eps = fmtPct(row.epsYoYPct);
-    if (rev && eps) parts.push(t("earningsWatchTrend", { rev, eps }));
-    return parts.join("");
-  }
+  // 2026-12-06: upcoming / today cards no longer print a paragraph that restated the date, countdown
+  // and YoY tiles word for word; the only new number it carried (consensus EPS) is now its own tile.
+  if (timing.state === "upcoming" || timing.state === "today") return "";
   return row.whatToWatch || "";
 }
 
-function renderCard(row, { hot = false } = {}) {
+export function renderCard(row, { hot = false } = {}) {
   if (!row) return "";
   const timing = earningsTiming(row);
   const reported = timing.state === "reported";
@@ -247,6 +238,19 @@ function renderCard(row, { hot = false } = {}) {
     : null;
   const watch = plainWatch(row, timing);
   const does = whatItDoesText(row);
+  const estEps = !reported && row.consensusEpsNext != null && Number.isFinite(Number(row.consensusEpsNext))
+    ? fmtNum(row.consensusEpsNext, 2)
+    : null;
+  const prevActual =
+    row.lastReport?.epsActual != null
+      ? t("earningsEpsPrevActualNoQ", {
+          a: fmtNum(row.lastReport.epsActual, 2),
+          q: row.lastReport.quarter || "",
+        })
+      : "";
+  const estHtml = estEps
+    ? `${cell(estEps)}${prevActual ? `<span class="er-sub er-sub-muted"${row.lastReport?.quarter ? ` title="${escapeHtml(t("earningsEpsPrevActual", { a: fmtNum(row.lastReport.epsActual, 2), q: row.lastReport.quarter }))}"` : ""}>${escapeHtml(prevActual)}</span>` : ""}`
+    : null;
   const lastEps =
     row.lastReport?.epsActual != null
       ? `${fmtNum(row.lastReport.epsActual, 2)}${
@@ -276,7 +280,7 @@ function renderCard(row, { hot = false } = {}) {
       </div>
       <div class="er-metrics">
         ${metricBlock(reported ? t("earningsLatestDate") : t("earningsNextDate"), nextHtml, true)}
-        ${metricBlock(t("earningsLastEps"), cell(lastEps), true)}
+        ${estHtml ? metricBlock(t("earningsEpsEst"), estHtml, true) : metricBlock(t("earningsLastEps"), cell(lastEps), true)}
         ${metricBlock(t("earningsRevYoy"), cell(fmtPct(row.revenueYoYPct)))}
         ${metricBlock(t("earningsEpsYoy"), cell(fmtPct(row.epsYoYPct)))}
         ${metricBlock(t("earningsPe"), cell(fmtNum(row.pe, 1)))}
