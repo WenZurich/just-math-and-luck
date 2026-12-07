@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-06T01:40:35.207Z",
+  "asOf": "2026-12-07T00:04:53.726Z",
   "market": "US",
   "timezone": "America/New_York",
   "timezoneLabel": "US ET",
   "window": {
-    "from": "2026-12-05",
-    "to": "2027-01-09"
+    "from": "2026-12-06",
+    "to": "2027-01-10"
   },
   "source": {
     "name": "XOOMAR",

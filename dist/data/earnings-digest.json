@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-06T01:40:42.950Z",
+  "asOf": "2026-12-07T00:04:08.438Z",
   "market": "US",
   "twStub": {
     "status": "planned",
@@ -446,7 +446,7 @@
       ],
       "whatToWatch": "關注 2026-12-09 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +85.5%（Yahoo）；獲利成長約 +215.3%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 3,
+      "daysToEarnings": 2,
       "pool": "mega_cap"
     },
     {
@@ -493,7 +493,7 @@
       ],
       "whatToWatch": "關注 2026-12-17 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +379.3%（Yahoo）；獲利成長約 +1059.5%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 11,
+      "daysToEarnings": 10,
       "pool": "mega_cap"
     },
     {
@@ -540,7 +540,7 @@
       ],
       "whatToWatch": "關注 2026-12-10 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +11.1%（Yahoo）；獲利成長約 +15%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 4,
+      "daysToEarnings": 3,
       "pool": "mega_cap"
     },
     {
@@ -591,7 +591,7 @@
       ],
       "whatToWatch": "關注 2026-12-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +29.6%（Yahoo）；獲利成長約 +54.5%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 8,
+      "daysToEarnings": 7,
       "pool": "mega_cap+most_actives"
     },
     {
@@ -642,7 +642,7 @@
       ],
       "whatToWatch": "關注 2026-12-08 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +42.4%（Yahoo）；獲利成長約 +89.3%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 2,
+      "daysToEarnings": 1,
       "pool": "mega_cap"
     },
     {
@@ -693,7 +693,7 @@
       ],
       "whatToWatch": "關注 2026-12-17 前後的營收與 EPS 是否達預估；近期營收 YoY 約 -4.3%（Yahoo）；獲利成長約 -2.1%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 11,
+      "daysToEarnings": 10,
       "pool": "mega_cap"
     },
     {
@@ -795,7 +795,7 @@
       ],
       "whatToWatch": "關注 2027-01-12 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +4801.3%（Yahoo）；獲利成長約 +27.7%（Yahoo earningsGrowth）；本益比暫缺，勿硬套估值",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 37,
+      "daysToEarnings": 36,
       "pool": "most_actives"
     },
     {
@@ -846,7 +846,7 @@
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.2%（Yahoo）；獲利成長約 +9.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 39,
+      "daysToEarnings": 38,
       "pool": "mega_cap"
     },
     {
@@ -897,7 +897,7 @@
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.8%（Yahoo）；獲利成長約 +8.2%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 39,
+      "daysToEarnings": 38,
       "pool": "mega_cap"
     },
     {
@@ -948,7 +948,7 @@
       ],
       "whatToWatch": "關注 2027-01-15 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +3.4%（Yahoo）；獲利成長約 -12.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 40,
+      "daysToEarnings": 39,
       "pool": "mega_cap"
     },
     {
@@ -999,7 +999,7 @@
       ],
       "whatToWatch": "關注 2027-01-19 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +11.8%（Yahoo）；獲利成長約 +47.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 44,
+      "daysToEarnings": 43,
       "pool": "mega_cap"
     },
     {
@@ -1046,7 +1046,54 @@
       ],
       "whatToWatch": "關注 2027-01-19 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +23.3%（Yahoo）；獲利成長約 +38.8%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 44,
+      "daysToEarnings": 43,
+      "pool": "mega_cap"
+    },
+    {
+      "ticker": "GE",
+      "name": "GE Aerospace",
+      "ok": true,
+      "blocker": null,
+      "nextEarningsDate": "2027-01-21",
+      "nextEarningsDateIsEstimate": true,
+      "lastReport": {
+        "period": "-1q",
+        "quarter": "2026-09-30",
+        "currency": "USD",
+        "epsGaap": null,
+        "epsGaapSource": null,
+        "epsGaapCheck": null,
+        "epsActual": 2.25,
+        "epsEstimate": 2.0199,
+        "epsSurprisePct": 11.39,
+        "epsActualSource": "Yahoo earningsHistory (epsActual/epsEstimate)",
+        "epsEstimateSource": "Yahoo earningsHistory (epsActual/epsEstimate)",
+        "epsBasis": "provider-pair",
+        "epsBasisNote": null
+      },
+      "revenueYoYPct": 15.9,
+      "revenueYoYSource": "Yahoo financialData.revenueGrowth",
+      "epsYoYPct": 8.9,
+      "epsYoYSource": "Yahoo financialData.earningsGrowth",
+      "pe": 38.49,
+      "forwardPe": 36.21,
+      "marketCap": 348053602304,
+      "consensusEpsNext": 2.0293,
+      "consensusRevNext": 13298054320,
+      "whatItDoes": "General Electric Company, doing business as GE Aerospace, designs and produces commercial and defense aircraft engines, integrated engine components, electric power, and aircraft systems.",
+      "missingFields": [],
+      "sources": [
+        "Yahoo Finance quoteSummary (calendarEvents, earningsHistory, financialData, summaryDetail, summaryProfile)",
+        "EPS basis check: Yahoo timeseries GAAP diluted EPS, with SEC companyfacts EarningsPerShareDiluted fallback when the timeseries is empty; Nasdaq earnings-surprise only when the Yahoo pair looks GAAP-vs-adjusted"
+      ],
+      "notes": [
+        "下次財報約 2027-01-21（預估日）",
+        "最近一季（2026-09-30）：EPS 2.25",
+        "市場預估下次 EPS 約 2.0293（Yahoo）"
+      ],
+      "whatToWatch": "關注 2027-01-21 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +15.9%（Yahoo）；獲利成長約 +8.9%（Yahoo earningsGrowth）",
+      "selectionTag": "calendar_highlight_within_45d",
+      "daysToEarnings": 45,
       "pool": "mega_cap"
     }
   ],
@@ -1057,6 +1104,6 @@
     "fallbackWindowDays": 45,
     "mostActivesOk": true,
     "mostActivesError": null,
-    "count": 13
+    "count": 14
   }
 }
