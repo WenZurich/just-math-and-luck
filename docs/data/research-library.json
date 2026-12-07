@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-04T10:09:00+08:00",
+    "updated": "2026-12-07T10:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -14782,6 +14782,170 @@
         "knowledge-cutoff",
         "backtest-evaluation",
         "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-llm-trend-chasing-nasdaq100-prospective-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Do Large Language Models Chase Trends? Evidence from Look-Ahead-Free Daily Forecasts of the Nasdaq-100",
+      "titleLocalized": {
+        "zh-Hant": "AI 會追漲殺跌嗎？五個大型語言模型每天預測那斯達克 100 的實測",
+        "en": "Do Large Language Models Chase Trends? Evidence from Look-Ahead-Free Daily Forecasts of the Nasdaq-100",
+        "zh-Hans": "AI 会追涨杀跌吗？五个大型语言模型每天预测纳斯达克 100 的实测",
+        "ja": "LLM はトレンドを追うか：ナスダック100 の先読みなし日次予測による検証"
+      },
+      "authors": [
+        "Yujing Liu"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.04972, cs.LG / cs.CL / q-fin.ST, Dec 2026) that tests LLMs prospectively instead of on history they may have memorised. Five models released before the test window forecast the Nasdaq-100 every trading day from 2025-09-02 to 2026-11-23 (point forecast plus 80% interval at 1, 5 and 21 trading days), varying the price window in the prompt (5/20/60 days) and the framing (anonymous series, named index, named index with a time-gated news tool); a scramble test certifies no look-ahead. Across about 32.5k forecasts the models extrapolate: the 1-day forecast loads positively on the latest daily return in 41 of 45 cells while the realised coefficient is slightly negative (about -0.08), and errors are predictable from that return. Weights on past returns have a median half-life of about 1.8 days that does not lengthen with more history. Stated 80% intervals cover only about 67/60/57% of outcomes. No setting beats a no-change forecast in squared error, direction is at chance, and no long-short rule beats buy-and-hold after sampling error. 5-day-window forecasts turn bearish a median 5 trading days after peaks, 60-day windows 21 days. For this site: treat raw LLM index/price forecasts as a recency-biased echo of the last move, not a signal. Methodology/negative result.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.04972. Prospective test: 5 pre-released LLMs forecast the Nasdaq-100 daily (2025-09 to 2026-11, ~32.5k forecasts). They extrapolate the latest daily return (positive loading in 41/45 cells vs realised ~-0.08), half-life ~1.8 days, 80% intervals cover only ~57–67%, nothing beats a no-change forecast or buy-and-hold. Site use: do not use raw LLM price forecasts as signals.",
+        "zh-Hant": "arXiv 論文（2612.04972），作者 Yujing Liu。為避免 AI「背答案」，改做事前實測：五個在測試期前就發布的大型語言模型，從 2025-09-02 到 2026-11-23 每個交易日預測那斯達克 100（1、5、21 日後的點預測與 80% 區間），並改變提示裡的價格天數（5／20／60 日）和呈現方式（匿名序列、寫出指數名稱、再加只能查當時新聞的工具），用打亂測試確認沒有偷看未來。約 3.25 萬筆預測顯示模型會「外推」：45 種設定中有 41 種把隔日預測往昨天漲跌的方向推，但實際上昨天漲跌對隔日略呈反向（係數約 -0.08）；對過去報酬的權重半衰期中位數僅約 1.8 天，給更多歷史也不會拉長。宣稱 80% 的區間實際只涵蓋約 67%／60%／57%。沒有任何設定贏過「明天不變」的預測，方向命中率等於擲硬幣，多空規則也沒贏過買進持有。用 5 日資料的預測在高點後中位數 5 個交易日才轉空，60 日資料則要 21 日。對本站：AI 直接預測指數漲跌只是在重複最近走勢，不能當訊號。",
+        "zh-Hans": "arXiv 论文（2612.04972）。事前实测：五个测试期前发布的大型语言模型每天预测纳斯达克 100（2025-09 至 2026-11，约 3.25 万笔）。模型会外推昨天的涨跌（45 种设定中 41 种为正向，实际约 -0.08），半衰期约 1.8 天，80% 区间实际只涵盖约 57–67%，没有设定赢过“明天不变”或买进持有。对本站：不要把 AI 直接的价格预测当讯号。",
+        "ja": "arXiv 論文（2612.04972）。事前検証：テスト期間前に公開された 5 つの LLM がナスダック100 を毎日予測（2025-09〜2026-11、約 3.25 万件）。直近の日次リターンを外挿（45 設定中 41 で正の係数、実現値は約 -0.08）、半減期約 1.8 日、80% 区間の実カバー率は約 57〜67%、「変化なし」予測や買い持ちに勝つ設定なし。本サイト：LLM の生の価格予測はシグナルに使わない。"
+      },
+      "formulas": [
+        "extrapolation test: regress forecast_{t+1} on r_t; paper finds positive loading in 41/45 model-framing-window cells vs realised β(r_{t+1} on r_t) ≈ -0.083",
+        "interval calibration: coverage = share of outcomes inside stated 80% interval; paper reports ≈ 67% / 60% / 57% at h = 1 / 5 / 21 days; LLM bands ≈ point ± 1.28·σ·√h",
+        "baseline rule idea: any model forecast must beat the no-change forecast (MSE) and buy-and-hold (after sampling error) before use",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "研究讓五個 AI 模型每天預測那斯達克 100，而且是事前測，不怕 AI 背答案",
+        "AI 會把「昨天漲／跌」直接延伸到明天，但實際上隔天常常反過來一點",
+        "AI 說有 80% 把握的區間，實際只命中約 6 成",
+        "本站想法：AI 直接預測指數漲跌不能當選股訊號；只是候選觀察"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "研究讓五個 AI 模型每天預測那斯達克 100，而且是事前測，不怕 AI 背答案",
+          "AI 會把「昨天漲／跌」直接延伸到明天，但實際上隔天常常反過來一點",
+          "AI 說有 80% 把握的區間，實際只命中約 6 成",
+          "本站想法：AI 直接預測指數漲跌不能當選股訊號；只是候選觀察"
+        ],
+        "zh-Hans": [
+          "研究让五个 AI 模型每天预测纳斯达克 100，而且是事前测，不怕 AI 背答案",
+          "AI 会把“昨天涨／跌”直接延伸到明天，但实际上隔天常常反过来一点",
+          "AI 说有 80% 把握的区间，实际只命中约 6 成",
+          "本站想法：AI 直接预测指数涨跌不能当选股讯号；只是候选观察"
+        ],
+        "en": [
+          "Five AI models forecast the Nasdaq-100 every day, tested prospectively so they could not have memorised the answers",
+          "The models push yesterday's move into tomorrow, while the real next day tends to reverse slightly",
+          "Their '80% sure' ranges caught only about 60% of outcomes",
+          "Site idea: raw AI index forecasts are not a pick signal; watch only"
+        ],
+        "ja": [
+          "5 つの AI モデルが毎日ナスダック100 を予測。事前検証なので答えの暗記はない",
+          "AI は前日の値動きをそのまま翌日に延長するが、実際の翌日はやや反転しがち",
+          "「80% の確信」とした範囲の的中は約 6 割",
+          "本サイト：AI の生の指数予測は銘柄選択シグナルにしない；ウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Prospective, look-ahead-free evaluation of LLM index forecasts (negative result: extrapolation of last return, under-covered intervals, no edge vs no-change or buy-and-hold). Evaluation guardrail for any LLM-derived feature, not a return signal. Figures paraphrased from the arXiv abstract (v1). No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.04972"
+      ],
+      "tags": [
+        "us",
+        "llm",
+        "nasdaq-100",
+        "forecasting",
+        "extrapolation",
+        "recency-bias",
+        "interval-calibration",
+        "look-ahead-bias",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-tw-historical-high-retail-price-formation-2025",
+      "market": "TW",
+      "type": "paper",
+      "title": "Price formation around historical highs in retail-dominated stock markets: Evidence from Taiwan",
+      "titleLocalized": {
+        "zh-Hant": "散戶為主的市場裡，股價突破歷史新高之後會怎樣？台股證據",
+        "en": "Price formation around historical highs in retail-dominated stock markets: Evidence from Taiwan",
+        "zh-Hans": "散户为主的市场里，股价突破历史新高之后会怎样？台股证据",
+        "ja": "個人投資家主体の市場における過去最高値付近の価格形成：台湾株の証拠"
+      },
+      "authors": [
+        "ShaoChen Lee",
+        "Robin K. Chou"
+      ],
+      "year": 2025,
+      "shelf": "market_analysis",
+      "summary": "Pacific-Basin Finance Journal vol. 93 (2025), article 102853. Studies how prices behave near the psychological barrier of a stock's historical high in Taiwan, where individual investors make up about 74% of trading volume. Unlike institution-dominated markets, where stocks nearing historical highs tend to see negative returns, the authors report that when Taiwan stocks move above their historical highs, investor behaviour shifts from overreaction to underreaction, which produces positive subsequent returns. The effect is strongest in small caps with heavier retail ownership, depends on investor sophistication, varies with trading volume, and is seasonal — returns concentrate between November and April. For this site: a candidate 'break above all-time high' flag for TW small caps (volume-conditioned, season-aware), to be backtested net of costs and TW price limits before any use. Summary in our own words from the public abstract; no return magnitudes were taken from the paper.",
+      "summaryLocalized": {
+        "en": "Pacific-Basin Finance Journal 93 (2025) 102853. In Taiwan (retail ~74% of volume), stocks breaking above their historical highs shift from overreaction to underreaction and earn positive returns afterwards — strongest in retail-heavy small caps, volume-dependent, concentrated Nov–Apr. Site use: candidate ATH-breakout flag for TW small caps, backtest first.",
+        "zh-Hant": "Pacific-Basin Finance Journal 第 93 卷（2025），文章 102853，作者 ShaoChen Lee、Robin K. Chou。研究台股（散戶約占成交量 74%）股價接近「歷史新高」這道心理關卡時怎麼走。以法人為主的市場裡，股價接近歷史新高後常常偏弱；但作者發現台股一旦「突破」歷史新高，投資人會從反應過度轉為反應不足，之後報酬為正。效果在散戶持股多的小型股最明顯，和投資人專業程度、成交量都有關，而且有季節性——報酬集中在 11 月到隔年 4 月。對本站：可當台股小型股「突破歷史新高」候選旗標（搭配成交量與季節），須先扣成本、考慮漲跌幅限制回測。摘要依公開摘要自行改寫，未引用論文報酬數字。",
+        "zh-Hans": "Pacific-Basin Finance Journal 第 93 卷（2025）102853。台股（散户约占成交量 74%）突破历史新高后，投资人由反应过度转为反应不足，之后报酬为正；散户持股多的小型股最明显，与成交量有关，集中在 11 月至隔年 4 月。对本站：台股小型股“突破历史新高”候选旗标，须先回测。",
+        "ja": "Pacific-Basin Finance Journal 93 巻（2025）102853。台湾（個人投資家が売買高の約 74%）では過去最高値を上抜けると過剰反応から過小反応へ移り、その後のリターンはプラス。個人保有の多い小型株で顕著、出来高に依存、11〜4 月に集中。本サイト：台湾小型株の最高値ブレイク候補フラグ、まずバックテスト。"
+      },
+      "formulas": [
+        "ATH flag: ath_break_t = 1 if close_t > max(close_{0..t-1}) (full listed history), else 0",
+        "conditioning ideas from abstract: small market cap, high retail ownership, trading-volume bucket, calendar month ∈ {Nov..Apr}",
+        "evaluation idea: forward return after ath_break vs matched non-break stocks, net of costs and TW ±10% daily limit",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "台股散戶多（約占成交量 7 成 4），股價接近歷史新高時的反應和美股不同",
+        "台股一旦突破歷史新高，之後傾向繼續漲（大家反應不夠快）",
+        "小型股、散戶持股多的最明顯，而且集中在 11 月到隔年 4 月",
+        "本站想法：台股「突破歷史新高」可當候選旗標，要先回測；只是候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "台股散戶多（約占成交量 7 成 4），股價接近歷史新高時的反應和美股不同",
+          "台股一旦突破歷史新高，之後傾向繼續漲（大家反應不夠快）",
+          "小型股、散戶持股多的最明顯，而且集中在 11 月到隔年 4 月",
+          "本站想法：台股「突破歷史新高」可當候選旗標，要先回測；只是候選"
+        ],
+        "zh-Hans": [
+          "台股散户多（约占成交量 7 成 4），股价接近历史新高时的反应和美股不同",
+          "台股一旦突破历史新高，之后倾向继续涨（大家反应不够快）",
+          "小型股、散户持股多的最明显，而且集中在 11 月到隔年 4 月",
+          "本站想法：台股“突破历史新高”可当候选旗标，要先回测；只是候选"
+        ],
+        "en": [
+          "Taiwan is retail-heavy (~74% of volume), so prices near all-time highs behave differently from the US",
+          "Once a Taiwan stock breaks above its all-time high, it tends to keep rising (investors under-react)",
+          "Strongest in retail-heavy small caps, and concentrated from November to April",
+          "Site idea: a TW 'new all-time high' flag as a candidate, backtest first; candidate only"
+        ],
+        "ja": [
+          "台湾は個人投資家が多く（売買高の約 74%）、最高値付近の値動きが米国と異なる",
+          "台湾株は過去最高値を上抜けると上昇が続きやすい（反応不足）",
+          "個人保有の多い小型株で顕著、11 月〜4 月に集中",
+          "本サイト：台湾株の「最高値更新」フラグを候補に、まずバックテスト；候補のみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Peer-reviewed TW evidence that breaking above historical highs is followed by positive returns (underreaction), strongest in retail-heavy small caps, volume-dependent, Nov–Apr seasonal. Possible future TW breakout flag; needs own net-of-cost backtest with TW price limits. Paraphrased from the public abstract (IDEAS/RePEc); no return magnitudes quoted. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://doi.org/10.1016/j.pacfin.2025.102853",
+        "https://ideas.repec.org/a/eee/pacfin/v93y2025ics0927538x25001908.html"
+      ],
+      "tags": [
+        "tw",
+        "historical-high",
+        "all-time-high",
+        "breakout",
+        "retail-investors",
+        "underreaction",
+        "small-cap",
+        "seasonality",
+        "anchoring"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
