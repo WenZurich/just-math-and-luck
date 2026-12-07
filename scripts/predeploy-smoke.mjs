@@ -810,6 +810,24 @@ async function main() {
       if (badContrib) fail(`soxl contribution ≠ weight×move/100 for ${badContrib.ticker}`);
       else ok("soxl contribution = weight × move ÷ 100");
       if (desk.holdings.some((h) => h.instrumentType !== "equity" && h.changePct != null)) fail("soxl cash/swap rows must not carry a daily move");
+      try {
+        const { groupSoxlHoldings } = await import(pathToFileURL(path.join(ROOT, "src/soxl.js")).href);
+        const cash = desk.holdings.filter((h) => h.instrumentType === "cash_equivalent");
+        const items = groupSoxlHoldings(desk.holdings);
+        const groups = items.filter((it) => it.kind === "cashGroup");
+        const singles = items.filter((it) => it.kind === "single").map((it) => it.h);
+        const sum = cash.reduce((a, h) => a + h.weightPct, 0);
+        const synth = groupSoxlHoldings([{ instrumentType: "equity", ticker: "X", weightPct: 3 }, { instrumentType: "cash_equivalent", name: "only", weightPct: 9 }]);
+        if (cash.length >= 2 && groups.length !== 1) fail(`soxl cash group: expected 1 group row, got ${groups.length}`);
+        else if (cash.length >= 2 && Math.abs(groups[0].weightPct - sum) > 1e-9) fail("soxl cash group weight ≠ sum of member N-PORT weights");
+        else if (cash.length >= 2 && groups[0].members.length !== cash.length) fail("soxl cash group lost a member");
+        else if (singles.some((h) => h.instrumentType === "cash_equivalent") || singles.length + cash.length !== desk.holdings.length) fail("soxl cash group: equity/swap rows changed");
+        else if (cash.length >= 2 && items.findIndex((it) => it.kind === "cashGroup") !== desk.holdings.findIndex((h) => h.instrumentType === "cash_equivalent")) fail("soxl cash group not at first cash position");
+        else if (synth.length !== 2 || synth.some((it) => it.kind !== "single")) fail("soxl single cash line must stay a normal row");
+        else ok(`soxl holdings: ${cash.length} cash/money-fund lines → 1 row ${sum.toFixed(2)}% (members listed), ${desk.holdings.length} → ${items.length} rows; single cash line untouched`);
+      } catch (e) {
+        fail(`soxl cash group check threw: ${e.message}`);
+      }
       const entityNews = (desk.news || []).find((n) => /&(amp|lt|gt|quot|#\d+);|<\/?p>/i.test(`${n.title} ${n.summary || ""}`));
       if (entityNews) fail(`soxl news has raw HTML entities: ${entityNews.title}`);
       else ok("soxl news text has no raw HTML entities");

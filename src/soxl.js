@@ -47,6 +47,38 @@ function fmtMoney(n, d = 2) {
 }
 
 /** Cards shown before the 「較早的新聞」 disclosure. */
+/** Data writer's generic "no stock-specific news" line (scripts/fetch-soxl.mjs). Shown as a short note instead. */
+const GENERIC_NO_NEWS = /^近期沒有公開報導特別點名這檔/;
+
+/**
+ * 2026-12-07: several cash / money-market fund lines (same explanation, no daily move) collapse into
+ * one row placed where the first one sat; members stay listed (name + N-PORT weight) in a <details>.
+ * Display only — weights are summed as reported; nothing else is computed.
+ */
+export function groupSoxlHoldings(holdings) {
+  const list = Array.isArray(holdings) ? holdings : [];
+  const cash = list.filter((h) => h && h.instrumentType === "cash_equivalent");
+  if (cash.length < 2) return list.map((h) => ({ kind: "single", h }));
+  const out = [];
+  let placed = false;
+  for (const h of list) {
+    if (h && h.instrumentType === "cash_equivalent") {
+      if (!placed) {
+        placed = true;
+        const weighted = cash.filter((m) => Number.isFinite(m.weightPct));
+        out.push({
+          kind: "cashGroup",
+          members: cash,
+          weightPct: weighted.length ? weighted.reduce((a, m) => a + m.weightPct, 0) : null,
+          reasons: [...new Set(cash.flatMap((m) => (Array.isArray(m.reasons) ? m.reasons : [])))],
+          sources: [...new Set(cash.flatMap((m) => (Array.isArray(m.sources) ? m.sources : [])))],
+        });
+      }
+    } else out.push({ kind: "single", h });
+  }
+  return out;
+}
+
 export const SOXL_NEWS_HEAD = 6;
 
 /** Newest first by YYYY-MM-DD `published`; undated items keep their order at the end. */
@@ -194,8 +226,19 @@ function paint(root, data) {
   const typeLabel = (it) => t(TYPE_KEY[it] || "soxlTypeOther");
   const mdDate = (iso) => (/^\d{4}-(\d{2})-(\d{2})$/.test(iso || "") ? `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}` : iso || "");
   const moveDay = holdings.find((h) => h.changePctAsOf)?.changePctAsOf || null;
-  const rows = holdings
-    .map((h) => {
+  const srcLinks = (srcs) =>
+    srcs.length
+      ? `<div class="sx-srcs">${srcs
+          .slice(0, 3)
+          .map(
+            (u, i) =>
+              `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("soxlSourceN", { n: String(i + 1) }))}</a>`
+          )
+          .join(" · ")}</div>`
+      : "";
+  const reasonItem = (r) =>
+    GENERIC_NO_NEWS.test(r) ? `<li class="sx-generic">${escapeHtml(t("soxlNoStockNews"))}</li>` : `<li>${escapeHtml(r)}</li>`;
+  const singleRow = (h) => {
       const isEquity = h.instrumentType === "equity";
       const label = h.ticker || typeLabel(h.instrumentType);
       const chgCls = dirClass(h.changePct);
@@ -219,21 +262,35 @@ function paint(root, data) {
           ${h.contributionPct != null ? `${escapeHtml(fmtMoney(h.contributionPct, 3))} <span class="sx-unit">${escapeHtml(t("soxlPp"))}</span>*` : `<span class="sx-na">${escapeHtml(noMove)}</span>`}
         </td>
         <td class="sx-reasons" data-label="${escapeHtml(t("soxlColReasons"))}">
-          <ul>${reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
-          ${
-            srcs.length
-              ? `<div class="sx-srcs">${srcs
-                  .slice(0, 3)
-                  .map(
-                    (u, i) =>
-                      `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("soxlSourceN", { n: String(i + 1) }))}</a>`
-                  )
-                  .join(" · ")}</div>`
-              : ""
-          }
+          <ul>${reasons.map(reasonItem).join("")}</ul>
+          ${srcLinks(srcs)}
         </td>
       </tr>`;
-    })
+  };
+  const cashGroupRow = (g) => {
+    const na = `<span class="sx-na">${escapeHtml(t("soxlNoDailyMove"))}</span>`;
+    return `<tr class="sx-row sx-row-cash_equivalent sx-row-cash-group">
+        <td class="sx-cell-name">
+          <div class="sx-tk">${escapeHtml(t("soxlTypeCash"))}</div>
+          <div class="sx-name">${escapeHtml(t("soxlCashGroupName", { n: String(g.members.length) }))}</div>
+        </td>
+        <td class="sx-num" data-label="${escapeHtml(t("soxlColWeight"))}">${g.weightPct != null ? escapeHtml(fmtNum(g.weightPct, 2)) + "%" : "—"}</td>
+        <td class="sx-num" data-label="${escapeHtml(t("soxlColReturn"))}">${na}</td>
+        <td class="sx-num" data-label="${escapeHtml(t("soxlColContrib"))}">${na}</td>
+        <td class="sx-reasons" data-label="${escapeHtml(t("soxlColReasons"))}">
+          <ul>${g.reasons.map(reasonItem).join("")}</ul>
+          <details class="sx-cash-list">
+            <summary>${escapeHtml(t("soxlCashGroupList", { n: String(g.members.length) }))}</summary>
+            <ul>${g.members
+              .map((m) => `<li><span>${escapeHtml(m.name || "")}</span><span class="sx-cash-w">${m.weightPct != null ? escapeHtml(fmtNum(m.weightPct, 2)) + "%" : "—"}</span></li>`)
+              .join("")}</ul>
+          </details>
+          ${srcLinks(g.sources)}
+        </td>
+      </tr>`;
+  };
+  const rows = groupSoxlHoldings(holdings)
+    .map((it) => (it.kind === "cashGroup" ? cashGroupRow(it) : singleRow(it.h)))
     .join("");
 
   const holdingsLead = data?.holdingsAsOf
