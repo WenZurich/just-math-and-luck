@@ -2863,6 +2863,39 @@ body.nav-more-open {
   line-height: 1.55;
   color: var(--text);
 }
+/* 選股邏輯: 「不會做什麼／舉例」收進每條規則的折疊列 (2026-12-08) */
+.logic-rule-more {
+  margin: 0.2rem 0 0;
+}
+.logic-rule-more > summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--accent-strong);
+  border-radius: var(--radius-sm);
+}
+.logic-rule-more > summary::-webkit-details-marker { display: none; }
+.logic-rule-more > summary::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+.logic-rule-more[open] > summary::after { transform: translateY(20%) rotate(-135deg); }
+.logic-rule-more > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logic-rule-more > summary::after { transition: transform 0.15s ease; }
+}
 .logic-phase-note {
   margin-left: 0.35rem;
   color: var(--text-muted);

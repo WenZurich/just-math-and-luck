@@ -1112,6 +1112,7 @@ export default {
   logicLblWhen: "何时进出",
   logicLblRefuse: "不会做什么",
   logicLblExample: "举例",
+  logicRuleMore: "看限制与举例",
   logicOpenStrategies: "开启策略页",
   logicOpenPaper: "开启模拟页",
   logicFootnote: "以上说明供对照筛选规则，不是投资建议。经典方法只采用公开数字算得出来的部分，不搬运受著作权保护的原文。",

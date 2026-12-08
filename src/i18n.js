@@ -1200,6 +1200,7 @@ const zhHant = {
   logicLblWhen: "何時進出",
   logicLblRefuse: "不會做什麼",
   logicLblExample: "舉例",
+  logicRuleMore: "看限制與舉例",
   logicOpenStrategies: "開啟策略頁",
   logicOpenPaper: "開啟模擬頁",
   logicFootnote: "以上說明供對照篩選規則，不是投資建議。經典方法只採用公開數字算得出來的部分，不搬運受著作權保護的原文。",

@@ -135,9 +135,14 @@ function rule(id) {
     <dl class="logic-rule-dl">
       ${row("logicLblDoes", `logic${id}Does`)}
       ${row("logicLblWhen", `logic${id}When`)}
-      ${row("logicLblRefuse", `logic${id}Refuse`)}
-      ${row("logicLblExample", `logic${id}Example`)}
     </dl>
+    <details class="logic-rule-more">
+      <summary>${escapeHtml(t("logicRuleMore"))}</summary>
+      <dl class="logic-rule-dl">
+        ${row("logicLblRefuse", `logic${id}Refuse`)}
+        ${row("logicLblExample", `logic${id}Example`)}
+      </dl>
+    </details>
   </article>`;
 }
 

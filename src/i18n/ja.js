@@ -1112,6 +1112,7 @@ export default {
   logicLblWhen: "いつ売買するか",
   logicLblRefuse: "しないこと",
   logicLblExample: "例",
+  logicRuleMore: "しないことと例",
   logicOpenStrategies: "戦略ページを開く",
   logicOpenPaper: "模擬口座を開く",
   logicFootnote: "この説明は選別規則の対照用であり、投資助言ではありません。古典的な方法は、公開の数字で計算できる部分だけを使い、著作権のある原文は写しません。",

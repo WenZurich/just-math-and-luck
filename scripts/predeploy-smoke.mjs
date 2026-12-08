@@ -2876,6 +2876,25 @@ async function main() {
     else ok(`模擬 衍生性: ${checked} settle card(s) from live ledger — no raw URL, −NT$/−US$ sign, official source link; phone fill cards; signed P&L; plain copy x4 locales`);
   }
 
+  // 選股邏輯 phone length (2026-12-08): each rule shows 在做什麼 + 何時進出; 不會做什麼 + 舉例 sit in a native <details>.
+  {
+    const errs = [];
+    const lg = fs.readFileSync(path.join(ROOT, "src/logic.js"), "utf8");
+    const ruleFn = lg.slice(lg.indexOf("function rule(id)"), lg.indexOf("export function renderLogicSection"));
+    const det = ruleFn.indexOf('<details class="logic-rule-more">');
+    if (det < 0) errs.push("rule() needs <details class=\"logic-rule-more\">");
+    if (!/<summary>/.test(ruleFn)) errs.push("rule() details needs a <summary>");
+    for (const k of ["logicLblDoes", "logicLblWhen"]) if (ruleFn.indexOf(k) < 0 || ruleFn.indexOf(k) > det) errs.push(`${k} must stay visible (before details)`);
+    for (const k of ["logicLblRefuse", "logicLblExample"]) if (ruleFn.indexOf(k) < det) errs.push(`${k} must sit inside details`);
+    const css = fs.readFileSync(path.join(ROOT, "src/style.css"), "utf8");
+    if (!/\.logic-rule-more > summary \{[^}]*min-height: 44px/.test(css)) errs.push("logic-rule-more summary needs 44px target");
+    for (const f of ["src/i18n.js", "src/i18n/en.js", "src/i18n/ja.js", "src/i18n/zh-Hans.js"]) {
+      if (!/\blogicRuleMore:\s*"[^"]+"/.test(fs.readFileSync(path.join(ROOT, f), "utf8"))) errs.push(`${f} missing logicRuleMore`);
+    }
+    if (errs.length) fail(`選股邏輯 rule fold: ${errs.join("; ")}`);
+    else ok("選股邏輯: 在做什麼/何時進出 visible; 不會做什麼/舉例 in native <details> (44px summary); label x4 locales");
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }

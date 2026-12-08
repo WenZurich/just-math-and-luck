@@ -1125,6 +1125,7 @@ export default {
   logicLblWhen: "When it trades",
   logicLblRefuse: "What it will not do",
   logicLblExample: "Example",
+  logicRuleMore: "Limits and example",
   logicOpenStrategies: "Open Strategies",
   logicOpenPaper: "Open Paper",
   logicFootnote: "This page explains the screening rules. It is not investment advice. Classic methods are used only where public numbers can compute them. Copyrighted source text is not copied.",
