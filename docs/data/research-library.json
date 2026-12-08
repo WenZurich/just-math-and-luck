@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-07T10:20:00+08:00",
+    "updated": "2026-12-08T10:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -14946,6 +14946,170 @@
         "small-cap",
         "seasonality",
         "anchoring"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-llm-lookahead-bias-measurement-mitigation-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Lookahead Bias in Large Language Models: Measurement and Mitigation",
+      "titleLocalized": {
+        "zh-Hant": "大型語言模型的「偷看未來」偏誤：怎麼量、怎麼避免",
+        "en": "Lookahead Bias in Large Language Models: Measurement and Mitigation",
+        "zh-Hans": "大型语言模型的“偷看未来”偏误：怎么量、怎么避免",
+        "ja": "大規模言語モデルの先読みバイアス：測定と緩和"
+      },
+      "authors": [
+        "Joseph Engelberg",
+        "Songrun He",
+        "Linying Lv",
+        "Asaf Manela",
+        "William Mullins",
+        "Luka Vulicevic",
+        "Jimmy Wu"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv survey/methods paper (2612.05165, q-fin.GN / cs.CL / econ.EM, Dec 2026). LLMs trained on recent data may already 'know' what happened after a historical news item, so backtests that feed them old news can look better than any live use would. Whether that bias matters is an empirical question per application, which needs benchmarks that are themselves free of lookahead. The authors review two fixes: (1) change the text — anonymise inputs so the model cannot link them to what it memorised, focusing on 'entity neutering', where the LLM itself iteratively strips identifying details (names, tickers, dates); (2) change the model — use chronologically consistent language models pretrained and instruction-tuned only on data available before each historical date. Both are illustrated on predicting stock returns from news, with guidance on which tool fits which research setting. For this site: a methodology guardrail — any LLM/news feature must be validated on neutered text or a time-cut model (or prospectively) before it can be considered. Summary in our own words from the public abstract; no result figures taken.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.05165 (Dec 2026). LLMs may have memorised what followed historical news, inflating backtests. Two fixes reviewed: anonymise inputs ('entity neutering' by the LLM itself) or use chronologically consistent models trained only on pre-period data; illustrated on news-based return prediction. Site use: validation guardrail for any LLM/news feature.",
+        "zh-Hant": "arXiv 2612.05165（2026 年 12 月），作者 Engelberg、He、Lv、Manela、Mullins 等。AI 語言模型用很新的資料訓練，可能早就「知道」舊新聞之後股價怎麼走，所以拿舊新聞回測會比實際使用好看。偏誤有多大要看用途，而且要用本身不偷看未來的基準來量。論文整理兩種解法：一是「改文字」——把公司名、代號、日期等可辨識資訊拿掉（讓模型自己反覆去識別化，稱為 entity neutering）；二是「改模型」——只用每個歷史時點以前的資料來訓練的「時間一致」模型。兩種方法都用「新聞預測股票報酬」示範，並說明不同研究情境該選哪個。對本站：任何 AI／新聞類訊號，必須先在去識別化文字、時間截斷模型或事前測試上驗證，才可考慮。摘要依公開摘要自行改寫，未引用結果數字。",
+        "zh-Hans": "arXiv 2612.05165（2026 年 12 月）。AI 语言模型可能早已记住旧新闻之后的走势，使回测虚高。两种解法：把可识别信息去掉（entity neutering），或只用历史时点以前资料训练的“时间一致”模型；以新闻预测报酬示范。对本站：AI／新闻类讯号的验证护栏。",
+        "ja": "arXiv 2612.05165（2026年12月）。LLM は過去ニュースの後の値動きを記憶している可能性があり、バックテストが過大評価される。対策は入力の匿名化（LLM 自身による entity neutering）と、各時点以前のデータのみで学習した時系列整合モデル。ニュースによるリターン予測で例示。本サイト：LLM／ニュース系特徴量の検証ガードレール。"
+      },
+      "formulas": [
+        "validation rule: an LLM/news feature passes only if its out-of-sample edge survives on (a) entity-neutered text (names/tickers/dates removed) or (b) a model with training cutoff < forecast date, or (c) prospective data",
+        "lookahead gap = metric(raw text, modern model) − metric(neutered text or time-cut model); a large gap ⇒ memorisation, discard",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "AI 模型可能早就背過舊新聞之後的股價，拿舊資料回測會太好看",
+        "解法一：把公司名、代號、日期拿掉再給 AI 看",
+        "解法二：用只學過「當時以前」資料的模型",
+        "本站想法：任何 AI／新聞訊號都要先過這道檢查；只是候選觀察"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "AI 模型可能早就背過舊新聞之後的股價，拿舊資料回測會太好看",
+          "解法一：把公司名、代號、日期拿掉再給 AI 看",
+          "解法二：用只學過「當時以前」資料的模型",
+          "本站想法：任何 AI／新聞訊號都要先過這道檢查；只是候選觀察"
+        ],
+        "zh-Hans": [
+          "AI 模型可能早就背过旧新闻之后的股价，拿旧资料回测会太好看",
+          "解法一：把公司名、代号、日期拿掉再给 AI 看",
+          "解法二：用只学过“当时以前”资料的模型",
+          "本站想法：任何 AI／新闻讯号都要先过这道检查；只是候选观察"
+        ],
+        "en": [
+          "AI models may have memorised what prices did after old news, so backtests on old data look too good",
+          "Fix 1: strip company names, tickers and dates before the AI reads the text",
+          "Fix 2: use models trained only on data from before each date",
+          "Site idea: every AI/news signal must pass this check first; watch only"
+        ],
+        "ja": [
+          "AI は過去ニュース後の株価を記憶している可能性があり、過去データのバックテストは良く見えすぎる",
+          "対策1：社名・ティッカー・日付を消してから AI に読ませる",
+          "対策2：その時点以前のデータだけで学習したモデルを使う",
+          "本サイト：AI／ニュース系シグナルはまずこの検査を通す；ウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Methodology guardrail for LLM/news-derived features (entity neutering, chronologically consistent models), not a return signal. Paraphrased from the arXiv abstract (v1). No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.05165"
+      ],
+      "tags": [
+        "us",
+        "llm",
+        "look-ahead-bias",
+        "news",
+        "entity-neutering",
+        "chronological-models",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-anchored-market-regimes-asset-allocation-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Anchored Identification of Market Regimes for Dynamic Asset Allocation",
+      "titleLocalized": {
+        "zh-Hant": "用「錨定範例」辨識市場狀態，做動態資產配置",
+        "en": "Anchored Identification of Market Regimes for Dynamic Asset Allocation",
+        "zh-Hans": "用“锚定范例”辨识市场状态，做动态资产配置",
+        "ja": "アンカー付き市場レジーム識別による動的資産配分"
+      },
+      "authors": [
+        "Antoine Allain",
+        "Florian Kogelbauer"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "An arXiv paper (2611.41189, q-fin.PM, Nov 2026). Regime-switching models have a practical flaw: when re-estimated, the statistical states can swap or drift, so 'state 2' no longer means 'crisis'. The authors anchor the labels semi-supervised: economic templates plus fourteen hand-picked historical months that are clear examples of crisis, inflation, expansion or fragile conditions guide which state is which. Using twelve monthly macro-financial indicators (1971–2026), they compare Gaussian and Student-t mixtures and hidden Markov models against Hungarian-matching and constrained-EM labelling. With the same three-asset allocation rule, Jan 1990–Apr 2026, the Student-t HMM with anchored labels had a sample Sharpe of about 1.19 vs 0.98 (Hungarian) and 0.83 (constrained EM); it compounded about 9.2%/yr with max drawdown about 17%, vs about 7.0% and 33% for equal weight of the same assets. Buy-and-hold US equities earned more (about 11.1%/yr) but with a ~51% drawdown. For this site: a candidate macro regime overlay (risk-on/off sizing) whose labels stay stable across refits — backtest walk-forward before any use. Figures paraphrased from the public abstract.",
+      "summaryLocalized": {
+        "en": "arXiv 2611.41189 (Nov 2026). Regime models relabel states when refitted; anchoring with economic templates and 14 example months keeps 'crisis/inflation/expansion/fragile' meaningful. Student-t HMM, 12 monthly macro indicators: 1990–2026 three-asset rule Sharpe ~1.19 vs 0.98/0.83 for other labelling; ~9.2%/yr, max DD ~17% vs equal-weight ~7.0%/33%; US equities ~11.1%/yr but ~51% DD. Site use: candidate stable regime overlay for sizing.",
+        "zh-Hant": "arXiv 2611.41189（2026 年 11 月），作者 Antoine Allain、Florian Kogelbauer。用「市場狀態」做資產配置時有個實務問題：模型重新估計後，狀態編號會亂跳，原本代表「危機」的狀態可能變成別的意思。作者用經濟範本，加上 14 個挑出來的典型歷史月份（危機、通膨、擴張、脆弱）來「錨定」每個狀態的意義。用 12 個月度總經金融指標（1971–2026），比較常態／t 分配混合模型與隱藏馬可夫模型。同一套三資產配置規則在 1990 年 1 月到 2026 年 4 月：錨定法的 t 分配 HMM 樣本夏普約 1.19，另兩種標記法約 0.98、0.83；年化約 9.2%、最大回檔約 17%，三資產等權約 7.0%、33%。單抱美股報酬較高（約 11.1%／年）但最大回檔約 51%。對本站：可當「狀態標籤穩定」的總經風險開關（調整持股比重）候選，須先做滾動回測。數字依公開摘要改寫。",
+        "zh-Hans": "arXiv 2611.41189（2026 年 11 月）。市场状态模型重估后标签会乱跳；用经济范本加 14 个典型月份锚定“危机／通胀／扩张／脆弱”。t 分配 HMM、12 个月度总经指标：1990–2026 三资产规则夏普约 1.19（其他标记法 0.98／0.83），年化约 9.2%、最大回撤约 17%，等权约 7.0%／33%；美股约 11.1%／年但回撤约 51%。对本站：稳定的总经风险开关候选。",
+        "ja": "arXiv 2611.41189（2026年11月）。レジームモデルは再推定でラベルが入れ替わる。経済テンプレートと典型的な14か月で「危機／インフレ／拡大／脆弱」を固定。t分布HMM・月次マクロ指標12個：1990–2026年の3資産ルールでシャープ約1.19（他手法0.98／0.83）、年率約9.2%・最大DD約17%（等ウェイト約7.0%／33%）。米国株は約11.1%／年だがDD約51%。本サイト：安定したレジーム・オーバーレイ候補。"
+      },
+      "formulas": [
+        "regime model: Student-t HMM on 12 monthly macro-financial indicators; states anchored by templates + labelled example months (crisis / inflation / expansion / fragile)",
+        "label stability check: after each refit, map states to anchors; reject a refit if an anchor month changes label",
+        "overlay idea: weight_t = w(regime posterior_{t-1}) over 3 assets; compare Sharpe, CAGR, maxDD vs equal-weight and buy-and-hold, walk-forward only",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "用總經數據判斷現在是危機、通膨、擴張還是脆弱期",
+        "先用歷史上的典型月份當「答案範例」，避免模型每次重算就亂換標籤",
+        "回測裡回檔比等權或單抱美股小很多，但報酬沒贏單抱美股",
+        "本站想法：可當調整持股比重的風險開關候選；只是候選觀察"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "用總經數據判斷現在是危機、通膨、擴張還是脆弱期",
+          "先用歷史上的典型月份當「答案範例」，避免模型每次重算就亂換標籤",
+          "回測裡回檔比等權或單抱美股小很多，但報酬沒贏單抱美股",
+          "本站想法：可當調整持股比重的風險開關候選；只是候選觀察"
+        ],
+        "zh-Hans": [
+          "用总经数据判断现在是危机、通胀、扩张还是脆弱期",
+          "先用历史上的典型月份当“答案范例”，避免模型每次重算就乱换标签",
+          "回测里回撤比等权或单抱美股小很多，但报酬没赢单抱美股",
+          "本站想法：可当调整持股比重的风险开关候选；只是候选观察"
+        ],
+        "en": [
+          "Uses macro data to tell whether we are in crisis, inflation, expansion or a fragile phase",
+          "Typical historical months act as 'answer examples' so labels don't shuffle every refit",
+          "Backtest drawdowns were much smaller than equal-weight or US stocks alone, but returns trailed US stocks",
+          "Site idea: candidate risk switch for position sizing; watch only"
+        ],
+        "ja": [
+          "マクロデータで危機・インフレ・拡大・脆弱期を判定",
+          "過去の典型月を「正解例」にして再推定のたびにラベルが変わるのを防ぐ",
+          "バックテストのDDは等ウェイトや米国株単独より大幅に小さいが、リターンは米国株に届かず",
+          "本サイト：ポジション調整のリスクスイッチ候補；ウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Macro regime overlay idea (anchored, refit-stable labels); paper's Sharpe/CAGR/drawdown figures are in-sample-period sample statistics paraphrased from the arXiv abstract (v1), not verified by us. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2611.41189"
+      ],
+      "tags": [
+        "us",
+        "macro",
+        "regime-switching",
+        "hidden-markov-model",
+        "asset-allocation",
+        "drawdown",
+        "risk-overlay"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
