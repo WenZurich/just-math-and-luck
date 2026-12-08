@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-07T00:04:54.043Z",
+  "asOf": "2026-12-08T00:13:27.801Z",
   "market": "TW",
   "timezone": "Asia/Taipei",
   "timezoneLabel": "台北時間",
   "window": {
-    "from": "2026-12-07",
-    "to": "2027-01-11"
+    "from": "2026-12-08",
+    "to": "2027-01-12"
   },
   "source": {
     "name": "DGBAS / CBC / TWSE / MOEA",
@@ -22,19 +22,6 @@
   },
   "stale": false,
   "events": [
-    {
-      "id": "dgbasCpi-2026-12-07T16:00:00+08:00",
-      "eventKey": "dgbasCpi",
-      "eventName": "消費者物價指數",
-      "shortName": "CPI 消費者物價",
-      "importance": "high",
-      "highImpact": true,
-      "scheduledAt": "2026-12-07T08:00:00.000Z",
-      "dayTw": "2026-12-07",
-      "periodLabel": "(11608)",
-      "source": "行政院主計總處",
-      "officialUrl": "https://www.stat.gov.tw/cl.aspx?n=2663"
-    },
     {
       "id": "cbcDecision-2026-12-17T02:00:00.000Z",
       "eventKey": "cbcDecision",
