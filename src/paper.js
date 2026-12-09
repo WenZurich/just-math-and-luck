@@ -709,7 +709,7 @@ function renderBookPanel(id, book, metrics, asOfDate, active, startDate, held) {
   const todayConverts = today.filter((tr) => tr.side === "CONVERT");
   const inception = startDate || book.startDate || "2026-09-15";
   return `
-    <div class="paper-panel ${active ? "active" : ""}" id="paper-panel-${id}" role="tabpanel"
+    <div class="paper-panel ${active ? "active" : ""}" id="paper-panel-${id}" role="tabpanel" aria-labelledby="paper-tab-${escapeHtml(id)}"
          data-lq-book="${escapeHtml(id)}" data-lq-cash="${book.cash ?? ""}"
          data-lq-start="${book.startCash ?? ""}" data-lq-ccy="${escapeHtml(currency)}">
       ${renderBookCard(id, book, metrics)}
@@ -775,9 +775,9 @@ export function renderPaperSection(paper) {
           <li>${escapeHtml(t("paperRuleTxf"))}</li>
         </ul>
       </details>
-      <div class="tabs paper-tabs" role="tablist">
-        <button type="button" class="paper-tab-btn active" data-paper-tab="TW" role="tab" aria-selected="true">${escapeHtml(t("paperTabTw"))}</button>
-        <button type="button" class="paper-tab-btn" data-paper-tab="US" role="tab" aria-selected="false">${escapeHtml(t("paperTabUs"))}</button>
+      <div class="tabs paper-tabs" role="tablist" aria-label="${escapeHtml(t("market"))}">
+        <button type="button" class="paper-tab-btn active" data-paper-tab="TW" id="paper-tab-TW" role="tab" aria-selected="true" aria-controls="paper-panel-TW">${escapeHtml(t("paperTabTw"))}</button>
+        <button type="button" class="paper-tab-btn" data-paper-tab="US" id="paper-tab-US" role="tab" aria-selected="false" aria-controls="paper-panel-US" tabindex="-1">${escapeHtml(t("paperTabUs"))}</button>
       </div>
       ${renderBookPanel("TW", tw, paper.metrics?.TW, asOfDate, true, startDate, heldFor(paper.heldQuotes, "TW", asOfDate, paper.corporateActions))}
       ${renderBookPanel("US", us, paper.metrics?.US, asOfDate, false, startDate, heldFor(paper.heldQuotes, "US", asOfDate, paper.corporateActions))}

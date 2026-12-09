@@ -2895,6 +2895,28 @@ async function main() {
     else ok("選股邏輯: 在做什麼/何時進出 visible; 不會做什麼/舉例 in native <details> (44px summary); label x4 locales");
   }
 
+  // Tabs a11y (2026-12-09): every role=tablist gets roving tabindex + ←/→/Home/End (WAI-ARIA tabs pattern).
+  {
+    const errs = [];
+    const A = await import(pathToFileURL(path.join(ROOT, "src/a11y-tabs.js")).href);
+    const cases = [["ArrowRight", 0, 3, 1], ["ArrowRight", 2, 3, 0], ["ArrowLeft", 0, 3, 2], ["Home", 2, 3, 0], ["End", 0, 3, 2], ["ArrowDown", 0, 3, null], ["Enter", 1, 3, null]];
+    for (const [k, c, n, want] of cases) if (A.nextTabIndex(k, c, n) !== want) errs.push(`nextTabIndex(${k},${c},${n}) != ${want}`);
+    if (A.nextTabIndex("ArrowDown", 2, 3, true) !== 0) errs.push("vertical ArrowDown should wrap");
+    const d = new JSDOM(`<div role="tablist"><button role="tab" aria-selected="false">a</button><button role="tab" aria-selected="true">b</button><button role="tab" aria-selected="false">c</button></div>`).window.document;
+    A.syncAllTablists(d);
+    const ti = [...d.querySelectorAll('[role="tab"]')].map((b) => b.getAttribute("tabindex")).join(",");
+    if (ti !== "-1,0,-1") errs.push(`roving tabindex got ${ti}`);
+    const mainSrc = fs.readFileSync(path.join(ROOT, "src/main.js"), "utf8");
+    if (!/initTablistA11y\(\)/.test(mainSrc)) errs.push("main.js must call initTablistA11y()");
+    if (!/id="tab-us"[^>]*aria-controls="panel-us"/.test(mainSrc) || !/id="panel-tw" role="tabpanel" aria-labelledby="tab-tw"/.test(mainSrc)) errs.push("今日 tabs need aria-controls / aria-labelledby");
+    const paperSrc = fs.readFileSync(path.join(ROOT, "src/paper.js"), "utf8");
+    if (!/paper-tabs" role="tablist" aria-label=/.test(paperSrc) || !/aria-controls="paper-panel-US"/.test(paperSrc)) errs.push("模擬 tabs need label + aria-controls");
+    // A role=tablist may only hold role=tab children (strategies market toggles are aria-pressed buttons → role=group).
+    if (/xq-market-tabs" role="tablist"/.test(fs.readFileSync(path.join(ROOT, "src/strategies.js"), "utf8"))) errs.push("strategies market toggles (aria-pressed) must be role=group, not tablist");
+    if (errs.length) fail(`tabs a11y: ${errs.join("; ")}`);
+    else ok("tabs a11y: roving tabindex + ←/→/Home/End on every role=tablist; 今日/模擬 tab↔panel linked; no aria-pressed buttons in a tablist");
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }

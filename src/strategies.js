@@ -569,7 +569,7 @@ export function renderStrategyPanel(strategy, data, marketFilter = "TW") {
       ${
         strategy.twOnly || TW_ONLY_IDS.has(strategy.id)
           ? `<div class="xq-market-tabs"><span class="xq-mkt-hint">${escapeHtml(t("twOnlyHint"))}</span></div>`
-          : `<div class="xq-market-tabs" role="tablist" aria-label="${escapeHtml(t("hitMarket"))}">
+          : `<div class="xq-market-tabs" role="group" aria-label="${escapeHtml(t("hitMarket"))}">
         <button type="button" class="xq-mkt-btn${marketFilter === "TW" ? " active" : ""}" data-xq-market="TW" aria-pressed="${marketFilter === "TW"}">${escapeHtml(t("twStock"))}</button>
         <button type="button" class="xq-mkt-btn${marketFilter === "US" ? " active" : ""}" data-xq-market="US" aria-pressed="${marketFilter === "US"}">${escapeHtml(t("usStock"))}</button>
       </div>`

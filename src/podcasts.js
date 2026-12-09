@@ -319,7 +319,7 @@ function tabsHtml(active) {
   return items
     .map((it) => {
       const on = it.id === active ? " is-active" : "";
-      return `<button type="button" class="pc-tab${on}" data-pc-cat="${escapeHtml(it.id)}" role="tab" aria-selected="${it.id === active}">${escapeHtml(it.label)}</button>`;
+      return `<button type="button" class="pc-tab${on}" data-pc-cat="${escapeHtml(it.id)}" id="pc-tab-${escapeHtml(it.id)}" role="tab" aria-selected="${it.id === active}" aria-controls="pc-panel" tabindex="${it.id === active ? 0 : -1}">${escapeHtml(it.label)}</button>`;
     })
     .join("");
 }
@@ -360,7 +360,7 @@ function paintPodcasts(root, catId, { syncUrl = true } = {}) {
         ${tabsHtml(cat)}
       </div>
     </div>
-    <div class="pc-panel" role="tabpanel" data-pc-panel="${escapeHtml(cat)}">
+    <div class="pc-panel" id="pc-panel" role="tabpanel" aria-labelledby="pc-tab-${escapeHtml(cat)}" data-pc-panel="${escapeHtml(cat)}">
       ${detailHtml(cat)}
     </div>`;
 

@@ -43,6 +43,7 @@ import "./lookup.css";
 import "./soxl.css";
 import "./txf.css";
 import { startLiveQuotes, stopLiveQuotes, repaintLiveQuotes } from "./live-quotes.js";
+import { initTablistA11y } from "./a11y-tabs.js";
 import {
   renderUsMacroStripSlot,
   initUsMacroStrip,
@@ -947,11 +948,11 @@ function renderApp(data, paper) {
         </header>
         ${renderRegimeStrip(data.marketRegime)}
         <div class="tabs market-tabs" role="tablist" aria-label="${escapeHtml(t("market"))}">
-          <button type="button" class="tab-btn active" data-tab="us" role="tab" aria-selected="true">${term("usStock", t("usStock"))}（${us.length}）</button>
-          <button type="button" class="tab-btn" data-tab="tw" role="tab" aria-selected="false">${term("twStock", t("twStock"))}（${tw.length}）</button>
+          <button type="button" class="tab-btn active" data-tab="us" id="tab-us" role="tab" aria-selected="true" aria-controls="panel-us">${term("usStock", t("usStock"))}（${us.length}）</button>
+          <button type="button" class="tab-btn" data-tab="tw" id="tab-tw" role="tab" aria-selected="false" aria-controls="panel-tw" tabindex="-1">${term("twStock", t("twStock"))}（${tw.length}）</button>
         </div>
         ${chipLegend()}
-        <div class="panel active" id="panel-us" role="tabpanel">
+        <div class="panel active" id="panel-us" role="tabpanel" aria-labelledby="tab-us">
           <section class="section">
             <h2 class="section-title">${escapeHtml(t("usTop"))}</h2>
             ${renderTop5ByMarket(top5, "US")}
@@ -968,7 +969,7 @@ function renderApp(data, paper) {
             ${excludedFromScanNote(data, "US")}
           </section>
         </div>
-        <div class="panel" id="panel-tw" role="tabpanel">
+        <div class="panel" id="panel-tw" role="tabpanel" aria-labelledby="tab-tw">
           <section class="section">
             <h2 class="section-title">${escapeHtml(t("twTop"))}</h2>
             ${renderTop5ByMarket(top5, "TW")}
@@ -1344,6 +1345,7 @@ async function mountUi(app) {
   const keepNested = Boolean(routeAtMount.sub || routeAtMount.shelf);
   showView(app, viewBefore, { updateHash: !keepNested, scrollTop: false });
   bindTabs(app);
+  initTablistA11y();
   bindWhyAll(app);
   bindMarketMarquee(app);
   bindMarqueeToggle(app);
