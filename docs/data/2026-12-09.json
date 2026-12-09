@@ -1,0 +1,810 @@
+{
+  "asOf": "2026-12-09T00:11:35Z",
+  "disclaimer": "本站內容為依公開行情的數學篩選候選，不是投資建議，亦不保證獲利。",
+  "timezoneNote": "資料抓取 2026-12-09 08:11（台北）；台股為 2026-12-08 收盤；美股為 2026-12-08 收盤（美東）。",
+  "twCloseDate": "2026-12-08",
+  "usCloseDate": "2026-12-08",
+  "indices": {
+    "tw": {
+      "name": "台灣加權 TAIEX",
+      "value": 38976.81,
+      "dayPct": 0.23,
+      "dayAbs": 90.5287
+    },
+    "otc": {
+      "name": "櫃買",
+      "date": "2026-12-08",
+      "value": 304.39,
+      "dayAbs": 4.26,
+      "dayPct": 1.42,
+      "source": "TPEx OpenAPI tpex_index",
+      "sourceUrl": "https://www.tpex.org.tw/zh-tw/mainboard/trading/info/daily-indices.html",
+      "fetchedAt": "2026-12-09T00:11:48.928Z"
+    },
+    "spx": {
+      "name": "S&P 500",
+      "value": 7257.08,
+      "dayPct": 0.48,
+      "session": "close"
+    },
+    "nasdaq": {
+      "name": "Nasdaq",
+      "value": 24026.11,
+      "dayPct": 0.84,
+      "session": "close"
+    },
+    "sox": {
+      "name": "SOX",
+      "value": 8933.82,
+      "dayPct": -0.65,
+      "session": "close"
+    },
+    "usdTwd": {
+      "taipeiClose": null,
+      "yahoo": 32.96
+    },
+    "dji": {
+      "name": "Dow Jones",
+      "value": 50738.8,
+      "dayPct": 0.63,
+      "session": "close"
+    }
+  },
+  "marketRegime": {
+    "us": {
+      "market": "US",
+      "psychologyPhase": "mid_cycle",
+      "cycleStance": "balanced",
+      "liquidityBias": "risk_off",
+      "temperatureScore": 0,
+      "sizeMult": 1,
+      "eggProxy": "mid_cycle",
+      "dial": "balanced",
+      "implications": [
+        "Kostolany 心理相位近似：mid_cycle → 篩選姿態 balanced（US）",
+        "指數距 252 日高點約 -7.5%"
+      ],
+      "features": {
+        "ddFrom252dHigh": -0.0749,
+        "pctFromSma200": -0.0154,
+        "indexVolRatio20": 0.581,
+        "atrPct20": 0.019,
+        "atrBottomQuartile": false,
+        "ret5d": -0.0199,
+        "ret21d": -0.0162,
+        "ret63d": -0.0497,
+        "aboveSma20": false,
+        "aboveSma50": false,
+        "aboveSma200": false,
+        "prior10dDd": -0.0301,
+        "us10y": 5.004000186920166,
+        "dUs10y5d": -0.05,
+        "dUs10y20d": 0.14,
+        "dUs10y60d": 0.043,
+        "dUsdtwd20d": null,
+        "breadthProxy": 0.387,
+        "hygVsLqd20d": -0.003,
+        "lastBarDate": "2026-12-08"
+      },
+      "dataGaps": [],
+      "incomplete": false
+    },
+    "tw": {
+      "market": "TW",
+      "psychologyPhase": "despondent",
+      "cycleStance": "constructive",
+      "liquidityBias": "risk_off",
+      "temperatureScore": -1.5,
+      "sizeMult": 1.1,
+      "eggProxy": "despondent",
+      "dial": "constructive",
+      "implications": [
+        "Kostolany 心理相位近似：despondent → 篩選姿態 constructive（TW）",
+        "Marks 偏冷／修復：允許早段 RS＋放量進場（仍受 SMA200／穩定門檻約束）",
+        "指數距 252 日高點約 -22.0%"
+      ],
+      "features": {
+        "ddFrom252dHigh": -0.22,
+        "pctFromSma200": -0.0719,
+        "indexVolRatio20": null,
+        "atrPct20": 0.0466,
+        "atrBottomQuartile": false,
+        "ret5d": -0.0617,
+        "ret21d": -0.0644,
+        "ret63d": -0.15,
+        "aboveSma20": false,
+        "aboveSma50": false,
+        "aboveSma200": false,
+        "prior10dDd": -0.0915,
+        "us10y": 5.004000186920166,
+        "dUs10y5d": -0.05,
+        "dUs10y20d": 0.14,
+        "dUs10y60d": 0.043,
+        "dUsdtwd20d": 0.0002,
+        "breadthProxy": 0.1,
+        "hygVsLqd20d": null,
+        "lastBarDate": "2026-12-08"
+      },
+      "dataGaps": [],
+      "incomplete": false
+    },
+    "frameworkId": "bookshelf-framework-2026-09-16",
+    "note": "美／台 regime 獨立；缺值標資料不足，不捏造。"
+  },
+  "top5": [
+    {
+      "ticker": "FTNT",
+      "name": "Fortinet",
+      "price": 184.55,
+      "currency": "USD",
+      "dayPct": 9.6,
+      "pct5d": 26.84,
+      "pct1m": 55.3,
+      "volRatio": 1.78,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "business": "防火牆與網路資安硬體／訂閱。",
+      "why": "日漲跌 +9.6%（相對 S&P 約 +9.12pp）；五日約 +26.84%；一個月約 +55.3%；量比約 1.78×；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "接近漲停，追價風險高",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 9.12,
+      "market": "US"
+    },
+    {
+      "ticker": "QLYS",
+      "name": "Qualys",
+      "price": 251.35,
+      "currency": "USD",
+      "dayPct": 8.22,
+      "pct5d": 21.2,
+      "pct1m": 32,
+      "volRatio": 1.14,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "弱點掃描與雲端資安。",
+      "why": "日漲跌 +8.22%（相對 S&P 約 +7.74pp）；五日約 +21.2%；一個月約 +32%；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 7.74,
+      "market": "US"
+    },
+    {
+      "ticker": "APP",
+      "name": "AppLovin",
+      "price": 433.38,
+      "currency": "USD",
+      "dayPct": 11.4,
+      "pct5d": 1.3,
+      "pct1m": 10.78,
+      "volRatio": 2.33,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "business": "行動廣告與應用變現平台。",
+      "why": "日漲跌 +11.4%（相對 S&P 約 +10.92pp）；五日約 +1.3%；一個月約 +10.78%；量比約 2.33×；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "接近漲停，追價風險高",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 10.92,
+      "market": "US"
+    },
+    {
+      "ticker": "OKTA",
+      "name": "Okta",
+      "price": 223.47,
+      "currency": "USD",
+      "dayPct": 7.06,
+      "pct5d": 8.33,
+      "pct1m": 32.47,
+      "volRatio": 1.21,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "business": "身分認證與存取管理（IAM）。",
+      "why": "日漲跌 +7.06%（相對 S&P 約 +6.58pp）；五日約 +8.33%；一個月約 +32.47%；量比約 1.21×；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 6.58,
+      "market": "US"
+    },
+    {
+      "ticker": "2395.TW",
+      "name": "研華",
+      "price": 654,
+      "currency": "TWD",
+      "dayPct": 8.1,
+      "pct5d": 5.83,
+      "pct1m": 12.18,
+      "volRatio": 1.52,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "business": "工業電腦與物聯網邊緣運算。",
+      "why": "日漲跌 +8.1%，相對加權約 +7.87pp；五日約 +5.83%；一個月約 +12.18%；量比約 1.52×；站上雙均線；站上 SMA200；週期偏積極：早段放量相對強度加權。",
+      "risk": "—",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 7.87,
+      "market": "TW"
+    }
+  ],
+  "us": [
+    {
+      "ticker": "FTNT",
+      "name": "Fortinet",
+      "price": 184.55,
+      "currency": "USD",
+      "dayPct": 9.6,
+      "pct5d": 26.84,
+      "pct1m": 55.3,
+      "volRatio": 1.78,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "business": "防火牆與網路資安硬體／訂閱。",
+      "why": "日漲跌 +9.6%（相對 S&P 約 +9.12pp）；五日約 +26.84%；一個月約 +55.3%；量比約 1.78×；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "接近漲停，追價風險高",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 9.12
+    },
+    {
+      "ticker": "QLYS",
+      "name": "Qualys",
+      "price": 251.35,
+      "currency": "USD",
+      "dayPct": 8.22,
+      "pct5d": 21.2,
+      "pct1m": 32,
+      "volRatio": 1.14,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "弱點掃描與雲端資安。",
+      "why": "日漲跌 +8.22%（相對 S&P 約 +7.74pp）；五日約 +21.2%；一個月約 +32%；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 7.74
+    },
+    {
+      "ticker": "APP",
+      "name": "AppLovin",
+      "price": 433.38,
+      "currency": "USD",
+      "dayPct": 11.4,
+      "pct5d": 1.3,
+      "pct1m": 10.78,
+      "volRatio": 2.33,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "business": "行動廣告與應用變現平台。",
+      "why": "日漲跌 +11.4%（相對 S&P 約 +10.92pp）；五日約 +1.3%；一個月約 +10.78%；量比約 2.33×；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "接近漲停，追價風險高",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 10.92
+    },
+    {
+      "ticker": "OKTA",
+      "name": "Okta",
+      "price": 223.47,
+      "currency": "USD",
+      "dayPct": 7.06,
+      "pct5d": 8.33,
+      "pct1m": 32.47,
+      "volRatio": 1.21,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "business": "身分認證與存取管理（IAM）。",
+      "why": "日漲跌 +7.06%（相對 S&P 約 +6.58pp）；五日約 +8.33%；一個月約 +32.47%；量比約 1.21×；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 6.58
+    },
+    {
+      "ticker": "PANW",
+      "name": "Palo Alto Networks",
+      "price": 471.11,
+      "currency": "USD",
+      "dayPct": 3.51,
+      "pct5d": 18.5,
+      "pct1m": 50.11,
+      "volRatio": 1.08,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "網路與雲端資安平台。",
+      "why": "日漲跌 +3.51%（相對 S&P 約 +3.03pp）；五日約 +18.5%；一個月約 +50.11%；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 3.03
+    },
+    {
+      "ticker": "ZS",
+      "name": "Zscaler",
+      "price": 287.36,
+      "currency": "USD",
+      "dayPct": 4.93,
+      "pct5d": 11.43,
+      "pct1m": 45.38,
+      "volRatio": 0.63,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "雲端資安／零信任網路存取。",
+      "why": "日漲跌 +4.93%（相對 S&P 約 +4.45pp）；五日約 +11.43%；一個月約 +45.38%；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 4.45
+    },
+    {
+      "ticker": "CRWD",
+      "name": "CrowdStrike",
+      "price": 257.23,
+      "currency": "USD",
+      "dayPct": 4.79,
+      "pct5d": 10.41,
+      "pct1m": 18.59,
+      "volRatio": 1.04,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "端點與雲端資安平台（防駭、偵測與回應）。",
+      "why": "日漲跌 +4.79%（相對 S&P 約 +4.31pp）；五日約 +10.41%；一個月約 +18.59%；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 4.31
+    },
+    {
+      "ticker": "ESTC",
+      "name": "Elastic",
+      "price": 84.84,
+      "currency": "USD",
+      "dayPct": 6.58,
+      "pct5d": 1.93,
+      "pct1m": -1.44,
+      "volRatio": 2.14,
+      "aboveSma20": true,
+      "aboveSma50": false,
+      "aboveSma200": true,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "business": "搜尋與可觀測性軟體（Elasticsearch）。",
+      "why": "日漲跌 +6.58%（相對 S&P 約 +6.1pp）；五日約 +1.93%；一個月約 -1.44%；量比約 2.14×；站上 SMA20；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 6.1
+    },
+    {
+      "ticker": "SNOW",
+      "name": "Snowflake",
+      "price": 298.28,
+      "currency": "USD",
+      "dayPct": 5.57,
+      "pct5d": -0.48,
+      "pct1m": 8.12,
+      "volRatio": 1.02,
+      "aboveSma20": true,
+      "aboveSma50": false,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "雲端資料倉儲。",
+      "why": "日漲跌 +5.57%（相對 S&P 約 +5.09pp）；五日約 -0.48%；一個月約 +8.12%；站上 SMA20；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 5.09
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir",
+      "price": 184.42,
+      "currency": "USD",
+      "dayPct": 3.86,
+      "pct5d": 2.14,
+      "pct1m": 14.99,
+      "volRatio": 0.82,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "數據分析與政府／企業軟體平台。",
+      "why": "日漲跌 +3.86%（相對 S&P 約 +3.38pp）；五日約 +2.14%；一個月約 +14.99%；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 3.38
+    },
+    {
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "price": 660.62,
+      "currency": "USD",
+      "dayPct": 1.54,
+      "pct5d": 1.95,
+      "pct1m": 8.27,
+      "volRatio": 1.13,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "社群／短影音與 Reality Labs。",
+      "why": "日漲跌 +1.54%（相對 S&P 約 +1.06pp）；五日約 +1.95%；一個月約 +8.27%；站上雙均線；站上 SMA200；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "—",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": 1.06
+    },
+    {
+      "ticker": "TSM",
+      "name": "TSMC (ADR)",
+      "price": 337.64,
+      "currency": "USD",
+      "dayPct": -0.93,
+      "pct5d": -10.75,
+      "pct1m": -10.07,
+      "volRatio": 0.78,
+      "aboveSma20": false,
+      "aboveSma50": false,
+      "aboveSma200": false,
+      "screens": [
+        "observe"
+      ],
+      "business": "先進製程晶圓代工（台積電 ADR）。",
+      "why": "日漲跌 -0.93%（相對 S&P 約 -1.41pp）；五日約 -10.75%；一個月約 -10.07%；市場週期姿態 balanced（相位 mid_cycle）。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "balanced",
+      "sizeMult": 1,
+      "rsVsIndexPp": -1.41
+    }
+  ],
+  "tw": [
+    {
+      "ticker": "2395.TW",
+      "name": "研華",
+      "price": 654,
+      "currency": "TWD",
+      "dayPct": 8.1,
+      "pct5d": 5.83,
+      "pct1m": 12.18,
+      "volRatio": 1.52,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A",
+        "B"
+      ],
+      "business": "工業電腦與物聯網邊緣運算。",
+      "why": "日漲跌 +8.1%，相對加權約 +7.87pp；五日約 +5.83%；一個月約 +12.18%；量比約 1.52×；站上雙均線；站上 SMA200；週期偏積極：早段放量相對強度加權。",
+      "risk": "—",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 7.87
+    },
+    {
+      "ticker": "2379.TW",
+      "name": "瑞昱",
+      "price": 724,
+      "currency": "TWD",
+      "dayPct": 4.62,
+      "pct5d": -0.82,
+      "pct1m": -2.56,
+      "volRatio": 0.97,
+      "aboveSma20": true,
+      "aboveSma50": false,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "網通／多媒體 IC 設計。",
+      "why": "日漲跌 +4.62%，相對加權約 +4.39pp；五日約 -0.82%；一個月約 -2.56%；站上 SMA20；站上 SMA200；週期偏積極：允許站上 SMA200 但低於 SMA50。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 4.39
+    },
+    {
+      "ticker": "3661.TW",
+      "name": "世芯-KY",
+      "price": 4150,
+      "currency": "TWD",
+      "dayPct": 1.59,
+      "pct5d": -1.89,
+      "pct1m": 33.44,
+      "volRatio": 0.92,
+      "aboveSma20": true,
+      "aboveSma50": true,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "高階 ASIC 設計服務。",
+      "why": "日漲跌 +1.59%，相對加權約 +1.36pp；五日約 -1.89%；一個月約 +33.44%；站上雙均線；站上 SMA200；週期偏積極：放寬進場節奏。",
+      "risk": "—",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 1.36
+    },
+    {
+      "ticker": "3653.TW",
+      "name": "健策",
+      "price": 4880,
+      "currency": "TWD",
+      "dayPct": 6.32,
+      "pct5d": -8.01,
+      "pct1m": -13.4,
+      "volRatio": 0.34,
+      "aboveSma20": true,
+      "aboveSma50": false,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "散熱與均溫板相關。",
+      "why": "日漲跌 +6.32%，相對加權約 +6.09pp；五日約 -8.01%；一個月約 -13.4%；站上 SMA20；站上 SMA200；週期偏積極：允許站上 SMA200 但低於 SMA50。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 6.09
+    },
+    {
+      "ticker": "2345.TW",
+      "name": "智邦",
+      "price": 1510,
+      "currency": "TWD",
+      "dayPct": 3.78,
+      "pct5d": -8.13,
+      "pct1m": 7.47,
+      "volRatio": 0.62,
+      "aboveSma20": true,
+      "aboveSma50": false,
+      "aboveSma200": false,
+      "screens": [
+        "A"
+      ],
+      "business": "網通設備與交換器 ODM／OEM。",
+      "why": "日漲跌 +3.78%，相對加權約 +3.55pp；五日約 -8.13%；一個月約 +7.47%；站上 SMA20；週期偏積極：放寬進場節奏。",
+      "risk": "—",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 3.55
+    },
+    {
+      "ticker": "5274.TWO",
+      "name": "ASPEED TECHNOLOGY INC",
+      "price": 11215,
+      "currency": "TWD",
+      "dayPct": 2.37,
+      "pct5d": 0.22,
+      "pct1m": -4.15,
+      "volRatio": 0.78,
+      "aboveSma20": true,
+      "aboveSma50": false,
+      "aboveSma200": false,
+      "screens": [
+        "A"
+      ],
+      "business": "",
+      "why": "日漲跌 +2.37%，相對加權約 +2.14pp；五日約 +0.22%；一個月約 -4.15%；站上 SMA20；週期偏積極：放寬進場節奏。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 2.14
+    },
+    {
+      "ticker": "2357.TW",
+      "name": "華碩",
+      "price": 768,
+      "currency": "TWD",
+      "dayPct": 2.4,
+      "pct5d": -4.83,
+      "pct1m": -10.7,
+      "volRatio": 0.66,
+      "aboveSma20": false,
+      "aboveSma50": false,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "主板、筆電與電競／AI PC。",
+      "why": "日漲跌 +2.4%，相對加權約 +2.17pp；五日約 -4.83%；一個月約 -10.7%；站上 SMA200；週期偏積極：允許站上 SMA200 但低於 SMA50。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 2.17
+    },
+    {
+      "ticker": "3443.TW",
+      "name": "創意",
+      "price": 6390,
+      "currency": "TWD",
+      "dayPct": -1.08,
+      "pct5d": 3.9,
+      "pct1m": -4.7,
+      "volRatio": 0.83,
+      "aboveSma20": true,
+      "aboveSma50": false,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "特殊應用 IC 設計服務（NRE／ASIC）。",
+      "why": "日漲跌 -1.08%，相對加權約 -1.31pp；五日約 +3.9%；一個月約 -4.7%；站上 SMA20；站上 SMA200；週期偏積極：允許站上 SMA200 但低於 SMA50。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": -1.31
+    },
+    {
+      "ticker": "2454.TW",
+      "name": "聯發科",
+      "price": 3775,
+      "currency": "TWD",
+      "dayPct": 1.34,
+      "pct5d": -9.25,
+      "pct1m": 1.34,
+      "volRatio": 0.59,
+      "aboveSma20": false,
+      "aboveSma50": false,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "手機／邊緣 AI SoC 與連線晶片。",
+      "why": "日漲跌 +1.34%，相對加權約 +1.11pp；五日約 -9.25%；一個月約 +1.34%；站上 SMA200；週期偏積極：允許站上 SMA200 但低於 SMA50。",
+      "risk": "—",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 1.11
+    },
+    {
+      "ticker": "2882.TW",
+      "name": "國泰金",
+      "price": 95.3,
+      "currency": "TWD",
+      "dayPct": 1.49,
+      "pct5d": -8.37,
+      "pct1m": -14.14,
+      "volRatio": 0.31,
+      "aboveSma20": false,
+      "aboveSma50": false,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "金控（銀行／壽險／證券）。",
+      "why": "日漲跌 +1.49%，相對加權約 +1.26pp；五日約 -8.37%；一個月約 -14.14%；站上 SMA200；週期偏積極：允許站上 SMA200 但低於 SMA50。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 1.26
+    },
+    {
+      "ticker": "6226.TW",
+      "name": "光鼎",
+      "price": 24,
+      "currency": "TWD",
+      "dayPct": 1.27,
+      "pct5d": -13.36,
+      "pct1m": -26.49,
+      "volRatio": 0.38,
+      "aboveSma20": false,
+      "aboveSma50": false,
+      "aboveSma200": true,
+      "screens": [
+        "A"
+      ],
+      "business": "LED 封裝與模組；布局功率半導體相關。",
+      "why": "日漲跌 +1.27%，相對加權約 +1.04pp；五日約 -13.36%；一個月約 -26.49%；站上 SMA200；週期偏積極：允許站上 SMA200 但低於 SMA50。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": 1.04
+    },
+    {
+      "ticker": "2330.TW",
+      "name": "台積電",
+      "price": 2130,
+      "currency": "TWD",
+      "dayPct": -0.47,
+      "pct5d": -6.58,
+      "pct1m": -4.7,
+      "volRatio": 0.88,
+      "aboveSma20": false,
+      "aboveSma50": false,
+      "aboveSma200": false,
+      "screens": [
+        "observe"
+      ],
+      "business": "先進製程晶圓代工。",
+      "why": "日漲跌 -0.47%，相對加權約 -0.7pp；五日約 -6.58%；一個月約 -4.7%；週期偏積極：放寬進場節奏。",
+      "risk": "低於 SMA50 或近月偏弱",
+      "cycleStance": "constructive",
+      "sizeMult": 1.1,
+      "rsVsIndexPp": -0.7
+    }
+  ],
+  "excludedFromScan": {
+    "rule": "排除已下市（corporate-actions.json 官方公告）或價格停住的股票：大盤之後已交易 ≥3 個交易日都沒有日K，或最後 5 個交易日收盤相同且無量。休市日不算交易日；停牌 1–2 天不排除。",
+    "items": []
+  },
+  "parity": {
+    "adsRatio": "5:1",
+    "tw2330": 2130,
+    "tsm": 337.64,
+    "impliedUsdTaipeiFx": 323.12,
+    "premiumPct": 4.49,
+    "note": "FX 用 Yahoo USDTWD=X 32.96（台北外匯官價未另取）；台股用 12/8 收盤、美股用 12/8 收盤；非套利指令。"
+  },
+  "method": {
+    "A": "動能／相對強度：日漲跌 vs 指數；5日／約1個月；SMA20／SMA50／SMA200（依 cycleStance 調整門檻）",
+    "B": "量能：當日量／近20日均量（防禦相位提高量比門檻）",
+    "C": "估值 PE（本次未取得可信即時 PE，跳過）",
+    "R": "市場週期：Kostolany 相位近似＋Marks 溫度＋利率／匯兌流動性（美／台分開）"
+  }
+}
