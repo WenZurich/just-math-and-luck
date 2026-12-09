@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-08T10:20:00+08:00",
+    "updated": "2026-12-09T10:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -15110,6 +15110,172 @@
         "asset-allocation",
         "drawdown",
         "risk-overlay"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-both-taiwan-etf-heavy-tails-cvar-portfolio-2026",
+      "market": "BOTH",
+      "type": "paper",
+      "title": "Portfolio Optimization under Heavy Tails and Asymmetric Volatility: Evidence from Taiwan-Exposed ETFs",
+      "titleLocalized": {
+        "zh-Hant": "台灣曝險 ETF 的肥尾與不對稱波動：變異數 vs CVaR 投組",
+        "en": "Portfolio Optimization under Heavy Tails and Asymmetric Volatility: Evidence from Taiwan-Exposed ETFs",
+        "zh-Hans": "台湾曝险 ETF 的肥尾与不对称波动：方差 vs CVaR 投组",
+        "ja": "台湾エクスポージャー ETF の裾の厚さと非対称ボラティリティ：分散 vs CVaR ポートフォリオ"
+      },
+      "authors": [
+        "Ting-Jung Lee",
+        "Abootaleb Shirvani",
+        "Farzana Afroz",
+        "Svetlozar T. Rachev",
+        "Frank J. Fabozzi"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "An arXiv paper (2607.16450, q-fin.PM, Jul 2026) studying 30 U.S.-listed ETFs with Taiwan exposure (semiconductor-heavy funds and broader benchmarks), Feb 2015–Feb 2025. Hill tail-index estimates show heavy tails throughout, with similar tail-decay across funds; semiconductor ETFs carry much larger VaR/CVaR mainly because their return scale is bigger, not because their tails decay differently. GJR-GARCH finds persistent volatility that rises more after bad news; the apparent long memory in squared returns is mostly explained by conditional heteroskedasticity. CVaR optimisation gives far more concentrated weights than mean-variance (its tangent portfolio leaned heavily on SMH in the post-COVID AI rally). Which portfolio 'wins' depends on the yardstick: Sharpe and STARR favour equal weight, the Rachev ratio favours CVaR portfolios. For this site: a reminder that Taiwan/semiconductor exposure should be judged with tail-risk measures (CVaR, downside-asymmetric volatility) alongside Sharpe; candidate risk-reporting idea only.",
+      "summaryLocalized": {
+        "en": "arXiv 2607.16450 (Jul 2026). 30 US-listed Taiwan-exposed ETFs, 2015–2025: heavy tails everywhere; semiconductor ETFs' bigger VaR/CVaR comes from larger return scale, not different tail shape. GJR-GARCH: persistent, bad-news-asymmetric volatility. CVaR optimisation concentrates (large SMH weight post-COVID). Sharpe/STARR prefer equal weight, Rachev ratio prefers CVaR portfolios. Site idea: report tail risk next to Sharpe for TW/semis exposure; candidate only.",
+        "zh-Hant": "arXiv 2607.16450（2026 年 7 月），作者 Ting-Jung Lee、Abootaleb Shirvani、Farzana Afroz、Svetlozar T. Rachev、Frank J. Fabozzi。研究 30 檔在美國掛牌、帶台灣曝險的 ETF（2015/02–2025/02）。結論：每檔都有「肥尾」（極端漲跌比常態分布多）；半導體 ETF 的極端虧損風險（VaR／CVaR）明顯較大，主要是因為波動幅度本來就大，而不是尾巴形狀不同。GJR-GARCH 顯示壞消息後波動升得比好消息多，且會持續一段時間。用 CVaR 做最佳化會把資金集中得多（AI 行情期間大量押 SMH）。用夏普值或 STARR 比，等權投組勝；用 Rachev 比率比，CVaR 投組勝——換尺就換冠軍。本站想法：看台股／半導體部位時，夏普值旁邊也要列出尾端風險；只是候選。",
+        "zh-Hans": "arXiv 2607.16450（2026 年 7 月）。30 档美国挂牌台湾曝险 ETF（2015–2025）：普遍肥尾；半导体 ETF 的 VaR／CVaR 较大主要因波动幅度大，而非尾部形状不同。GJR-GARCH：坏消息后波动升得更多且持续。CVaR 优化更集中（疫情后大量配置 SMH）。夏普／STARR 偏好等权，Rachev 比率偏好 CVaR 投组。本站：台股／半导体部位在夏普旁并列尾端风险；仅候选。",
+        "ja": "arXiv 2607.16450（2026年7月）。台湾エクスポージャーの米上場 ETF 30本（2015–2025）：全体に裾が厚い。半導体 ETF の VaR／CVaR が大きいのは主に変動幅の大きさで、裾の形の違いではない。GJR-GARCH：悪材料後にボラが強く上がり持続。CVaR 最適化は集中しやすい（コロナ後は SMH に大きく配分）。シャープ／STARR は等ウェイト、Rachev 比は CVaR を優位と判定。本サイト：台湾・半導体の保有はシャープと並べて裾リスクも表示；候補のみ。"
+      },
+      "formulas": [
+        "tail risk per holding: VaR_95 = -quantile_5%(r), CVaR_95 = -mean(r | r <= quantile_5%(r)) on daily returns, rolling window",
+        "asymmetric vol: GJR-GARCH(1,1) sigma2_t = omega + (alpha + gamma*1[r_{t-1}<0]) * r_{t-1}^2 + beta*sigma2_{t-1}; gamma>0 means bad news raises vol more",
+        "report Sharpe, STARR = mean excess return / CVaR, and Rachev ratio = CVaR_alpha(gains) / CVaR_beta(losses) side by side; flag when rankings disagree",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "台灣相關 ETF（尤其半導體）大跌的機率比教科書常態分布高",
+        "半導體 ETF 風險大，主要是平常就波動大，不是「尾巴」特別怪",
+        "壞消息後波動會升得比好消息多，而且持續",
+        "本站想法：看台股／半導體部位時，夏普值旁邊也列出極端虧損風險；只是候選觀察"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "台灣相關 ETF（尤其半導體）大跌的機率比教科書常態分布高",
+          "半導體 ETF 風險大，主要是平常就波動大，不是「尾巴」特別怪",
+          "壞消息後波動會升得比好消息多，而且持續",
+          "本站想法：看台股／半導體部位時，夏普值旁邊也列出極端虧損風險；只是候選觀察"
+        ],
+        "zh-Hans": [
+          "台湾相关 ETF（尤其半导体）大跌的概率比教科书常态分布高",
+          "半导体 ETF 风险大，主要是平常就波动大，不是“尾巴”特别怪",
+          "坏消息后波动会升得比好消息多，而且持续",
+          "本站想法：看台股／半导体部位时，夏普值旁边也列出极端亏损风险；只是候选观察"
+        ],
+        "en": [
+          "Taiwan-related ETFs (especially semiconductors) crash more often than a textbook normal distribution implies",
+          "Semiconductor ETFs are riskier mainly because they swing more day to day, not because their tails are oddly shaped",
+          "Volatility jumps more after bad news than good news, and it lingers",
+          "Site idea: show extreme-loss risk next to Sharpe for TW/semiconductor positions; watch only"
+        ],
+        "ja": [
+          "台湾関連 ETF（特に半導体）は教科書の正規分布より大暴落が起きやすい",
+          "半導体 ETF のリスクが大きいのは主に日々の変動が大きいためで、裾の形が特殊なわけではない",
+          "悪材料後のボラ上昇は好材料より大きく、しばらく続く",
+          "本サイト：台湾・半導体の保有はシャープの横に極端損失リスクも表示；ウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Tail-risk / risk-reporting idea for Taiwan and semiconductor exposure (CVaR, GJR-GARCH asymmetry, Sharpe vs STARR vs Rachev ranking disagreement); universe is U.S.-listed Taiwan-exposed ETFs, so tagged BOTH. Findings paraphrased from the arXiv abstract (v1), not verified by us. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2607.16450"
+      ],
+      "tags": [
+        "tw",
+        "us",
+        "taiwan-etf",
+        "semiconductors",
+        "tail-risk",
+        "cvar",
+        "gjr-garch",
+        "portfolio-optimization",
+        "risk-reporting"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-physics-inspired-ohlcv-rebound-signals-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Novel Physics-Inspired Trading Signals from OHLCV Data: Acceleration, Relative Rebound, Critical Slowing, Consensus, and Volume Propulsion",
+      "titleLocalized": {
+        "zh-Hant": "借用物理概念的 K 線訊號：加速度、相對反彈、臨界減速、共識與量能推進",
+        "en": "Novel Physics-Inspired Trading Signals from OHLCV Data: Acceleration, Relative Rebound, Critical Slowing, Consensus, and Volume Propulsion",
+        "zh-Hans": "借用物理概念的 K 线信号：加速度、相对反弹、临界减速、共识与量能推进",
+        "ja": "物理学に着想を得た OHLCV 売買シグナル：加速度・相対リバウンド・臨界減速・コンセンサス・出来高推進"
+      },
+      "authors": [
+        "Wei Hao Khoong"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.08094, q-fin.ST, Nov 2026) defining six causal, long-only rules built only from OHLCV bars, each borrowing an idea from physics as a heuristic (not a claimed market law): Candle Acceleration, an acceleration-gap version of a coefficient-of-restitution 'dip rebound' indicator, Oscillator Well, Critical Slowing, Spin Consensus and Volume Propulsion, each with explicit entry/exit rules. It reports 512 selected walk-forward runs on eight U.S. stocks at four intraday bar sizes, in stock mode and a synthetic call-option mode. In stock mode the rules had median max drawdowns about 7–15.5 points smaller than RSI comparators, but lower median returns and Sharpe at 15-minute, 30-minute and 1-hour bars. The synthetic-call results are unstable and drawdowns remain very large. The author flags major caveats: parameters tuned to maximise return on the same scored paths, zero fees and slippage, Black-Scholes theoretical option prices, and passive benchmarks on different dates. For this site: the rebound/acceleration feature definitions are interesting ideas for describing V-shaped bounces, but the evidence is exploratory and shows a drawdown trade-off, not outperformance; not a strategy candidate.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.08094 (Nov 2026). Six long-only OHLCV rules with physics-inspired features (candle acceleration, restitution-style dip rebound, oscillator well, critical slowing, spin consensus, volume propulsion). 512 selected walk-forward runs, 8 US stocks, intraday bars: drawdowns ~7–15.5 pts smaller than RSI rules, but lower returns/Sharpe at 15m–1h. Tuned on the scored paths, zero costs, theoretical option prices — exploratory only; no outperformance shown.",
+        "zh-Hant": "arXiv 2612.08094（2026 年 11 月），作者 Wei Hao Khoong。只用開高低收量（OHLCV）做出 6 條只做多的規則，每條借用一個物理概念當比喻：K 線加速度、像球落地「回彈係數」的跌深反彈、振盪位能井、臨界減速、自旋共識、量能推進。在 8 檔美股、4 種盤中 K 線週期做了 512 組前推測試：股票模式下最大回撤中位數比 RSI 規則少約 7–15.5 個百分點，但 15 分、30 分、1 小時線的報酬與夏普值反而較低。作者自己點出：參數是在同一批計分資料上調到報酬最大、手續費與滑價設為零、選擇權用理論價。本站想法：「跌深反彈／加速度」的特徵定義可以參考，但證據只是探索性，沒有證明打敗大盤；不列為策略候選。",
+        "zh-Hans": "arXiv 2612.08094（2026 年 11 月）。只用 OHLCV 做 6 条只做多规则（K 线加速度、回弹系数式跌深反弹、振荡势阱、临界减速、自旋共识、量能推进）。8 档美股、盘中 K 线 512 组前推测试：回撤比 RSI 规则少约 7–15.5 个百分点，但 15 分至 1 小时线报酬与夏普较低。参数在同一批数据上调优、零成本、期权用理论价——仅探索性，未证明跑赢。",
+        "ja": "arXiv 2612.08094（2026年11月）。OHLCV だけで作る買いのみの6ルール（ローソク足加速度、反発係数型の押し目リバウンド、振動ポテンシャル井戸、臨界減速、スピン・コンセンサス、出来高推進）。米国株8銘柄・日中足で512本のウォークフォワード：最大DDは RSI ルールより約7–15.5pt小さいが、15分〜1時間足ではリターン・シャープが低い。同じ評価データで最適化、コストゼロ、理論オプション価格——探索的のみ、超過収益は未証明。"
+      },
+      "formulas": [
+        "acceleration: a_t = (C_t - C_{t-1}) - (C_{t-1} - C_{t-2}) on bar closes (finite-window, causal)",
+        "dip-rebound (restitution-style): e_t = rebound size after a local low / size of the preceding drop over a fixed window; describe V-shaped bounces only",
+        "evaluation rule if ever tested: walk-forward with parameters fixed before the scored window, realistic fees + slippage, compare vs RSI rule and buy-and-hold on the same dates",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "只用 K 線和成交量，借物理概念（加速度、回彈、量能推進）設計 6 條進出場規則",
+        "回測裡回檔比 RSI 規則小，但報酬和夏普值多半比較差",
+        "參數在同一批資料上調過、沒算手續費，作者自己說只是探索",
+        "本站想法：「跌深反彈」特徵可參考來描述 V 型反彈；不列入策略候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "只用 K 線和成交量，借物理概念（加速度、回彈、量能推進）設計 6 條進出場規則",
+          "回測裡回檔比 RSI 規則小，但報酬和夏普值多半比較差",
+          "參數在同一批資料上調過、沒算手續費，作者自己說只是探索",
+          "本站想法：「跌深反彈」特徵可參考來描述 V 型反彈；不列入策略候選"
+        ],
+        "zh-Hans": [
+          "只用 K 线和成交量，借物理概念（加速度、回弹、量能推进）设计 6 条进出场规则",
+          "回测里回撤比 RSI 规则小，但报酬和夏普值多半比较差",
+          "参数在同一批数据上调过、没算手续费，作者自己说只是探索",
+          "本站想法：“跌深反弹”特征可参考来描述 V 型反弹；不列入策略候选"
+        ],
+        "en": [
+          "Uses only candles and volume, borrowing physics ideas (acceleration, rebound, volume push) for 6 entry/exit rules",
+          "Backtest drawdowns were smaller than RSI rules, but returns and Sharpe were mostly worse",
+          "Parameters were tuned on the same data with no fees; the author calls it exploratory",
+          "Site idea: the dip-rebound feature may help describe V-shaped bounces; not a strategy candidate"
+        ],
+        "ja": [
+          "ローソク足と出来高だけで、物理の発想（加速度・反発・出来高推進）から6つの売買ルール",
+          "バックテストの DD は RSI ルールより小さいが、リターンとシャープは概ね劣る",
+          "同じデータで最適化・手数料なし、著者自身が探索的と明記",
+          "本サイト：押し目リバウンド特徴は V 字反発の記述に参考；戦略候補ではない"
+        ]
+      },
+      "strategyCandidate": "no",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Exploratory intraday OHLCV heuristics on 8 U.S. stocks; author's own caveats (in-sample tuning on scored paths, zero fees/slippage, Black-Scholes synthetic calls, mismatched passive dates) mean no outperformance is demonstrated, so strategyCandidate=no; kept only as feature-definition reference for describing rebounds. Figures paraphrased from the arXiv abstract (v1), not verified by us. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.08094"
+      ],
+      "tags": [
+        "us",
+        "technical-analysis",
+        "ohlcv",
+        "rebound",
+        "momentum-acceleration",
+        "intraday",
+        "walk-forward",
+        "drawdown",
+        "exploratory"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
