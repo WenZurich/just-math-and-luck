@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-09T10:20:00+08:00",
+    "updated": "2026-12-10T10:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -15276,6 +15276,168 @@
         "walk-forward",
         "drawdown",
         "exploratory"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-risk-budgeting-risk-metric-choice-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Risk Budget Allocation: Does the Risk Metric Matter?",
+      "titleLocalized": {
+        "zh-Hant": "風險預算配置：換一把風險尺，結果會不同嗎？",
+        "en": "Risk Budget Allocation: Does the Risk Metric Matter?",
+        "zh-Hans": "风险预算配置：换一把风险尺，结果会不同吗？",
+        "ja": "リスクバジェット配分：リスク尺度の選択は結果を変えるか"
+      },
+      "authors": [
+        "Caterina Pastorino",
+        "Pierpaolo Uberti"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "An arXiv paper (2612.08778, q-fin.RM, Dec 2026) asking whether risk-budgeting portfolios (each asset contributes a preset share of total risk) change when the reference risk measure changes: standard deviation, VaR 95/99, Expected Shortfall 95/99, or expectiles. Using daily data May 2005–May 2026 on five equity universes (10 S&P 500 GICS sector portfolios plus DAX, EURO STOXX 50, FTSE 100 and Nikkei 225 constituents; no Taiwan data), the authors find that allocation stability is a property of the risk-budgeting rule itself, portfolio weights move only marginally across risk measures, and out-of-sample performance differences between the measures are statistically indistinguishable. For this site: if a risk-parity / equal-risk-contribution sizing idea is ever tested, plain volatility is probably good enough, and swapping to ES/VaR should not be sold as an improvement; candidate (watch) only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.08778 (Dec 2026). Risk budgeting (each asset contributes a set share of total risk) under STD, VaR95/99, ES95/99 and expectiles, daily 2005–2026 on S&P 500 sectors, DAX, EURO STOXX 50, FTSE 100, Nikkei 225 (no Taiwan). Stability is intrinsic to the rule, weights barely change with the risk measure, and out-of-sample results are statistically indistinguishable. Site idea: if equal-risk sizing is tested, plain volatility suffices; watch only.",
+        "zh-Hant": "arXiv 2612.08778（2026 年 12 月），作者 Caterina Pastorino、Pierpaolo Uberti。「風險預算」配置是讓每個資產對整體風險貢獻固定比例（例如風險平價）。作者換了 6 把風險尺——標準差、VaR 95／99、預期損失 ES 95／99、expectile——用 2005/05–2026/05 的日資料，在 5 組股票池測試（S&P 500 十大類股、德國 DAX、歐洲 STOXX 50、英國 FTSE 100、日經 225；沒有台股）。結論：配置穩定是這個方法本身的特性，跟用哪把尺無關；權重只差一點點；樣本外績效的差異在統計上分不出來。本站想法：如果將來測「每檔風險一樣大」的部位大小規則，用一般波動度就夠了，換成 ES／VaR 不算升級；只列觀察候選。",
+        "zh-Hans": "arXiv 2612.08778（2026 年 12 月）。风险预算（每个资产贡献固定比例的总风险）在标准差、VaR95/99、ES95/99、expectile 下比较，2005–2026 日数据，S&P 500 板块、DAX、EURO STOXX 50、FTSE 100、日经 225（无台股）。稳定性是方法本身特性，权重几乎不随风险尺变化，样本外表现统计上无差异。本站：若测等风险仓位，用波动度即可；仅观察。",
+        "ja": "arXiv 2612.08778（2026年12月）。リスクバジェット（各資産が総リスクの所定割合を負担）を標準偏差・VaR95/99・ES95/99・エクスペクタイルで比較。2005–2026年日次、S&P500セクター・DAX・EURO STOXX 50・FTSE100・日経225（台湾なし）。安定性は手法固有、ウェイトはほぼ変わらず、アウトオブサンプル成績は統計的に区別不能。本サイト：等リスク配分を試すなら通常のボラで十分；ウォッチのみ。"
+      },
+      "formulas": [
+        "risk contribution of asset i: RC_i = w_i * dR(w)/dw_i, with sum_i RC_i = R(w) for a homogeneous risk measure R",
+        "risk budgeting: choose w >= 0, sum w = 1, such that RC_i / R(w) = b_i (equal risk contribution: b_i = 1/N)",
+        "simple proxy if ever tested: w_i proportional to 1/sigma_i (rolling 60d daily vol), compare vs ES_95-based budget out-of-sample with a paired test before claiming a difference",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "風險預算：讓每檔股票對總風險貢獻差不多，而不是金額一樣",
+        "用標準差、VaR、ES 哪一把尺去量風險，配出來的權重差不多",
+        "樣本外績效差異統計上分不出來——換尺不等於升級",
+        "本站想法：未來若測「等風險部位大小」，一般波動度就夠用；只是觀察候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "風險預算：讓每檔股票對總風險貢獻差不多，而不是金額一樣",
+          "用標準差、VaR、ES 哪一把尺去量風險，配出來的權重差不多",
+          "樣本外績效差異統計上分不出來——換尺不等於升級",
+          "本站想法：未來若測「等風險部位大小」，一般波動度就夠用；只是觀察候選"
+        ],
+        "zh-Hans": [
+          "风险预算：让每档股票对总风险贡献差不多，而不是金额一样",
+          "用标准差、VaR、ES 哪一把尺量风险，配出来的权重差不多",
+          "样本外绩效差异统计上分不出来——换尺不等于升级",
+          "本站想法：未来若测“等风险仓位大小”，一般波动度就够用；只是观察候选"
+        ],
+        "en": [
+          "Risk budgeting: each stock contributes about the same risk, not the same dollars",
+          "Whether risk is measured by std dev, VaR or ES, the weights come out nearly the same",
+          "Out-of-sample differences are statistically indistinguishable — a fancier risk measure is not an upgrade",
+          "Site idea: if equal-risk position sizing is ever tested, plain volatility is enough; watch only"
+        ],
+        "ja": [
+          "リスクバジェット：金額ではなくリスク負担を各銘柄でそろえる",
+          "標準偏差・VaR・ES のどれで測ってもウェイトはほぼ同じ",
+          "アウトオブサンプルの差は統計的に区別できない——尺度を変えても改善ではない",
+          "本サイト：等リスクのポジションサイズを試すなら通常のボラで十分；ウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Position-sizing / allocation idea (equal risk contribution); evidence covers S&P 500 sector portfolios and European/Japanese large caps, not Taiwan, so tagged US. Findings paraphrased from the arXiv abstract and dataset table (v1), not verified by us. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.08778"
+      ],
+      "tags": [
+        "us",
+        "risk-budgeting",
+        "risk-parity",
+        "position-sizing",
+        "expected-shortfall",
+        "var",
+        "asset-allocation",
+        "out-of-sample"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-news-sentiment-leakage-controlled-walk-forward-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Does News Sentiment Add to Return Forecasts? A Leakage-Controlled Walk-Forward Evaluation with Market-Aligned Labels",
+      "titleLocalized": {
+        "zh-Hant": "新聞情緒能讓報酬預測更準嗎？防資料洩漏的前推檢驗",
+        "en": "Does News Sentiment Add to Return Forecasts? A Leakage-Controlled Walk-Forward Evaluation with Market-Aligned Labels",
+        "zh-Hans": "新闻情绪能让报酬预测更准吗？防数据泄漏的前推检验",
+        "ja": "ニュースセンチメントはリターン予測を改善するか：リーク防止型ウォークフォワード検証"
+      },
+      "authors": [
+        "Sohom Mandal"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2611.40394, q-fin.TR, Nov 2026) testing whether a causal headline-sentiment feature improves next-day return forecasts when added to standard price features. Sentiment is zero on no-news days and otherwise carried forward with exponential decay after a one-day publication lag; every threshold, scaler and hyperparameter is fitted on training data only. With 4,843 headlines for NVDA and JPM and expanding walk-forward windows over 476 out-of-sample days in 2019–2020, no model (historical mean, AR(1), ridge, LightGBM) beats a zero-return forecast with statistical confidence on the pooled sample, and adding sentiment moves MSE by under 0.6% either way (p > 0.6). The only significant gain is NVDA with linear models, concentrated in the 2020 crash; a long/short rule made money on NVDA over that short unusual window but lost on JPM. A majority-class rule hits 74% accuracy but only 0.33 balanced accuracy, a warning about headline accuracy numbers. For this site: supports keeping the news radar as context, not as a pick signal; not a strategy candidate.",
+      "summaryLocalized": {
+        "en": "arXiv 2611.40394 (Nov 2026). Causal, lagged, decaying headline sentiment added to price features for NVDA and JPM (4,843 headlines, 476 OOS days 2019–2020, walk-forward). No model beats a zero-return forecast with confidence; sentiment changes MSE by <0.6% (p>0.6). Only NVDA linear models gained, mostly in the 2020 crash; long/short won on NVDA, lost on JPM. 74% accuracy but 0.33 balanced accuracy shows accuracy can mislead. Site: news stays context, not a pick signal.",
+        "zh-Hant": "arXiv 2611.40394（2026 年 11 月），作者 Sohom Mandal。把「新聞標題情緒」加進一般的價格特徵，看能不能讓隔天報酬預測更準。做法很嚴格：新聞要晚一天才用、沒新聞時情緒為 0、之後逐日衰減；所有參數只用訓練資料調。用 NVDA 和 JPM 的 4,843 則標題、2019–2020 年 476 個樣本外交易日前推測試：沒有任何模型能有統計信心地打敗「明天報酬猜 0」；加了情緒，誤差變化不到 0.6%（p 值都大於 0.6）。唯一顯著的是 NVDA 線性模型，而且集中在 2020 崩盤期；多空規則在 NVDA 賺、在 JPM 賠。另外提醒：只猜最多數類別就有 74% 準確率，但平衡準確率只有 0.33——看「準確率」很容易被騙。本站想法：新聞雷達當背景資訊就好，不當選股訊號；不列為策略候選。",
+        "zh-Hans": "arXiv 2611.40394（2026 年 11 月）。把滞后一天、逐日衰减的新闻标题情绪加进价格特征预测 NVDA、JPM 隔日报酬（4,843 则标题，2019–2020 年 476 个样本外日）。没有模型能有统计信心地赢过“猜 0”；情绪让误差变化不到 0.6%（p>0.6）。仅 NVDA 线性模型在 2020 崩盘期显著；多空在 NVDA 赚、JPM 赔。74% 准确率但平衡准确率仅 0.33。本站：新闻仅作背景，不作选股信号。",
+        "ja": "arXiv 2611.40394（2026年11月）。1日遅らせて減衰させる見出しセンチメントを価格特徴に追加し、NVDA・JPM の翌日リターンを予測（見出し4,843件、2019–2020年の476アウトオブサンプル日）。どのモデルもゼロ予測を統計的に上回れず、センチメントで MSE は0.6%未満しか変わらない（p>0.6）。有意なのは2020年暴落期の NVDA 線形モデルのみ。ロングショートは NVDA で利益、JPM で損失。正解率74%でもバランス正解率0.33。本サイト：ニュースは背景情報、選定シグナルにしない。"
+      },
+      "formulas": [
+        "causal sentiment: s_t = 0 if no headline; else score published day d enters at t = d+1, then s_t = lambda * s_{t-1} + new_score_t (0<lambda<1)",
+        "evaluation: expanding walk-forward, all scalers/thresholds/hyperparameters fit on train only; compare MSE vs zero-return forecast with Diebold-Mariano test",
+        "report balanced accuracy = mean of per-class recall, never raw accuracy alone, for any up/flat/down label",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "把新聞情緒加進股價預測，在嚴格防作弊的測試下幾乎沒幫助",
+        "連簡單的「明天猜 0」都很難被打敗",
+        "只看準確率會被騙：只猜最常見結果也有 74%，平衡準確率才 0.33",
+        "本站想法：新聞雷達當背景資訊，不拿來選股；不列入策略候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "把新聞情緒加進股價預測，在嚴格防作弊的測試下幾乎沒幫助",
+          "連簡單的「明天猜 0」都很難被打敗",
+          "只看準確率會被騙：只猜最常見結果也有 74%，平衡準確率才 0.33",
+          "本站想法：新聞雷達當背景資訊，不拿來選股；不列入策略候選"
+        ],
+        "zh-Hans": [
+          "把新闻情绪加进股价预测，在严格防作弊的测试下几乎没帮助",
+          "连简单的“明天猜 0”都很难被打败",
+          "只看准确率会被骗：只猜最常见结果也有 74%，平衡准确率才 0.33",
+          "本站想法：新闻雷达当背景信息，不拿来选股；不列入策略候选"
+        ],
+        "en": [
+          "Adding news sentiment to price forecasts barely helps under strict no-cheating tests",
+          "Even a simple 'guess zero for tomorrow' is hard to beat",
+          "Accuracy can mislead: always guessing the common class scores 74%, balanced accuracy only 0.33",
+          "Site idea: keep the news radar as context, not a pick signal; not a strategy candidate"
+        ],
+        "ja": [
+          "ニュースセンチメントを株価予測に加えても、厳格なリーク防止テストではほぼ効果なし",
+          "単純な「明日はゼロと予想」すら打ち負かすのが難しい",
+          "正解率は誤解を招く：多数派を当て続けるだけで74%、バランス正解率は0.33",
+          "本サイト：ニュースレーダーは背景情報、銘柄選定には使わない；戦略候補ではない"
+        ]
+      },
+      "strategyCandidate": "no",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Two U.S. stocks, 2019–2020 only: sentiment adds no reliable forecast gain, so strategyCandidate=no; kept as an evaluation-hygiene reference (publication lag, train-only fitting, balanced accuracy, Diebold-Mariano vs zero forecast). Figures paraphrased from the arXiv abstract (v1), not verified by us. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2611.40394"
+      ],
+      "tags": [
+        "us",
+        "news-sentiment",
+        "return-forecasting",
+        "walk-forward",
+        "look-ahead-bias",
+        "balanced-accuracy",
+        "nvda",
+        "jpm",
+        "null-result"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
