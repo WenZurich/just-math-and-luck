@@ -193,6 +193,14 @@ function paintContracts(data) {
     </section>`;
 }
 
+/** 淨未平倉 sign → plain word key (long / short / flat). Display only; no rounding. */
+function leanKey(n) {
+  if (n == null || Number.isNaN(Number(n))) return "";
+  if (Number(n) > 0) return "long";
+  if (Number(n) < 0) return "short";
+  return "flat";
+}
+
 function paintInstitutional(data) {
   const inst = data?.institutional;
   if (!inst?.byContract) return "";
@@ -204,11 +212,19 @@ function paintInstitutional(data) {
       const rows = (inst.byContract[code] || [])
         .map((r) => {
           const net = r.openInterestNet;
+          // Phones: one compact row per 法人 (身份 + 多／空 sub-line | 淨未平倉 + 偏多/偏空 | 淨買賣)
+          // instead of a 4-box card each (9 cards ≈ 1,790px on 390px). The sub-line and lean
+          // word are display-only on phones (txf.css); desktop keeps the plain 5-column table.
+          const lean = leanKey(net);
+          const sub = t("txfInstSubLS", {
+            long: fmtInt(r.openInterestLong) || "—",
+            short: fmtInt(r.openInterestShort) || "—",
+          });
           return `<tr class="txf-row txf-row-inst">
-            <td class="txf-cell-party" data-label="${escapeHtml(t("txfColParty"))}">${escapeHtml(r.partyZh || "—")}</td>
-            <td class="txf-num" data-label="${escapeHtml(t("txfColLongOI"))}">${escapeHtml(fmtInt(r.openInterestLong) || "—")}</td>
-            <td class="txf-num" data-label="${escapeHtml(t("txfColShortOI"))}">${escapeHtml(fmtInt(r.openInterestShort) || "—")}</td>
-            <td class="txf-num ${dirClass(net)}" data-label="${escapeHtml(t("txfColNetOI"))}">${escapeHtml(fmtInt(net) || "—")}</td>
+            <td class="txf-cell-party" data-label="${escapeHtml(t("txfColParty"))}">${escapeHtml(r.partyZh || "—")}<span class="txf-inst-sub">${escapeHtml(sub)}</span></td>
+            <td class="txf-num txf-inst-ls" data-label="${escapeHtml(t("txfColLongOI"))}">${escapeHtml(fmtInt(r.openInterestLong) || "—")}</td>
+            <td class="txf-num txf-inst-ls" data-label="${escapeHtml(t("txfColShortOI"))}">${escapeHtml(fmtInt(r.openInterestShort) || "—")}</td>
+            <td class="txf-num ${dirClass(net)}" data-label="${escapeHtml(t("txfColNetOI"))}">${escapeHtml(fmtInt(net) || "—")}${lean ? `<span class="txf-lean txf-lean-${lean}">${escapeHtml(t(`txfLean_${lean}`))}</span>` : ""}</td>
             <td class="txf-num ${dirClass(r.tradingVolumeNet)}" data-label="${escapeHtml(t("txfColNetVol"))}">${escapeHtml(fmtInt(r.tradingVolumeNet) || "—")}</td>
           </tr>`;
         })
@@ -238,6 +254,7 @@ function paintInstitutional(data) {
     <section class="txf-panel" aria-label="${escapeHtml(t("txfInstTitle"))}">
       <h3 class="txf-h3">${escapeHtml(t("txfInstTitle"))}</h3>
       <p class="txf-panel-lead">${escapeHtml(t("txfInstLead", { date: inst.asOf || "—" }))}</p>
+      <p class="txf-inst-howto">${escapeHtml(t("txfInstHowTo"))}</p>
       <div class="txf-inst-grid">${tables}</div>
       <p class="txf-footnote">${escapeHtml(t("txfInstFoot"))}</p>
     </section>`;

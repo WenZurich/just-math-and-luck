@@ -156,6 +156,9 @@
 .txf-explain li { margin: 0.35rem 0; }
 .txf-src-list { margin: 0; padding-left: 1.15rem; font-size: 0.82rem; line-height: 1.5; }
 .txf-src-list a { color: var(--link, var(--accent)); display: inline-block; padding-block: 0.15rem; min-height: 24px; } /* WCAG 2.2 target size: 20px-tall stacked links */
+/* 三大法人 how-to line + phone-only helpers (sub-line 多／空, 偏多/偏空 word). */
+.txf-inst-howto { margin: 0.1rem 0 0.35rem; font-size: 0.84rem; line-height: 1.5; color: var(--text); }
+.txf-inst-sub, .txf-lean { display: none; }
 .txf-footnote { margin: 0.55rem 0 0; font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
 .txf-empty { padding: 1rem; color: var(--text-muted); }
 
@@ -206,4 +209,42 @@
     margin-bottom: 0.1rem;
   }
   .txf-chg-pct { display: block; font-size: 0.82rem; }
+  /* 三大法人 on phones: one compact 3-column row per 法人 instead of a 4-box card
+     (9 cards were ≈1,790px tall at 390px). 多／空未平倉 move into a small sub-line
+     under the name; 淨未平倉 gets a plain 偏多/偏空 word. */
+  .txf-inst-grid .txf-table tbody { gap: 0.4rem; }
+  .txf-table tr.txf-row-inst {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: 0 0.5rem;
+    padding: 0.5rem 0.6rem;
+  }
+  .txf-table tr.txf-row-inst td.txf-cell-party {
+    grid-column: auto;
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-size: 0.92rem;
+  }
+  .txf-table tr.txf-row-inst td.txf-inst-ls { display: none; }
+  .txf-inst-sub {
+    display: block;
+    margin-top: 0.15rem;
+    font-weight: 400;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .txf-lean {
+    display: block;
+    width: fit-content;
+    margin-top: 0.2rem;
+    padding: 0.02rem 0.35rem;
+    border-radius: var(--radius-sm, 6px);
+    font-family: var(--font, inherit);
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 1px solid currentColor;
+  }
+  .txf-inst-card { padding: 0.55rem 0.6rem; }
 }

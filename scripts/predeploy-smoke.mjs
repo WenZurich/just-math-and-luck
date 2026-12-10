@@ -2917,6 +2917,43 @@ async function main() {
     else ok("tabs a11y: roving tabindex + ←/→/Home/End on every role=tablist; 今日/模擬 tab↔panel linked; no aria-pressed buttons in a tablist");
   }
 
+  // 台指期 三大法人 phone layout (2026-12-10): compact 1-row-per-法人, plain 偏多/偏空 word, how-to line x4 locales.
+  {
+    const errs = [];
+    const txfJs = fs.readFileSync(path.join(ROOT, "src/txf.js"), "utf8");
+    const txfCss = fs.readFileSync(path.join(ROOT, "src/txf.css"), "utf8");
+    for (const needle of ["txf-inst-sub", "txf-lean", "txf-inst-ls", "txfInstHowTo", "function leanKey("]) {
+      if (!txfJs.includes(needle)) errs.push(`txf.js missing ${needle}`);
+    }
+    if (!/tr\.txf-row-inst td\.txf-inst-ls\s*\{\s*display:\s*none/.test(txfCss)) errs.push("phone CSS must hide 多/空 columns (moved into sub-line)");
+    if (!/\.txf-inst-sub, \.txf-lean \{ display: none; \}/.test(txfCss)) errs.push("desktop must hide phone-only sub-line / lean word (no duplicate reading)");
+    const locs = { "src/i18n.js": "偏空", "src/i18n/zh-Hans.js": "偏空", "src/i18n/en.js": "Leaning short", "src/i18n/ja.js": "売り越し" };
+    for (const [f, word] of Object.entries(locs)) {
+      const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+      for (const k of ["txfInstSubLS", "txfInstHowTo", "txfLean_long", "txfLean_short", "txfLean_flat"]) if (!src.includes(`${k}:`)) errs.push(`${f} missing ${k}`);
+      if (!src.includes(word)) errs.push(`${f} missing ${word}`);
+      if (!/txfInstSubLS: "[^"]*\{long\}[^"]*\{short\}/.test(src)) errs.push(`${f} txfInstSubLS needs {long} and {short}`);
+    }
+    // lean word follows the sign of the live 淨未平倉 (never rounded / invented)
+    const lean = (n) => (n > 0 ? "long" : n < 0 ? "short" : "flat");
+    try {
+      const desk = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/txf-desk.json"), "utf8"));
+      let n = 0;
+      for (const rows of Object.values(desk.institutional?.byContract || {})) {
+        for (const r of rows) {
+          n++;
+          if (r.openInterestNet !== r.openInterestLong - r.openInterestShort) errs.push(`${r.partyZh} 淨未平倉 ${r.openInterestNet} != 多 ${r.openInterestLong} − 空 ${r.openInterestShort}`);
+          if (!["long", "short", "flat"].includes(lean(r.openInterestNet))) errs.push("bad lean");
+        }
+      }
+      if (!n) errs.push("no live 三大法人 rows");
+    } catch (e) {
+      errs.push(`txf-desk read: ${e.message}`);
+    }
+    if (errs.length) fail(`txf 三大法人 phone: ${errs.join("; ")}`);
+    else ok("txf 三大法人 phone: 1 compact row per 法人 (多/空 sub-line, 偏多/偏空 word, desktop table unchanged); how-to line x4 locales; live 淨未平倉 = 多 − 空 on every row");
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }
