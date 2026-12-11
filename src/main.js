@@ -1350,25 +1350,26 @@ async function mountUi(app) {
   bindMarketMarquee(app);
   bindMarqueeToggle(app);
   bindPaperTabs(app);
-  // Load speed: the 美股大事 / 台股大事 strips and the paper derivatives overlay
-  // each fetch their own small JSON into their own DOM slot, so run them in
-  // parallel instead of one after another (was a ~1s serial chain on 4G).
-  const stripInits = await Promise.allSettled([
+  bindLangSwitcher(app);
+  // Load speed: the 美股大事 / 台股大事 strips fetch their own small JSON into
+  // their own DOM slot. Start them, but do NOT make the page being opened wait
+  // behind them (2026-12-11: a 台指期/選擇權/SOXL/財報 deep link used to wait for both
+  // strips + the 模擬 derivatives overlay before even requesting its own JSON).
+  const stripInits = Promise.allSettled([
     initUsMacroStrip("#us-macro-strip"),
     initTwMacroStrip("#tw-macro-strip"),
-    paper ? initPaperDerivatives(app, paper) : null,
   ]);
-  for (const s of stripInits) {
-    if (s.status === "rejected") console.warn("strip init failed", s.reason);
-  }
-  bindLangSwitcher(app);
   // Load speed: only the section being opened fetches its JSON now; the rest
   // (研究 ~550KB, 股東信, 曼報, 選擇權, SOXL…) load on first visit, so 今日
-  // no longer waits on ~1.2MB of data it never shows.
+  // no longer waits on ~1.2MB of data it never shows. The 模擬 derivatives
+  // overlay (選擇權 chain + 台指期 + 衍生性帳本 JSON) is one of those lazy sections.
   await ensureSection(routeAtMount.view, routeAtMount);
   void nav;
   void startLiveQuotes(app);
   scheduleIdleWarmup();
+  for (const s of await stripInits) {
+    if (s.status === "rejected") console.warn("strip init failed", s.reason);
+  }
 }
 
 /**
@@ -1406,6 +1407,12 @@ const LAZY_SECTIONS = {
       category: r.view === "manbao" ? r.sub || "menu" : "menu",
       syncUrl: false,
     }),
+  // 模擬: the ledger itself renders with the page; only the 台指期／選擇權 derivatives
+  // overlay (us-options-snapshot + txf-desk + paper-derivatives JSON) waits for the view.
+  paper: () => {
+    const app = document.getElementById("app");
+    return app && cachedPaper ? initPaperDerivatives(app, cachedPaper) : null;
+  },
 };
 
 function ensureSection(viewId, route = null) {

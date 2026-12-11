@@ -1652,9 +1652,28 @@ async function main() {
     if (!/const paperP = loadPaperPortfolio\(\);[\s\S]{0,200}await fetch\(DATA_URL\)/.test(mainSrc)) {
       fail("main(): paper ledger should be requested in parallel with latest.json");
     } else ok("main(): paper ledger fetched in parallel with picks");
-    if (!/Promise\.allSettled\(\[\s*initUsMacroStrip[\s\S]{0,120}initTwMacroStrip[\s\S]{0,120}initPaperDerivatives/.test(mainSrc)) {
-      fail("mountUi: macro strips + paper derivatives should init in parallel");
-    } else ok("mountUi: macro strips + derivatives init in parallel");
+    if (!/Promise\.allSettled\(\[\s*initUsMacroStrip[\s\S]{0,120}initTwMacroStrip/.test(mainSrc)) {
+      fail("mountUi: 美股大事 + 台股大事 strips should init in parallel");
+    } else ok("mountUi: macro strips init in parallel");
+    // 2026-12-11: the opened page must not wait behind the strips, and the 模擬 derivatives
+    // overlay (options chain + txf + derivatives book JSON) mounts lazily with the 模擬 view.
+    {
+      const mount = mainSrc.slice(mainSrc.indexOf("async function mountUi"), mainSrc.indexOf("function scheduleIdleWarmup"));
+      const body = mainSrc.slice(mainSrc.indexOf("async function mountUi"));
+      const mu = body.slice(0, body.indexOf("\n}\n") + 3);
+      const stripsAwaited = /await\s+Promise\.allSettled\(\[\s*initUsMacroStrip/.test(mu);
+      const ensureIdx = mu.indexOf("await ensureSection(routeAtMount.view");
+      const stripsAwaitIdx = mu.indexOf("await stripInits");
+      if (stripsAwaited || ensureIdx < 0 || (stripsAwaitIdx >= 0 && stripsAwaitIdx < ensureIdx)) {
+        fail("mountUi: current section must mount before/without waiting on macro strips");
+      } else ok("mountUi: current section mounts without waiting on macro strips");
+      if (/initPaperDerivatives\(/.test(mu)) fail("mountUi: paper derivatives overlay should be a lazy 模擬 section, not eager");
+      else if (!/\bpaper:\s*\(\)\s*=>\s*\{[\s\S]{0,240}initPaperDerivatives\(app, cachedPaper\)/.test(mount + mainSrc.slice(mainSrc.indexOf("const LAZY_SECTIONS")))) {
+        fail("LAZY_SECTIONS.paper should mount initPaperDerivatives(app, cachedPaper)");
+      } else ok("模擬 derivatives overlay mounts lazily with the 模擬 view");
+      const warm = mainSrc.slice(mainSrc.indexOf("function scheduleIdleWarmup"), mainSrc.indexOf("function scheduleIdleWarmup") + 300);
+      if (/"paper"/.test(warm)) fail("idle warm-up should not prefetch the 模擬 derivatives JSON on 今日");
+    }
     const paperSrcLS = fs.readFileSync(path.join(ROOT, "src/paper.js"), "utf8");
     if (!/const corpP = fetch\("\.\/data\/corporate-actions\.json"\)[\s\S]{0,200}await fetch\(PAPER_URL\)/.test(paperSrcLS)) {
       fail("loadPaperPortfolio: corporate-actions should be fetched alongside paper-portfolio");
