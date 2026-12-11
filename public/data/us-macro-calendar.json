@@ -1,38 +1,22 @@
 {
-  "asOf": "2026-12-10T00:07:55.354Z",
+  "asOf": "2026-12-11T00:13:02.893Z",
   "market": "US",
   "timezone": "America/New_York",
   "timezoneLabel": "US ET",
   "window": {
-    "from": "2026-12-09",
-    "to": "2027-01-13"
+    "from": "2026-12-10",
+    "to": "2027-01-14"
   },
   "source": {
     "name": "XOOMAR",
     "url": "https://xoomar.com/api/markets/calendar",
     "docs": "https://xoomar.com/markets/api/calendar",
-    "remoteUpdatedAt": "2026-12-09T19:00:07.242Z",
+    "remoteUpdatedAt": "2026-12-10T21:30:04.936Z",
     "attribution": "Credit XOOMAR with a link to the dataset page on xoomar.com when you republish this data",
     "license": "https://xoomar.com/terms"
   },
   "stale": false,
   "events": [
-    {
-      "id": "fomcDecision-2026-12-09T19:00:00.000Z",
-      "eventKey": "fomcDecision",
-      "eventName": "FOMC Rate Decision",
-      "shortName": "FOMC Decision",
-      "importance": "high",
-      "highImpact": true,
-      "scheduledAt": "2026-12-09T19:00:00.000Z",
-      "dayEt": "2026-12-09",
-      "periodLabel": "December 8-9, 2026 meeting",
-      "source": "fed",
-      "officialUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "actual": "4.1250",
-      "previous": "3.8750",
-      "unit": "%, target range midpoint"
-    },
     {
       "id": "joblessClaims-2026-12-10T13:30:00.000Z",
       "eventKey": "joblessClaims",
@@ -45,9 +29,9 @@
       "periodLabel": "Week ending 2026-12-05",
       "source": "dol",
       "officialUrl": "https://www.dol.gov/ui/data.pdf",
-      "actual": null,
+      "actual": "193.0000",
       "previous": null,
-      "unit": null
+      "unit": "thousands, week ending Saturday"
     },
     {
       "id": "cpi-2026-12-10T13:30:00.000Z",
@@ -61,7 +45,7 @@
       "periodLabel": "November 2026",
       "source": "bls",
       "officialUrl": "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "actual": null,
+      "actual": "3.7000",
       "previous": null,
       "unit": "% y/y, all items"
     },
@@ -237,6 +221,38 @@
       "periodLabel": "December 2026",
       "source": "bls",
       "officialUrl": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "actual": null,
+      "previous": "3.7000",
+      "unit": null
+    },
+    {
+      "id": "joblessClaims-2027-01-14T13:30:00.000Z",
+      "eventKey": "joblessClaims",
+      "eventName": "Initial Jobless Claims",
+      "shortName": "Jobless Claims",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-01-14T13:30:00.000Z",
+      "dayEt": "2027-01-14",
+      "periodLabel": "Week ending 2027-01-09",
+      "source": "dol",
+      "officialUrl": "https://www.dol.gov/ui/data.pdf",
+      "actual": null,
+      "previous": null,
+      "unit": null
+    },
+    {
+      "id": "ppi-2027-01-14T13:30:00.000Z",
+      "eventKey": "ppi",
+      "eventName": "PPI (Producer Price Index)",
+      "shortName": "PPI",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-01-14T13:30:00.000Z",
+      "dayEt": "2027-01-14",
+      "periodLabel": "December 2026",
+      "source": "bls",
+      "officialUrl": "https://www.bls.gov/schedule/news_release/ppi.htm",
       "actual": null,
       "previous": null,
       "unit": null
