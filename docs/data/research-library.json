@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-10T10:20:00+08:00",
+    "updated": "2026-12-11T09:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -15438,6 +15438,169 @@
         "nvda",
         "jpm",
         "null-result"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-earnings-call-semantic-dispersion-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Semantic Dispersion in Earnings Conference Calls and Stock Market Reactions",
+      "titleLocalized": {
+        "zh-Hant": "財報電話會議「講話越發散」，股價之後越弱？",
+        "en": "Semantic Dispersion in Earnings Conference Calls and Stock Market Reactions",
+        "zh-Hans": "财报电话会议“讲话越发散”，股价之后越弱？",
+        "ja": "決算説明会の「話の散らばり」とその後の株価反応"
+      },
+      "authors": [
+        "Pierpaolo Luchetti",
+        "Roy Cerqueti"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.14020, q-fin.ST, Dec 2026) asking whether how scattered management's prepared remarks are on an earnings call says something about the stock afterwards. Each sentence of the prepared remarks is embedded with a sentence-transformer model, every sentence gets its average cosine similarity to the rest, and a normalized dispersion score grows when many sentences sit far below a similarity threshold (off-topic or diluted content). Sample: firms in the NASDAQ-100 as of 1 Jan 2014 (list frozen to limit survivorship bias), quarterly calls 2014–2024, 3,053 transcripts after filters; returns are measured against the equal-weighted average of the other sample firms. Higher dispersion is associated with lower cumulative excess returns over trading days 2–30 after the call (significant at about the 5% level), while the 1-day and 2–60-day windows are not significant in the linear model and a quadratic check hints at a weak inverted-U. For this site: a possible text-based caution flag around US earnings dates, but it needs transcripts plus an embedding model and is one in-sample regression on mega-caps; watch only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.14020 (Dec 2026). Prepared remarks of each earnings call are split into sentences, embedded, and scored for semantic dispersion (share/depth of sentences far below an average cosine-similarity threshold of 0.32). NASDAQ-100 members frozen as of 2014-01-01, calls 2014–2024, 3,053 transcripts; excess return vs equal-weighted peers. Higher dispersion → lower excess return over days 2–30 (≈5% significance); 1-day and 2–60-day not significant. Site idea: possible earnings-season caution flag; needs transcripts + embeddings; watch only.",
+        "zh-Hant": "arXiv 2612.14020（2026 年 12 月），作者 Pierpaolo Luchetti、Roy Cerqueti。研究財報電話會議裡，經營層「開場報告」講得越東拉西扯，股價之後會不會比較差。做法：把開場報告切成句子，用語意模型算每句和其他句子的平均相似度，低於門檻（0.32）的句子越多、離得越遠，「發散分數」越高。樣本：2014/01/01 當下的 NASDAQ-100 成分股（名單固定，降低倖存者偏差），2014–2024 每季會議，過濾後 3,053 份逐字稿；報酬是扣掉其他樣本公司等權平均後的超額報酬。結果：發散分數越高，會後第 2–30 個交易日的累積超額報酬越低（約 5% 顯著水準）；會後 1 天和第 2–60 天在線性模型中不顯著，二次項檢查只隱約呈倒 U。本站想法：可當美股財報季的「文字警示燈」，但需要逐字稿和語意模型，且只是大型科技股的樣本內迴歸；只列觀察候選。",
+        "zh-Hans": "arXiv 2612.14020（2026 年 12 月）。把财报电话会议开场报告切句、做语义向量，平均余弦相似度低于 0.32 的句子越多越远，“发散分数”越高。样本为 2014/01/01 的 NASDAQ-100 成分股（名单固定），2014–2024，3,053 份逐字稿；超额报酬对其他样本公司等权平均。发散越高，会后第 2–30 交易日超额报酬越低（约 5% 显著）；1 天与 2–60 天不显著。本站：可作财报季警示灯，需逐字稿与语义模型；仅观察。",
+        "ja": "arXiv 2612.14020（2026年12月）。決算説明会の冒頭説明を文ごとに埋め込み、平均コサイン類似度が閾値0.32を大きく下回る文が多いほど「意味の散らばり」が高いと定義。2014年1月1日時点のNASDAQ-100構成銘柄（固定）、2014–2024年、3,053本の書き起こし；超過リターンは他の標本企業の等加重平均比。散らばりが大きいほど説明会後2–30営業日の累積超過リターンが低い（約5%有意）；1日・2–60日は有意でない。本サイト：決算期の注意フラグ候補だが書き起こしと埋め込みモデルが必要；ウォッチのみ。"
+      },
+      "formulas": [
+        "per sentence i of the prepared remarks (J sentences, embeddings e_i): cbar_i = (1/(J-1)) * sum_{j!=i} cos(e_i, e_j)",
+        "L = {i : cbar_i < tau}, H = {i : cbar_i >= tau}, tau = 0.320 in the paper",
+        "Dispersion = (1/(2J)) * sum_{i in L}(tau - cbar_i) / (sum_{i in H}(cbar_i - tau) + 1), range [0, 1)",
+        "excess return ER_{z,t} = R_{z,t} - mean_{m!=z} R_{m,t}; CAR(2,30) = sum_{t=2..30} ER_{z,t} after the call; if ever tested: regress CAR(2,30) on Dispersion with controls, out-of-sample only, before any flag",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "財報電話會議開場報告講得越東拉西扯（語意越發散），之後一個多月股價偏弱",
+        "只有會後第 2–30 個交易日顯著；隔天和兩個月窗口都不明顯",
+        "樣本是 2014 年的 NASDAQ-100 成分股、2014–2024 約 3,000 場會議，沒有台股",
+        "本站想法：可當美股財報季的警示燈，但需要逐字稿和語意模型；只是觀察候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "財報電話會議開場報告講得越東拉西扯（語意越發散），之後一個多月股價偏弱",
+          "只有會後第 2–30 個交易日顯著；隔天和兩個月窗口都不明顯",
+          "樣本是 2014 年的 NASDAQ-100 成分股、2014–2024 約 3,000 場會議，沒有台股",
+          "本站想法：可當美股財報季的警示燈，但需要逐字稿和語意模型；只是觀察候選"
+        ],
+        "zh-Hans": [
+          "财报电话会议开场报告讲得越东拉西扯（语义越发散），之后一个多月股价偏弱",
+          "只有会后第 2–30 个交易日显著；隔天和两个月窗口都不明显",
+          "样本是 2014 年的 NASDAQ-100 成分股、2014–2024 约 3,000 场会议，没有台股",
+          "本站想法：可当美股财报季的警示灯，但需要逐字稿和语义模型；只是观察候选"
+        ],
+        "en": [
+          "The more scattered management's prepared remarks on an earnings call, the weaker the stock tends to be over the next month or so",
+          "Only the trading-day 2–30 window is significant; next-day and two-month windows are not",
+          "Sample: NASDAQ-100 members as of 2014, about 3,000 calls 2014–2024, no Taiwan stocks",
+          "Site idea: a possible US earnings-season caution flag, but it needs transcripts and an embedding model; watch only"
+        ],
+        "ja": [
+          "決算説明会の冒頭説明が散らかっているほど、その後1か月ほど株価が弱い傾向",
+          "有意なのは説明会後2–30営業日のみ；翌日と2か月の窓は有意でない",
+          "標本は2014年時点のNASDAQ-100構成銘柄、2014–2024年の約3,000回、台湾株なし",
+          "本サイト：米国決算期の注意フラグ候補だが書き起こしと埋め込みモデルが必要；ウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Text-based earnings-call signal (sentence-embedding dispersion) on NASDAQ-100 constituents frozen at 2014-01-01, 2014–2024, 3,053 transcripts; single in-sample regression, only the CAR(2,30) linear coefficient significant (~5%), needs Bloomberg-style transcripts and an embedding model the site does not have, so strategyCandidate=watch. Figures paraphrased from the arXiv abstract and HTML v1 (dataset, Eq. 1–3, Table 1, regression tables), not verified by us. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.14020"
+      ],
+      "tags": [
+        "us",
+        "earnings-call",
+        "text-analysis",
+        "sentence-embeddings",
+        "semantic-dispersion",
+        "post-earnings-drift",
+        "nasdaq-100",
+        "abnormal-returns"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-backtest-performance-path-fda-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Performance as a Path: Function-on-Scalar and Scalar-on-Function Regression for Comparing Trading-Strategy Backtest Paths",
+      "titleLocalized": {
+        "zh-Hant": "把績效當成一條路：用函數型迴歸比較回測的整條走勢",
+        "en": "Performance as a Path: Function-on-Scalar and Scalar-on-Function Regression for Comparing Trading-Strategy Backtest Paths",
+        "zh-Hans": "把绩效当成一条路：用函数型回归比较回测的整条走势",
+        "ja": "パフォーマンスを「経路」として見る：関数回帰でバックテストの軌跡を比較"
+      },
+      "authors": [
+        "Krzysztof Ozimek"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.13072, q-fin.ST, Dec 2026) arguing that judging a strategy by a few end-of-backtest numbers (total return, Sharpe, max drawdown) throws away how its performance evolved and how it reacted to market conditions. It applies functional data analysis: function-on-scalar regression (the whole relative-performance curve of a window explained by the benchmark's drawdown in that window) and scalar-on-function regression (the end-of-window result explained by the benchmark's whole cumulative-return curve). The demo cuts a simulated five-year S&P 500/SPY holdout into 62 non-overlapping windows and compares a model-driven long/flat rule, a single-seed random long/flat baseline and buy-and-hold; the random baseline turns out 2.4–3.0x more sensitive to the benchmark's path than the model rule, something endpoint statistics do not show. The author presents it as a methodology demo, not proof of trading skill. For this site: an evaluation idea — compare paper-trading results window by window against the index path, not just by final return; not a pick signal.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.13072 (Dec 2026). Instead of scoring a backtest by a few endpoint numbers, treat each window's relative-performance curve as data: function-on-scalar regression (curve vs benchmark drawdown) and scalar-on-function regression (final result vs benchmark return curve). Demo: simulated 5-year S&P 500/SPY holdout, 62 non-overlapping windows, model rule vs random baseline vs buy-and-hold; the random baseline is 2.4–3.0x more reactive to the benchmark path. Methodology demo only. Site idea: evaluation reference, not a signal.",
+        "zh-Hant": "arXiv 2612.13072（2026 年 12 月），作者 Krzysztof Ozimek。一般評估策略只看回測最後幾個數字（總報酬、夏普、最大回撤），會丟掉「過程怎麼走」和「遇到不同盤勢怎麼反應」。作者改用函數型資料分析：一種是把每段期間「相對大盤的整條績效曲線」拿來對大盤該段的最大回撤做迴歸；另一種是把每段期間的最終結果對大盤整條累積報酬曲線做迴歸。示範用模擬的 5 年 S&P 500／SPY 樣本外期間，切成 62 段不重疊視窗，比較「模型進場規則」、「隨機進出（單一亂數種子）」和「買進持有」；結果隨機策略對大盤走勢的敏感度是模型規則的 2.4–3.0 倍，只看終點數字完全看不出來。作者自己說這只是方法示範，不代表有交易能力。本站想法：可用來檢討模擬交易——分段和大盤走勢對照，不只看最後賺多少；不是選股訊號。",
+        "zh-Hans": "arXiv 2612.13072（2026 年 12 月）。不只用终点数字评估回测，而把每段视窗相对大盘的绩效曲线当数据：函数对标量回归（曲线对大盘回撤）与标量对函数回归（最终结果对大盘累积报酬曲线）。示范：模拟 5 年 S&P 500/SPY 样本外，62 段不重叠视窗，模型规则 vs 随机基准 vs 买入持有；随机基准对大盘路径敏感度高 2.4–3.0 倍。仅方法示范。本站：评估参考，不是信号。",
+        "ja": "arXiv 2612.13072（2026年12月）。バックテストを終点の数値だけで評価せず、各ウィンドウの対ベンチマーク成績カーブをデータとして扱う：関数オン・スカラー回帰（カーブ対ベンチマークのドローダウン）とスカラー・オン・関数回帰（最終成績対ベンチマーク累積リターン曲線）。デモ：模擬5年のS&P500/SPYホールドアウトを62の非重複ウィンドウに分割、モデル規則・ランダム基準・バイ＆ホールドを比較；ランダム基準はベンチマーク経路への反応が2.4–3.0倍。方法論デモのみ。本サイト：評価の参考でシグナルではない。"
+      },
+      "formulas": [
+        "split the evaluation period into non-overlapping windows w = 1..W (paper: W = 62); within each window, relative path y_w(s) = strategy cumulative return(s) - benchmark cumulative return(s)",
+        "function-on-scalar: y_w(s) = beta0(s) + beta1(s) * MDD_bench,w + eps_w(s)",
+        "scalar-on-function: y_w(end) = alpha + integral beta(s) * benchCumRet_w(s) ds + eps_w",
+        "path summaries: signed mean = mean_s y_w(s); RMS = sqrt(mean_s y_w(s)^2); compare vs a random long/flat baseline with many seeds (paper used a single seed)",
+        "display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "評估策略不要只看最後總報酬和夏普，整條績效走勢也有資訊",
+        "把回測切成很多小段，看每段遇到大盤下跌或上漲時策略怎麼反應",
+        "示範裡「隨機亂買」對大盤走勢的敏感度是模型規則的 2.4–3.0 倍，終點數字看不出來",
+        "本站想法：可用來分段檢討模擬交易；只是評估方法，不列入選股策略"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "評估策略不要只看最後總報酬和夏普，整條績效走勢也有資訊",
+          "把回測切成很多小段，看每段遇到大盤下跌或上漲時策略怎麼反應",
+          "示範裡「隨機亂買」對大盤走勢的敏感度是模型規則的 2.4–3.0 倍，終點數字看不出來",
+          "本站想法：可用來分段檢討模擬交易；只是評估方法，不列入選股策略"
+        ],
+        "zh-Hans": [
+          "评估策略不要只看最后总报酬和夏普，整条绩效走势也有信息",
+          "把回测切成很多小段，看每段遇到大盘下跌或上涨时策略怎么反应",
+          "示范里“随机乱买”对大盘走势的敏感度是模型规则的 2.4–3.0 倍，终点数字看不出来",
+          "本站想法：可用来分段检讨模拟交易；只是评估方法，不列入选股策略"
+        ],
+        "en": [
+          "Don't judge a strategy only by final return and Sharpe; the whole performance path carries information",
+          "Cut the backtest into many windows and see how the strategy reacts when the index falls or rises",
+          "In the demo, a random buy/sell baseline was 2.4–3.0x more sensitive to the index path than the model rule — invisible in endpoint numbers",
+          "Site idea: use it to review paper trading window by window; an evaluation method, not a pick strategy"
+        ],
+        "ja": [
+          "戦略は最終リターンやシャープだけで判断せず、成績の軌跡全体にも情報がある",
+          "バックテストを多数の区間に分け、指数の上げ下げに戦略がどう反応したかを見る",
+          "デモではランダム売買の基準が指数経路に対しモデル規則の2.4–3.0倍敏感——終点の数値では見えない",
+          "本サイト：ペーパートレードを区間ごとに検証する参考；評価手法であり銘柄選定戦略ではない"
+        ]
+      },
+      "strategyCandidate": "no",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Evaluation methodology (functional data analysis of backtest paths), not a return signal; demo is a simulated five-year S&P 500/SPY holdout with 62 windows and a single-seed random baseline, explicitly not a claim of trading skill, so strategyCandidate=no; kept as a paper-trading review reference. Figures paraphrased from the arXiv abstract (v1), not verified by us. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.13072"
+      ],
+      "tags": [
+        "us",
+        "backtest-evaluation",
+        "functional-data-analysis",
+        "performance-path",
+        "drawdown",
+        "spy",
+        "random-baseline",
+        "methodology"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
