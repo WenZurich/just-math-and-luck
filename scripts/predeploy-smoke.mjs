@@ -2500,6 +2500,23 @@ async function main() {
       else ok("Top 5 mixed markets: skipped ranks explained + other-market ticker + 44px jump, i18n x4");
     }
     {
+      // 2026-12-12: desktop Top row — note is the first tile beside 1–3 cards (no half-empty row at 1280).
+      // Guards: DOM order note → cards (reading/focus order = visual), tiles class only for ≤4 tiles,
+      // grid/display:contents only inside desktop media queries (phone keeps note-above-list), no CSS `order`.
+      const mainSrc = fs.readFileSync(path.join(ROOT, "src/main.js"), "utf8");
+      const css = fs.readFileSync(path.join(ROOT, "src/style.css"), "utf8");
+      const i = css.indexOf("/* 今日 Top (2026-12-12, desktop layout)");
+      const block = i >= 0 ? css.slice(i) : "";
+      const outsideMedia = block.replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "");
+      if (!/<div class="top5-block\$\{tileClass\}">\$\{mixedNote\}<div class="top5-grid">/.test(mainSrc)) fail("Top desktop tiles: wrapper must render note before the card grid");
+      else if (!/mixedNote && tiles <= 4/.test(mainSrc)) fail("Top desktop tiles: tile layout only when note + ≤3 cards");
+      else if (!block) fail("Top desktop tiles: CSS block missing");
+      else if (/display:\s*(grid|contents)/.test(outsideMedia)) fail("Top desktop tiles: grid/contents must stay inside desktop media queries");
+      else if (!/@media \(min-width: 960px\)/.test(block) || !/@media \(min-width: 1100px\)/.test(block)) fail("Top desktop tiles: expected 960px (2–3 tiles) and 1100px (4 tiles) breakpoints");
+      else if (/\border\s*:/.test(block)) fail("Top desktop tiles: no CSS order (visual order must match DOM)");
+      else ok("Top desktop tiles: note is first tile beside 1–3 cards on ≥960/1100px; phone unchanged; DOM order = visual");
+    }
+    {
       // 2026-11-17: paper summary — cash under equity (4 KPIs fill the grid), window dates shown,
       // windows longer than the book's history collapse into one "since inception" cell (no duplicate cells).
       const paperSrc = fs.readFileSync(path.join(ROOT, "src/paper.js"), "utf8");

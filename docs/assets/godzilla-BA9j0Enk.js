@@ -1,4 +1,4 @@
-import{e as l,t as a}from"./index-CaekkzjS.js";const t="https://www.youtube.com/watch?v=7n-e5pe6z4U",o=[1,2,3,4,5,6,7,8,9,10],c=[1,2,3,4,5,6],g=[1,2,3,4],d=[1,2,3];function n(){return`
+import{e as l,t as a}from"./index-D25iRTIU.js";const t="https://www.youtube.com/watch?v=7n-e5pe6z4U",o=[1,2,3,4,5,6,7,8,9,10],c=[1,2,3,4,5,6],g=[1,2,3,4],d=[1,2,3];function n(){return`
     <div class="gz-badges" role="list">
       <span class="gz-badge gz-badge-candidate" role="listitem">${l(a("godzillaBadgeCandidate"))}</span>
       <span class="gz-badge gz-badge-watch" role="listitem">${l(a("godzillaBadgeWatch"))}</span>

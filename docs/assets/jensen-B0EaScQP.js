@@ -1,4 +1,4 @@
-import{e,t as a}from"./index-CaekkzjS.js";const n={id:"Xn1EsFe7snQ",watchUrl:"https://www.youtube.com/watch?v=Xn1EsFe7snQ",thumbUrl:"https://i.ytimg.com/vi/Xn1EsFe7snQ/hqdefault.jpg"},i="https://ecorner.stanford.edu",c=[1,2,3,4,5];function r(){return`
+import{e,t as a}from"./index-D25iRTIU.js";const n={id:"Xn1EsFe7snQ",watchUrl:"https://www.youtube.com/watch?v=Xn1EsFe7snQ",thumbUrl:"https://i.ytimg.com/vi/Xn1EsFe7snQ/hqdefault.jpg"},i="https://ecorner.stanford.edu",c=[1,2,3,4,5];function r(){return`
     <div class="jh-badges" role="list">
       <span class="jh-badge jh-badge-candidate" role="listitem">${e(a("godzillaBadgeCandidate"))}</span>
       <span class="jh-badge jh-badge-watch" role="listitem">${e(a("godzillaBadgeWatch"))}</span>

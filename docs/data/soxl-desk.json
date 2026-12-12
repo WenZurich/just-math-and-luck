@@ -2,13 +2,13 @@
   "market": "US",
   "ticker": "SOXL",
   "fundName": "Direxion Daily Semiconductor Bull 3X ETF",
-  "asOf": "2026-12-11T00:15:17.847Z",
+  "asOf": "2026-12-12T01:43:04.909Z",
   "quote": {
-    "price": 30.56,
-    "change": -5.49,
-    "changePct": -15.23,
+    "price": 33.73,
+    "change": 3.17,
+    "changePct": 10.37,
     "currency": "USD",
-    "session": "NYSE Arca regular close (December 10 at 4:00:00 PM EST)",
+    "session": "NYSE Arca regular close (December 11 at 4:00:00 PM EST)",
     "source": "https://finance.yahoo.com/quote/SOXL/",
     "regularClose": null
   },
@@ -29,8 +29,8 @@
     {
       "type": "anomaly",
       "severity": "high",
-      "title": "正規盤大波動 -15.23%",
-      "detail": "Yahoo 顯示 SOXL 正規收盤約 $30.56（-15.23% / -5.49）。3x 日槓桿 ETF 波動遠大於半導體指數本身。",
+      "title": "正規盤大波動 +10.37%",
+      "detail": "Yahoo 顯示 SOXL 正規收盤約 $33.73（+10.37% / +3.17）。3x 日槓桿 ETF 波動遠大於半導體指數本身。",
       "sources": [
         "https://finance.yahoo.com/quote/SOXL/"
       ]
@@ -89,6 +89,12 @@
       "published": "2026-09-21"
     },
     {
+      "title": "Kash Patel’s Triple-Leveraged Chip ETF Buy Landed On Trump’s Tariff Pause Day, FBI Says He ‘Is Fully Compliant’",
+      "summary": "Quick Read FBI Director Kash Patel reportedly bought $100,001 to $250,000 of the Direxion Daily Semiconductor Bull 3X ETF (SOXL) on April 9, 2025, the same day President Trump announced a 90-day tariff pause that sent chip stocks soaring. The...",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/kash-patel-triple-leveraged-chip-120009391.html?.tsrc=rss",
+      "published": "2026-12-11"
+    },
+    {
       "title": "What is inside the ETF that the FBI Director bet big on?",
       "summary": "Investing.com -- The disclosure shows a $100,001–$250,000 purchase of Direxion Daily Semiconductor Bull 3X (SOXL) on April 9, 2025. That was a day of extreme tariff-driven volatility, and the ETF’s 3x leverage amplified every move. The filing and the Truth Social timeline are tak",
       "url": "https://finance.yahoo.com/markets/options/articles/inside-etf-fbi-director-bet-145241299.html?.tsrc=rss",
@@ -129,12 +135,6 @@
       "summary": "A hedge fund veteran warned that three risks should never share a portfolio. Retail investors had already stacked all three into one wildly popular fund, and the fallout arrived faster than anyone expected.",
       "url": "https://247wallst.com/investing/etf/2026/11/13/liquidity-concentration-leverage-are-three-things-you-cant-put-together-bobby-jain-as-a-3x-chip-etf-falls-50-in-a-month/?.tsrc=rss",
       "published": "2026-11-13"
-    },
-    {
-      "title": "The Chip Fund That Turned $10,000 Into $364,000 Just Bounced 59% Off the Worst Day in Its History. Here’s What History Says Comes Next",
-      "summary": "The Direxion Daily Semiconductor Bull 3X ETF fell 38.7% on November 5, the worst day since its 2010 launch, after turning $10,000 into $364,570 between April 2025 and June 2026. In pre-market trading Wednesday it was at $65.14, 59% above that close. Five of its six earlier one-da",
-      "url": "https://247wallst.com/investing/2026/11/11/the-chip-fund-that-turned-10000-into-364000-just-bounced-59-off-the-worst-day-in-its-history-heres-what-history-says-comes-next/?.tsrc=rss",
-      "published": "2026-11-11"
     },
     {
       "title": "Largest semiconductor ETFs by market cap",
@@ -539,7 +539,7 @@
     "Research seed: /workspace/soxl-research/soxl-holdings-raw.json",
     "SEC N-PORT: https://www.sec.gov/Archives/edgar/data/1424958/000119312526404435/0001193125-26-404435.txt",
     "Yahoo quote page: https://finance.yahoo.com/quote/SOXL/",
-    "Yahoo quote HTML refresh @ 2026-12-11T00:15:17.847Z",
+    "Yahoo quote HTML refresh @ 2026-12-12T01:43:04.909Z",
     "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SOXL&region=US&lang=en-US",
     "Yahoo chart daily closes for 14 equity holdings"
   ],

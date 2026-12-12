@@ -624,9 +624,13 @@ function renderTop5ByMarket(top5, market) {
         <div class="top-mixed-row">${names}<button type="button" class="top-mixed-btn" data-tab-jump="${otherMarket.toLowerCase()}">${escapeHtml(t("topMixedBtn", { other: otherLabel }))}</button></div>
       </div>`;
   }
-  return `${mixedNote}<div class="top5-grid">${list
+  // Desktop (≥960px): the note becomes the first tile of the card row (same height as the cards) instead of a
+  // full-width banner above 1–4 cards that left half the row empty (2026-12-12). Phone/tablet layout unchanged.
+  const tiles = list.length + 1;
+  const tileClass = mixedNote && tiles <= 4 ? ` top5-block--mixed top5-block--tiles-${tiles}` : "";
+  return `<div class="top5-block${tileClass}">${mixedNote}<div class="top5-grid">${list
     .map((s) => renderTopCard(s, top5.indexOf(s) + 1))
-    .join("")}</div>`;
+    .join("")}</div></div>`;
 }
 
 
