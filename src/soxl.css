@@ -167,11 +167,83 @@
 }
 .sx-news-more > summary::-webkit-details-marker { display: none; }
 .sx-news-more > summary::before { content: "▸"; transition: transform 0.15s; }
+/* 2026-12-13: 其餘小權重持股 disclosure — same 44px pill as 較早的新聞 */
+.sx-hold-more { margin-top: 0.6rem; }
+.sx-hold-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+.sx-hold-more > summary::-webkit-details-marker { display: none; }
+.sx-hold-more > summary::before { content: "▸"; transition: transform 0.15s; }
+.sx-hold-more[open] > summary::before { transform: rotate(90deg); }
+.sx-hold-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sx-hold-more[open] > .sx-table-wrap { margin-top: 0.55rem; }
+/* 2026-12-13: 「SOXL 怎麼做到 3 倍」 exposure tiles (stocks + swaps = total) */
+.sx-expo {
+  margin: 0.2rem 0 0.9rem;
+  padding: 0.85rem 0.95rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.sx-expo-title { margin: 0 0 0.55rem; font-size: 0.95rem; font-weight: 700; color: var(--text); }
+.sx-expo-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+}
+.sx-expo-seg-stk { background: var(--accent); }
+.sx-expo-seg-swp { flex: 1; background: color-mix(in srgb, var(--accent) 35%, var(--surface, #fff)); }
+.sx-expo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.65rem 0 0.5rem;
+}
+.sx-expo-item { margin: 0; min-width: 0; }
+.sx-expo-item dt { font-size: 0.78rem; color: var(--text-muted); line-height: 1.35; }
+.sx-expo-item dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.sx-expo-stk dt::before, .sx-expo-swp dt::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.3rem;
+  border-radius: 2px;
+  vertical-align: 0.02rem;
+}
+.sx-expo-stk dt::before { background: var(--accent); }
+.sx-expo-swp dt::before { background: color-mix(in srgb, var(--accent) 35%, var(--surface, #fff)); border: 1px solid var(--accent); }
+.sx-expo-x { display: block; font-family: inherit; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+.sx-expo-plain { margin: 0; font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); }
+@media (max-width: 420px) {
+  .sx-expo-grid { gap: 0.4rem; }
+  .sx-expo-item dd { font-size: 0.98rem; }
+}
 .sx-news-more[open] > summary::before { transform: rotate(90deg); }
 .sx-news-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sx-news-more[open] > .sx-news-list { margin-top: 0.55rem; }
 @media (prefers-reduced-motion: reduce) {
-  .sx-news-more > summary::before { transition: none; }
+  .sx-news-more > summary::before, .sx-hold-more > summary::before { transition: none; }
 }
 
 .sx-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }

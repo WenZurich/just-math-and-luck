@@ -859,6 +859,46 @@ async function main() {
       else if (dc2 !== null) fail(`dailyChangeFromChart must drop the still-open session ${JSON.stringify(dc2)}`);
       else if (!(dc3 && Math.abs(dc3.changePct - 3) < 1e-9 && dc3.date === "2026-10-27")) fail(`dailyChangeFromChart closed session ${JSON.stringify(dc3)}`);
       else ok("dailyChangeFromChart: last completed close vs prior close; open session dropped; null closes skipped");
+      // 2026-12-13: issuer daily holdings (Direxion CSV) replace the quarterly N-PORT weights when newer.
+      const sxd = await import(pathToFileURL(path.join(ROOT, "scripts/soxl-direxion.mjs")).href);
+      const csvRow = (tk, d, mv, pct) => `"12/11/2026 12:00:00 AM","SOXL","${tk}","${d}","1.0000","1.0000","${mv}","X","${pct}"`;
+      const fakeCsv = ["Direxion Daily Semiconductor Bull 3X ETF", "SOXL", "Shares Outstanding:401100060", "", "",
+        '"TradeDate","AccountTicker","StockTicker","SecurityDescription","Shares","Price","MarketValue","Cusip","HoldingsPercent"',
+        ...Array.from({ length: 10 }, (_, i) => csvRow(i === 0 ? "TSM" : `T${i}`, i === 0 ? "TAIWAN SEMICONDUCTOR-SP ADR" : `CO ${i} INC`, 100, 6)),
+        csvRow("", "ICESEMI SWAP ASSET LEG", 100, 120.5), csvRow("", "ICESEMI SWAP ASSET LEG", 100, 119.5),
+        csvRow("", "DREYFUS TRSRY SECURITIES CASH MGMT", 100, 30), csvRow("", "GOLDMAN FINL SQ TRSRY INST 506", 100, 10)].join("\r\n");
+      const dp = sxd.parseDirexionHoldingsCsv(fakeCsv);
+      const dv = sxd.direxionToSeedHoldings(dp, { TSM: "Taiwan Semiconductor Manufacturing Co., Ltd." });
+      const swRow = dv.holdings.find((h) => h.instrument_type === "swap");
+      const dOk = dp.tradeDate === "2026-12-11" && dp.sharesOutstanding === 401100060 && dp.rows.length === 14 &&
+        dv.holdings.length === 13 && swRow && swRow.legs === 2 && Math.abs(swRow.weight_pct - 240) < 1e-9 && dv.holdings[0] === swRow &&
+        Math.abs(dv.exposure.equityPct - 60) < 1e-9 && Math.abs(dv.exposure.totalExposurePct - 300) < 1e-9 && Math.abs(dv.exposure.cashPct - 40) < 1e-9 &&
+        dv.holdings.find((h) => h.ticker === "TSM")?.name === "Taiwan Semiconductor Manufacturing Co., Ltd." &&
+        dv.holdings.filter((h) => h.instrument_type === "cash_equivalent").length === 2;
+      if (!dOk) fail(`parseDirexionHoldingsCsv/direxionToSeedHoldings: ${JSON.stringify({ dp: dp.tradeDate, n: dv.holdings.length, ex: dv.exposure })}`);
+      else ok("Direxion CSV: trade date, reported % kept, swap legs summed into 1 row, exposure = stocks + swaps, known names reused");
+      let badCsv = false;
+      try { sxd.parseDirexionHoldingsCsv(fakeCsv.replace("\r\nSOXL\r\n", "\r\nSOXS\r\n")); } catch { badCsv = true; }
+      if (!badCsv) fail("Direxion CSV parser must refuse a different fund's file");
+      if (/^Direxion daily/i.test(desk.holdingsSource?.type || "")) {
+        const ex = desk.exposure;
+        const swapRow = desk.holdings.find((h) => h.instrumentType === "swap");
+        const hAge = (Date.parse(desk.asOf) - Date.parse(desk.holdingsAsOf + "T00:00:00Z")) / 86400000;
+        if (!ex || ex.tradeDate !== desk.holdingsAsOf) fail("soxl daily holdings: exposure missing or trade date ≠ holdingsAsOf");
+        else if (Math.abs(ex.equityPct + ex.swapPct - ex.totalExposurePct) > 1e-3) fail("soxl exposure: stocks + swaps ≠ total");
+        else if (Math.abs(ex.totalExposurePct - 300) > 30) fail(`soxl exposure ${ex.totalExposurePct}% is not ≈3×`);
+        else if (!swapRow || Math.abs(swapRow.weightPct - ex.swapPct) > 1e-3) fail("soxl swap row weight ≠ exposure.swapPct");
+        else if (desk.holdings.filter((h) => h.instrumentType === "equity").length !== ex.equityCount) fail("soxl daily holdings dropped a stock");
+        else if (!(hAge >= 0 && hAge <= 6)) fail(`soxl daily holdings ${desk.holdingsAsOf} stale (${hAge.toFixed(1)}d)`);
+        else ok(`soxl daily holdings ${desk.holdingsAsOf}: ${ex.equityCount} stocks ${ex.equityPct}% + ${ex.swapLegs} swaps ${ex.swapPct}% = ${ex.totalExposurePct}%`);
+        const dayMoves = new Set(desk.holdings.filter((h) => h.changePctAsOf).map((h) => h.changePctAsOf));
+        if (dayMoves.size === 1 && [...dayMoves][0] < desk.holdingsAsOf) fail(`soxl moves (${[...dayMoves][0]}) older than holdings trade date ${desk.holdingsAsOf}`);
+        const { soxlExposureView, isDailyHoldings, SOXL_HOLD_HEAD } = await import(pathToFileURL(path.join(ROOT, "src/soxl.js")).href);
+        const v = soxlExposureView(ex);
+        if (!isDailyHoldings(desk) || !v || Math.abs(v.times - ex.totalExposurePct / 100) > 1e-9 || soxlExposureView({ ...ex, totalExposurePct: ex.totalExposurePct + 5 }) !== null || soxlExposureView(null) !== null || !(SOXL_HOLD_HEAD >= 8))
+          fail("soxl exposure view / daily detection");
+        else ok("soxl exposure tiles: reported sums only, incoherent totals hidden; long list folds after " + SOXL_HOLD_HEAD + " rows");
+      }
     } catch (e) {
       fail(`soxl-desk parse: ${e}`);
     }

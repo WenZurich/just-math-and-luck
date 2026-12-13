@@ -3,6 +3,8 @@
  * Build SOXL desk snapshot → public/data/soxl-desk.json (+ docs/data when present).
  *
  * Seed: /workspace/soxl-research/soxl-holdings-raw.json (SEC N-PORT + researched news).
+ * Holdings (2026-12-13): issuer's daily file https://www.direxion.com/holdings/SOXL.csv when it is newer than the
+ * N-PORT seed (raw copy saved under /workspace/soxl-research/direxion-daily/); N-PORT stays the fallback.
  * Live refresh attempts: Yahoo Finance quote HTML (prefer over chart API), Yahoo news RSS.
  * Never invents prices/weights — missing fields stay null; blockers recorded.
  *
@@ -12,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { decodeEntities, fetchDailyChange, fetchLatestSoxlNport, parseNportHoldings } from "./soxl-nport.mjs";
+import { DIREXION_SOXL_CSV, DIREXION_SOXL_PAGE, direxionToSeedHoldings, fetchDirexionSoxlHoldings } from "./soxl-direxion.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -195,6 +198,9 @@ async function fetchYahooNewsRss() {
 /** Set from the seed in main(): the official N-PORT filing the weights come from. */
 let NPORT_URL = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000027920&type=NPORT-P";
 let NPORT_DATE = null;
+/** "direxion" when weights come from the issuer's daily CSV, else "nport". Set in main(). */
+let HOLD_KIND = "nport";
+let HOLD_URL = NPORT_URL;
 
 const holdingReasonMap = () => ({
   MU: [
@@ -228,7 +234,7 @@ const holdingReasonMap = () => ({
     {
       text: "NVIDIA 為半導體／AI 硬體權值之一；SOXL 透過 ICE Semiconductor 指數（含股票部位與指數交換）放大族群日報酬。",
       sources: [
-        NPORT_URL,
+        HOLD_URL,
         "https://www.fool.com/investing/2026/09/21/why-direxion-daily-semiconductor-bull-3x-etf-just/",
       ],
     },
@@ -237,7 +243,7 @@ const holdingReasonMap = () => ({
     {
       text: "應用材料屬半導體設備鏈；設備股隨資本支出與製程需求預期波動，會進入指數／交換部位的日報酬。",
       sources: [
-        NPORT_URL,
+        HOLD_URL,
       ],
     },
   ],
@@ -255,27 +261,25 @@ function reasonsForHolding(h) {
   }
   if (h.instrument_type === "swap") {
     reasons.push(
-      "此列為 ICE Semiconductor Index 交換合約（swap）部位：SOXL 用交換取得約 3 倍日曝險，權重來自 SEC N-PORT，非個股直接持股。"
+      HOLD_KIND === "direxion"
+        ? `ICE 半導體指數交換合約（swap）${h.legs ? `，共 ${h.legs} 筆` : ""}：基金不用真的買股票，跟銀行約定「指數漲跌照算給我」。這裡的權重是合約名目金額占基金淨資產的比例（Direxion 每日持股檔），加上直接持有的個股，合計約等於 3 倍曝險；本身不算單日漲跌。`
+        : "此列為 ICE Semiconductor Index 交換合約（swap）部位：SOXL 用交換取得約 3 倍日曝險，權重來自 SEC N-PORT，非個股直接持股。"
     );
-    sources.add(
-      NPORT_URL
-    );
+    sources.add(HOLD_URL);
   }
   if (h.instrument_type === "cash_equivalent") {
     reasons.push(
       "現金／國庫約當現金部位：槓桿 ETF 常保留大量現金／附買回等以配合交換保證金與日結算；本身通常不是「漲跌主因」。"
     );
-    sources.add(
-      NPORT_URL
-    );
+    sources.add(HOLD_URL);
   }
   if (!reasons.length) {
     reasons.push(
-      "近期沒有公開報導特別點名這檔；權重來自 SEC 官方持股季報（不是今天即時），漲跌取最近一個美股交易日收盤。"
+      HOLD_KIND === "direxion"
+        ? "近期沒有公開報導特別點名這檔；權重來自 Direxion 每日持股檔，漲跌取最近一個美股交易日收盤。"
+        : "近期沒有公開報導特別點名這檔；權重來自 SEC 官方持股季報（不是今天即時），漲跌取最近一個美股交易日收盤。"
     );
-    sources.add(
-      NPORT_URL
-    );
+    sources.add(HOLD_URL);
   }
   return { reasons, sources: [...sources] };
 }
@@ -292,7 +296,18 @@ function buildEvents(quote, seed) {
       sources: [reg.source || YAHOO_QUOTE_URL],
     });
   }
-  events.push({
+  if (HOLD_KIND === "direxion") {
+    const ex = seed?.direxion_exposure;
+    events.push({
+      type: "structure",
+      severity: "info",
+      title: `持股權重日期：Direxion 每日持股檔 ${seed?.holdings_asof || "—"}`,
+      detail: `下方權重來自發行商 Direxion 每天公布的 SOXL 持股檔（交易日 ${seed?.holdings_asof || "—"}，是當天開盤前的部位、以前一日收盤價計值）。${
+        ex ? `直接持有 ${ex.equityCount} 檔個股合計 ${ex.equityPct.toFixed(2)}%，加上 ${ex.swapLegs} 筆指數交換合約名目 ${ex.swapPct.toFixed(2)}%，合計約 ${ex.totalExposurePct.toFixed(2)}% 淨資產（≈ ${(ex.totalExposurePct / 100).toFixed(2)} 倍）。` : ""
+      }`,
+      sources: [DIREXION_SOXL_CSV],
+    });
+  } else events.push({
     type: "structure",
     severity: "info",
     title: `持股權重日期：SEC N-PORT ${seed?.holdings_asof || "—"}（官方季報，非當日）`,
@@ -338,7 +353,9 @@ function buildOverallReasons(seed, holdings) {
     "半導體指數成分（如美光、AMD、英特爾等）同步上漲時，SOXL 以約 3 倍日槓桿放大指數日報酬（見 Motley Fool／WEEX 對近期急漲的整理）。"
   );
   up.push(
-    "基金透過 ICE Semiconductor Index 交換合約取得槓桿曝險；指數上漲日，交換部位損益會主導 ETF 淨值方向（SEC N-PORT 可見交換權重）。"
+    HOLD_KIND === "direxion"
+      ? "基金透過 ICE Semiconductor Index 交換合約取得大部分槓桿曝險；指數上漲日，交換部位損益會主導 ETF 淨值方向（Direxion 每日持股檔可見交換合約名目）。"
+      : "基金透過 ICE Semiconductor Index 交換合約取得槓桿曝險；指數上漲日，交換部位損益會主導 ETF 淨值方向（SEC N-PORT 可見交換權重）。"
   );
   down.push(
     "反向亦然：指數單日下跌時，3x 日重置會放大虧損；連續下跌日還有複利／路徑依賴，報酬不會等於「3 × 區間漲跌」。"
@@ -442,7 +459,59 @@ async function main() {
   await refreshHoldingsFromSec(seed, seedInfo.path, blockers);
   NPORT_URL = seed.holdings_source?.url || NPORT_URL;
   NPORT_DATE = seed.holdings_asof || null;
+  HOLD_URL = NPORT_URL;
   if (seed.holdings_source?.url) sourcesUsed.push(`SEC N-PORT: ${seed.holdings_source.url}`);
+  // Issuer's daily holdings file (newer than any N-PORT): replaces the weights for display; the seed file is not rewritten.
+  let exposure = null;
+  try {
+    const { text, parsed } = await fetchDirexionSoxlHoldings({ ua: UA });
+    if (seed.holdings_asof && parsed.tradeDate <= seed.holdings_asof) {
+      console.log(`Direxion CSV ${parsed.tradeDate} not newer than N-PORT ${seed.holdings_asof}; keeping N-PORT`);
+    } else {
+      const known = Object.fromEntries((seed.holdings || []).filter((h) => h.ticker).map((h) => [h.ticker, h.name]));
+      const { holdings: dh, exposure: ex } = direxionToSeedHoldings(parsed, known);
+      if (Math.abs(ex.totalExposurePct - 300) > 30) throw new Error(`exposure ${ex.totalExposurePct.toFixed(2)}% far from 3x — file layout changed?`);
+      const rawDir = "/workspace/soxl-research/direxion-daily";
+      try {
+        fs.mkdirSync(rawDir, { recursive: true });
+        fs.writeFileSync(path.join(rawDir, `SOXL-${parsed.tradeDate}.csv`), text);
+      } catch { /* audit copy is best-effort */ }
+      seed.nport_holdings_asof = seed.holdings_asof;
+      seed.nport_holdings_source = seed.holdings_source;
+      seed.holdings_asof = parsed.tradeDate;
+      seed.holdings_source = {
+        type: "Direxion daily holdings",
+        url: DIREXION_SOXL_CSV,
+        page_url: DIREXION_SOXL_PAGE,
+        trade_date: parsed.tradeDate,
+        priced_at: "prior close (positions going into the trade date)",
+        shares_outstanding: parsed.sharesOutstanding,
+        positions_reported: parsed.rows.length,
+        note: `Issuer daily SOXL holdings for trade date ${parsed.tradeDate}: ${ex.equityCount} stocks, ${ex.swapLegs} ICE index swap legs (summed into one row), ${ex.cashCount} cash lines. HoldingsPercent used as reported.`,
+      };
+      seed.holdings = dh;
+      seed.direxion_exposure = ex;
+      seed.blockers = (seed.blockers || []).filter((b) => !/direxion\.com/i.test(b.url || ""));
+      exposure = {
+        source: DIREXION_SOXL_CSV,
+        tradeDate: parsed.tradeDate,
+        equityPct: round(ex.equityPct, 4),
+        equityCount: ex.equityCount,
+        swapPct: round(ex.swapPct, 4),
+        swapLegs: ex.swapLegs,
+        cashPct: round(ex.cashPct, 4),
+        cashCount: ex.cashCount,
+        totalExposurePct: round(ex.totalExposurePct, 4),
+      };
+      HOLD_KIND = "direxion";
+      HOLD_URL = DIREXION_SOXL_CSV;
+      sourcesUsed.push(`Direxion daily holdings CSV (trade date ${parsed.tradeDate}): ${DIREXION_SOXL_CSV}`);
+      console.log(`Direxion daily holdings ${parsed.tradeDate}: ${parsed.rows.length} rows, exposure ${ex.totalExposurePct.toFixed(2)}%`);
+    }
+  } catch (e) {
+    console.warn(`Direxion daily holdings skipped: ${e.message || e}`);
+    blockers.push(`Direxion daily holdings CSV: ${e.message || e} — kept SEC N-PORT ${seed.holdings_asof}`);
+  }
   sourcesUsed.push(`Yahoo quote page: ${YAHOO_QUOTE_URL}`);
 
   for (const b of seed.blockers || []) {
@@ -576,7 +645,11 @@ async function main() {
     },
     holdingsAsOf: seed.holdings_asof || null,
     holdingsSource: seed.holdings_source || null,
-    holdingsFreshnessNote: `Holdings weights are from the latest public SOXL SEC N-PORT (period ended ${seed.holdings_asof || "—"}), not a same-day Direxion CSV. Cash + index swaps dominate reported net assets; daily weights change.`,
+    holdingsFreshnessNote:
+      HOLD_KIND === "direxion"
+        ? `Holdings weights are from Direxion's daily SOXL holdings file for trade date ${seed.holdings_asof} (positions going into that session, priced at the prior close). Swap legs are summed into one row.`
+        : `Holdings weights are from the latest public SOXL SEC N-PORT (period ended ${seed.holdings_asof || "—"}), not a same-day Direxion CSV. Cash + index swaps dominate reported net assets; daily weights change.`,
+    exposure,
     leverageNote:
       "SOXL seeks ~3× the daily performance of the ICE Semiconductor Index. Contribution ≈ weight × return is an unlevered basket estimate only; ETF moves are magnified and path-dependent.",
     events,
@@ -586,7 +659,9 @@ async function main() {
     overallDownReasons,
     disclaimers: [
       "非投資建議。SOXL 為 3 倍日槓桿 ETF，波動與虧損風險極高，不適合長期持有假設。",
-      `持股權重來自 SEC N-PORT（截至 ${seed.holdings_asof || "—"}），不是今日即時持股；貢獻度為估算（權重×漲跌），未直接等於 ETF 點數。`,
+      HOLD_KIND === "direxion"
+        ? `持股權重來自 Direxion 每日持股檔（交易日 ${seed.holdings_asof}，開盤前部位）；貢獻度為估算（權重×漲跌），未直接等於 ETF 點數。`
+        : `持股權重來自 SEC N-PORT（截至 ${seed.holdings_asof || "—"}），不是今日即時持股；貢獻度為估算（權重×漲跌），未直接等於 ETF 點數。`,
       "報價來自公開 Yahoo Finance 頁面；缺欄不捏造。",
     ],
     sourcesUsed,

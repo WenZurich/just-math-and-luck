@@ -81,6 +81,33 @@ export function groupSoxlHoldings(holdings) {
 
 export const SOXL_NEWS_HEAD = 6;
 
+/** Grouped holding rows shown before the 「看其餘 N 檔」 disclosure (daily file lists ~30 stocks). */
+export const SOXL_HOLD_HEAD = 12;
+
+/** 2026-12-13: weights come from Direxion's daily holdings CSV (else the quarterly SEC N-PORT). */
+export function isDailyHoldings(data) {
+  return /^Direxion daily/i.test(String(data?.holdingsSource?.type || ""));
+}
+
+/**
+ * Exposure tiles from the data file's reported sums (stocks + swap notional = total, ≈3×).
+ * Display only: nothing is recomputed except total ÷ 100 for the "≈ N×" label. Null when absent/incoherent.
+ */
+export function soxlExposureView(ex) {
+  if (!ex) return null;
+  const nums = [ex.equityPct, ex.swapPct, ex.totalExposurePct, ex.cashPct];
+  if (!nums.every((n) => Number.isFinite(n) && n >= 0)) return null;
+  if (Math.abs(ex.equityPct + ex.swapPct - ex.totalExposurePct) > 0.01) return null;
+  return {
+    stocks: { pct: ex.equityPct, n: ex.equityCount },
+    swaps: { pct: ex.swapPct, n: ex.swapLegs },
+    total: ex.totalExposurePct,
+    times: ex.totalExposurePct / 100,
+    cash: ex.cashPct,
+    stockShare: ex.equityPct / ex.totalExposurePct,
+  };
+}
+
 /** Newest first by YYYY-MM-DD `published`; undated items keep their order at the end. */
 export function sortNewsNewestFirst(list) {
   return list
@@ -167,7 +194,7 @@ function paint(root, data) {
       <div class="sx-hero-side">
         <p class="sx-lev">${escapeHtml(t("soxlLeverageNote"))}</p>
         <p class="sx-hold-date"><strong>${escapeHtml(t("soxlHoldingsAsOf"))}</strong> ${escapeHtml(data?.holdingsAsOf || "—")}
-          <span class="sx-muted">（${escapeHtml(t("soxlHoldingsNotSameDay"))}）</span></p>
+          <span class="sx-muted">（${escapeHtml(t(isDailyHoldings(data) ? "soxlHoldingsDailyNote" : "soxlHoldingsNotSameDay"))}）</span></p>
       </div>
     </section>`;
 
@@ -289,24 +316,17 @@ function paint(root, data) {
         </td>
       </tr>`;
   };
-  const rows = groupSoxlHoldings(holdings)
-    .map((it) => (it.kind === "cashGroup" ? cashGroupRow(it) : singleRow(it.h)))
-    .join("");
+  const rowItems = groupSoxlHoldings(holdings).map((it) => (it.kind === "cashGroup" ? cashGroupRow(it) : singleRow(it.h)));
+  const rows = rowItems.slice(0, SOXL_HOLD_HEAD).join("");
+  const restRows = rowItems.slice(SOXL_HOLD_HEAD);
 
+  const daily = isDailyHoldings(data);
   const holdingsLead = data?.holdingsAsOf
-    ? t("soxlHoldingsLeadDated", { date: data.holdingsAsOf, day: moveDay || "—" })
+    ? t(daily ? "soxlHoldingsLeadDaily" : "soxlHoldingsLeadDated", { date: data.holdingsAsOf, day: moveDay || "—" })
     : t("soxlHoldingsLead");
   const srcUrl = data?.holdingsSource?.index_url || data?.holdingsSource?.url;
-  const holdingsHtml = `
-    <section class="sx-holdings" aria-label="${escapeHtml(t("soxlHoldingsTitle"))}">
-      <h3 class="sx-h3">${escapeHtml(t("soxlHoldingsTitle"))}</h3>
-      <p class="sx-panel-lead">${escapeHtml(holdingsLead)}${
-        srcUrl ? ` <a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer">SEC N-PORT</a>` : ""
-      }</p>
-      <div class="sx-table-wrap">
-        <table class="sx-table">
-          <caption class="sx-sr-only">${escapeHtml(t("soxlHoldingsTitle"))}</caption>
-          <thead>
+  const srcLabel = daily ? t("soxlSrcDaily") : "SEC N-PORT";
+  const tableHead = `<thead>
             <tr>
               <th scope="col">${escapeHtml(t("soxlColName"))}</th>
               <th scope="col">${escapeHtml(t("soxlColWeight"))}</th>
@@ -314,10 +334,49 @@ function paint(root, data) {
               <th scope="col">${escapeHtml(t("soxlColContrib"))}</th>
               <th scope="col">${escapeHtml(t("soxlColReasons"))}</th>
             </tr>
-          </thead>
+          </thead>`;
+  const ev = soxlExposureView(data?.exposure);
+  const pct2 = (n) => `${fmtNum(n, 2)}%`;
+  const expoHtml = ev
+    ? `<div class="sx-expo" role="group" aria-label="${escapeHtml(t("soxlExpoTitle"))}">
+        <h4 class="sx-expo-title">${escapeHtml(t("soxlExpoTitle"))}</h4>
+        <div class="sx-expo-bar" aria-hidden="true"><span class="sx-expo-seg sx-expo-seg-stk" style="width:${(ev.stockShare * 100).toFixed(1)}%"></span><span class="sx-expo-seg sx-expo-seg-swp"></span></div>
+        <dl class="sx-expo-grid">
+          <div class="sx-expo-item sx-expo-stk"><dt>${escapeHtml(t("soxlExpoStocks", { n: String(ev.stocks.n ?? "—") }))}</dt><dd>${escapeHtml(pct2(ev.stocks.pct))}</dd></div>
+          <div class="sx-expo-item sx-expo-swp"><dt>${escapeHtml(t("soxlExpoSwaps", { n: String(ev.swaps.n ?? "—") }))}</dt><dd>${escapeHtml(pct2(ev.swaps.pct))}</dd></div>
+          <div class="sx-expo-item sx-expo-tot"><dt>${escapeHtml(t("soxlExpoTotal"))}</dt><dd>${escapeHtml(pct2(ev.total))}<span class="sx-expo-x">${escapeHtml(t("soxlExpoTimes", { x: fmtNum(ev.times, 2) }))}</span></dd></div>
+        </dl>
+        <p class="sx-expo-plain">${escapeHtml(t("soxlExpoPlain", { cash: fmtNum(ev.cash, 2) }))}</p>
+      </div>`
+    : "";
+  const holdingsHtml = `
+    <section class="sx-holdings" aria-label="${escapeHtml(t("soxlHoldingsTitle"))}">
+      <h3 class="sx-h3">${escapeHtml(t("soxlHoldingsTitle"))}</h3>
+      <p class="sx-panel-lead">${escapeHtml(holdingsLead)}${
+        srcUrl ? ` <a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(srcLabel)}</a>` : ""
+      }</p>
+      ${expoHtml}
+      <div class="sx-table-wrap">
+        <table class="sx-table">
+          <caption class="sx-sr-only">${escapeHtml(t("soxlHoldingsTitle"))}</caption>
+          ${tableHead}
           <tbody>${rows || `<tr><td colspan="5">${escapeHtml(t("soxlHoldingsEmpty"))}</td></tr>`}</tbody>
         </table>
       </div>
+      ${
+        restRows.length
+          ? `<details class="sx-hold-more">
+        <summary>${escapeHtml(t("soxlHoldMore", { n: String(restRows.length) }))}</summary>
+        <div class="sx-table-wrap">
+          <table class="sx-table">
+            <caption class="sx-sr-only">${escapeHtml(t("soxlHoldMore", { n: String(restRows.length) }))}</caption>
+            ${tableHead}
+            <tbody>${restRows.join("")}</tbody>
+          </table>
+        </div>
+      </details>`
+          : ""
+      }
       <p class="sx-footnote">* ${escapeHtml(t("soxlContributionHint"))}</p>
     </section>`;
 
