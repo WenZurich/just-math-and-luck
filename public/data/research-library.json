@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-11T09:20:00+08:00",
+    "updated": "2026-12-14T09:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -15600,6 +15600,170 @@
         "drawdown",
         "spy",
         "random-baseline",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-informed-trading-information-transmission-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Asymmetric Information-Based Stock Trading Statistical Modeling and Data Analysis: An Information Transmission Approach",
+      "titleLocalized": {
+        "zh-Hant": "把「內線消息交易」當成通訊頻道：從買賣單數量反推每天有沒有消息",
+        "en": "Asymmetric Information-Based Stock Trading Statistical Modeling and Data Analysis: An Information Transmission Approach",
+        "zh-Hans": "把“内线消息交易”当成通信频道：从买卖单数量反推每天有没有消息",
+        "ja": "情報の非対称性を「通信路」として見る：売買注文数から日々の情報イベントを推定"
+      },
+      "authors": [
+        "Yuan Zhao",
+        "Atah Abdi",
+        "Ali Abdi"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.16128, eess.SP / q-fin.ST / q-fin.TR, Dec 2026; Asilomar 2026 conference paper) that recasts informed trading as a communication channel. The classic PIN measure (probability of informed trading) gives one number for the share of trades driven by private information, but says little about individual days. Here the channel input is each day's hidden information state (no news, good news, bad news) and the output is that day's count of buy and sell orders. Two new quantities are computed: how often the day's event type can be correctly inferred from the order counts, and how much information (in the information-theory sense) the order counts carry about the event type. The authors apply this to about seventeen years of trading history for more than five hundred US stocks, look at trends over time and relate the measures to PIN. For this site: a possible stock-level 'order-flow informativeness' risk tag, but it needs daily buy/sell-classified order counts the site does not have; watch only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.16128 (Dec 2026, Asilomar 2026). Informed trading modeled as an information channel: input = daily hidden event state (none / good / bad news), output = daily buy and sell order counts. New measures: probability of correctly inferring the event type from order counts, and mutual information between event type and order counts; complements PIN. Data: ~17 years, 500+ US stocks. Site idea: possible order-flow informativeness tag; needs buy/sell-classified order counts; watch only.",
+        "zh-Hant": "arXiv 2612.16128（2026 年 12 月，Asilomar 2026 研討會論文），作者 Yuan Zhao、Atah Abdi、Ali Abdi。傳統的 PIN（知情交易機率）只給一個數字，說明全部交易裡大約多少比例是靠私下消息在做，看不出「哪一天有消息」。這篇把它改寫成通訊問題：輸入是每天看不到的消息狀態（沒消息／好消息／壞消息），輸出是當天的買單數和賣單數。作者算兩個新指標：一是光看買賣單數量，能猜對當天消息類型的機率；二是買賣單數量裡含有多少關於消息類型的「資訊量」（資訊理論的互資訊）。資料是 500 多檔美股、約 17 年的交易紀錄，觀察指標的長期變化和它們跟 PIN 的關係。本站想法：可當個股「買賣單有沒有藏消息」的風險標籤，但需要分好買賣方向的每日委託／成交筆數，本站目前沒有；只列觀察候選。",
+        "zh-Hans": "arXiv 2612.16128（2026 年 12 月，Asilomar 2026）。把知情交易建成信息信道：输入为每日隐藏的消息状态（无／好／坏消息），输出为当天买单与卖单数量。新指标：由买卖单数量猜对消息类型的概率，以及消息类型与买卖单数量的互信息；补充 PIN。数据：约 17 年、500 多档美股。本站：可作“买卖单信息含量”标签，需分方向的买卖单数量；仅观察。",
+        "ja": "arXiv 2612.16128（2026年12月、Asilomar 2026）。情報に基づく取引を通信路としてモデル化：入力＝日々の隠れた情報状態（なし／好材料／悪材料）、出力＝その日の買い注文数と売り注文数。新指標：注文数から情報タイプを正しく推定できる確率と、情報タイプと注文数の相互情報量；PINを補完。データ：米国株500銘柄超・約17年。本サイト：注文フローの情報量タグ候補だが売買区分済みの注文数が必要；ウォッチのみ。"
+      },
+      "formulas": [
+        "classic PIN (EKOP-style model): daily event with prob alpha, bad news with prob delta; buys ~ Poisson(eps_b [+ mu if good news]), sells ~ Poisson(eps_s [+ mu if bad news]); PIN = alpha*mu / (alpha*mu + eps_b + eps_s)",
+        "channel view: X in {none, good, bad} with P(X) = (1-alpha, alpha*(1-delta), alpha*delta); Y = (B, S) daily buy/sell counts with the Poisson likelihoods above",
+        "MAP estimate x_hat(B,S) = argmax_x P(x) * P(B,S | x); probability of correct estimation per type P_c(x) = P(x_hat = x | X = x)",
+        "information content I(X;Y) = sum_x sum_{b,s} P(x) P(b,s|x) log2[ P(b,s|x) / sum_x' P(x') P(b,s|x') ], bounded by H(X)",
+        "display only while passedGate=false; needs buy/sell-classified daily order counts before any test"
+      ],
+      "plainTakeaways": [
+        "PIN 只告訴妳整體有多少交易靠內線消息，看不出哪一天有消息",
+        "這篇把每天的買賣單數量當成「收到的訊號」，反推當天是沒消息、好消息還是壞消息",
+        "新指標：猜對消息類型的機率，以及買賣單裡藏了多少資訊量；用 500 多檔美股、約 17 年資料",
+        "本站想法：可當個股風險標籤，但需要分好買賣方向的單量資料；只是觀察候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "PIN 只告訴妳整體有多少交易靠內線消息，看不出哪一天有消息",
+          "這篇把每天的買賣單數量當成「收到的訊號」，反推當天是沒消息、好消息還是壞消息",
+          "新指標：猜對消息類型的機率，以及買賣單裡藏了多少資訊量；用 500 多檔美股、約 17 年資料",
+          "本站想法：可當個股風險標籤，但需要分好買賣方向的單量資料；只是觀察候選"
+        ],
+        "zh-Hans": [
+          "PIN 只告诉你整体有多少交易靠内线消息，看不出哪一天有消息",
+          "这篇把每天的买卖单数量当成“收到的信号”，反推当天是没消息、好消息还是坏消息",
+          "新指标：猜对消息类型的概率，以及买卖单里藏了多少信息量；用 500 多档美股、约 17 年数据",
+          "本站想法：可当个股风险标签，但需要分好买卖方向的单量数据；只是观察候选"
+        ],
+        "en": [
+          "PIN tells you what share of trading is driven by private information overall, not which days had news",
+          "This paper treats daily buy and sell order counts as a received signal and infers whether the day had no news, good news or bad news",
+          "New measures: probability of guessing the event type correctly, and how much information the order counts carry; 500+ US stocks, ~17 years",
+          "Site idea: a possible stock risk tag, but it needs buy/sell-classified order data; watch only"
+        ],
+        "ja": [
+          "PINは全体のうち私的情報に基づく取引の割合を示すだけで、どの日に情報があったかは分からない",
+          "本論文は日々の買い・売り注文数を「受信信号」とみなし、その日が材料なし・好材料・悪材料のどれかを推定する",
+          "新指標：情報タイプを当てる確率と、注文数に含まれる情報量；米国株500銘柄超・約17年",
+          "本サイト：銘柄のリスクタグ候補だが売買区分済みの注文データが必要；ウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Market-microstructure measure (information-channel view of the PIN model: correct-estimation probability and mutual information between daily event type and buy/sell counts) on 500+ US stocks over ~17 years; a 6-page conference paper with no return-prediction test, and it needs buy/sell-classified daily order counts the site does not collect, so strategyCandidate=watch. Description paraphrased from the arXiv abstract (v1; no HTML version available); formulas above are the standard EKOP/PIN setup and textbook information-theory definitions written by us for a possible future test, not copied from the paper. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.16128"
+      ],
+      "tags": [
+        "us",
+        "informed-trading",
+        "pin",
+        "order-flow",
+        "information-theory",
+        "mutual-information",
+        "market-microstructure"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-both-llm-look-ahead-bias-point-in-time-survey-2026",
+      "market": "BOTH",
+      "type": "paper",
+      "title": "Look-Ahead Bias and Point-in-Time Modeling in LLM-Based Financial Forecasting: A Survey",
+      "titleLocalized": {
+        "zh-Hant": "AI 預測股市的「偷看答案」問題：時間點正確模型與偵測方法總整理",
+        "en": "Look-Ahead Bias and Point-in-Time Modeling in LLM-Based Financial Forecasting: A Survey",
+        "zh-Hans": "AI 预测股市的“偷看答案”问题：时间点正确模型与检测方法总整理",
+        "ja": "AIによる市場予測の「答えの先読み」問題：時点整合モデルと検出法のサーベイ"
+      },
+      "authors": [
+        "Yuetong Wu",
+        "Yi Yang"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv survey (2612.13003, q-fin.GN, Dec 2026) on look-ahead bias when large language models are used for financial forecasting: a model trained on text up to some date may already 'know' what happened in the period it is being backtested on, so its historical accuracy can be inflated. The authors describe it as the first survey dedicated to this problem and organise the literature into three lines: point-in-time language models trained only on data available before each decision date; ways to reduce the bias in existing models that were not built point-in-time; and methods to detect and measure look-ahead effects. They separate three kinds of evidence (the information was available to the model, the model actually used it to forecast, and it changed measured performance) and discuss trade-offs between temporal validity, model capability, keeping useful information and compute cost. For this site: a checklist for any AI- or news-based signal on both US and TW pages (judge it only on periods after the model's knowledge cutoff, keep timestamps point-in-time); an evaluation guard, not a pick signal.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.13003 (Dec 2026). Survey of look-ahead bias in LLM financial forecasting: a model may already encode information from the backtest period. Three research lines: point-in-time (PIT) language models, mitigation for non-PIT models, and detection/measurement of look-ahead effects; distinguishes evidence of information availability, forecasting use and performance impact; trade-offs among temporal validity, capability, information preservation and compute. Site idea: evaluation checklist for any AI/news signal (US and TW); not a pick signal.",
+        "zh-Hant": "arXiv 2612.13003（2026 年 12 月）綜述論文，作者 Yuetong Wu、Yi Yang。用大型語言模型（AI）預測股市時，模型訓練資料可能已經包含回測期間後來發生的事，等於「偷看答案」，歷史成績會被高估。作者說這是第一篇專門整理這個問題的綜述，把研究分成三條路線：一、時間點正確（point-in-time）的模型，每個決策日只用當天以前的資料訓練；二、對原本不是時間點正確的模型，想辦法降低偷看的影響；三、偵測和量化偷看效果的方法。文中把證據分成三層：模型「有沒有接觸過」那些資訊、預測時「有沒有真的用到」、以及「有沒有改變成績」；並討論時間正確、模型能力、保留有用資訊和運算成本之間的取捨。本站想法：美股、台股任何用 AI 或新聞的訊號，都只能用模型知識截止日之後的期間評分、資料時間戳要時間點正確；是評估守門規則，不是選股訊號。",
+        "zh-Hans": "arXiv 2612.13003（2026 年 12 月）综述：AI 模型可能已编码回测期间的信息，造成前视偏差。三条路线：时间点正确（PIT）模型、对非 PIT 模型的缓解、偏差的检测与度量；区分信息可得、预测使用与绩效影响三层证据；讨论时间有效性、能力、信息保留与算力的取舍。本站：美股、台股 AI/新闻信号的评估清单；不是选股信号。",
+        "ja": "arXiv 2612.13003（2026年12月）サーベイ。LLMによる金融予測では、モデルがバックテスト期間の情報をすでに内包している先読みバイアスが起こりうる。3系統：時点整合（PIT）言語モデル、非PITモデルの緩和策、先読み効果の検出・測定。情報の利用可能性・予測での利用・成績への影響の3層の証拠を区別し、時間的妥当性・性能・情報保持・計算コストのトレードオフを議論。本サイト：米国・台湾のAI／ニュース系シグナルの評価チェックリスト；銘柄選定シグナルではない。"
+      },
+      "formulas": [
+        "point-in-time rule: a feature used on decision date t may only depend on data with publish timestamp <= t (store first-publish time, not last-revised time)",
+        "cutoff rule: score an LLM-based signal only on test dates t > model_knowledge_cutoff (+ a buffer); report pre-cutoff and post-cutoff results separately",
+        "look-ahead gap = metric(pre-cutoff window) - metric(post-cutoff window); a large positive gap is a warning that historical accuracy is inflated",
+        "masking check: rerun with company names/tickers and dates anonymised; if accuracy drops sharply the model may be recalling outcomes rather than reasoning",
+        "display only while passedGate=false; an evaluation guard, not a return signal"
+      ],
+      "plainTakeaways": [
+        "用 AI 回測股市時，AI 可能早就「讀過」那段期間的新聞和結果，成績會好看得不真實",
+        "研究分三路：只用當時資料訓練的模型、補救現有模型、偵測有沒有偷看",
+        "要分清楚：AI 接觸過資訊、真的用了它、以及它真的讓成績變好，是三件不同的事",
+        "本站想法：美股台股任何 AI／新聞訊號只用模型截止日之後的資料評分；是守門規則，不是選股訊號"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "用 AI 回測股市時，AI 可能早就「讀過」那段期間的新聞和結果，成績會好看得不真實",
+          "研究分三路：只用當時資料訓練的模型、補救現有模型、偵測有沒有偷看",
+          "要分清楚：AI 接觸過資訊、真的用了它、以及它真的讓成績變好，是三件不同的事",
+          "本站想法：美股台股任何 AI／新聞訊號只用模型截止日之後的資料評分；是守門規則，不是選股訊號"
+        ],
+        "zh-Hans": [
+          "用 AI 回测股市时，AI 可能早就“读过”那段期间的新闻和结果，成绩会好看得不真实",
+          "研究分三路：只用当时数据训练的模型、补救现有模型、检测有没有偷看",
+          "要分清楚：AI 接触过信息、真的用了它、以及它真的让成绩变好，是三件不同的事",
+          "本站想法：美股台股任何 AI／新闻信号只用模型截止日之后的数据评分；是守门规则，不是选股信号"
+        ],
+        "en": [
+          "When backtesting markets with AI, the model may already have read that period's news and outcomes, making results look unrealistically good",
+          "Three research lines: models trained only on data available at the time, fixes for existing models, and ways to detect look-ahead",
+          "Keep apart three things: the AI saw the information, actually used it, and it actually improved the score",
+          "Site idea: score any US/TW AI or news signal only after the model's knowledge cutoff; an evaluation guard, not a pick signal"
+        ],
+        "ja": [
+          "AIで市場をバックテストすると、AIがその期間のニュースや結果をすでに「読んで」いて成績が不自然に良く見えることがある",
+          "研究は3系統：当時のデータだけで学習したモデル、既存モデルの補正、先読みの検出",
+          "AIが情報に触れた・実際に使った・成績を本当に改善した、は別々のこととして区別する",
+          "本サイト：米国・台湾のAI／ニュース系シグナルはモデルの知識カットオフ後の期間だけで評価；評価ガードであり銘柄選定シグナルではない"
+        ]
+      },
+      "strategyCandidate": "no",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Literature survey on look-ahead bias in LLM-based financial forecasting (point-in-time models, mitigation for non-PIT models, detection/measurement); no new data or return test, so strategyCandidate=no; kept as an evaluation guard for any AI/news-based signal on US and TW pages, consistent with the leakage-controlled walk-forward item already on the shelf. Description paraphrased from the arXiv abstract (v1); the formulas are our own point-in-time/cutoff checks for this site, not taken from the paper. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.13003"
+      ],
+      "tags": [
+        "us",
+        "tw",
+        "llm",
+        "look-ahead-bias",
+        "point-in-time",
+        "backtest-evaluation",
+        "survey",
         "methodology"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
