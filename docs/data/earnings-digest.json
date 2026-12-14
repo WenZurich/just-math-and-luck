@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-12T01:43:45.329Z",
+  "asOf": "2026-12-14T00:17:57.225Z",
   "market": "US",
   "twStub": {
     "status": "planned",
@@ -334,7 +334,7 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 264.8,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 22.68,
+      "pe": 23.45,
       "forwardPe": 19.33,
       "marketCap": 1757006921728,
       "consensusEpsNext": 8.7188,
@@ -386,7 +386,7 @@
       "forwardPe": 161.28,
       "marketCap": 1380184621056,
       "consensusEpsNext": 0.5033,
-      "consensusRevNext": 29096601230,
+      "consensusRevNext": 29080147860,
       "whatItDoes": "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems in the United States, China, and internationally.",
       "missingFields": [],
       "sources": [
@@ -431,8 +431,8 @@
       "pe": 10.18,
       "forwardPe": 3.72,
       "marketCap": 858861535232,
-      "consensusEpsNext": 38.2881,
-      "consensusRevNext": 61941998650,
+      "consensusEpsNext": 38.3243,
+      "consensusRevNext": 61987453200,
       "whatItDoes": "Micron Technology, Inc. engages in the provision of semiconductor memory and storage products in the United States, Taiwan, Mainland China, other Asia Pacific countries, Japan, Europe, and internationally.",
       "missingFields": [],
       "sources": [
@@ -442,11 +442,11 @@
       "notes": [
         "下次財報約 2026-12-17",
         "最近一季（2026-08-31）：EPS 33.42",
-        "市場預估下次 EPS 約 38.2881（Yahoo）"
+        "市場預估下次 EPS 約 38.3243（Yahoo）"
       ],
       "whatToWatch": "關注 2026-12-17 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +379.3%（Yahoo）；獲利成長約 +1059.5%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 5,
+      "daysToEarnings": 3,
       "pool": "mega_cap"
     },
     {
@@ -497,7 +497,7 @@
       ],
       "whatToWatch": "關注 2026-12-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +29.6%（Yahoo）；獲利成長約 +54.5%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 2,
+      "daysToEarnings": 0,
       "pool": "mega_cap"
     },
     {
@@ -548,7 +548,7 @@
       ],
       "whatToWatch": "關注 2026-12-17 前後的營收與 EPS 是否達預估；近期營收 YoY 約 -4.3%（Yahoo）；獲利成長約 -2.1%（Yahoo earningsGrowth）",
       "selectionTag": "mega_cap_earnings_next_14d",
-      "daysToEarnings": 5,
+      "daysToEarnings": 3,
       "pool": "mega_cap"
     },
     {
@@ -578,10 +578,10 @@
       "epsYoYPct": null,
       "epsYoYSource": null,
       "pe": null,
-      "forwardPe": 252.34,
+      "forwardPe": 316.06,
       "marketCap": 1625918406656,
       "consensusEpsNext": 0.0478,
-      "consensusRevNext": 21568020000,
+      "consensusRevNext": 21455956250,
       "whatItDoes": "Anthropic, PBC develops and maintains advanced artificial intelligence (AI) models in the United States and internationally.",
       "missingFields": [
         "nextEarningsDate",
@@ -652,7 +652,7 @@
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.2%（Yahoo）；獲利成長約 +9.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 33,
+      "daysToEarnings": 31,
       "pool": "mega_cap"
     },
     {
@@ -703,7 +703,7 @@
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.8%（Yahoo）；獲利成長約 +8.2%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 33,
+      "daysToEarnings": 31,
       "pool": "mega_cap"
     },
     {
@@ -754,7 +754,7 @@
       ],
       "whatToWatch": "關注 2027-01-15 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +3.4%（Yahoo）；獲利成長約 -12.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 34,
+      "daysToEarnings": 32,
       "pool": "mega_cap+most_actives"
     },
     {
@@ -790,7 +790,7 @@
       "pe": 17.89,
       "forwardPe": 16.47,
       "marketCap": 254140514304,
-      "consensusEpsNext": 0.676,
+      "consensusEpsNext": 0.6765,
       "consensusRevNext": 13446347470,
       "whatItDoes": "Netflix, Inc. provides entertainment services worldwide. The company offers television (TV) series, documentaries, feature films, games, and live programming across various genres and languages.",
       "missingFields": [],
@@ -801,12 +801,12 @@
       "notes": [
         "下次財報約 2027-01-19（預估日）",
         "最近一季（2026-09-30）：EPS 0.87",
-        "市場預估下次 EPS 約 0.676（Yahoo）"
+        "市場預估下次 EPS 約 0.6765（Yahoo）"
       ],
       "whatToWatch": "關注 2027-01-19 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +11.8%（Yahoo）；獲利成長約 +47.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 38,
-      "pool": "mega_cap"
+      "daysToEarnings": 36,
+      "pool": "mega_cap+most_actives"
     },
     {
       "ticker": "GS",
@@ -860,7 +860,7 @@
       ],
       "whatToWatch": "關注 2027-01-19 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +23.3%（Yahoo）；獲利成長約 +38.8%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 38,
+      "daysToEarnings": 36,
       "pool": "mega_cap"
     },
     {
@@ -893,7 +893,7 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": 8.9,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 39.52,
+      "pe": 39.56,
       "forwardPe": 37.12,
       "marketCap": 357736120320,
       "consensusEpsNext": 2.0294,
@@ -911,7 +911,7 @@
       ],
       "whatToWatch": "關注 2027-01-21 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +15.9%（Yahoo）；獲利成長約 +8.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 40,
+      "daysToEarnings": 38,
       "pool": "mega_cap"
     },
     {
@@ -958,7 +958,7 @@
       ],
       "whatToWatch": "關注 2027-01-21 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +32.2%（Yahoo）；獲利成長約 -19.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 40,
+      "daysToEarnings": 38,
       "pool": "most_actives"
     },
     {
@@ -1009,7 +1009,7 @@
       ],
       "whatToWatch": "關注 2027-01-22 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +4%（Yahoo）；獲利成長約 +0.8%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 41,
+      "daysToEarnings": 39,
       "pool": "mega_cap"
     },
     {
@@ -1056,7 +1056,7 @@
       ],
       "whatToWatch": "關注 2027-01-26 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +13.2%（Yahoo）；獲利成長約 +21.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 45,
+      "daysToEarnings": 43,
       "pool": "mega_cap"
     },
     {
@@ -1103,7 +1103,7 @@
       ],
       "whatToWatch": "關注 2027-01-26 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +5.9%（Yahoo）；獲利成長約 -95.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 45,
+      "daysToEarnings": 43,
       "pool": "mega_cap"
     }
   ],
