@@ -117,6 +117,9 @@
   margin: 0.55rem 0; font-size: 0.82rem;
 }
 .uo-metrics .m-l { color: var(--text-muted); font-weight: 650; margin-right: 0.25rem; }
+/* Which quarters a YoY trend compares + its public source (small, under the value). */
+.uo-basis { display: block; margin-top: 0.1rem; font-size: 0.72rem; line-height: 1.35; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.uo-m-trend { min-width: 0; }
 
 @media (max-width: 820px) {
   .uo-table-wrap { display: none; }

@@ -2635,7 +2635,7 @@ async function main() {
       if (/-|−/.test(down) || !down.includes("20.37")) fail(`options trend: double negative / wrong value: ${down}`);
       else if (!up.includes("32.81") || /[-−+]/.test(up)) fail(`options trend up wrong: ${up}`);
       else if (!flat.includes("+7.28")) fail(`options trend flat must keep sign: ${flat}`);
-      else if (inc !== "資料不足") fail(`options trend incomplete must show 資料不足, got ${inc}`);
+      else if (inc !== "來源未提供") fail(`options trend incomplete must show 來源未提供 (never 資料不足), got ${inc}`);
       else if (!/<details class="uo-book"/.test(opSrc) || /<aside class="uo-book"/.test(opSrc)) fail("options: book card should be a collapsed <details>");
       else if (/optionsSetupVolAligned"\)\s*\n?\s*:\s*t\("optionsSetupVolNotAligned/.test(opSrc) || !/uo-setups-summary/.test(opSrc)) fail("options: setup cards still repeat the status sentence / summary missing");
       else if (!/repeat\(3, minmax\(0, 1fr\)\)/.test(opCss) || !/min-height: 44px/.test(opCss)) fail("options: 3-col setup grid / 44px chip target missing");
@@ -2748,7 +2748,74 @@ async function main() {
       else if (!/yoyTrendFromQuarters/.test(optFetchSrc) || !/yahoo-timeseries|sec-companyfacts/.test(optFetchSrc)) fail("fetch-us-options missing true YoY sources");
       else if (staleLangs.length) fail(`optionsQualityLead still describes 3-quarters-earlier compare in ${staleLangs.join(", ")}`);
       else if (snapFail) fail(`us-options YoY snapshot: ${snapFail}`);
-      else ok(`options YoY trend: latest vs same quarter last year, ≥5 quarters, ±8% flat, 資料不足 when missing, i18n x4, snapshot consistent`);
+      else ok(`options YoY trend: latest vs same quarter last year, ≥5 quarters, ±8% flat, 來源未提供 when missing, i18n x4, snapshot consistent`);
+    }
+    {
+      // 2026-12-14: 選擇權 營收趨勢 — no retired SEC concept shown as "latest" (MU showed 2018-05-31, QLYS 2020-12-31),
+      // foreign filers (ASML) filled from Yahoo quarterlyOperatingRevenue, no 資料不足 label in the options UI.
+      const m = await import(pathToFileURL(path.join(ROOT, "scripts/fetch-us-options.mjs")).href);
+      const q = (dates, base = 100, step = 10) => dates.map((date, i) => ({ date, value: base + i * step }));
+      const oldLong = q(["2014-03-31","2014-06-30","2014-09-30","2014-12-31","2015-03-31","2015-06-30","2015-09-30","2015-12-31","2016-03-31","2016-06-30","2016-09-30","2016-12-31","2017-03-31","2017-06-01","2017-08-31","2017-11-30","2018-03-01","2018-05-31"]);
+      const fresh = q(["2025-09-30","2025-12-31","2026-03-31","2026-06-30","2026-09-30"]);
+      const pick = m.pickSecSeries({ Revenues: "old", RevenueFromContractWithCustomerExcludingAssessedTax: "new" }, ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"], (b) => (b === "old" ? oldLong : b === "new" ? fresh : []));
+      const now = Date.parse("2026-12-14T00:00:00Z");
+      const staleOnly = m.chooseTrendSeries([{ points: oldLong, source: "sec-companyfacts" }], now);
+      const newer = m.chooseTrendSeries([
+        { points: fresh.slice(0, 4).map((p) => ({ ...p })).concat([]), source: "sec-companyfacts" },
+        { points: q(["2025-08-31","2025-11-30","2026-02-28","2026-05-31","2026-08-31"]), source: "yahoo-timeseries-operating-revenue" },
+      ], now);
+      const tie = m.chooseTrendSeries([
+        { points: fresh, source: "sec-companyfacts" },
+        { points: q(["2025-09-30","2025-12-31","2026-03-31","2026-06-30","2026-09-30"], 50), source: "yahoo-timeseries-operating-revenue" },
+      ], now);
+      const yahooPayload = { timeseries: { result: [
+        { meta: { type: ["quarterlyTotalRevenue"] }, quarterlyTotalRevenue: [] },
+        { meta: { type: ["quarterlyOperatingRevenue"] }, quarterlyOperatingRevenue: fresh.map((p) => ({ asOfDate: p.date, currencyCode: "EUR", reportedValue: { raw: p.value } })) },
+      ] } };
+      const yRev = m.pickYahooRevenue(yahooPayload);
+      const mixed = m.parseYahooTimeseries({ timeseries: { result: [{ meta: { type: ["quarterlyOperatingRevenue"] }, quarterlyOperatingRevenue: [
+        { asOfDate: "2026-09-30", currencyCode: "EUR", reportedValue: { raw: 5 } },
+        { asOfDate: "2025-09-30", currencyCode: "USD", reportedValue: { raw: 4 } },
+      ] }] } }, "quarterlyOperatingRevenue");
+      let snapBad = null;
+      try {
+        const snap = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/us-options-snapshot.json"), "utf8"));
+        const snapNow = Date.parse(snap.asOf);
+        for (const row of snap.tickers || []) {
+          for (const key of ["revenueTrend", "earningsTrend"]) {
+            const tr = row.fundamentals?.[key];
+            if (tr && !tr.incomplete && !m.isFreshTrend(tr, snapNow)) snapBad = `${row.ticker} ${key} latestQuarter ${tr.latestQuarter} older than ${m.TREND_MAX_AGE_DAYS}d vs asOf`;
+          }
+        }
+      } catch (e) { snapBad = `snapshot unreadable: ${e.message}`; }
+      let basisFail = null;
+      {
+        const op = await import(pathToFileURL(path.join(ROOT, "src/options.js")).href);
+        const opSrc = fs.readFileSync(path.join(ROOT, "src/options.js"), "utf8");
+        const line = op.trendBasisLine({ label: "up", pct: 55.16, incomplete: false, latestQuarter: "2026-09-30", yearAgoQuarter: "2025-09-30", source: "yahoo-timeseries-operating-revenue" });
+        const secLine = op.trendBasisLine({ label: "up", pct: 1, incomplete: false, latestQuarter: "2026-08-02", yearAgoQuarter: "2025-08-03", source: "sec-companyfacts" });
+        const keysB = ["optionsTrendBasis", "optionsTrendBasisNoSrc", "optionsSrcSec", "optionsSrcYahoo", "optionsSrcYahooOpRev"];
+        const missB = ["src/i18n.js", "src/i18n/en.js", "src/i18n/zh-Hans.js", "src/i18n/ja.js"].filter((f) => !keysB.every((k) => new RegExp(`\\b${k}: "`).test(fs.readFileSync(path.join(ROOT, f), "utf8"))));
+        if (line !== "2026/9 季 對 2025/9 季 · Yahoo 營業收入") basisFail = `got ${line}`;
+        else if (secLine !== "2026/8 季 對 2025/8 季 · SEC 申報") basisFail = `sec got ${secLine}`;
+        else if (op.trendBasisLine({ incomplete: true }) !== "" || op.trendBasisLine({ incomplete: false, label: "up" }) !== "") basisFail = "incomplete / dateless trend must print no basis line";
+        else if ((opSrc.match(/trendCell\(f\.(revenueTrend|earningsTrend)\)/g) || []).length !== 4) basisFail = "table + cards must both use trendCell for revenue and earnings";
+        else if (missB.length) basisFail = `i18n keys missing in ${missB.join(", ")}`;
+      }
+      const uiBanned = ["src/i18n.js", "src/i18n/zh-Hans.js", "src/i18n/ja.js"].filter((f) => {
+        const txt = fs.readFileSync(path.join(ROOT, f), "utf8");
+        return /options(GateIncomplete|DataMissing): "(資料不足|资料不足)"/.test(txt);
+      });
+      if (pick !== fresh) fail("pickSecSeries still prefers a longer retired concept over the newest one");
+      else if (staleOnly.source !== null || !staleOnly.trend.incomplete) fail("chooseTrendSeries shows a 2018 quarter as the current trend");
+      else if (newer.source !== "yahoo-timeseries-operating-revenue") fail(`chooseTrendSeries should take the newer quarter, got ${newer.source}`);
+      else if (tie.source !== "sec-companyfacts") fail(`chooseTrendSeries tie should keep SEC 10-Q priority, got ${tie.source}`);
+      else if (yRev.type !== "quarterlyOperatingRevenue" || yRev.points.length !== 5) fail("pickYahooRevenue: ASML-style OperatingRevenue fallback missing");
+      else if (mixed.length !== 1) fail("parseYahooTimeseries mixes currencies in one YoY series");
+      else if (snapBad) fail(`us-options snapshot: ${snapBad}`);
+      else if (uiBanned.length) fail(`options UI label still 資料不足 in ${uiBanned.join(", ")}`);
+      else if (basisFail) fail(`options trend basis line: ${basisFail}`);
+      else ok("options trend basis line 「2026/9 季 對 2025/9 季 · 來源」 under every YoY (table + cards, i18n x4); options revenue trend: newest SEC concept wins, stale (>200d) never shown as latest, ASML via Yahoo operating revenue, one currency per series, no 資料不足 label");
     }
     if (!sample.includes("2026-10-08 08:12（台北）") || !sample.includes("台股為 2026-10-07 收盤") || !sample.includes("美股為 2026-10-07 收盤")) fail(`buildTimezoneNote wrong: ${sample}`);
     const tzNote = String(latest.timezoneNote || "");

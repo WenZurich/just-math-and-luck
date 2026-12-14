@@ -238,17 +238,38 @@ export function yoyTrendFromQuarters(points) {
   };
 }
 
-function parseYahooTimeseries(data, typeName) {
+export function parseYahooTimeseries(data, typeName) {
   const out = [];
   for (const s of data?.timeseries?.result || []) {
     const k = s?.meta?.type?.[0];
     if (k !== typeName) continue;
     for (const x of s[k] || []) {
       const value = raw(x?.reportedValue);
-      if (x?.asOfDate && value != null) out.push({ date: String(x.asOfDate).slice(0, 10), value });
+      if (x?.asOfDate && value != null) {
+        out.push({ date: String(x.asOfDate).slice(0, 10), value, currency: x?.currencyCode || null });
+      }
     }
   }
-  return out;
+  // One currency per series: a YoY ratio across EUR and USD points would be meaningless.
+  const newest = [...out].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const cur = newest?.currency ?? null;
+  return out.filter((p) => (p.currency ?? null) === cur).map(({ date, value }) => ({ date, value }));
+}
+
+/**
+ * Revenue series from a Yahoo timeseries payload. Most US filers report quarterlyTotalRevenue;
+ * foreign private issuers such as ASML (20-F/6-K, no us-gaap 10-Q facts on SEC) only carry
+ * quarterlyOperatingRevenue. Use TotalRevenue when it can give a YoY, else OperatingRevenue,
+ * else whichever has data. Values are taken exactly as Yahoo reports them.
+ */
+export function pickYahooRevenue(data) {
+  const total = parseYahooTimeseries(data, "quarterlyTotalRevenue");
+  if (!yoyTrendFromQuarters(total).incomplete) return { points: total, type: "quarterlyTotalRevenue" };
+  const op = parseYahooTimeseries(data, "quarterlyOperatingRevenue");
+  if (!yoyTrendFromQuarters(op).incomplete) return { points: op, type: "quarterlyOperatingRevenue" };
+  return total.length >= op.length
+    ? { points: total, type: "quarterlyTotalRevenue" }
+    : { points: op, type: "quarterlyOperatingRevenue" };
 }
 
 async function fetchYahooQuarterlyIncome(session, ticker) {
@@ -256,12 +277,14 @@ async function fetchYahooQuarterlyIncome(session, ticker) {
   const p1 = p2 - 86400 * 2000;
   const res = await yahooJson(
     session,
-    `/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(ticker)}?type=quarterlyTotalRevenue,quarterlyNetIncome&period1=${p1}&period2=${p2}`
+    `/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(ticker)}?type=quarterlyTotalRevenue,quarterlyOperatingRevenue,quarterlyNetIncome&period1=${p1}&period2=${p2}`
   );
   if (!res.ok) return { ok: false, revenue: [], netIncome: [] };
+  const rev = pickYahooRevenue(res.data);
   return {
     ok: true,
-    revenue: parseYahooTimeseries(res.data, "quarterlyTotalRevenue"),
+    revenue: rev.points,
+    revenueType: rev.type,
     netIncome: parseYahooTimeseries(res.data, "quarterlyNetIncome"),
   };
 }
@@ -312,23 +335,66 @@ function quarterlyFromConcept(block) {
   return [...byEnd.values()].map(({ date, value }) => ({ date, value }));
 }
 
-function pickSecSeries(facts, concepts) {
+export function newestQuarterDate(rows) {
+  let d = "";
+  for (const r of rows || []) {
+    const x = String(r?.date || "");
+    if (x > d) d = x;
+  }
+  return d;
+}
+
+/**
+ * Pick one SEC concept series. Order: can compute YoY → NEWEST latest quarter → more rows.
+ * (Before 2026-12-14 "more rows" beat "newest", so a long retired concept such as MU
+ * `Revenues` ending 2018-05-31 or QLYS ending 2020-12-31 was shown as the current trend.)
+ */
+export function pickSecSeries(facts, concepts, fromConcept = quarterlyFromConcept) {
   let best = [];
   for (const c of concepts) {
-    const rows = quarterlyFromConcept(facts?.[c]);
+    const rows = fromConcept(facts?.[c]);
     if (!rows.length) continue;
-    const newest = [...rows].sort((a, b) => b.date.localeCompare(a.date))[0].date;
-    const bestNewest = best.length
-      ? [...best].sort((a, b) => b.date.localeCompare(a.date))[0].date
-      : "";
-    // Prefer a series that can actually compute YoY; then the one with the newest quarter.
+    const newest = newestQuarterDate(rows);
+    const bestNewest = newestQuarterDate(best);
     const rowsYoy = !yoyTrendFromQuarters(rows).incomplete;
     const bestYoy = best.length ? !yoyTrendFromQuarters(best).incomplete : false;
-    if ((rowsYoy && !bestYoy) || (rowsYoy === bestYoy && (rows.length > best.length || (rows.length === best.length && newest > bestNewest)))) {
+    if (
+      (rowsYoy && !bestYoy) ||
+      (rowsYoy === bestYoy && (newest > bestNewest || (newest === bestNewest && rows.length > best.length)))
+    ) {
       best = rows;
     }
   }
   return best;
+}
+
+/** A quarter that ended more than this many days ago is not "the latest quarter" any more. */
+export const TREND_MAX_AGE_DAYS = 200;
+
+export function isFreshTrend(trend, now = Date.now()) {
+  if (!trend || trend.incomplete || !trend.latestQuarter) return false;
+  const t = Date.parse(trend.latestQuarter);
+  return Number.isFinite(t) && (now - t) / 86_400_000 <= TREND_MAX_AGE_DAYS;
+}
+
+/**
+ * Choose the revenue / net-income series: Yahoo primary (if fresh YoY), then SEC 10-Q facts,
+ * then Yahoo operating revenue — whichever FRESH candidate has the newest latest quarter wins;
+ * ties keep that priority order. Nothing fresh → incomplete (never a stale year shown as current).
+ * @param {Array<{points:Array, source:string}>} candidates in priority order
+ */
+export function chooseTrendSeries(candidates, now = Date.now()) {
+  let best = null;
+  for (const c of candidates) {
+    const trend = yoyTrendFromQuarters(c.points);
+    if (!isFreshTrend(trend, now)) continue;
+    if (!best || trend.latestQuarter > best.trend.latestQuarter) best = { ...c, trend };
+  }
+  if (!best) {
+    const anyQ = Math.max(0, ...candidates.map((c) => yoyTrendFromQuarters(c.points).quartersAvailable || 0));
+    return { trend: { ...yoyTrendFromQuarters([]), quartersAvailable: anyQ }, source: null };
+  }
+  return { trend: attachTrendSource(best.trend, best.source), source: best.source };
 }
 
 async function fetchSecQuarterlyIncome(ticker) {
@@ -565,26 +631,24 @@ async function fetchFundamentals(session, ticker) {
   const fd = block.financialData || {};
   const sd = block.summaryDetail || {};
 
-  let revs = yahooTs.revenue || [];
-  let nis = yahooTs.netIncome || [];
-  let revSource = "yahoo-timeseries";
-  let niSource = "yahoo-timeseries";
+  const yahooRevSource =
+    yahooTs.revenueType === "quarterlyOperatingRevenue" ? "yahoo-timeseries-operating-revenue" : "yahoo-timeseries";
+  const yahooRevPrimary = yahooTs.revenueType === "quarterlyOperatingRevenue" ? [] : yahooTs.revenue || [];
+  const yahooRevOperating = yahooTs.revenueType === "quarterlyOperatingRevenue" ? yahooTs.revenue || [] : [];
+  const nis = yahooTs.netIncome || [];
   const needSec =
-    yoyTrendFromQuarters(revs).incomplete || yoyTrendFromQuarters(nis).incomplete;
-  if (needSec) {
-    const sec = await fetchSecQuarterlyIncome(ticker);
-    if (yoyTrendFromQuarters(revs).incomplete && !yoyTrendFromQuarters(sec.revenue).incomplete) {
-      revs = sec.revenue;
-      revSource = "sec-companyfacts";
-    }
-    if (yoyTrendFromQuarters(nis).incomplete && !yoyTrendFromQuarters(sec.netIncome).incomplete) {
-      nis = sec.netIncome;
-      niSource = "sec-companyfacts";
-    }
-  }
+    !isFreshTrend(yoyTrendFromQuarters(yahooRevPrimary)) || !isFreshTrend(yoyTrendFromQuarters(nis));
+  const sec = needSec ? await fetchSecQuarterlyIncome(ticker) : { revenue: [], netIncome: [] };
 
-  const revenueTrend = attachTrendSource(yoyTrendFromQuarters(revs), revSource);
-  const earningsTrend = attachTrendSource(yoyTrendFromQuarters(nis), niSource);
+  const revenueTrend = chooseTrendSeries([
+    { points: yahooRevPrimary, source: "yahoo-timeseries" },
+    { points: sec.revenue, source: "sec-companyfacts" },
+    { points: yahooRevOperating, source: yahooRevSource },
+  ]).trend;
+  const earningsTrend = chooseTrendSeries([
+    { points: nis, source: "yahoo-timeseries" },
+    { points: sec.netIncome, source: "sec-companyfacts" },
+  ]).trend;
   const quartersAvailable = Math.max(
     revenueTrend.quartersAvailable || 0,
     earningsTrend.quartersAvailable || 0

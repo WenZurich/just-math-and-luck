@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14T00:18:40.180Z",
+  "asOf": "2026-12-14T01:44:34.980Z",
   "market": "US",
   "source": "Yahoo Finance public quoteSummary + fundamentals-timeseries + options + chart (crumb session); YoY trend from quarterly timeseries (SEC companyfacts fallback). Never invents numbers.",
   "trendBasis": "year_over_year: latest quarter vs the same quarter last year; requires ≥5 quarterly points; ±8% = flat; no silent fallback to a 3-quarters-earlier compare",
@@ -81,14 +81,14 @@
           "pct": 216.14,
           "incomplete": false,
           "basis": "yoy",
-          "latestQuarter": "2026-07-31",
-          "yearAgoQuarter": "2025-07-31",
+          "latestQuarter": "2026-08-02",
+          "yearAgoQuarter": "2025-08-03",
           "latestValue": 13088000000,
           "yearAgoValue": 4140000000,
-          "quartersAvailable": 5,
-          "source": "yahoo-timeseries"
+          "quartersAvailable": 34,
+          "source": "sec-companyfacts"
         },
-        "quartersAvailable": 30,
+        "quartersAvailable": 34,
         "trendBasis": "yoy"
       },
       "quality": {
@@ -1135,15 +1135,15 @@
         "grossMargin": 0.8072,
         "revenueTrend": {
           "label": "up",
-          "pct": 40.08,
+          "pct": 379.27,
           "incomplete": false,
           "basis": "yoy",
-          "latestQuarter": "2018-05-31",
-          "yearAgoQuarter": "2017-06-01",
-          "latestValue": 7797000000,
-          "yearAgoValue": 5566000000,
-          "quartersAvailable": 36,
-          "source": "sec-companyfacts"
+          "latestQuarter": "2026-08-31",
+          "yearAgoQuarter": "2025-08-31",
+          "latestValue": 54229000000,
+          "yearAgoValue": 11315000000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries-operating-revenue"
         },
         "earningsTrend": {
           "label": "up",
@@ -1157,7 +1157,7 @@
           "quartersAvailable": 5,
           "source": "yahoo-timeseries"
         },
-        "quartersAvailable": 36,
+        "quartersAvailable": 5,
         "trendBasis": "yoy"
       },
       "quality": {
@@ -3272,14 +3272,14 @@
         "grossMargin": 0.8334,
         "revenueTrend": {
           "label": "up",
-          "pct": 11.97,
+          "pct": 10.69,
           "incomplete": false,
           "basis": "yoy",
-          "latestQuarter": "2020-12-31",
-          "yearAgoQuarter": "2019-12-31",
-          "latestValue": 94801000,
-          "yearAgoValue": 84664000,
-          "quartersAvailable": 40,
+          "latestQuarter": "2026-09-30",
+          "yearAgoQuarter": "2025-09-30",
+          "latestValue": 188049000,
+          "yearAgoValue": 169882000,
+          "quartersAvailable": 32,
           "source": "sec-companyfacts"
         },
         "earningsTrend": {
@@ -3294,7 +3294,7 @@
           "quartersAvailable": 5,
           "source": "yahoo-timeseries"
         },
-        "quartersAvailable": 40,
+        "quartersAvailable": 32,
         "trendBasis": "yoy"
       },
       "quality": {
@@ -3783,11 +3783,16 @@
         "profitMargin": 0.3414,
         "grossMargin": 0.5434,
         "revenueTrend": {
-          "label": null,
-          "pct": null,
-          "incomplete": true,
+          "label": "up",
+          "pct": 55.16,
+          "incomplete": false,
           "basis": "yoy",
-          "quartersAvailable": 0
+          "latestQuarter": "2026-09-30",
+          "yearAgoQuarter": "2025-09-30",
+          "latestValue": 11662000000,
+          "yearAgoValue": 7516000000,
+          "quartersAvailable": 5,
+          "source": "yahoo-timeseries-operating-revenue"
         },
         "earningsTrend": {
           "label": "up",
@@ -3805,20 +3810,19 @@
         "trendBasis": "yoy"
       },
       "quality": {
-        "score": 0.6,
-        "scoreRaw": 6,
+        "score": 0.8,
+        "scoreRaw": 8,
         "scoreMax": 10,
-        "gate": "watch",
+        "gate": "pass",
         "notes": [
           "pe_elevated",
           "pb_high",
           "roe_strong",
           "debt_low",
+          "rev_up",
           "earn_up"
         ],
-        "missingFields": [
-          "revenueTrend"
-        ]
+        "missingFields": []
       },
       "options": {
         "asOfUnderlying": 1313.11,

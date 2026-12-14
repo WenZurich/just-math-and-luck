@@ -109,6 +109,37 @@ export function trendLabel(tr) {
   return t("optionsTrendFlat", { pct: signed });
 }
 
+/** "2026-09-30" → "2026/9" (the month the quarter ended). */
+export function quarterEndLabel(d) {
+  const m = /^(\d{4})-(\d{2})-\d{2}/.exec(String(d || ""));
+  return m ? `${m[1]}/${Number(m[2])}` : null;
+}
+
+function trendSourceLabel(src) {
+  if (src === "sec-companyfacts") return t("optionsSrcSec");
+  if (src === "yahoo-timeseries-operating-revenue") return t("optionsSrcYahooOpRev");
+  if (src === "yahoo-timeseries") return t("optionsSrcYahoo");
+  return null;
+}
+
+/**
+ * Plain "which quarters were compared, from where" line under a YoY trend, so a reader can
+ * check it (and a stale quarter can never hide behind a bare percentage). Empty when incomplete.
+ */
+export function trendBasisLine(tr) {
+  if (!tr || tr.incomplete) return "";
+  const q = quarterEndLabel(tr.latestQuarter);
+  const prev = quarterEndLabel(tr.yearAgoQuarter);
+  if (!q || !prev) return "";
+  const src = trendSourceLabel(tr.source);
+  return t(src ? "optionsTrendBasis" : "optionsTrendBasisNoSrc", { q, prev, src: src || "" });
+}
+
+function trendCell(tr) {
+  const basis = trendBasisLine(tr);
+  return `${cell(trendLabel(tr))}${basis ? `<span class="uo-basis">${escapeHtml(basis)}</span>` : ""}`;
+}
+
 function skewLabel(ratio) {
   if (ratio == null) return null;
   if (ratio > 1.2) return t("optionsSkewPutHeavy");
@@ -174,8 +205,8 @@ function renderQualityRow(row) {
       <td class="num">${cell(fmtNum(f.priceToBook, 2))}</td>
       <td class="num">${cell(fmtNum(f.debtToEquity, 1))}</td>
       <td class="num">${cell(fmtPctRatio(f.roe))}</td>
-      <td>${cell(trendLabel(f.revenueTrend))}</td>
-      <td>${cell(trendLabel(f.earningsTrend))}</td>
+      <td>${trendCell(f.revenueTrend)}</td>
+      <td>${trendCell(f.earningsTrend)}</td>
       <td><span class="uo-gate ${gateClass(q.gate)}">${escapeHtml(gateLabel(q.gate))}</span></td>
     </tr>`;
 }
@@ -197,8 +228,8 @@ function renderQualityCards(rows) {
           <div><span class="m-l">${escapeHtml(t("optionsPb"))}</span> ${cell(fmtNum(f.priceToBook, 2))}</div>
           <div><span class="m-l">${escapeHtml(t("optionsDebt"))}</span> ${cell(fmtNum(f.debtToEquity, 1))}</div>
           <div><span class="m-l">${escapeHtml(t("optionsRoe"))}</span> ${cell(fmtPctRatio(f.roe))}</div>
-          <div><span class="m-l">${escapeHtml(t("optionsRevTrend"))}</span> ${cell(trendLabel(f.revenueTrend))}</div>
-          <div><span class="m-l">${escapeHtml(t("optionsEarnTrend"))}</span> ${cell(trendLabel(f.earningsTrend))}</div>
+          <div class="uo-m-trend"><span class="m-l">${escapeHtml(t("optionsRevTrend"))}</span> ${trendCell(f.revenueTrend)}</div>
+          <div class="uo-m-trend"><span class="m-l">${escapeHtml(t("optionsEarnTrend"))}</span> ${trendCell(f.earningsTrend)}</div>
         </div>
         <span class="uo-gate ${gateClass(q.gate)}">${escapeHtml(gateLabel(q.gate))}</span>
       </article>`;
