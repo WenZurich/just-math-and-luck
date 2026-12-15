@@ -106,6 +106,8 @@ export default {
   lookupBizSourceLabel: "Source: ",
   lookupBizSrcMops: "MOPS company profile (main business)",
   lookupBizSrcTwOpenApi: "TWSE / TPEx OpenAPI company basics",
+  lookupBizOrigToggle: "Original English text and source",
+  lookupBizPlainNote: "Plain summary written by the site (main business only, no numbers); the original English profile and its source are below.",
   lookupBizSrcSec: "SEC EDGAR registrant data",
   lookupBizTwBasics: "{n} ({f}) · {mk} · industry: {ind}.",
   lookupBizUsSic: "SEC industry: {desc} (SIC {sic}){ex}",

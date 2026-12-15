@@ -3097,6 +3097,50 @@ async function main() {
     else ok("txf 三大法人 phone: 1 compact row per 法人 (多/空 sub-line, 偏多/偏空 word, desktop table unchanged); how-to line x4 locales; live 淨未平倉 = 多 − 空 on every row");
   }
 
+  // 公司白話簡介 + lang of parts (2026-12-15): every US ticker the site shows has a zh-Hant one-liner;
+  // 查股 (zh-Hant, US) leads with it and folds the English original in <details lang="en">; English text is tagged lang="en".
+  {
+    const errs = [];
+    try {
+      const { COMPANY_ZH } = await import(pathToFileURL(path.join(ROOT, "src/earnings-zh.js")).href);
+      const lk = await import(pathToFileURL(path.join(ROOT, "src/lookup.js")).href);
+      const seen = new Map();
+      const add = (tk, src) => {
+        if (!tk || /\.TWO?$|^\d/.test(tk)) return;
+        if (!seen.has(tk)) seen.set(tk, new Set());
+        seen.get(tk).add(src);
+      };
+      const dg = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/earnings-digest.json"), "utf8"));
+      for (const r of [...(dg.mag7 || []), ...(dg.watchlistHot || [])]) add(r.ticker, "讀財報");
+      for (const [f, tag] of [["latest.json", "今日"], ["us-options-snapshot.json", "選擇權"], ["strategy-screener.json", "策略"], ["paper-portfolio.json", "模擬"]]) {
+        fs.readFileSync(path.join(ROOT, "public/data", f), "utf8").replace(/"(?:symbol|ticker|underlying)"\s*:\s*"([A-Z][A-Z.\-]{0,6})"/g, (_, tk) => add(tk, tag));
+      }
+      const missing = [...seen].filter(([tk]) => !COMPANY_ZH[tk]).map(([tk, s2]) => `${tk}(${[...s2].join("/")})`);
+      if (missing.length) errs.push(`US tickers on the site without a zh-Hant one-liner in src/earnings-zh.js: ${missing.join(", ")}`);
+      for (const [tk, v] of Object.entries(COMPANY_ZH)) if (/\d[\d,.]*\s*(%|％|億|萬|兆|千|美元|元|倍|家|人|年)/.test(v)) errs.push(`${tk} one-liner must not contain figures (amounts, shares, counts)`);
+      const en = "NVIDIA Corporation operates as a data center scale AI infrastructure company.";
+      const a = lk.businessBlockHtml({ market: "US", symbol: "NVDA", business: en, srcHtml: "<p>src</p>", lang: "zh-Hant" });
+      if (!a.startsWith('<p class="lk-biz lk-biz-zh">輝達')) errs.push("zh-Hant US lookup must lead with the Chinese one-liner");
+      if (!/<details class="lk-biz-orig"><summary>[^<]+<\/summary><p class="lk-biz" lang="en">NVIDIA/.test(a) || !a.includes("<p>src</p></details>")) errs.push("English original + source must be folded in <details> with lang=en");
+      const b = lk.businessBlockHtml({ market: "US", symbol: "NVDA", business: en, lang: "en" });
+      if (b.includes("lk-biz-zh") || !b.includes('lang="en"')) errs.push("en locale keeps the English text (lang=en), no zh one-liner");
+      const c = lk.businessBlockHtml({ market: "US", symbol: "ZZZZ", business: en, lang: "zh-Hant" });
+      if (c.includes("lk-biz-zh") || !c.includes('lang="en"')) errs.push("unknown US ticker: English text tagged lang=en, no invented Chinese");
+      const d = lk.businessBlockHtml({ market: "TW", symbol: "2330", business: "晶圓代工", lang: "zh-Hant" });
+      if (d.includes('lang="en"') || d.includes("details")) errs.push("TW Chinese business text must not be tagged English");
+      const css = fs.readFileSync(path.join(ROOT, "src/lookup.css"), "utf8");
+      if (!/\.lk-biz-orig > summary \{[^}]*min-height: 44px/.test(css)) errs.push("lk-biz-orig summary needs a 44px touch target");
+      for (const f of ["src/i18n.js", "src/i18n/zh-Hans.js", "src/i18n/en.js", "src/i18n/ja.js"]) {
+        const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+        for (const k of ["lookupBizOrigToggle", "lookupBizPlainNote"]) if (!src.includes(`${k}:`)) errs.push(`${f} missing ${k}`);
+      }
+      if (!errs.length) ok(`company plain one-liners: ${seen.size} US tickers shown on the site all have zh-Hant text (no figures); 查股 zh-Hant leads with it, English original in <details lang=en> (44px), en/unknown/TW cases correct, keys x4 locales`);
+    } catch (e) {
+      errs.push(e.message);
+    }
+    if (errs.length) fail(`company plain one-liners: ${errs.join("; ")}`);
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }

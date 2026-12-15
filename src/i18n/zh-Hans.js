@@ -90,6 +90,8 @@ export default {
   lookupBizSourceLabel: "来源：",
   lookupBizSrcMops: "公开资讯观测站・公司基本资料（主要经营业务）",
   lookupBizSrcTwOpenApi: "证交所／柜买中心 OpenAPI 公司基本资料",
+  lookupBizOrigToggle: "看英文原文与来源",
+  lookupBizPlainNote: "上面是本站人工写的白话说明（只讲主要业务、不含数字）；原始英文简介和来源收在下面。",
   lookupBizSrcSec: "SEC EDGAR 公司登记资料",
   lookupBizTwBasics: "{n}（{f}），{mk}公司，产业类别：{ind}。",
   lookupBizUsSic: "SEC 登记行业：{desc}（SIC {sic}）{ex}",

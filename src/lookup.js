@@ -7,6 +7,7 @@
 import { escapeHtml } from "./glossary.js";
 import { t, numberLocale, getLang } from "./i18n.js";
 import { fetchViaRelayChain } from "./relay.js";
+import { companyZh } from "./earnings-zh.js";
 
 const DIGEST_URL = "./data/earnings-digest.json";
 /** Official company-profile snapshot (TWSE/TPEx OpenAPI + MOPS 主要經營業務 + SEC SIC), refreshed by the daily scan. */
@@ -1001,6 +1002,31 @@ export async function fetchOfficialFilings({ market, symbol, display, website } 
   return out;
 }
 
+/** Text with Latin letters and no CJK → English (Yahoo / SEC); mark it so screen readers switch voice (WCAG 3.1.2). */
+function langAttrFor(text) {
+  const s = String(text || "");
+  return /[A-Za-z]/.test(s) && !/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/.test(s) ? ' lang="en"' : "";
+}
+
+/**
+ * 「公司在做什麼」 block body. zh-Hant + US ticker with a hand-written plain one-liner (earnings-zh.js):
+ * Chinese lead first, the official English text folded in a native <details> (lang="en").
+ * Otherwise the source text as-is, tagged lang="en" when it is English.
+ */
+export function businessBlockHtml({ market, symbol, business, srcHtml = "", lang = getLang() }) {
+  const text = String(business || "");
+  const clipped = text.length > 520 ? `${text.slice(0, 520)}…` : text;
+  const zh = market === "US" && lang === "zh-Hant" ? companyZh(symbol) : null;
+  if (zh) {
+    const orig = text
+      ? `<details class="lk-biz-orig"><summary>${escapeHtml(t("lookupBizOrigToggle"))}</summary><p class="lk-biz"${langAttrFor(text)}>${escapeHtml(clipped)}</p>${srcHtml}</details>`
+      : srcHtml;
+    return `<p class="lk-biz lk-biz-zh">${escapeHtml(zh)}</p><p class="lk-muted lk-biz-note">${escapeHtml(t("lookupBizPlainNote"))}</p>${orig}`;
+  }
+  if (!text) return "";
+  return `<p class="lk-biz"${langAttrFor(text)}>${escapeHtml(clipped)}</p>${srcHtml}`;
+}
+
 function mergeSnapshot({ market, symbol, chart, search, summary, digest }) {
   const currency =
     summary?.currency || chart?.currency || (market === "TW" ? "TWD" : "USD");
@@ -1352,7 +1378,7 @@ function paintUnreachable(root, result) {
   const biz = c?.business
     ? `<section class="lk-block" aria-label="${escapeHtml(t("lookupBusiness"))}">
         <h4 class="lk-h4">${escapeHtml(t("lookupBusiness"))}</h4>
-        <p class="lk-biz">${escapeHtml(c.business.length > 520 ? `${c.business.slice(0, 520)}…` : c.business)}</p>${bizSrc}
+        ${businessBlockHtml({ market: c.market, symbol: c.symbol, business: c.business, srcHtml: bizSrc })}
       </section>`
     : "";
   const e = c?.earnings;
@@ -1425,7 +1451,7 @@ function paintResult(root, result) {
     ? `<p class="lk-muted">${escapeHtml(t("lookupBizSourceLabel"))}<a href="${escapeHtml(s.businessSource.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t(s.businessSource.key))}</a></p>`
     : "";
   const biz = s.business
-    ? `<p class="lk-biz">${escapeHtml(s.business.length > 520 ? `${s.business.slice(0, 520)}…` : s.business)}</p>${bizSrc}`
+    ? businessBlockHtml({ market: s.market, symbol: s.symbol, business: s.business, srcHtml: bizSrc })
     : "";
   // No public text reachable right now: point to the official source instead of a "data missing" placeholder.
   const bizOfficialHref =

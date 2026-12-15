@@ -186,6 +186,8 @@ const zhHant = {
   lookupBizSourceLabel: "來源：",
   lookupBizSrcMops: "公開資訊觀測站・公司基本資料（主要經營業務）",
   lookupBizSrcTwOpenApi: "證交所／櫃買中心 OpenAPI 公司基本資料",
+  lookupBizOrigToggle: "看英文原文與來源",
+  lookupBizPlainNote: "上面是本站人工寫的白話說明（只講主要業務、不含數字）；原始英文簡介和來源收在下面。",
   lookupBizSrcSec: "SEC EDGAR 公司登記資料",
   lookupBizTwBasics: "{n}（{f}），{mk}公司，產業類別：{ind}。",
   lookupBizUsSic: "SEC 登記行業：{desc}（SIC {sic}）{ex}",

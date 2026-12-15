@@ -1,7 +1,8 @@
 /**
  * 讀財報 — 繁體中文一句話公司簡介（白話，給一般讀者）。
  * Yahoo 只給英文 summaryProfile；這裡是人工寫的中文說明，只講公司主要在賣什麼，不含任何數字。
- * 名單外的公司仍顯示 Yahoo 英文原文（不硬翻）。
+ * 名單外的公司仍顯示 Yahoo 英文原文（不硬翻，並標 lang="en" 讓報讀軟體用英文念）。
+ * 讀財報卡片與查股（美股）都用這份名單；查股會把官方英文原文收在「看英文原文」裡。
  */
 export const COMPANY_ZH = {
   AAPL: "蘋果：設計和銷售 iPhone、Mac、iPad、手錶耳機等裝置，也靠 App Store、iCloud 等服務收費。",
@@ -77,6 +78,22 @@ export const COMPANY_ZH = {
   BABA: "阿里巴巴：中國最大電商集團（淘寶、天貓），另有阿里雲雲端服務。",
   PDD: "拼多多：中國低價團購電商平台，海外經營跨境電商 Temu。",
   DE: "迪爾（John Deere）：農業機械、營建機具和相關融資服務。",
+  GE: "奇異航太（GE Aerospace）：製造民航客機和軍機用的噴射引擎，也靠引擎維修保養長期收費。",
+  HBAN: "杭廷頓銀行（Huntington Bancshares）：美國中西部的區域銀行，做存放款、房貸車貸和中小企業金融。",
+  PG: "寶僑（P&G）：日用品大廠，品牌有幫寶適、汰漬洗衣精、吉列刮鬍刀、潘婷洗髮精和歐樂B牙刷等。",
+  QLYS: "Qualys：雲端資安公司，幫企業掃描電腦和伺服器的安全漏洞並追蹤修補，按訂閱收費。",
+  ISRG: "直覺手術（Intuitive Surgical）：達文西手術機器人，除了賣機台，也靠每台手術用的器械耗材和維修服務收費。",
+  FTNT: "飛塔（Fortinet）：網路資安公司，賣防火牆設備（FortiGate）和資安訂閱服務。",
+  APP: "AppLovin：手機 App 和遊戲的廣告投放平台，用 AI 幫廣告主找到用戶，按廣告成效收費。",
+  CLS: "Celestica：加拿大電子代工廠，幫雲端業者生產資料中心用的網路交換器和伺服器。",
+  HOOD: "Robinhood：美國的手機券商 App，主打股票免手續費，也提供選擇權和加密貨幣交易。",
+  MSTR: "Strategy（原 MicroStrategy）：把公司資金大量換成比特幣持有，另有企業數據分析軟體業務。",
+  ASML: "艾司摩爾（ASML）：荷蘭半導體設備商，全球唯一能做 EUV 極紫外光曝光機的公司，台積電等晶圓廠都向它買。",
+  ESTC: "Elastic：搜尋和資料分析軟體（Elasticsearch），企業拿來做網站搜尋、系統監控和資安分析。",
+  SMCI: "美超微（Supermicro）：伺服器和儲存設備廠，大量出貨搭載輝達 GPU 的 AI 伺服器。",
+  ROKU: "Roku：電視串流平台和串流播放器，主要靠平台上的廣告和串流服務分潤賺錢。",
+  COIN: "Coinbase：美國最大的加密貨幣交易所，靠交易手續費、穩定幣利息分潤和託管服務收費。",
+  FOXA: "福斯（Fox Corporation）：美國電視媒體公司，經營 Fox News 新聞台、Fox 體育台和 FOX 電視網。",
 };
 
 /** zh-Hant one-liner for a ticker, or null when we have none (caller shows Yahoo English). */

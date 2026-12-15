@@ -90,6 +90,8 @@ export default {
   lookupBizSourceLabel: "出典：",
   lookupBizSrcMops: "MOPS 公司基本資料（主要經營業務）",
   lookupBizSrcTwOpenApi: "TWSE／TPEx OpenAPI 会社基本データ",
+  lookupBizOrigToggle: "英語の原文と出典を見る",
+  lookupBizPlainNote: "上はサイトが手書きした平易な説明です（主な事業のみ・数字なし）。元の英語の概要と出典は下にあります。",
   lookupBizSrcSec: "SEC EDGAR 登録情報",
   lookupBizTwBasics: "{n}（{f}）・{mk}・業種：{ind}。",
   lookupBizUsSic: "SEC 登録業種：{desc}（SIC {sic}）{ex}",
