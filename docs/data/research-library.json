@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-14T09:20:00+08:00",
+    "updated": "2026-12-15T09:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -15768,6 +15768,177 @@
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-llm-news-embeddings-expected-returns-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Expected Returns and Large Language Models",
+      "titleLocalized": {
+        "zh-Hant": "用大型語言模型讀新聞，估算美股隔天的預期報酬",
+        "en": "Expected Returns and Large Language Models",
+        "zh-Hans": "用大型语言模型读新闻，估算美股隔天的预期报酬",
+        "ja": "大規模言語モデルでニュースを読み、米国株の翌日期待リターンを推定する"
+      },
+      "authors": [
+        "Yifei Chen",
+        "Bryan Kelly",
+        "Dacheng Xiu"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.17923, q-fin.ST, submitted 2026-12-11) that turns US firm-level news into numeric features for return prediction in two ways. One keeps general-purpose language-model embeddings (OSE, flexible but hard to interpret); the other (RIE) asks the model a fixed list of economic questions and uses the answer probabilities as interpretable scores. Both carry useful and partly different information about next-day returns, with cash-flow news and changes in expectations mattering most among the interpretable attributes. Good-news stocks tend to keep moving the same way even while plain short-term reversal is present, and the effect lasts longer in smaller firms. In company earnings releases, the text-based surprise helps predict post-announcement drift beyond the reported numbers and the first-day reaction. The data cover Dow Jones news 1996 to March 2026 (about 4.2 million firm-matched articles, out-of-sample from 2004) and SEC 8-K earnings releases 2005-2025, and predictability remains after the models' reported knowledge cutoff dates. For this site: a strong idea for a future US news / earnings-text signal, but the site has no licensed news corpus and the signal is daily and high-turnover; watch only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.17923 (Dec 2026, q-fin.ST). Two LLM news representations: off-the-shelf embeddings (OSE) and regularized interpretable embeddings (RIE, answer probabilities to fixed economic questions). Both predict next-day US returns and complement each other; cash-flow news and expectation revisions matter most. News continuation coexists with short-term reversal, stronger/longer in small caps. RIE text surprise in 8-K earnings releases predicts drift beyond numeric surprise and announcement return. Data: Dow Jones news 1996–Mar 2026 (~4.2M firm-matched articles, OOS from 2004), SEC earnings releases 2005–2025; results hold after model knowledge cutoffs. Site idea: future US news/earnings-text tag; no news corpus yet; watch only.",
+        "zh-Hant": "arXiv 2612.17923（2026 年 12 月，q-fin.ST），作者 Yifei Chen、Bryan Kelly、Dacheng Xiu。作者把美股個股新聞變成數字，用兩種方法：一種直接用語言模型的通用向量（彈性大但看不懂在講什麼）；另一種請模型回答一串固定的經濟問題（例如這是不是現金流消息、預期有沒有上修），用回答的機率當分數，看得懂。兩種方法都能幫忙預測隔天報酬，而且彼此互補；其中「現金流消息」和「預期修正」最有關係。好消息的股票常會繼續往同方向走，這跟「短線漲多會拉回」同時存在，而且小型股持續更久。在財報新聞稿裡，文字帶來的驚喜，比數字驚喜和公布當天的漲跌更能預測之後的延續走勢。資料：道瓊新聞 1996 到 2026 年 3 月（約 420 萬篇對應到個股，2004 年起樣本外）、SEC 8-K 財報新聞稿 2005–2025；在模型知識截止日之後效果仍在。本站想法：未來美股「新聞／財報文字」標籤的好方向，但本站沒有新聞資料庫，而且是每天換股的高周轉訊號；只列觀察候選。",
+        "zh-Hans": "arXiv 2612.17923（2026 年 12 月，q-fin.ST）。两种 LLM 新闻表示：通用向量（OSE）与可解释向量（RIE，对固定经济问题的回答概率）。两者都能预测美股隔天报酬且互补；现金流消息与预期修正最相关。新闻延续与短线反转并存，小型股更久。8-K 财报新闻稿的文字惊喜可预测数字惊喜和当天反应之外的漂移。数据：道琼新闻 1996–2026/3（约 420 万篇，2004 年起样本外）、SEC 财报新闻稿 2005–2025；模型知识截止日后仍有效。本站：未来新闻／财报文字标签；暂无新闻数据；仅观察。",
+        "ja": "arXiv 2612.17923（2026年12月、q-fin.ST）。LLMによるニュース表現を2種類：汎用埋め込み（OSE）と、固定の経済的質問への回答確率を使う解釈可能な埋め込み（RIE）。どちらも米国株の翌日リターンを予測し互いに補完；キャッシュフロー関連ニュースと期待の修正が最も重要。ニュースによる継続は短期リバーサルと共存し、小型株で長く続く。8-K決算リリースの文章サプライズは数値サプライズと発表日リターンを超えてドリフトを予測。データ：ダウ・ジョーンズのニュース1996〜2026年3月（企業対応記事約420万件、2004年以降アウトオブサンプル）、SEC決算リリース2005〜2025年；モデルの知識カットオフ後も予測力が残る。本サイト：将来の米国ニュース／決算テキストのタグ候補；ニュースデータ未保有；ウォッチのみ。"
+      },
+      "formulas": [
+        "interpretable news score: for article i and fixed economic question q, s_{i,q} = P_LLM(answer = 'yes' | article_i, q); feature vector x_i = (s_{i,1}, ..., s_{i,Q})",
+        "daily firm feature: X_{j,t} = average of x_i over articles i about firm j published after the prior close and before the open of day t+1 (point-in-time timestamps only)",
+        "return model: r_{j,t+1} = f(X_{j,t}) + e, refit on a rolling train/validation window and scored only out of sample",
+        "portfolio test: each day sort stocks on the predicted r_hat; long top decile, short bottom decile; report Sharpe and turnover before and after model_knowledge_cutoff separately",
+        "earnings text surprise (sketch): residual of the text score on the numeric earnings surprise and day-0 return; check whether it predicts drift r_{t+2..t+60}",
+        "display only while passedGate=false; needs a licensed, timestamped US news / 8-K corpus before any test"
+      ],
+      "plainTakeaways": [
+        "讓 AI 讀美股新聞，再把內容變成分數，可以幫忙猜隔天漲跌",
+        "最有用的是「看得懂」的分數：這則新聞是不是跟公司賺錢（現金流）有關、大家的預期有沒有改",
+        "好消息的股票常會續漲，小型股更明顯；財報新聞稿的文字也能補數字看不到的訊息",
+        "本站想法：未來可做美股新聞／財報文字標籤，但需要新聞資料庫、而且換股很頻繁；只是觀察候選"
+      ],
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Large-scale US study (Dow Jones news 1996–Mar 2026, ~4.2M firm-matched articles with CRSP returns, out-of-sample from 2004; SEC 8-K Exhibit 99.1 earnings releases 2005–2025) showing LLM news embeddings predict next-day returns and post-earnings drift, with checks after model knowledge cutoffs. The site has no licensed timestamped news corpus and the main signal is daily/high-turnover, so strategyCandidate=watch. Description paraphrased from the arXiv abstract and HTML v1 data section; the formulas are our own sketch of a possible point-in-time test, not copied from the paper. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.17923",
+        "https://arxiv.org/html/2612.17923v1"
+      ],
+      "tags": [
+        "us",
+        "llm",
+        "news",
+        "text-embeddings",
+        "expected-returns",
+        "post-earnings-drift",
+        "short-term-reversal",
+        "small-caps"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg",
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "讓 AI 讀美股新聞，再把內容變成分數，可以幫忙猜隔天漲跌",
+          "最有用的是「看得懂」的分數：這則新聞是不是跟公司賺錢（現金流）有關、大家的預期有沒有改",
+          "好消息的股票常會續漲，小型股更明顯；財報新聞稿的文字也能補數字看不到的訊息",
+          "本站想法：未來可做美股新聞／財報文字標籤，但需要新聞資料庫、而且換股很頻繁；只是觀察候選"
+        ],
+        "zh-Hans": [
+          "让 AI 读美股新闻，再把内容变成分数，可以帮忙猜隔天涨跌",
+          "最有用的是“看得懂”的分数：这则新闻是不是跟公司赚钱（现金流）有关、大家的预期有没有改",
+          "好消息的股票常会续涨，小型股更明显；财报新闻稿的文字也能补数字看不到的信息",
+          "本站想法：未来可做美股新闻／财报文字标签，但需要新闻数据库、而且换股很频繁；只是观察候选"
+        ],
+        "en": [
+          "Let AI read US stock news and turn it into scores; those scores help predict the next day's move",
+          "The most useful scores are interpretable ones: is the news about cash flow, and did expectations change",
+          "Good-news stocks tend to keep going, more so in small caps; earnings-release text adds information beyond the numbers",
+          "Site idea: a future US news / earnings-text tag, but it needs a news database and trades very often; watch only"
+        ],
+        "ja": [
+          "AIに米国株ニュースを読ませてスコア化すると、翌日の値動きの予測に役立つ",
+          "最も役立つのは解釈できるスコア：キャッシュフローに関するニュースか、期待が変わったか",
+          "好材料の銘柄は上昇が続きやすく、小型株で顕著；決算リリースの文章は数字にない情報を補う",
+          "本サイト：将来の米国ニュース／決算テキストのタグ候補だが、ニュースデータが必要で売買頻度も高い；ウォッチのみ"
+        ]
+      }
+    },
+    {
+      "id": "paper-us-llm-trading-pipeline-evaluation-choices-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Evaluation Choices Account for the Reported Edge of an LLM Trading Pipeline",
+      "titleLocalized": {
+        "zh-Hant": "AI 交易系統的好成績，多半來自「怎麼評分」：換成公平的測法後優勢幾乎不見",
+        "en": "Evaluation Choices Account for the Reported Edge of an LLM Trading Pipeline",
+        "zh-Hans": "AI 交易系统的好成绩，多半来自“怎么评分”：换成公平的测法后优势几乎不见",
+        "ja": "LLM売買パイプラインの「優位性」は評価方法の選び方で説明できる"
+      },
+      "authors": [
+        "Minhan Cho",
+        "Jiwoong Kim",
+        "Bongho Tae",
+        "Gwanghyeon Kim"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.17389, q-fin.ST / cs.CE / cs.LG, 31 pages) that rebuilds a published language-model trading pipeline (Trading-R1) on US large-cap stocks over 2015–2026 and changes one evaluation choice at a time while keeping the predictor fixed. Three choices drive most of the reported edge: scoring signals against a smoothed label instead of the actual future return (this alone explains most of a simple momentum baseline's information coefficient), the way scores are pooled, and using today's surviving large caps instead of a point-in-time S&P 500 membership list (which costs about one unit of Sharpe ratio). After all three fixes plus trading only after each earnings announcement became public, none of the re-scored signals is significant two-sided; post-earnings drift is the strongest, and only marginal one-sided. A separate exposure-control layer is unaffected by these fixes but is not shown to beat plain volatility targeting. For this site: not a stock signal but a checklist for any backtest shown on US/TW pages — use real forward returns, point-in-time constituent lists (no survivorship) and public-time-aware execution; no.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.17389 (31 pp.). Reimplements the Trading-R1 LLM pipeline on US large caps 2015–2026 and varies one evaluation choice at a time. Smoothed labels explain most of a momentum baseline's IC; a point-in-time S&P 500 universe instead of today's survivors costs ~1 Sharpe; with all corrections and announcement-time-aware execution, no re-scored signal is two-sided significant (post-earnings drift is the strongest, one-sided only). An exposure controller is robust to the fixes but not shown to beat volatility targeting. Site: evaluation checklist (real forward returns, point-in-time universe, public-time execution); not a stock signal.",
+        "zh-Hant": "arXiv 2612.17389（31 頁），作者 Minhan Cho、Jiwoong Kim、Bongho Tae、Gwanghyeon Kim。作者把一個已發表的 AI 交易系統（Trading-R1）在 2015–2026 年美國大型股上重做一次，模型不動，只一次改一個「評分方式」。結果發現好成績主要來自三件事：一、拿「平滑過的標籤」而不是真正的未來報酬來打分數，光這點就撐起簡單動能策略大部分的預測分數；二、分數怎麼彙總；三、用「現在還活著的大型股」回測，而不是當時真正的 S&P 500 成分股（倖存者偏差），改用當時名單後夏普值少了大約 1。三項都修正、再加上「財報公布後才能交易」之後，重新評分的訊號全部不顯著；最強的是財報後漂移，也只是勉強。另一層控制部位大小的機制不受影響，但也沒證明贏過單純的波動度控管。本站想法：不是選股訊號，是美股、台股回測的檢查清單：用真的未來報酬、用當時的成分股名單、消息公開後才進場；不列策略。",
+        "zh-Hans": "arXiv 2612.17389（31 页）。在 2015–2026 年美国大型股上重做 Trading-R1 AI 交易系统，模型不动、一次只改一个评分方式。平滑标签撑起动能基准大部分 IC；改用当时的 S&P 500 成分股（去除幸存者偏差）夏普值少约 1；三项修正加上财报公开后才交易，所有重新评分的信号都不显著（财报后漂移最强，也只是单边勉强）。仓位控制层不受影响，但未证明胜过波动度控管。本站：回测检查清单，不是选股信号。",
+        "ja": "arXiv 2612.17389（31ページ）。米国大型株（2015〜2026年）でLLM売買パイプラインTrading-R1を再実装し、予測モデルを固定したまま評価方法を1つずつ変更。平滑化ラベルがモメンタム基準のICの大半を説明；現在の生存銘柄ではなく時点整合のS&P 500構成銘柄を使うとシャープレシオが約1低下；全補正と決算公表時刻を考慮した執行の後は、再評価できるシグナルはいずれも両側で有意でない（最強は決算後ドリフトで片側のみ）。エクスポージャー制御層は補正に影響されないが、ボラティリティ・ターゲティングに勝るとは示されず。本サイト：バックテストの評価チェックリスト；銘柄選定シグナルではない。"
+      },
+      "formulas": [
+        "label check: score a signal s_{j,t} against the realised forward return r_{j,t->t+h}, never against a smoothed or relabelled target; report IC = mean_t corr_rank(s_{.,t}, r_{.,t->t+h})",
+        "label effect = IC(smoothed label) - IC(real forward return) on identical rows; a large positive value means the edge is mostly from the label",
+        "universe check: on each date t use the index membership snapshot as of <= t (point-in-time), not today's constituents; Sharpe gap = SR(today's survivors) - SR(point-in-time universe)",
+        "execution check: a trade triggered by an earnings announcement may only enter at the first tradable price after the announcement's public timestamp",
+        "significance: bootstrap or paired interval on the daily cross-sectional IC series; treat a signal as unproven if the two-sided 95% interval contains 0",
+        "display only while passedGate=false; an evaluation guard, not a return signal"
+      ],
+      "plainTakeaways": [
+        "很多 AI 交易系統成績很漂亮，但可能是「打分數的方法」放水，不是 AI 真的會選股",
+        "常見放水：用修飾過的標籤打分、只用現在還在的大公司回測（倖存者偏差）、消息還沒公開就先交易",
+        "三項都改成公平測法後，這篇重做的訊號全部不顯著，只剩財報後漂移勉強有一點",
+        "本站想法：美股台股所有回測都用真的未來報酬、當時的成分股名單、消息公開後才進場；是守門規則，不是選股訊號"
+      ],
+      "strategyCandidate": "no",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Replication study of the Trading-R1 LLM trading pipeline on US large caps 2015–2026 (a survivor universe built in mid-2026 vs a point-in-time S&P 500 membership reconstruction priced from Yahoo Finance) showing reported IC/Sharpe mostly come from label smoothing, aggregation protocol and survivorship; after corrections no re-scored signal is two-sided significant. No new return signal, so strategyCandidate=no; kept as an evaluation guard for backtests on US and TW pages, consistent with the look-ahead-bias survey already on the shelf. Description paraphrased from the arXiv abstract and HTML v1; the formulas are our own evaluation checks for this site, not copied from the paper. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.17389",
+        "https://arxiv.org/html/2612.17389v1"
+      ],
+      "tags": [
+        "us",
+        "llm",
+        "backtest-evaluation",
+        "survivorship-bias",
+        "point-in-time",
+        "information-coefficient",
+        "replication",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg",
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "很多 AI 交易系統成績很漂亮，但可能是「打分數的方法」放水，不是 AI 真的會選股",
+          "常見放水：用修飾過的標籤打分、只用現在還在的大公司回測（倖存者偏差）、消息還沒公開就先交易",
+          "三項都改成公平測法後，這篇重做的訊號全部不顯著，只剩財報後漂移勉強有一點",
+          "本站想法：美股台股所有回測都用真的未來報酬、當時的成分股名單、消息公開後才進場；是守門規則，不是選股訊號"
+        ],
+        "zh-Hans": [
+          "很多 AI 交易系统成绩很漂亮，但可能是“打分数的方法”放水，不是 AI 真的会选股",
+          "常见放水：用修饰过的标签打分、只用现在还在的大公司回测（幸存者偏差）、消息还没公开就先交易",
+          "三项都改成公平测法后，这篇重做的信号全部不显著，只剩财报后漂移勉强有一点",
+          "本站想法：美股台股所有回测都用真的未来报酬、当时的成分股名单、消息公开后才进场；是守门规则，不是选股信号"
+        ],
+        "en": [
+          "Many AI trading systems look great, but the scoring method may be generous rather than the AI being skilled",
+          "Common inflaters: scoring against a smoothed label, backtesting only today's surviving large caps (survivorship bias), trading before news is public",
+          "With all three fixed, none of the re-scored signals is significant; only post-earnings drift shows a weak hint",
+          "Site idea: every US/TW backtest uses real forward returns, point-in-time constituent lists and enters only after news is public; an evaluation guard, not a stock signal"
+        ],
+        "ja": [
+          "多くのAI売買システムは成績が良く見えるが、AIの実力ではなく評価方法が甘いだけかもしれない",
+          "よくある水増し：平滑化ラベルでの採点、現存する大型株だけでのバックテスト（生存者バイアス）、情報公開前の売買",
+          "3点をすべて補正すると再評価したシグナルはどれも有意でなく、決算後ドリフトにわずかな兆しが残るのみ",
+          "本サイト：米国・台湾のバックテストは実際の将来リターン、時点整合の構成銘柄、公開後の執行で評価；評価ガードであり銘柄シグナルではない"
+        ]
+      }
     }
   ]
 }
