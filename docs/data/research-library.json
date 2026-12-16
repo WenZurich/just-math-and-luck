@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-15T09:20:00+08:00",
+    "updated": "2026-12-16T09:15:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -15937,6 +15937,88 @@
           "よくある水増し：平滑化ラベルでの採点、現存する大型株だけでのバックテスト（生存者バイアス）、情報公開前の売買",
           "3点をすべて補正すると再評価したシグナルはどれも有意でなく、決算後ドリフトにわずかな兆しが残るのみ",
           "本サイト：米国・台湾のバックテストは実際の将来リターン、時点整合の構成銘柄、公開後の執行で評価；評価ガードであり銘柄シグナルではない"
+        ]
+      }
+    },
+    {
+      "id": "paper-us-iv-surface-earnings-shift-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Implied Volatility Surface Forecasting Under Earnings-Driven Distribution Shift: Transfer from Ordinary Trading Days",
+      "titleLocalized": {
+        "zh-Hant": "財報日的選擇權隱含波動率曲面：平常日訓練的模型為什麼會失準",
+        "en": "Implied Volatility Surface Forecasting Under Earnings-Driven Distribution Shift: Transfer from Ordinary Trading Days",
+        "zh-Hans": "财报日的期权隐含波动率曲面：平常日训练的模型为什么会失准",
+        "ja": "決算日のオプション・インプライド・ボラティリティ曲面：平常日で学習したモデルはなぜ外れるのか"
+      },
+      "authors": [
+        "Hyunoh Yeo"
+      ],
+      "year": 2026,
+      "shelf": "options",
+      "summary": "An arXiv paper (2612.21344, submitted 2026-12-14, ACM AI in Finance conference) on forecasting the implied-volatility surface of single-name US equity options across earnings announcements. The surface usually changes little day to day, so forecasting models look good, but an earnings release is a scheduled jump in the whole strike-by-maturity shape. Across 1,395 earnings transitions in 63 names (from a 319-underlying option set), models that do well on ordinary days were about 6 to 8 times worse on earnings days than on matched non-event days of the same stock and month, and the best ordinary-day model was hurt the most. The author's fix is a small adapter (Event-LoRA) on a Transformer pretrained on pre-2022 surface moves; it beat a linear regression fitted on past earnings events by about 22% and a deep VAE+LSTM comparator, and held up when event labels were scarce. Forecasts are judged against quoted bid and ask: repricing about 155,000 held-out contracts, it landed closer to market prices in spread units, though no model put more prices inside the spread. For this site: a useful caution for the options tab — any volatility estimate built from normal days should be flagged as unreliable around a ticker's earnings date; the site has no historical option-surface data to test the model itself, so watch only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.21344 (Dec 2026; ACM ICAIF). Single-name US option IV surfaces across earnings. 1,395 earnings transitions, 63 names (319-underlying corpus): models strong on ordinary days are 6.0–7.9x worse on earnings days vs matched non-event days; the best ordinary-day model degrades most. Event-LoRA (rank-8 adapter on a Transformer pretrained on pre-2022 surface transitions) is ~22% better than a linear regression on past earnings events and beats a transfer-pretrained VAE+LSTM, more so when labels are scarce. Judged against quoted bid/ask on ~155k held-out contracts: closer to market in spread units, but no model puts more prices inside the spread. Site idea: flag normal-day volatility estimates as unreliable near earnings on the options tab; no option-surface history to test; watch only.",
+        "zh-Hant": "arXiv 2612.21344（2026 年 12 月，ACM 金融 AI 研討會），作者 Hyunoh Yeo。研究美股個股選擇權的「隱含波動率曲面」（不同履約價、不同到期日的波動率排在一起的形狀）在財報前後怎麼變。平常這個曲面每天變化很小，所以預測模型看起來都很準；但財報公布是事先知道日期的「跳動」，整個形狀會突然改變。在 63 檔股票、1,395 次財報前後的資料裡，平常日表現好的模型，到了財報日誤差變成同一檔、同一個月平常日的大約 6 到 8 倍，而且平常日最準的模型反而跌得最慘。作者的方法是在預先訓練好的模型上加一個很小的「財報專用」調整層，比用過去財報做的簡單線性迴歸好約 22%，在財報樣本很少時也比較穩。作者用市場實際的買價和賣價來評分：重新計算約 15.5 萬口沒用來訓練的合約，價格比較接近市場，但沒有任何模型讓更多價格落在買賣價之間。本站想法：選擇權頁可以提醒「財報日附近，用平常日算出來的波動率不可靠」；本站沒有歷史選擇權曲面資料，無法自己驗證模型，只列觀察候選。",
+        "zh-Hans": "arXiv 2612.21344（2026 年 12 月，ACM 金融 AI 研讨会），作者 Hyunoh Yeo。研究美股个股期权的“隐含波动率曲面”（不同行权价、不同到期日的波动率排在一起的形状）在财报前后怎么变。平常这个曲面每天变化很小，所以预测模型看起来都很准；但财报公布是事先知道日期的“跳动”，整个形状会突然改变。在 63 只股票、1,395 次财报前后的数据里，平常日表现好的模型，到了财报日误差变成同一只、同一个月平常日的大约 6 到 8 倍，而且平常日最准的模型反而跌得最惨。作者的方法是在预先训练好的模型上加一个很小的“财报专用”调整层，比用过去财报做的简单线性回归好约 22%，在财报样本很少时也比较稳。作者用市场实际的买价和卖价来评分：重新计算约 15.5 万张没用来训练的合约，价格比较接近市场，但没有任何模型让更多价格落在买卖价之间。本站想法：期权页可以提醒“财报日附近，用平常日算出来的波动率不可靠”；本站没有历史期权曲面数据，无法自己验证模型，只列观察候选。",
+        "ja": "arXiv 2612.21344（2026年12月、ACM 金融AI会議）、著者 Hyunoh Yeo。米国個別株オプションのインプライド・ボラティリティ曲面（権利行使価格×満期のボラティリティの形）が決算前後でどう変わるかを研究。普段は曲面の日々の変化が小さく予測モデルは良く見えるが、決算発表は日程が事前に分かっている「ジャンプ」で、形全体が急に変わる。63銘柄・1,395回の決算前後で、平常日に強いモデルは決算日に同銘柄・同月の平常日の約6〜8倍の誤差となり、平常日に最も正確なモデルほど悪化が大きかった。著者の手法（事前学習済みモデルに小さな決算用アダプターを追加）は過去決算の線形回帰より約22%良く、決算サンプルが少なくても安定。気配値（買値・売値）で評価し、学習に使っていない約15.5万契約で市場価格により近かったが、スプレッド内に収まる価格を増やしたモデルはなかった。本サイトの考え：オプション画面で「決算日付近は平常日ベースのボラティリティ推定が当てにならない」と注意表示する案。過去のオプション曲面データがないため検証できず、観察候補のみ。"
+      },
+      "formulas": [
+        "surface grid: sigma_t(k, tau) on a fixed grid of log-moneyness k and maturity tau, fitted from that day's quoted option mids (point-in-time quotes only)",
+        "event shift ratio: R = mean forecast error on earnings reaction days / mean forecast error on matched non-event days (same ticker, same month); R >> 1 means the ordinary-day model is not usable around earnings",
+        "simple baseline: sigma_{reaction}(k, tau) = a + b * sigma_{pre}(k, tau) + c * past_earnings_jump(k, tau), fitted only on earlier earnings events of the same ticker",
+        "spread-unit pricing error: e = |model_price - mid| / (ask - bid); in-spread share = fraction of contracts with bid <= model_price <= ask",
+        "site guard (sketch): if days_to_next_earnings(ticker) <= expiry_days, label any historical/ordinary-day volatility estimate as 'earnings inside window — less reliable'",
+        "display only while passedGate=false; needs a historical single-name option quote/surface dataset before any test"
+      ],
+      "plainTakeaways": [
+        "選擇權的波動率平常很好猜，但財報那天會突然大變，平常準的模型會失準好幾倍",
+        "平常日最準的模型，財報日反而錯最多；不能用平常的表現來相信它",
+        "評分要用市場真的買價、賣價，而不是只看模型自己的誤差",
+        "本站想法：選擇權頁在到期前有財報時加提醒；本站沒有歷史選擇權資料，只是觀察候選"
+      ],
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. US single-name equity option study (1,395 earnings transitions across 63 names from a 319-underlying option corpus; pretraining on pre-2022 surface transitions; held-out years; ~155k contracts repriced against quoted bid/ask) showing ordinary-day IV-surface forecasts degrade 6.0–7.9x on earnings days. The site has no historical option-surface data, so strategyCandidate=watch; the practical takeaway is a display caution near earnings on the options tab, not a picking rule. Description paraphrased from the arXiv abstract and introduction; the formulas are our own sketch, not copied from the paper. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.21344",
+        "https://arxiv.org/html/2612.21344v1"
+      ],
+      "tags": [
+        "us",
+        "options",
+        "implied-volatility",
+        "earnings",
+        "distribution-shift",
+        "transfer-learning",
+        "bid-ask-evaluation"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg",
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "選擇權的波動率平常很好猜，但財報那天會突然大變，平常準的模型會失準好幾倍",
+          "平常日最準的模型，財報日反而錯最多；不能用平常的表現來相信它",
+          "評分要用市場真的買價、賣價，而不是只看模型自己的誤差",
+          "本站想法：選擇權頁在到期前有財報時加提醒；本站沒有歷史選擇權資料，只是觀察候選"
+        ],
+        "zh-Hans": [
+          "期权的波动率平常很好猜，但财报那天会突然大变，平常准的模型会失准好几倍",
+          "平常日最准的模型，财报日反而错最多；不能用平常的表现来相信它",
+          "评分要用市场真的买价、卖价，而不是只看模型自己的误差",
+          "本站想法：期权页在到期前有财报时加提醒；本站没有历史期权数据，只是观察候选"
+        ],
+        "en": [
+          "Option volatility is easy to forecast on normal days, but earnings day reshapes it; normal-day models get several times worse",
+          "The model that is best on normal days is hurt the most on earnings day",
+          "Score forecasts against real bid and ask quotes, not just the model's own error",
+          "Site idea: warn on the options tab when earnings fall before expiry; no option history yet, watch only"
+        ],
+        "ja": [
+          "オプションのボラティリティは平常日は予測しやすいが、決算日に形が大きく変わり、モデル誤差が数倍になる",
+          "平常日に最も正確なモデルほど決算日に外れやすい",
+          "評価は実際の買値・売値で行い、モデル自身の誤差だけを見ない",
+          "本サイトの考え：満期前に決算がある場合オプション画面で注意表示。過去データがないため観察候補のみ"
         ]
       }
     }
