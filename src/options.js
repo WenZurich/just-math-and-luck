@@ -140,6 +140,52 @@ function trendCell(tr) {
   return `${cell(trendLabel(tr))}${basis ? `<span class="uo-basis">${escapeHtml(basis)}</span>` : ""}`;
 }
 
+/** "YYYY-MM-DD" calendar day in US Eastern for an ISO instant (null if unparseable). */
+function usEasternDay(iso) {
+  const d = new Date(iso);
+  if (!iso || Number.isNaN(d.getTime())) return null;
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
+}
+
+/**
+ * Does the next earnings report fall on/before this chain's expiry? Uses only the snapshot's
+ * own Yahoo calendarEvents date and Yahoo expiry (string compare of YYYY-MM-DD days, US
+ * Eastern). A date already behind the snapshot day (Yahoo not rolled yet) or missing → null
+ * (nothing shown, never guessed).
+ */
+export function earningsVsExpiry(row, asOfIso) {
+  const ev = row?.earningsEvent;
+  const expiry = row?.options?.expiration;
+  const re = /^\d{4}-\d{2}-\d{2}$/;
+  if (!ev || !re.test(String(ev.date || "")) || !re.test(String(expiry || ""))) return null;
+  const today = usEasternDay(asOfIso);
+  if (today && ev.date < today) return null;
+  return {
+    kind: ev.date <= expiry ? "before" : "after",
+    date: ev.date,
+    expiry,
+    isEstimate: ev.isEstimate === true,
+  };
+}
+
+export function renderEarningsNote(row, asOfIso) {
+  const ev = earningsVsExpiry(row, asOfIso);
+  if (!ev) return "";
+  const vars = {
+    ticker: row.ticker || "",
+    date: ev.date,
+    expiry: ev.expiry,
+    est: ev.isEstimate ? t("optionsEarnEst") : "",
+  };
+  const before = ev.kind === "before";
+  return `
+    <div class="uo-earn ${before ? "uo-earn-before" : "uo-earn-after"}" role="note">
+      <p class="uo-earn-title">${escapeHtml(t(before ? "optionsEarnTitleBefore" : "optionsEarnTitleAfter"))}</p>
+      <p class="uo-earn-body">${escapeHtml(t(before ? "optionsEarnBefore" : "optionsEarnAfter", vars))}</p>
+      <p class="uo-earn-src">${escapeHtml(t("optionsEarnSrc"))}</p>
+    </div>`;
+}
+
 function skewLabel(ratio) {
   if (ratio == null) return null;
   if (ratio > 1.2) return t("optionsSkewPutHeavy");
@@ -285,7 +331,7 @@ function renderSetups(row) {
   </div>`;
 }
 
-function renderOptionsDetail(row) {
+function renderOptionsDetail(row, asOfIso) {
   if (!row) {
     return `<p class="uo-muted">${escapeHtml(t("optionsPickTicker"))}</p>`;
   }
@@ -340,6 +386,7 @@ function renderOptionsDetail(row) {
         <div class="uo-muted">${escapeHtml(t("optionsAtmStrike"))}: ${cell(fmtNum(o.atmStrikeCall ?? o.atmStrikePut, 1))}</div>
       </div>
     </div>
+    ${renderEarningsNote(row, asOfIso)}
     ${
       (() => {
         const soft = blockers.filter(
@@ -376,12 +423,16 @@ function paint(root, data, state) {
           ${rows
             .map(
               (r) => `
-            <button type="button" class="uo-chip${r.ticker === state.ticker ? " is-active" : ""}" data-uo-select="${escapeHtml(r.ticker)}" role="tab" aria-selected="${r.ticker === state.ticker ? "true" : "false"}">${escapeHtml(r.ticker)}</button>`
+            <button type="button" class="uo-chip${r.ticker === state.ticker ? " is-active" : ""}" data-uo-select="${escapeHtml(r.ticker)}" role="tab" aria-selected="${r.ticker === state.ticker ? "true" : "false"}">${escapeHtml(r.ticker)}${
+              earningsVsExpiry(r, data?.asOf)?.kind === "before"
+                ? `<span class="uo-chip-earn" aria-hidden="true">${escapeHtml(t("optionsEarnChip"))}</span><span class="uo-sr-only">${escapeHtml(t("optionsEarnChipSr"))}</span>`
+                : ""
+            }</button>`
             )
             .join("")}
         </div>
         <div class="uo-detail" id="uo-detail">
-          ${renderOptionsDetail(selected)}
+          ${renderOptionsDetail(selected, data?.asOf)}
         </div>
       </section>
       <section class="uo-panel" aria-label="${escapeHtml(t("optionsQualityTitle"))}">

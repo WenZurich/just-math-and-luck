@@ -607,11 +607,39 @@ function educationalSetups(row) {
   }));
 }
 
+/**
+ * Next earnings date from Yahoo quoteSummary calendarEvents (public). Returned exactly as
+ * Yahoo reports it (first earningsDate, YYYY-MM-DD in UTC, which is the US calendar day for
+ * a midnight-UTC stamp); null when Yahoo has no date. Never guessed.
+ */
+export function nextEarningsFromCalendar(calendarEvents) {
+  const cal = calendarEvents?.earnings || {};
+  const dates = Array.isArray(cal.earningsDate) ? cal.earningsDate : [];
+  if (!dates.length) return null;
+  // Same rule as fetch-earnings.mjs fmtDate: Yahoo's own "fmt" first, else the unix stamp's UTC day.
+  let date = null;
+  const fmt = dates[0] && typeof dates[0] === "object" ? dates[0].fmt : null;
+  if (typeof fmt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(fmt)) date = fmt;
+  else {
+    const n = raw(dates[0]);
+    if (n == null) return null;
+    const d = new Date((n > 1e12 ? n : n * 1000));
+    if (Number.isNaN(d.getTime())) return null;
+    date = d.toISOString().slice(0, 10);
+  }
+  return {
+    date,
+    isEstimate: typeof cal.isEarningsDateEstimate === "boolean" ? cal.isEarningsDateEstimate : null,
+    source: "Yahoo quoteSummary calendarEvents",
+  };
+}
+
 async function fetchFundamentals(session, ticker) {
   const modules = [
     "defaultKeyStatistics",
     "financialData",
     "summaryDetail",
+    "calendarEvents",
   ].join(",");
   const [res, yahooTs] = await Promise.all([
     yahooJson(
@@ -630,6 +658,7 @@ async function fetchFundamentals(session, ticker) {
   const ks = block.defaultKeyStatistics || {};
   const fd = block.financialData || {};
   const sd = block.summaryDetail || {};
+  const earningsEvent = nextEarningsFromCalendar(block.calendarEvents);
 
   const yahooRevSource =
     yahooTs.revenueType === "quarterlyOperatingRevenue" ? "yahoo-timeseries-operating-revenue" : "yahoo-timeseries";
@@ -657,6 +686,7 @@ async function fetchFundamentals(session, ticker) {
   return {
     ok: true,
     blocker: null,
+    earningsEvent,
     fundamentals: {
       trailingPE: round(raw(ks.trailingPE) ?? raw(sd.trailingPE), 2),
       forwardPE: round(raw(ks.forwardPE) ?? raw(sd.forwardPE), 2),
@@ -885,6 +915,7 @@ async function main() {
       dayPct: pick.dayPct,
       screens: pick.screens,
       fundamentals: fund.fundamentals,
+      earningsEvent: fund.earningsEvent || null,
       quality,
       options: opt.options,
       blockers,

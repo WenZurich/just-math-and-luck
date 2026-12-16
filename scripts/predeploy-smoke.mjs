@@ -3139,6 +3139,62 @@ async function main() {
       errs.push(e.message);
     }
     if (errs.length) fail(`company plain one-liners: ${errs.join("; ")}`);
+
+    // Options: next earnings (Yahoo calendarEvents) vs the chain's expiry — "IV crush" note + chip.
+    {
+      const eerrs = [];
+      try {
+        const op = await import(pathToFileURL(path.join(ROOT, "src/options.js")).href);
+        const opSrc = fs.readFileSync(path.join(ROOT, "src/options.js"), "utf8");
+        const fetchSrc = fs.readFileSync(path.join(ROOT, "scripts/fetch-us-options.mjs"), "utf8");
+        const css = fs.readFileSync(path.join(ROOT, "src/options.css"), "utf8");
+        const mk = (date, expiry, isEstimate = false) => ({ ticker: "MU", earningsEvent: date === undefined ? undefined : { date, isEstimate, source: "Yahoo quoteSummary calendarEvents" }, options: { expiration: expiry } });
+        const asOf = "2026-12-16T01:43:20.400Z"; // = 2026-12-15 20:43 US Eastern
+        const b = op.earningsVsExpiry(mk("2026-12-17", "2027-01-08"), asOf);
+        if (!b || b.kind !== "before" || b.date !== "2026-12-17" || b.expiry !== "2027-01-08") eerrs.push(`before case got ${JSON.stringify(b)}`);
+        const a = op.earningsVsExpiry(mk("2027-03-03", "2027-01-08", true), asOf);
+        if (!a || a.kind !== "after" || a.isEstimate !== true) eerrs.push(`after case got ${JSON.stringify(a)}`);
+        if (op.earningsVsExpiry(mk("2027-01-08", "2027-01-08"), asOf)?.kind !== "before") eerrs.push("report on expiry day must count as spanning");
+        if (op.earningsVsExpiry(mk("2026-12-10", "2027-01-08"), asOf) !== null) eerrs.push("already-past date (Yahoo not rolled) must show nothing");
+        if (op.earningsVsExpiry(mk("2026-12-15", "2027-01-08"), asOf)?.kind !== "before") eerrs.push("report later on the same US Eastern day must still show");
+        if (op.earningsVsExpiry(mk(undefined, "2027-01-08"), asOf) !== null || op.earningsVsExpiry(mk("12/17", "2027-01-08"), asOf) !== null || op.earningsVsExpiry({ ticker: "X", earningsEvent: { date: "2026-12-17" }, options: null }, asOf) !== null) eerrs.push("missing/garbled date or no chain must show nothing");
+        const html = op.renderEarningsNote(mk("2026-12-17", "2027-01-08"), asOf);
+        if (!/uo-earn-before/.test(html) || !html.includes("2026-12-17") || !html.includes("2027-01-08") || !/IV crush/.test(html)) eerrs.push("before note must name both dates and IV crush");
+        if (/預估日/.test(html)) eerrs.push("confirmed date must not say 預估日");
+        const htmlA = op.renderEarningsNote(mk("2027-03-03", "2027-01-08", true), asOf);
+        if (!/uo-earn-after/.test(htmlA) || !/預估日/.test(htmlA)) eerrs.push("after note must be neutral and mark an estimated date");
+        if (op.renderEarningsNote(mk(undefined, "2027-01-08"), asOf) !== "") eerrs.push("no date → no note (never 資料不足)");
+        const digits = (html.replace(/<[^>]+>/g, "").match(/\d+/g) || []).join(",");
+        if (digits !== "2026,12,17,2027,01,08") eerrs.push(`note must print no figures beyond the two dates, got ${digits}`);
+        if (!/renderEarningsNote\(row, asOfIso\)/.test(opSrc) || !/renderOptionsDetail\(selected, data\?\.asOf\)/.test(opSrc)) eerrs.push("detail panel not wired to the note");
+        if (!/uo-chip-earn" aria-hidden="true"/.test(opSrc) || !/uo-sr-only/.test(opSrc)) eerrs.push("chip badge must be aria-hidden with sr-only text");
+        if (!/"calendarEvents"/.test(fetchSrc) || !/earningsEvent: fund\.earningsEvent/.test(fetchSrc)) eerrs.push("fetch-us-options must request calendarEvents and store earningsEvent");
+        if (!/\.uo-earn-before \{/.test(css) || !/\.uo-sr-only \{/.test(css)) eerrs.push("options.css missing .uo-earn-before / .uo-sr-only");
+        for (const f of ["src/i18n.js", "src/i18n/zh-Hans.js", "src/i18n/en.js", "src/i18n/ja.js"]) {
+          const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+          for (const k of ["optionsEarnTitleBefore", "optionsEarnTitleAfter", "optionsEarnBefore", "optionsEarnAfter", "optionsEarnEst", "optionsEarnChip", "optionsEarnChipSr", "optionsEarnSrc"]) if (!src.includes(`${k}:`)) eerrs.push(`${f} missing ${k}`);
+        }
+        // Live snapshot: dates are well-formed and agree with the 讀財報 digest (both Yahoo calendarEvents).
+        const snap = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/us-options-snapshot.json"), "utf8"));
+        let digest = null;
+        try { digest = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/earnings-digest.json"), "utf8")); } catch { digest = null; }
+        const dmap = new Map([...(digest?.mag7 || []), ...(digest?.watchlistHot || [])].map((x) => [x.ticker, x.nextEarningsDate]));
+        let withDate = 0, spanning = [];
+        for (const row of snap.tickers || []) {
+          const ev = row.earningsEvent;
+          if (ev == null) continue;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(String(ev.date)) || !/calendarEvents/.test(String(ev.source))) { eerrs.push(`${row.ticker} earningsEvent malformed`); continue; }
+          withDate++;
+          const dd = dmap.get(row.ticker);
+          if (dd && dd !== ev.date) console.warn(`WARN: ${row.ticker} options earnings ${ev.date} ≠ 讀財報 ${dd} (fetched at different times?)`);
+          if (op.earningsVsExpiry(row, snap.asOf)?.kind === "before") spanning.push(row.ticker);
+        }
+        if (!eerrs.length) ok(`options earnings vs expiry: ${withDate}/${(snap.tickers || []).length} tickers have a Yahoo calendarEvents date; spanning expiry: ${spanning.join(", ") || "none"}; before/after/same-day/past/missing cases, no extra figures, chip sr-only, keys x4 locales`);
+      } catch (e) {
+        eerrs.push(e.message);
+      }
+      if (eerrs.length) fail(`options earnings vs expiry: ${eerrs.join("; ")}`);
+    }
   }
 
   if (errors.length) {

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T00:18:27.364Z",
+  "asOf": "2026-12-16T01:43:20.400Z",
   "market": "US",
   "source": "Yahoo Finance public quoteSummary + fundamentals-timeseries + options + chart (crumb session); YoY trend from quarterly timeseries (SEC companyfacts fallback). Never invents numbers.",
   "trendBasis": "year_over_year: latest quarter vs the same quarter last year; requires ≥5 quarterly points; ±8% = flat; no silent fallback to a 3-quarters-earlier compare",
@@ -90,6 +90,11 @@
         "quartersAvailable": 33,
         "trendBasis": "yoy"
       },
+      "earningsEvent": {
+        "date": "2027-03-03",
+        "isEstimate": true,
+        "source": "Yahoo quoteSummary calendarEvents"
+      },
       "quality": {
         "score": 0.5,
         "scoreRaw": 5,
@@ -114,8 +119,8 @@
         "atmIv": 0.7052,
         "atmIvCall": 0.7263,
         "atmIvPut": 0.6841,
-        "historicalVol": 0.9317,
-        "ivHvRatio": 0.757,
+        "historicalVol": 0.9173,
+        "ivHvRatio": 0.769,
         "callVolume": 463,
         "putVolume": 247,
         "putCallVolumeRatio": 0.533,
@@ -624,6 +629,11 @@
         "quartersAvailable": 31,
         "trendBasis": "yoy"
       },
+      "earningsEvent": {
+        "date": "2027-02-16",
+        "isEstimate": true,
+        "source": "Yahoo quoteSummary calendarEvents"
+      },
       "quality": {
         "score": 0.5,
         "scoreRaw": 5,
@@ -648,8 +658,8 @@
         "atmIv": 0.5812,
         "atmIvCall": 0.6097,
         "atmIvPut": 0.5527,
-        "historicalVol": 0.7644,
-        "ivHvRatio": 0.76,
+        "historicalVol": 0.7659,
+        "ivHvRatio": 0.759,
         "callVolume": 1003,
         "putVolume": 496,
         "putCallVolumeRatio": 0.495,
@@ -1158,6 +1168,11 @@
         "quartersAvailable": 27,
         "trendBasis": "yoy"
       },
+      "earningsEvent": {
+        "date": "2027-02-04",
+        "isEstimate": true,
+        "source": "Yahoo quoteSummary calendarEvents"
+      },
       "quality": {
         "score": 0.7,
         "scoreRaw": 7,
@@ -1182,8 +1197,8 @@
         "atmIv": 0.5545,
         "atmIvCall": 0.5961,
         "atmIvPut": 0.5128,
-        "historicalVol": 0.7312,
-        "ivHvRatio": 0.758,
+        "historicalVol": 0.7394,
+        "ivHvRatio": 0.75,
         "callVolume": 642,
         "putVolume": 95,
         "putCallVolumeRatio": 0.148,
@@ -1692,6 +1707,11 @@
         "quartersAvailable": 34,
         "trendBasis": "yoy"
       },
+      "earningsEvent": {
+        "date": "2027-03-03",
+        "isEstimate": false,
+        "source": "Yahoo quoteSummary calendarEvents"
+      },
       "quality": {
         "score": 0.8,
         "scoreRaw": 8,
@@ -1716,8 +1736,8 @@
         "atmIv": 0.5315,
         "atmIvCall": 0.55,
         "atmIvPut": 0.5129,
-        "historicalVol": 0.7434,
-        "ivHvRatio": 0.715,
+        "historicalVol": 0.7623,
+        "ivHvRatio": 0.697,
         "callVolume": 1140,
         "putVolume": 627,
         "putCallVolumeRatio": 0.55,
@@ -2226,6 +2246,11 @@
         "quartersAvailable": 29,
         "trendBasis": "yoy"
       },
+      "earningsEvent": {
+        "date": "2027-02-25",
+        "isEstimate": true,
+        "source": "Yahoo quoteSummary calendarEvents"
+      },
       "quality": {
         "score": 0.4,
         "scoreRaw": 4,
@@ -2250,8 +2275,8 @@
         "atmIv": 0.6124,
         "atmIvCall": 0.6265,
         "atmIvPut": 0.5984,
-        "historicalVol": 0.9629,
-        "ivHvRatio": 0.636,
+        "historicalVol": 0.9647,
+        "ivHvRatio": 0.635,
         "callVolume": 111,
         "putVolume": 65,
         "putCallVolumeRatio": 0.586,
@@ -2760,6 +2785,11 @@
         "quartersAvailable": 5,
         "trendBasis": "yoy"
       },
+      "earningsEvent": {
+        "date": "2026-12-17",
+        "isEstimate": false,
+        "source": "Yahoo quoteSummary calendarEvents"
+      },
       "quality": {
         "score": 0.9,
         "scoreRaw": 9,
@@ -2784,8 +2814,8 @@
         "atmIv": 0.7968,
         "atmIvCall": 0.8214,
         "atmIvPut": 0.7721,
-        "historicalVol": 1.2112,
-        "ivHvRatio": 0.658,
+        "historicalVol": 1.2135,
+        "ivHvRatio": 0.657,
         "callVolume": 3570,
         "putVolume": 2231,
         "putCallVolumeRatio": 0.625,
@@ -3294,6 +3324,11 @@
         "quartersAvailable": 32,
         "trendBasis": "yoy"
       },
+      "earningsEvent": {
+        "date": "2027-02-02",
+        "isEstimate": true,
+        "source": "Yahoo quoteSummary calendarEvents"
+      },
       "quality": {
         "score": 0.8,
         "scoreRaw": 8,
@@ -3318,8 +3353,8 @@
         "atmIv": 0.6709,
         "atmIvCall": 0.6772,
         "atmIvPut": 0.6646,
-        "historicalVol": 0.8652,
-        "ivHvRatio": 0.775,
+        "historicalVol": 0.8649,
+        "ivHvRatio": 0.776,
         "callVolume": 127,
         "putVolume": 42,
         "putCallVolumeRatio": 0.331,
@@ -3806,6 +3841,11 @@
         "quartersAvailable": 21,
         "trendBasis": "yoy"
       },
+      "earningsEvent": {
+        "date": "2027-02-10",
+        "isEstimate": true,
+        "source": "Yahoo quoteSummary calendarEvents"
+      },
       "quality": {
         "score": 0.7,
         "scoreRaw": 7,
@@ -3830,8 +3870,8 @@
         "atmIv": 0.6297,
         "atmIvCall": 0.6467,
         "atmIvPut": 0.6126,
-        "historicalVol": 0.6983,
-        "ivHvRatio": 0.902,
+        "historicalVol": 0.7092,
+        "ivHvRatio": 0.888,
         "callVolume": 284,
         "putVolume": 223,
         "putCallVolumeRatio": 0.785,
