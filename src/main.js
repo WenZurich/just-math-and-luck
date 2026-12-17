@@ -16,6 +16,7 @@ import {
 } from "./paper.js";
 import { initPaperDerivatives } from "./paper-derivatives.js";
 import { whyListHtml, whyPoints, riskPoints } from "./why-plain.js";
+import { nyToday, pickEarningsInfo, pickEarningsDateLabel } from "./pick-earnings.js";
 import "./strategies.css";
 import {
   renderStrategiesSection,
@@ -82,6 +83,7 @@ function plainTimezoneNote(note) {
 const DATA_URL = "./data/latest.json";
 const TAIPEI_FX_URL = "./data/usd-twd-taipei.json";
 const TW_INDEX_CLOSES_URL = "./data/tw-index-closes.json";
+const PICK_EARNINGS_URL = "./data/us-picks-earnings.json";
 
 /** Taiwan convention: 紅漲綠跌 */
 function pctClass(n) {
@@ -328,6 +330,7 @@ function renderTopCard(stock, rank) {
         <div class="metric"><div class="m-label">${term("pct1m", t("pct1m"))}</div><div class="m-val ${pctClass(stock.pct1m)}">${fmtPct(stock.pct1m)}</div></div>
         <div class="metric"><div class="m-label">${term("volRatio", t("volRatio"))}</div><div class="m-val">${stock.volRatio != null ? fmtNum(stock.volRatio, 2) + "×" : "—"}</div></div>
       </div>
+      ${pickEarningsNote(stock, "pick-earn--card")}
       ${(stock.business || stock.why || risk) ? `<details class="fold-block card-fold"><summary>${escapeHtml(t("details"))}</summary>
         ${stock.business ? `<p class="card-text"><strong>${escapeHtml(t("business"))}</strong>　${escapeHtml(stock.business)}</p>` : ""}
         ${stock.why ? `<div class="card-text"><strong>${escapeHtml(t("reason"))}</strong>${whyListHtml(stock.why, escapeHtml)}</div>` : ""}
@@ -350,6 +353,38 @@ function riskHtml(stock) {
   const market = stockMarket(stock);
   const pts = riskPoints(stock?.risk, market);
   return pts.length ? pts.map((p) => linkRiskText(p, market)).join("；") : "";
+}
+
+/* 2026-12-17 site check: a US pick reporting earnings soon (MU: 12/17 US) looked like any other
+ * strong pick. us-picks-earnings.json (Yahoo calendarEvents, display-only) feeds one plain line on
+ * the Top card, the desktop row and the phone card when the report is within 14 days (US date).
+ * TW picks never show it; missing/past dates show nothing. */
+let pickEarnings = new Map();
+
+function setPickEarnings(file) {
+  const m = new Map();
+  const rows = file && file.market === "US" && file.tickers && typeof file.tickers === "object" ? file.tickers : {};
+  for (const [k, v] of Object.entries(rows)) if (v) m.set(String(k).toUpperCase(), v);
+  pickEarnings = m;
+}
+
+function pickEarningsNote(s, cls) {
+  if (stockMarket(s) !== "US" || delistedOfPick(s)) return "";
+  const info = pickEarningsInfo(pickEarnings.get(String(s?.ticker || "").toUpperCase()), nyToday());
+  if (!info) return "";
+  const date = pickEarningsDateLabel(info.date, numberLocale());
+  const when = info.days === 0 ? t("pickEarnToday", { date }) : t("pickEarnSoon", { date, days: String(info.days) });
+  return `<p class="pick-earn ${cls}" role="note"><span class="badge pick-earn-badge">${escapeHtml(t("pickEarnBadge"))}</span> <span class="pick-earn-when">${escapeHtml(when)}${info.isEstimate ? escapeHtml(t("pickEarnEstimate")) : ""}</span><span class="pick-earn-why">${escapeHtml(t("pickEarnWhy"))}</span></p>`;
+}
+
+async function loadPickEarnings() {
+  try {
+    const r = await fetch(PICK_EARNINGS_URL);
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  }
 }
 
 /** One 「風險：…」 line (desktop table + mobile list share it so both show the same warning). */
@@ -505,7 +540,7 @@ function tableRows(list) {
         <td class="num">${s.volRatio != null ? fmtNum(s.volRatio, 2) + "×" : "—"}</td>
         <td>${smaBadges(s)}</td>
         <td>${screenBadges(s.screens)}</td>
-        <td class="why-cell">${whyFoldHtml(s, "why-fold--table")}${riskLine(s, "why-risk")}</td>
+        <td class="why-cell">${whyFoldHtml(s, "why-fold--table")}${riskLine(s, "why-risk")}${pickEarningsNote(s, "pick-earn--table")}</td>
       </tr>`;
     })
     .join("");
@@ -554,6 +589,7 @@ function mobileCards(list) {
         </div>
         <div class="flags" style="margin-bottom:0.4rem">${smaBadges(s)}${screenBadges(s.screens)}</div>
         ${riskLine(s, "lc-why lc-risk")}
+        ${pickEarningsNote(s, "pick-earn--list")}
         ${s.why ? `<details class="fold-block card-fold lc-why-fold why-fold"><summary>${escapeHtml(t("whyPicked"))}<span class="lc-why-count">${whyPoints(s.why).length}</span></summary><div class="lc-why">${whyListHtml(s.why, escapeHtml)}</div></details>` : ""}
       </div>`;
     })
@@ -1546,12 +1582,14 @@ async function main() {
     const fxP = loadTaipeiFx();
     const twCloseP = loadTwIndexCloses();
     const paperP = loadPaperPortfolio();
+    const pickEarnP = loadPickEarnings();
     const res = await fetch(DATA_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedData = await res.json();
     mergeTaipeiFx(cachedData, await fxP);
     mergeTwIndexCloses(cachedData, await twCloseP);
     cachedPaper = await paperP;
+    setPickEarnings(await pickEarnP);
     await langReady;
     applyDocumentLang();
     await mountUi(app);

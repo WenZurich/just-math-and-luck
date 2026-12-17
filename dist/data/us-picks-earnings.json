@@ -1,0 +1,70 @@
+{
+  "asOf": "2026-12-17T01:49:08.791Z",
+  "scanAsOf": "2026-12-17T00:08:54Z",
+  "usCloseDate": "2026-12-16",
+  "market": "US",
+  "source": "Yahoo Finance quoteSummary calendarEvents (public)",
+  "note": "Display-only next earnings date per US pick (US calendar day). null = Yahoo has no date; never guessed.",
+  "tickers": {
+    "CLS": {
+      "date": "2027-01-27",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "MU": {
+      "date": "2026-12-17",
+      "isEstimate": false,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "ARM": {
+      "date": "2027-02-03",
+      "isEstimate": false,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "AMD": {
+      "date": "2027-02-02",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "PANW": {
+      "date": "2027-02-16",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "SMCI": {
+      "date": "2027-02-02",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "AVGO": {
+      "date": "2027-03-03",
+      "isEstimate": false,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "APP": {
+      "date": "2027-02-10",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "META": {
+      "date": "2027-01-27",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "FTNT": {
+      "date": "2027-02-04",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "ASML": {
+      "date": "2027-01-27",
+      "isEstimate": false,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "TSM": {
+      "date": "2027-01-14",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    }
+  }
+}

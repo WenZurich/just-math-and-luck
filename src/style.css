@@ -4654,3 +4654,27 @@ html.marquee-static .macro-strip .index-marquee-group--clone {
     width: 100%;
   }
 }
+
+/* 2026-12-17: 今日選股 「財報快到了」 line (US picks, report within 14 days). Neutral ink, small badge. */
+.pick-earn {
+  margin: 0.4rem 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--text);
+}
+.pick-earn .pick-earn-badge {
+  display: inline-block;
+  margin-right: 0.25rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--warn);
+  border-radius: 4px;
+  color: var(--warn);
+  background: var(--warn-bg);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.pick-earn .pick-earn-when { font-weight: 600; }
+.pick-earn .pick-earn-why { display: block; color: var(--text-muted); }
+.pick-earn--card { padding-top: 0.45rem; border-top: 1px solid var(--border-soft); margin-top: 0.55rem; }
+.pick-earn--table { padding-top: 0.35rem; border-top: 1px dashed var(--border); }
+.list-card .pick-earn--list { margin: 0 0 0.4rem; }

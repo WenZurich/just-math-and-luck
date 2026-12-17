@@ -11,6 +11,7 @@
     "paper": "node scripts/paper-held-quotes.mjs; node scripts/paper-settle-derivatives.mjs; node scripts/paper-trade.mjs",
     "fetch-us-options": "node scripts/fetch-us-options.mjs",
     "fetch-earnings": "node scripts/fetch-earnings.mjs",
+    "fetch-picks-earnings": "node scripts/fetch-picks-earnings.mjs",
     "strategies": "node scripts/run-strategies.mjs",
     "test:math": "node scripts/math-guards.mjs",
     "test:smoke": "npm run test:math && node scripts/predeploy-smoke.mjs",

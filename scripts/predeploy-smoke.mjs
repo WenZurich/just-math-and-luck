@@ -3195,6 +3195,61 @@ async function main() {
       }
       if (eerrs.length) fail(`options earnings vs expiry: ${eerrs.join("; ")}`);
     }
+
+    // 今日選股: 「財報快到了」 line for US picks (us-picks-earnings.json, Yahoo calendarEvents; display-only).
+    {
+      const perrs = [];
+      try {
+        const pe = await import(pathToFileURL(path.join(ROOT, "src/pick-earnings.js")).href);
+        const ev = (date, isEstimate = false) => ({ date, isEstimate, source: "Yahoo quoteSummary calendarEvents" });
+        const a = pe.pickEarningsInfo(ev("2026-12-17"), "2026-12-16");
+        if (!a || a.days !== 1 || a.isEstimate !== false || a.date !== "2026-12-17") perrs.push(`1-day case got ${JSON.stringify(a)}`);
+        if (pe.pickEarningsInfo(ev("2026-12-17"), "2026-12-17")?.days !== 0) perrs.push("report today (US date) must show days=0");
+        if (pe.pickEarningsInfo(ev("2026-12-31", true), "2026-12-17")?.isEstimate !== true) perrs.push("14-day edge must show and keep isEstimate");
+        if (pe.pickEarningsInfo(ev("2027-01-01"), "2026-12-17") !== null) perrs.push("15 days out must show nothing");
+        if (pe.pickEarningsInfo(ev("2026-12-16"), "2026-12-17") !== null) perrs.push("past date (Yahoo not rolled) must show nothing");
+        if (pe.pickEarningsInfo(null, "2026-12-17") !== null || pe.pickEarningsInfo({ date: "12/17" }, "2026-12-17") !== null || pe.pickEarningsInfo(ev("2026-12-17"), "") !== null) perrs.push("missing/garbled → nothing (never 資料不足)");
+        if (pe.pickEarningsInfo(ev("2027-01-02"), "2026-12-31")?.days !== 2) perrs.push("year rollover day count wrong");
+        if (pe.nyToday(new Date("2026-12-17T01:40:00Z")) !== "2026-12-16") perrs.push("nyToday must use the New York calendar day (08:40 Saigon = previous day in NY)");
+        if (!/12/.test(pe.pickEarningsDateLabel("2026-12-17", "zh-TW")) || !/17/.test(pe.pickEarningsDateLabel("2026-12-17", "zh-TW"))) perrs.push("date label must show month/day");
+        const mainSrc = fs.readFileSync(path.join(ROOT, "src/main.js"), "utf8");
+        if ((mainSrc.match(/\$\{pickEarningsNote\((?:stock|s), "pick-earn--(?:card|table|list)"\)\}/g) || []).length !== 3) perrs.push("pickEarningsNote must be on Top card, desktop row and phone card");
+        if (!/if \(stockMarket\(s\) !== "US" \|\| delistedOfPick\(s\)\) return "";/.test(mainSrc)) perrs.push("pickEarningsNote must be US-only and skip delisted rows");
+        if (!/const pickEarnP = loadPickEarnings\(\);/.test(mainSrc) || !/setPickEarnings\(await pickEarnP\);/.test(mainSrc)) perrs.push("us-picks-earnings.json must load in parallel with latest.json");
+        const css = fs.readFileSync(path.join(ROOT, "src/style.css"), "utf8");
+        if (!/\.pick-earn \{/.test(css) || !/\.pick-earn \.pick-earn-badge \{/.test(css)) perrs.push("style.css missing .pick-earn styles");
+        for (const f of ["src/i18n.js", "src/i18n/zh-Hans.js", "src/i18n/en.js", "src/i18n/ja.js"]) {
+          const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+          for (const k of ["pickEarnBadge", "pickEarnToday", "pickEarnSoon", "pickEarnEstimate", "pickEarnWhy"]) if (!src.includes(`${k}:`)) perrs.push(`${f} missing ${k}`);
+        }
+        const ds = fs.readFileSync(path.join(ROOT, "scripts/daily-scan.mjs"), "utf8");
+        if (!/fetch-picks-earnings\.mjs/.test(ds)) perrs.push("daily-scan must run fetch-picks-earnings");
+        // Live file: well-formed, US only, covers today's US picks (warn when it lags the scan).
+        const pf = path.join(ROOT, "public/data/us-picks-earnings.json");
+        const latest = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/latest.json"), "utf8"));
+        const usTickers = [...new Set([...(latest.top5 || []).filter((x) => x.market === "US"), ...(latest.us || [])].map((x) => String(x.ticker).toUpperCase()))];
+        let soon = [], dated = 0;
+        if (!fs.existsSync(pf)) perrs.push("public/data/us-picks-earnings.json missing");
+        else {
+          const pfile = JSON.parse(fs.readFileSync(pf, "utf8"));
+          if (pfile.market !== "US") perrs.push("us-picks-earnings.json market must be US");
+          for (const [tk, v] of Object.entries(pfile.tickers || {})) {
+            if (/\.(TW|TWO)$/.test(tk)) perrs.push(`TW ticker ${tk} must not be in us-picks-earnings.json`);
+            if (v == null) continue;
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v.date)) || !/calendarEvents/.test(String(v.source))) perrs.push(`${tk} malformed`);
+            else dated++;
+          }
+          const missing = usTickers.filter((tk) => !(tk in (pfile.tickers || {})));
+          if (missing.length) console.warn(`WARN: us-picks-earnings.json lacks today's US picks ${missing.join(", ")} (run npm run fetch-picks-earnings)`);
+          const today = pe.nyToday();
+          soon = usTickers.filter((tk) => pe.pickEarningsInfo(pfile.tickers?.[tk], today)).map((tk) => `${tk} ${pfile.tickers[tk].date}`);
+        }
+        if (!perrs.length) ok(`今日 財報快到了: ${dated}/${usTickers.length} US picks dated (Yahoo calendarEvents); within 14d (NY today): ${soon.join(", ") || "none"}; today/1-day/14-day edge/15-day/past/missing/rollover cases, NY calendar day, US-only + not delisted, card+row+phone wiring, keys x4 locales`);
+      } catch (e) {
+        perrs.push(e.message);
+      }
+      if (perrs.length) fail(`今日 財報快到了: ${perrs.join("; ")}`);
+    }
   }
 
   if (errors.length) {

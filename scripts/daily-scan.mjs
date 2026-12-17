@@ -931,6 +931,23 @@ async function main() {
     }
   }
 
+  // Next earnings date for each US pick (Yahoo calendarEvents) → 今日 「財報快到了」 line. Display-only,
+  // not read by any picking math. SKIP_PICKS_EARNINGS=1 to skip; keeps the previous file on failure.
+  if (process.env.SKIP_PICKS_EARNINGS !== "1") {
+    try {
+      const { spawnSync } = await import("node:child_process");
+      console.log("\n▶ fetch-picks-earnings…");
+      const pe = spawnSync(process.execPath, [join(__dirname, "fetch-picks-earnings.mjs")], {
+        stdio: "inherit",
+        cwd: ROOT,
+        timeout: 120000,
+      });
+      if (pe.status !== 0) console.warn("fetch-picks-earnings exited", pe.status);
+    } catch (e) {
+      console.warn("fetch-picks-earnings skipped:", e?.message || e);
+    }
+  }
+
   // Official TW fundamentals (TWSE/TPEx OpenAPI P/E·殖利率·淨值比, 月營收, 累計 EPS) for 查股 台股 card.
   // Display-only data file; not read by any picking math. SKIP_TW_FUNDAMENTALS=1 to skip; keeps last-good on failure.
   if (process.env.SKIP_TW_FUNDAMENTALS !== "1") {
