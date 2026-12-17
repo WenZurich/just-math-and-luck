@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-16T09:15:00+08:00",
+    "updated": "2026-12-17T09:10:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -16019,6 +16019,91 @@
           "平常日に最も正確なモデルほど決算日に外れやすい",
           "評価は実際の買値・売値で行い、モデル自身の誤差だけを見ない",
           "本サイトの考え：満期前に決算がある場合オプション画面で注意表示。過去データがないため観察候補のみ"
+        ]
+      }
+    },
+    {
+      "id": "paper-us-news-llm-calibration-vs-ranking-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Decoupling Calibration, Cross-Sectional Ranking, and Execution in Financial News Models",
+      "titleLocalized": {
+        "zh-Hant": "AI 讀新聞猜漲跌：機率準不準、會不會排名、能不能真的買到，是三件不同的事",
+        "en": "Decoupling Calibration, Cross-Sectional Ranking, and Execution in Financial News Models",
+        "zh-Hans": "AI 读新闻猜涨跌：概率准不准、会不会排名、能不能真的买到，是三件不同的事",
+        "ja": "ニュースを読むAIの株価予測：確率の当たり具合・銘柄の順位付け・実際の執行は別物"
+      },
+      "authors": [
+        "Haomin Luo",
+        "Ersha Li"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2612.23047, q-fin.ST / cs.LG, 30 pages) that scores several language models (GPT, DeepSeek, a verbalized Qwen3-8B and a specialist model) on about 150,000 news articles covering 361 stocks from 2019 to 2023, and shows that three things people lump together come apart. The models' up/down probabilities are well calibrated mainly because they hover near 50%, and on a matched-headline test their ability to tell up from down is close to a coin flip. Yet ranking all stocks each day by the model's view does carry information: a daily rank correlation of roughly 0.02, and a long-short spread that stays positive after five Fama-French factors plus momentum and a flat 10 bp/day cost deduction. Keeping only the most confident calls, or requiring two models to agree in their top confidence tails, lifts the ranking strength further (the agreement portfolio is labelled exploratory by the authors). Most of the effect sits in the overnight close-to-open window rather than intraday, so when the news is available and what price you could actually trade at decide whether it is usable. For this site: a good reminder to judge any future news or text tag by daily cross-sectional ranking after costs and with realistic entry timing, not by accuracy or calibration; the site has no news corpus, so watch only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.23047 (30 pp.). GPT, DeepSeek, verbalized Qwen3-8B and a specialist model on ~150.6k news articles, ~103k ticker-days, 361 stocks, 2019–2023. Low calibration error mostly reflects probabilities near 0.5; matched-title AUC ≈ 0.5. Daily cross-sectional Rank IC ≈ 0.020–0.024 and positive FF5+momentum net alpha after a flat 10 bp/day cost. Confidence filtering and a two-model agreement portfolio (exploratory) strengthen ranking. Effect concentrated close-to-open, so signal timing and attainable entry price matter. Site idea: judge any future news tag by post-cost cross-sectional ranking with realistic entry; no news corpus; watch only.",
+        "zh-Hant": "arXiv 2612.23047（30 頁），作者 Haomin Luo、Ersha Li。作者讓幾個 AI 語言模型（GPT、DeepSeek、Qwen3-8B 等）讀 2019–2023 年約 15 萬則新聞、涵蓋 361 檔股票，猜股價漲或跌。結果發現三件常被混為一談的事其實不一樣：第一，模型給的「上漲機率」看起來很準，主要是因為它幾乎都說 50% 左右；拿標題配對的測試來看，分辨漲跌的能力跟擲硬幣差不多。第二，但如果每天把所有股票依模型看法「排名」，排前面的確實比排後面的好一點（每日排名相關約 0.02），扣掉常見風險因子和每天固定 0.1% 成本後，多空價差仍為正。只留模型最有把握的、或兩個模型都很有把握且方向一致的，排名效果更強（後者作者標為探索性結果）。第三，效果大多出現在「收盤到隔天開盤」這段，所以新聞何時能拿到、能用什麼價格買到，才決定能不能真的賺。本站想法：未來若做新聞／文字標籤，要看扣成本後的每日排名效果和實際進場時間，而不是準確率；本站沒有新聞資料庫，只列觀察候選。",
+        "zh-Hans": "arXiv 2612.23047（30 页）。GPT、DeepSeek、Qwen3-8B 等读 2019–2023 年约 15 万则新闻、361 只股票。概率校准好主要因为都接近 50%，配对标题测试的分辨力接近随机；但每日横截面排名有信息（Rank IC 约 0.02），扣五因子＋动量和每天 0.1% 成本后多空仍为正。只留高置信或两模型一致（探索性）效果更强。效果集中在收盘到隔天开盘，信号时间与可成交价格是关键。本站：未来新闻标签要看扣成本后的排名与实际进场；暂无新闻数据；仅观察。",
+        "ja": "arXiv 2612.23047（30ページ）。GPT、DeepSeek、Qwen3-8Bなどで2019〜2023年の約15万件のニュース、361銘柄を評価。確率のキャリブレーションが良いのは主に50%付近に集中するためで、見出しを揃えた検定では判別力はほぼ偶然並み。一方、毎日の銘柄横断の順位付けには情報があり（Rank IC約0.02）、5ファクター＋モメンタム調整と1日0.1%のコスト控除後もロングショートはプラス。高確信の予測や2モデルの一致（探索的）で順位効果は強まる。効果は引けから翌寄りに集中し、情報の入手時点と実際に取引できる価格が重要。本サイト：将来のニュースタグはコスト控除後の順位効果と現実的な執行で評価；ニュースデータ未保有；ウォッチのみ。"
+      },
+      "formulas": [
+        "calibration check: ECE = sum over probability bins b of (n_b / N) * |mean_predicted_p_b - realized_up_rate_b|; report together with the spread of predicted p (a low ECE with all p near 0.5 means little information)",
+        "daily cross-sectional rank IC: IC_t = SpearmanCorr(score_{i,t}, r_{i,t+1}) over all stocks i with news on day t; report mean(IC_t) and t = mean / (sd / sqrt(T))",
+        "long-short net return: LS_t = mean(r of top quantile by score) - mean(r of bottom quantile) - cost_t, with cost_t = turnover_t * per-trade cost (or a flat 10 bp/day as a stress test)",
+        "factor-adjusted alpha: regress LS_t on FF5 + momentum factor returns; alpha = intercept; display only while passedGate=false",
+        "timing split: compute IC separately for close-to-open (r = open_{t+1}/close_t - 1) and open-to-close windows; only count windows where the news timestamp is before the assumed entry time",
+        "confidence filter (sketch): keep predictions with |p - 0.5| in the top k% each day and recompute IC_t; compare against the unfiltered IC with the same date set"
+      ],
+      "plainTakeaways": [
+        "AI 讀新聞說「上漲機率 50%」看起來很準，其實是什麼都沒說",
+        "真正有用的是每天把股票排名：排前面的比排後面的稍微好一點，扣成本後還有剩",
+        "效果大多在收盤到隔天開盤，所以消息何時拿到、能不能買到那個價格，比模型分數更重要",
+        "本站想法：未來若做新聞標籤，要用扣成本的排名效果和實際進場時間來驗證；目前只是觀察候選"
+      ],
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. US equity news study (361 stocks, ~150.6k articles, 2019–2023, Fama-French five factors + momentum) separating calibration, directional discrimination and daily cross-sectional ranking; ranking survives a flat 10 bp/day cost but is concentrated close-to-open, so entry timing is decisive. The site has no licensed timestamped news corpus, so strategyCandidate=watch; it reinforces the existing evaluation-guard papers (judge text signals by post-cost ranking with point-in-time timing). Description paraphrased from the arXiv abstract and HTML v1; the formulas are our own evaluation sketch, not copied from the paper. No screener, picks or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.23047",
+        "https://arxiv.org/html/2612.23047v1"
+      ],
+      "tags": [
+        "us",
+        "llm",
+        "news",
+        "calibration",
+        "cross-sectional-ranking",
+        "rank-ic",
+        "overnight-returns",
+        "transaction-costs",
+        "methodology"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg",
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "AI 讀新聞說「上漲機率 50%」看起來很準，其實是什麼都沒說",
+          "真正有用的是每天把股票排名：排前面的比排後面的稍微好一點，扣成本後還有剩",
+          "效果大多在收盤到隔天開盤，所以消息何時拿到、能不能買到那個價格，比模型分數更重要",
+          "本站想法：未來若做新聞標籤，要用扣成本的排名效果和實際進場時間來驗證；目前只是觀察候選"
+        ],
+        "zh-Hans": [
+          "AI 读新闻说“上涨概率 50%”看起来很准，其实什么都没说",
+          "真正有用的是每天把股票排名：排前面的比排后面的稍微好一点，扣成本后还有剩",
+          "效果大多在收盘到隔天开盘，所以消息何时拿到、能不能买到那个价格，比模型分数更重要",
+          "本站想法：未来若做新闻标签，要用扣成本的排名效果和实际进场时间来验证；目前只是观察候选"
+        ],
+        "en": [
+          "An AI saying a 50% chance of going up looks well calibrated but tells you almost nothing",
+          "What helps is ranking stocks every day: the top names do slightly better than the bottom ones, even after costs",
+          "Most of the effect is from close to next open, so when you get the news and whether you can trade at that price matter more than the score",
+          "Site idea: any future news tag must be checked by post-cost ranking with realistic entry timing; watch only for now"
+        ],
+        "ja": [
+          "AIが「上昇確率50%」と言うのは当たっているように見えても、ほとんど何も言っていない",
+          "役立つのは毎日の銘柄順位付け：上位は下位よりわずかに良く、コスト控除後も残る",
+          "効果の多くは引けから翌寄りまでなので、ニュースを得る時点とその価格で取引できるかがスコアより重要",
+          "本サイト：将来のニュースタグはコスト控除後の順位効果と現実的な執行タイミングで検証；現時点ではウォッチのみ"
         ]
       }
     }
