@@ -935,7 +935,17 @@ async function main() {
   }
   if (!fs.existsSync(path.join(ROOT, "scripts/fetch-soxl.mjs"))) {
     fail("missing scripts/fetch-soxl.mjs");
-  } else ok("fetch-soxl.mjs present");
+  } else {
+    ok("fetch-soxl.mjs present");
+    const soxlCode = fs.readFileSync(path.join(ROOT, "scripts/fetch-soxl.mjs"), "utf8");
+    const chartIdx = soxlCode.indexOf('fetchDailyChange("SOXL"');
+    const seedIdx = soxlCode.indexOf("const o = seed.quote;");
+    if (chartIdx === -1 || seedIdx === -1 || chartIdx > seedIdx) {
+      fail("fetch-soxl.mjs must fall back to Yahoo chart daily close before seed.quote");
+    } else {
+      ok("fetch-soxl.mjs Yahoo chart fallback ordered before seed.quote");
+    }
+  }
   if (!fs.existsSync(path.join(ROOT, "src/soxl.css"))) {
     fail("missing src/soxl.css");
   } else ok("soxl.css present");
@@ -2326,15 +2336,15 @@ async function main() {
   }
   if (!/\.xq-tabs/.test(css)) fail("strategies.css missing .xq-tabs");
   else ok("xq-tabs styles present");
-  if (!/\.xq-tabs[^{]*\{[\s\S]*?overflow-x:\s*auto/.test(css)) {
-    fail("strategies.css .xq-tabs missing overflow-x:auto");
+  if (!/@media\s*\(max-width:\s*859px\)[\s\S]*?\.xq-tabs[^{]*\{[\s\S]*?flex-wrap:\s*wrap[\s\S]*?overflow-x:\s*visible/.test(css)) {
+    fail("strategies.css mobile .xq-tabs must wrap (flex-wrap:wrap; overflow-x:visible) so all 6 categories stay visible");
   } else {
-    ok("xq-tabs overflow-x:auto");
+    ok("xq-tabs mobile wrap (all 6 categories visible, no clipped tabs)");
   }
-  if (!/padding-inline[^;]*1\.\d+rem/.test(css) && !/padding-inline-end/.test(css)) {
-    fail("strategies.css .xq-tabs missing padding-inline end for last tab");
+  if (!/@media\s*\(max-width:\s*859px\)[\s\S]*?\.xq-tabs[^{]*\{[\s\S]*?position:\s*static/.test(css)) {
+    fail("strategies.css mobile .xq-tabs should be position:static (no sticky overlap)");
   } else {
-    ok("xq-tabs padding-inline end");
+    ok("xq-tabs mobile position:static");
   }
   if (!/\.xq-main[^{]*\{[\s\S]*?min-width:\s*0/.test(css)) {
     fail("strategies.css .xq-main missing min-width:0 (grid overflow clip)");

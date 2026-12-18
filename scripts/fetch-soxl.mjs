@@ -553,8 +553,22 @@ async function main() {
     }
   } else {
     blockers.push(`Yahoo quote HTML: ${liveQuote.error}`);
-    // Fall back to seed (prefer overnight as latest)
-    const o = seed.quote;
+    const chartQuote = await fetchDailyChange("SOXL", { ua: UA });
+    if (chartQuote) {
+      quote = {
+        price: round(chartQuote.close, 2),
+        change: round(chartQuote.close - chartQuote.prevClose, 2),
+        changePct: round(chartQuote.changePct, 2),
+        currency: "USD",
+        session: `NYSE Arca regular close (${chartQuote.date}, Yahoo chart)`,
+        source: chartQuote.source,
+        regularClose: null,
+      };
+      sourcesUsed.push(`Yahoo chart daily close fallback (${chartQuote.date}) @ ${asOfNow}`);
+    } else {
+      blockers.push("Yahoo chart SOXL: no completed daily close pair");
+      // Fall back to seed (prefer overnight as latest)
+      const o = seed.quote;
     quote = {
       price: o.price,
       change: o.change,
@@ -572,7 +586,8 @@ async function main() {
           }
         : null,
     };
-    sourcesUsed.push("Quote from research seed (live HTML refresh failed)");
+      sourcesUsed.push("Quote from research seed (live HTML + chart refresh failed)");
+    }
   }
 
   if (!liveNews.ok) {

@@ -576,16 +576,18 @@
 
 @media (max-width: 859px) {
   .xq-tabs {
-    position: sticky;
-    top: 0;
-    z-index: 6;
-    background: color-mix(in srgb, var(--bg) 97%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    position: static;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+    gap: 0.4rem;
     margin-left: 0;
     margin-right: 0;
-    /* Keep end padding so last tab (週期) clears the screen edge */
-    padding-inline: 0.25rem 1.5rem;
+    padding: 0 0 0.55rem;
+  }
+  .xq-tab {
+    flex: 0 0 auto;
+    padding: 0.45rem 0.65rem;
   }
   .xq-main {
     padding-bottom: calc(var(--nav-h, 64px) * 0.15 + 1rem + env(safe-area-inset-bottom, 0px));
