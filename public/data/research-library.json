@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-17T09:10:00+08:00",
+    "updated": "2026-12-18T09:10:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -16106,6 +16106,170 @@
           "本サイト：将来のニュースタグはコスト控除後の順位効果と現実的な執行タイミングで検証；現時点ではウォッチのみ"
         ]
       }
+    },
+    {
+      "id": "paper-both-decoupled-schur-allocation-hrp-minvar-2026",
+      "market": "BOTH",
+      "type": "paper",
+      "title": "Decoupled Schur Allocation: A Two-Channel Bridge between Risk Parity and Minimum Variance",
+      "titleLocalized": {
+        "zh-Hant": "把風險平價（HRP）和最小變異數接起來：雙通道 Schur 配置法",
+        "en": "Decoupled Schur Allocation: A Two-Channel Bridge between Risk Parity and Minimum Variance",
+        "zh-Hans": "把风险平价（HRP）和最小方差接起来：双通道 Schur 配置法",
+        "ja": "リスクパリティ（HRP）と最小分散をつなぐ二経路シュール配分法"
+      },
+      "authors": [
+        "Petar Knežević",
+        "Petra Posedel Šimović"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "An arXiv portfolio-management paper (2612.25190, q-fin.PM) that builds a recursive allocation scheme connecting Hierarchical Risk Parity (HRP) with the unconstrained minimum-variance portfolio. It propagates a Schur-complement covariance and a residualized target along two separate channels controlled by two parameters (one deforming the risk metric, one controlling target residualization). The authors prove exact recovery of both endpoints, spectral bounds at every recursion depth, and real-analyticity of the unnormalized weights. They also show that budget normalization can fail at finitely many points along the one-parameter diagonal, whereas turning off target residualization guarantees a strictly long-only portfolio for every value of the risk-metric parameter. Across seven empirical asset universes, the best retrospectively chosen diagonal allocation reduces volatility by 7.4% to 40.0% versus tree-matched HRP; an interior parameter beats minimum variance in one universe, but that advantage does not stay significant after multiple-testing correction across universes, and leverage constraints remove much of the gain in several cases. For this site: a helpful portfolio-weighting reference showing why long-only constraints and cross-universe testing matter before adopting fancy covariance optimizers; our screener uses equal-weight paper slots, so watch only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.25190 (q-fin.PM). Recursive two-channel Schur allocation bridging Hierarchical Risk Parity (HRP) and unconstrained minimum variance via separate risk-metric deformation and target-residualization parameters. Proves endpoint recovery, spectral bounds, and strictly long-only weights when target residualization is turned off. Across 7 empirical universes, the best in-hindsight diagonal parameter cuts volatility by 7.4%–40.0% vs tree-matched HRP, but interior improvements over minimum variance do not survive cross-universe multiple-testing correction and shrink under leverage constraints. Site idea: useful risk-budgeting reference; keep equal-weight slots and watch only.",
+        "zh-Hant": "arXiv 2612.25190（q-fin.PM），作者 Petar Knežević、Petra Posedel Šimović。這篇論文用遞迴的「雙通道 Schur 配置」把階層風險平價（HRP）和無限制最小變異數投資組合串成同一條連續光譜，分別用兩個參數控制風險矩陣變形與目標殘差化。作者證明兩個端點都能精準還原，且只要把目標殘差化關掉，整個參數區間都保證是純做多（long-only）配置；反之在單參數對角線上可能出現少數無法正規化權重的奇異點。在七組實證資產池測試中，事後最佳對角線參數相較樹狀 HRP 可降低波動率 7.4% 至 40.0%；但中間參數勝過最小變異數的效果在跨市場多重檢定校正後並不顯著，加上槓桿限制後優勢也大幅縮水。本站想法：未來若做多資產權重分配可當作風險預算參考，也提醒我們做多限制與跨市場檢定很關鍵；目前紙上交易採等權配置，列觀察候選。",
+        "zh-Hans": "arXiv 2612.25190（q-fin.PM）。提出双通道递归 Schur 配置法，用风险矩阵变形与目标残差化两个参数连接分层风险平价（HRP）与无约束最小方差组合。证明两端点可精确还原，关闭目标残差化时保证纯做多；在七组实证资产池中，事后最优对角线参数较 HRP 降波 7.4%–40.0%，但相对最小方差的优势经跨池多重检验校正后不显著，且受杠杆约束削弱。本站：多资产权重参考；目前仅观察。",
+        "ja": "arXiv 2612.25190（q-fin.PM）。リスク計量の変形と目標残差化という2つのパラメータで階層的リスクパリティ（HRP）と無制約最小分散を結ぶ再帰的シュール配分を提案。両端点の厳密な復元と、残差化をオフにした場合の厳密なロングオンリー性を証明。7つの実証ユニバースで事後最良の対角パラメータはHRP比でボラティリティを7.4%〜40.0%低減するが、最小分散に対する優位性は複数ユニバース補正後に有意でなくなり、レバレッジ制約下でも縮小。本サイト：配分設計の参考としてウォッチのみ。"
+      },
+      "formulas": [
+        "two-channel recursion (concept): at each tree split (L, R), propagate Schur-complement covariance S_gamma and residualized target independently with risk-metric parameter gamma in [0, 1] and residualization parameter lambda in [0, 1]",
+        "long-only safeguard: set residualization parameter lambda = 0 to guarantee strictly long-only weights (w_i >= 0, sum w_i = 1) for every risk-metric parameter gamma",
+        "out-of-sample volatility ratio vs HRP: vol_ratio = sd(r_schur) / sd(r_hrp); compare under identical long-only / leverage caps and rebalance dates",
+        "multiple-testing guard: when tuning (gamma, lambda) across M universes, adjust p-values (e.g. Holm-Bonferroni) before claiming improvement over minimum variance; display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "把常見的「階層風險平價（HRP）」和「最小變異數」放進同一個可調框架，關掉殘差化通道時可保證純做多、不開空單",
+        "在七組歷史市場測試裡，調過參數的版本比傳統 HRP 降低約 7.4% 到 40% 的波動，但那是事後挑最佳參數的結果",
+        "如果跟最小變異數比，加上跨市場多重檢定與槓桿限制後，花俏的中間參數優勢大多會消失",
+        "本站想法：未來若做部位權重分配，先守住純做多與樣本外多重檢定；目前維持觀察候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "把常見的「階層風險平價（HRP）」和「最小變異數」放進同一個可調框架，關掉殘差化通道時可保證純做多、不開空單",
+          "在七組歷史市場測試裡，調過參數的版本比傳統 HRP 降低約 7.4% 到 40% 的波動，但那是事後挑最佳參數的結果",
+          "如果跟最小變異數比，加上跨市場多重檢定與槓桿限制後，花俏的中間參數優勢大多會消失",
+          "本站想法：未來若做部位權重分配，先守住純做多與樣本外多重檢定；目前維持觀察候選"
+        ],
+        "zh-Hans": [
+          "把常见的“分层风险平价（HRP）”和“最小方差”放进同一个可调框架，关掉残差化通道时可保证纯做多、不开空单",
+          "在七组历史市场测试里，调过参数的版本比传统 HRP 降低约 7.4% 到 40% 的波动，但那是事后挑最佳参数的结果",
+          "如果跟最小方差比，加上跨市场多重检验与杠杆限制后，花哨的中间参数优势大多会消失",
+          "本站想法：未来若做仓位权重分配，先守住纯做多与样本外多重检验；目前维持观察候选"
+        ],
+        "en": [
+          "Unifies Hierarchical Risk Parity (HRP) and minimum variance in one tunable framework; turning off target residualization guarantees strictly long-only weights",
+          "Across seven empirical universes, the best hindsight parameter cuts volatility by 7.4%–40.0% versus HRP",
+          "Against minimum variance, however, interior-parameter gains fade after cross-universe multiple-testing correction and under leverage constraints",
+          "Site idea: if we add portfolio weighting later, keep long-only discipline and multi-universe out-of-sample checks; watch only for now"
+        ],
+        "ja": [
+          "階層的リスクパリティ（HRP）と最小分散を1つの枠組みに統合し、残差化をオフにすれば厳密なロングオンリーが保証される",
+          "7つの実証ユニバースでは事後最良パラメータでHRP比7.4%〜40.0%のボラティリティ低減",
+          "ただし最小分散比の優位性は複数ユニバース補正やレバレッジ制約の下で大半が薄れる",
+          "本サイト：将来の配分設計ではロングオンリー規律とアウトオブサンプル検証を重視；現時点ではウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Portfolio-construction study bridging HRP and minimum variance across 7 empirical universes; highlights strictly long-only regime (residualization off) and warns that interior gains over minimum variance shrink under leverage constraints and cross-universe multiple-testing correction. Paraphrased from the arXiv 2612.25190 abstract; formulas are our own evaluation sketch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.25190",
+        "https://arxiv.org/pdf/2612.25190"
+      ],
+      "tags": [
+        "both",
+        "portfolio-optimization",
+        "hrp",
+        "risk-parity",
+        "minimum-variance",
+        "schur-complement",
+        "long-only",
+        "multiple-testing"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-tw-taiex-options-ivs-predictability-2026",
+      "market": "TW",
+      "type": "paper",
+      "title": "Implied Volatility Surface Predictability: Evidence from TAIEX Index Options",
+      "titleLocalized": {
+        "zh-Hant": "台指選擇權隱含波動率曲面能預測嗎？水準難猜，但斜率（偏態）最有預測力",
+        "en": "Implied Volatility Surface Predictability: Evidence from TAIEX Index Options",
+        "zh-Hans": "台指期权隐含波动率曲面能预测吗？水平难猜，但斜率（偏态）最有预测力",
+        "ja": "台湾株価指数（TAIEX）オプションのインプライド・ボラティリティ曲面は予測可能か"
+      },
+      "authors": [
+        "Zong-Wei Yeh",
+        "Yen-Hsun Juan",
+        "Shih-Kuei Lin"
+      ],
+      "year": 2026,
+      "shelf": "options",
+      "summary": "An SSRN working paper (7329139, 60 pages, posted August 2026) by Zong-Wei Yeh, Yen-Hsun Juan, and Shih-Kuei Lin examining which dimension of the TAIEX index options implied volatility surface (IVS) — Level, Slope, or Curvature — is predictable out of sample across 213 out-of-sample months. Following Collin-Dufresne et al. (2024), the authors extract the three surface factors from raw TAIEX option cross-sections and forecast next-month factor levels using 101 predictors spanning six economic channels with linear and nonlinear machine-learning models tuned by time-series cross-validation. Measured against a random-walk benchmark, out-of-sample predictability is concentrated in the Slope dimension (reflecting skew / downside-protection pricing) rather than the overall volatility Level. For this site: a useful Taiwan derivatives reference suggesting that if we ever track TAIEX option sentiment beyond TXF futures basis, skew/slope indicators deserve priority over guessing next-month overall IV level; the site has no TAIEX option cross-section feed, so watch only.",
+      "summaryLocalized": {
+        "en": "SSRN 7329139 (60 pp., Aug 2026). Extracts Level, Slope, and Curvature factors from raw TAIEX index option cross-sections (Collin-Dufresne et al., 2024) and forecasts next-month levels over 213 out-of-sample months using 101 predictors across six economic channels with linear and nonlinear ML models tuned by time-series CV. Against a random walk, predictability concentrates in the Slope (skew) factor rather than overall Level. Site idea: useful Taiwan options/risk-regime reference; no TAIEX option surface feed yet, so watch only.",
+        "zh-Hant": "SSRN 7329139（60 頁，2026 年 8 月發布），作者葉宗威（Zong-Wei Yeh）、阮彥勳（Yen-Hsun Juan）、林士貴（Shih-Kuei Lin）。研究台指選擇權（TAIEX Index Options）在 213 個樣本外月份的隱含波動率曲面（IVS）三個維度——水準（Level）、斜率（Slope）與曲率（Curvature）——哪一個在樣本外真的能被預測。作者依 Collin-Dufresne 等人（2024）的方法從原始選擇權橫斷面萃取三因子，再用涵蓋六大經濟管道的 101 個預測變數，搭配時間序列交叉驗證微調的線性與非線性機器學習模型預測下個月數值。相較隨機漫步基準，樣本外預測力明顯集中在「斜率」（反映下跌避險需求與偏態定價），而非整體波動水準。本站想法：台股衍生品／避險情緒觀察若未來納入台指選資料，斜率變化比猜下月大盤波動率高低更有參考價值；本站目前沒有台指選完整報價曲面，列觀察候選。",
+        "zh-Hans": "SSRN 7329139（60 页，2026 年 8 月）。针对台指期权 213 个样本外月份，从原始期权横截面提取隐含波动率曲面的水平、斜率与曲率三因子，用六大经济渠道 101 个预测变量与时间序列交叉验证的线性及非线性机器学习模型预测下月走势。相对随机游走基准，样本外预测力集中在斜率因子。本站：台股衍生品风险情绪参考；暂无台指期权曲面数据；仅观察。",
+        "ja": "SSRN 7329139（60ページ、2026年8月）。台湾株価指数（TAIEX）オプションの213か月アウトオブサンプル期間を対象に、原データ断面からIV曲面のレベル・傾き（スロープ）・曲率の3因子を抽出し、6つの経済チャネルにわたる101の予測変数と時系列交差検証で調整した線形・非線形MLモデルで翌月値を予測。ランダムウォーク比で予測力は傾き因子に集中。本サイト：台湾オプションのセンチメント参考としてウォッチのみ。"
+      },
+      "formulas": [
+        "IVS cross-sectional factor extraction (Collin-Dufresne et al., 2024): regress implied volatility IV(m, tau) on moneyness m and m^2 across strikes to obtain monthly Level (a_0), Slope (a_1), and Curvature (a_2)",
+        "out-of-sample R^2 vs random walk: R^2_OOS = 1 - sum((y_{t+1} - y_hat_{t+1})^2) / sum((y_{t+1} - y_t)^2) evaluated strictly with expanding/rolling time-series cross-validation",
+        "TAIEX skew watch flag (sketch): track monthly change in Slope factor (a_1) as a downside-hedging sentiment gauge alongside TXF basis; display only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "用 213 個樣本外月份的台指選擇權資料測試：整體波動率高低（水準）很難比隨機漫步猜得更準",
+        "真正有樣本外預測力的是曲面「斜率」，也就是市場願意多付多少錢買下跌保護（偏態）",
+        "這說明觀察台股避險情緒時，看賣權與買權的隱波差距變化，比猜下個月大盤波動率大小更有用",
+        "本站想法：目前台股區以期貨基差為主、尚無台指選完整曲面資料，先列為觀察候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "用 213 個樣本外月份的台指選擇權資料測試：整體波動率高低（水準）很難比隨機漫步猜得更準",
+          "真正有樣本外預測力的是曲面「斜率」，也就是市場願意多付多少錢買下跌保護（偏態）",
+          "這說明觀察台股避險情緒時，看賣權與買權的隱波差距變化，比猜下個月大盤波動率大小更有用",
+          "本站想法：目前台股區以期貨基差為主、尚無台指選完整曲面資料，先列為觀察候選"
+        ],
+        "zh-Hans": [
+          "用 213 个样本外月份的台指期权数据测试：整体波动率高低（水平）很难比随机游走猜得更准",
+          "真正有样本外预测力的是曲面“斜率”，也就是市场愿意多付多少钱买下跌保护（偏态）",
+          "这说明观察台股避险情绪时，看认沽与认购隐波差距变化，比猜下个月大盘波动率大小更有用",
+          "本站想法：目前台股区以期货基差为主、尚无台指期权完整曲面数据，先列为观察候选"
+        ],
+        "en": [
+          "Across 213 out-of-sample months of TAIEX index options, overall volatility level is hard to beat relative to a random walk",
+          "Out-of-sample predictability is concentrated in the surface Slope — how much extra the market pays for downside protection (skew)",
+          "For monitoring Taiwan market fear, tracking skew shifts is more informative than guessing next month's overall volatility level",
+          "Site idea: our Taiwan section currently tracks TXF futures basis without a full TAIEX option surface feed; watch only for now"
+        ],
+        "ja": [
+          "TAIEX指数オプション213か月のアウトオブサンプル検証では、全体のボラティリティ水準はランダムウォークを上回りにくい",
+          "予測力が集中するのは曲面の「傾き（スロープ）」、すなわち下落ヘッジに対する割増価格（スキュー）",
+          "台湾市場の警戒感を見る際は、翌月の全体ボラティリティ予想よりスキュー変化の追跡が有益",
+          "本サイト：現在はTXF先物ベーシス中心でTAIEXオプション曲面データ未接続のためウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. Taiwan TAIEX index options study (213 out-of-sample months, 101 predictors across six economic channels, time-series CV) showing out-of-sample predictability concentrates in IVS Slope rather than Level. Paraphrased from the SSRN 7329139 abstract; formulas are our own evaluation sketch. Site has no TAIEX option cross-section feed, so strategyCandidate=watch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7329139",
+        "https://dx.doi.org/10.2139/ssrn.7329139"
+      ],
+      "tags": [
+        "tw",
+        "taiex",
+        "options",
+        "implied-volatility-surface",
+        "skew",
+        "machine-learning",
+        "out-of-sample",
+        "derivatives"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
     }
   ]
 }
