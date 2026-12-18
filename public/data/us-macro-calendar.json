@@ -1,38 +1,22 @@
 {
-  "asOf": "2026-12-17T00:09:12.264Z",
+  "asOf": "2026-12-18T00:12:01.891Z",
   "market": "US",
   "timezone": "America/New_York",
   "timezoneLabel": "US ET",
   "window": {
-    "from": "2026-12-16",
-    "to": "2027-01-20"
+    "from": "2026-12-17",
+    "to": "2027-01-21"
   },
   "source": {
     "name": "XOOMAR",
     "url": "https://xoomar.com/api/markets/calendar",
     "docs": "https://xoomar.com/markets/api/calendar",
-    "remoteUpdatedAt": "2026-12-16T16:00:11.712Z",
+    "remoteUpdatedAt": "2026-12-17T17:30:02.538Z",
     "attribution": "Credit XOOMAR with a link to the dataset page on xoomar.com when you republish this data",
     "license": "https://xoomar.com/terms"
   },
   "stale": false,
   "events": [
-    {
-      "id": "retailSales-2026-12-16T13:30:00.000Z",
-      "eventKey": "retailSales",
-      "eventName": "Retail Sales (Advance)",
-      "shortName": "Retail Sales",
-      "importance": "high",
-      "highImpact": true,
-      "scheduledAt": "2026-12-16T13:30:00.000Z",
-      "dayEt": "2026-12-16",
-      "periodLabel": "November 2026",
-      "source": "census",
-      "officialUrl": "https://www.census.gov/retail/index.html",
-      "actual": "0.0000",
-      "previous": "0.3000",
-      "unit": "% m/m"
-    },
     {
       "id": "joblessClaims-2026-12-17T13:30:00.000Z",
       "eventKey": "joblessClaims",
@@ -45,8 +29,8 @@
       "periodLabel": "Week ending 2026-12-12",
       "source": "dol",
       "officialUrl": "https://www.dol.gov/ui/data.pdf",
-      "actual": null,
-      "previous": null,
+      "actual": "181.0000",
+      "previous": "195.0000",
       "unit": "thousands, week ending Saturday"
     },
     {
@@ -224,6 +208,22 @@
       "actual": null,
       "previous": "0.0000",
       "unit": "% m/m"
+    },
+    {
+      "id": "joblessClaims-2027-01-21T13:30:00.000Z",
+      "eventKey": "joblessClaims",
+      "eventName": "Initial Jobless Claims",
+      "shortName": "Jobless Claims",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-01-21T13:30:00.000Z",
+      "dayEt": "2027-01-21",
+      "periodLabel": "Week ending 2027-01-16",
+      "source": "dol",
+      "officialUrl": "https://www.dol.gov/ui/data.pdf",
+      "actual": null,
+      "previous": null,
+      "unit": "thousands, week ending Saturday"
     }
   ],
   "refreshHint": "npm run fetch-us-macro  （可選 FETCH_US_MACRO=1 接在 daily-scan 後）"

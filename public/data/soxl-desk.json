@@ -2,55 +2,55 @@
   "market": "US",
   "ticker": "SOXL",
   "fundName": "Direxion Daily Semiconductor Bull 3X ETF",
-  "asOf": "2026-12-17T00:16:27.247Z",
+  "asOf": "2026-12-18T00:18:47.575Z",
   "quote": {
-    "price": 35.96,
-    "change": 5.82,
-    "changePct": 19.31,
+    "price": 45.1,
+    "change": 9.14,
+    "changePct": 25.42,
     "currency": "USD",
-    "session": "NYSE Arca regular close (December 16 at 4:00:00 PM EST)",
-    "source": "https://finance.yahoo.com/quote/SOXL/",
+    "session": "NYSE Arca regular close (December 17 at 4:00:00 PM EST)",
+    "source": "https://query2.finance.yahoo.com/v8/finance/chart/SOXL?range=10d&interval=1d",
     "regularClose": null
   },
-  "holdingsAsOf": "2026-12-16",
+  "holdingsAsOf": "2026-12-17",
   "holdingsSource": {
     "type": "Direxion daily holdings",
     "url": "https://www.direxion.com/holdings/SOXL.csv",
     "page_url": "https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs",
-    "trade_date": "2026-12-16",
+    "trade_date": "2026-12-17",
     "priced_at": "prior close (positions going into the trade date)",
-    "shares_outstanding": 403450060,
+    "shares_outstanding": 386650060,
     "positions_reported": 44,
-    "note": "Issuer daily SOXL holdings for trade date 2026-12-16: 30 stocks, 9 ICE index swap legs (summed into one row), 5 cash lines. HoldingsPercent used as reported."
+    "note": "Issuer daily SOXL holdings for trade date 2026-12-17: 30 stocks, 9 ICE index swap legs (summed into one row), 5 cash lines. HoldingsPercent used as reported."
   },
-  "holdingsFreshnessNote": "Holdings weights are from Direxion's daily SOXL holdings file for trade date 2026-12-16 (positions going into that session, priced at the prior close). Swap legs are summed into one row.",
+  "holdingsFreshnessNote": "Holdings weights are from Direxion's daily SOXL holdings file for trade date 2026-12-17 (positions going into that session, priced at the prior close). Swap legs are summed into one row.",
   "exposure": {
     "source": "https://www.direxion.com/holdings/SOXL.csv",
-    "tradeDate": "2026-12-16",
-    "equityPct": 57.6395,
+    "tradeDate": "2026-12-17",
+    "equityPct": 49.8485,
     "equityCount": 30,
-    "swapPct": 242.3594,
+    "swapPct": 250.1516,
     "swapLegs": 9,
-    "cashPct": 66.996,
+    "cashPct": 53.0787,
     "cashCount": 5,
-    "totalExposurePct": 299.9989
+    "totalExposurePct": 300.0001
   },
   "leverageNote": "SOXL seeks ~3× the daily performance of the ICE Semiconductor Index. Contribution ≈ weight × return is an unlevered basket estimate only; ETF moves are magnified and path-dependent.",
   "events": [
     {
       "type": "anomaly",
       "severity": "high",
-      "title": "正規盤大波動 +19.31%",
-      "detail": "Yahoo 顯示 SOXL 正規收盤約 $35.96（+19.31% / +5.82）。3x 日槓桿 ETF 波動遠大於半導體指數本身。",
+      "title": "正規盤大波動 +25.42%",
+      "detail": "Yahoo 顯示 SOXL 正規收盤約 $45.10（+25.42% / +9.14）。3x 日槓桿 ETF 波動遠大於半導體指數本身。",
       "sources": [
-        "https://finance.yahoo.com/quote/SOXL/"
+        "https://query2.finance.yahoo.com/v8/finance/chart/SOXL?range=10d&interval=1d"
       ]
     },
     {
       "type": "structure",
       "severity": "info",
-      "title": "持股權重日期：Direxion 每日持股檔 2026-12-16",
-      "detail": "下方權重來自發行商 Direxion 每天公布的 SOXL 持股檔（交易日 2026-12-16，是當天開盤前的部位、以前一日收盤價計值）。直接持有 30 檔個股合計 57.64%，加上 9 筆指數交換合約名目 242.36%，合計約 300.00% 淨資產（≈ 3.00 倍）。",
+      "title": "持股權重日期：Direxion 每日持股檔 2026-12-17",
+      "detail": "下方權重來自發行商 Direxion 每天公布的 SOXL 持股檔（交易日 2026-12-17，是當天開盤前的部位、以前一日收盤價計值）。直接持有 30 檔個股合計 49.85%，加上 9 筆指數交換合約名目 250.15%，合計約 300.00% 淨資產（≈ 3.00 倍）。",
       "sources": [
         "https://www.direxion.com/holdings/SOXL.csv"
       ]
@@ -98,6 +98,12 @@
       "summary": "DividendInvestor reports a $0.0929 per-share distribution declared September 21, with a September 29 payment date for holders of record September 22.",
       "url": "https://www.dividendinvestor.com/dividend-news/20260921/daily-semiconductor-bull-3x-shs-direxion-shares-exchange-traded-fund-trust-nyse-soxl-declared-a-dividend-of-$0.0929-per-share/",
       "published": "2026-09-21"
+    },
+    {
+      "title": "2 Semiconductor ETFs to Watch for Outsized Volume in Trading",
+      "summary": "Wall Street snaps its losing streak on a tech-led rally. Watch SOXL and SOXS closely as both semiconductor ETFs saw massive trading volume spikes.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/2-semiconductor-etfs-watch-outsized-151700016.html?.tsrc=rss",
+      "published": "2026-12-17"
     },
     {
       "title": "Kash Patel’s Triple-Leveraged Chip ETF Buy Landed On Trump’s Tariff Pause Day, FBI Says He ‘Is Fully Compliant’",
@@ -164,19 +170,13 @@
       "summary": "U.S. stock markets closed another volatile session on Tuesday as technology stocks sold off amid declines in NVDA and ANT shares after a massive rally the day before.",
       "url": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-edge-lower-amid-tech-selloff-ahead-of-key-inflation-data-dell-amba-soxl-mstr-in-focus/cNbHbLoR9lJ?.tsrc=rss",
       "published": "2026-11-25"
-    },
-    {
-      "title": "Nvidia and SanDisk Bets Joined Bitcoin in a $1.76 Billion Liquidation Wave",
-      "summary": "Leveraged Nvidia and SanDisk stock bets joined Bitcoin in $1.76 billion of crypto liquidations as chip shares slid.",
-      "url": "https://beincrypto.com/crypto-liquidations-nvidia-sandisk-stock-bets/?.tsrc=rss",
-      "published": "2026-11-21"
     }
   ],
   "holdings": [
     {
       "ticker": null,
       "name": "ICE Semiconductor Index swaps (9 contracts)",
-      "weightPct": 242.3594,
+      "weightPct": 250.1516,
       "price": null,
       "changePct": null,
       "changePctAsOf": null,
@@ -192,8 +192,8 @@
     },
     {
       "ticker": null,
-      "name": "Dreyfus Treasury Securities Cash Management",
-      "weightPct": 20.1964,
+      "name": "Goldman Financial Square Treasury Institutional 506",
+      "weightPct": 18.3904,
       "price": null,
       "changePct": null,
       "changePctAsOf": null,
@@ -209,8 +209,8 @@
     },
     {
       "ticker": null,
-      "name": "Goldman Financial Square Treasury Institutional 506",
-      "weightPct": 19.905,
+      "name": "Dreyfus Treasury Securities Cash Management",
+      "weightPct": 16.6242,
       "price": null,
       "changePct": null,
       "changePctAsOf": null,
@@ -227,7 +227,7 @@
     {
       "ticker": null,
       "name": "Dreyfus Government Cash Management Institutional",
-      "weightPct": 16.2235,
+      "weightPct": 8.5388,
       "price": null,
       "changePct": null,
       "changePctAsOf": null,
@@ -244,7 +244,7 @@
     {
       "ticker": null,
       "name": "J.P. Morgan 100 US Treasury Capital 3163",
-      "weightPct": 7.8606,
+      "weightPct": 6.8555,
       "price": null,
       "changePct": null,
       "changePctAsOf": null,
@@ -261,11 +261,11 @@
     {
       "ticker": "AVGO",
       "name": "Broadcom Inc",
-      "weightPct": 5.7238,
-      "price": 360.68,
-      "changePct": 3.07,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1757,
+      "weightPct": 4.7874,
+      "price": 389.05,
+      "changePct": 7.87,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.3768,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -279,11 +279,11 @@
     {
       "ticker": "AMD",
       "name": "Advanced Micro Devices, Inc.",
-      "weightPct": 5.35,
-      "price": 454.45,
-      "changePct": 9.3,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.4976,
+      "weightPct": 4.7461,
+      "price": 507.18,
+      "changePct": 11.6,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.5505,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -298,11 +298,11 @@
     {
       "ticker": "MU",
       "name": "Micron Technology Inc.",
-      "weightPct": 4.6947,
-      "price": 801.79,
-      "changePct": 7.87,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.3695,
+      "weightPct": 4.1105,
+      "price": 859.81,
+      "changePct": 7.24,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.2976,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -317,11 +317,11 @@
     {
       "ticker": "INTC",
       "name": "Intel Corporation",
-      "weightPct": 3.4732,
-      "price": 53.65,
-      "changePct": 4.54,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1577,
+      "weightPct": 2.9467,
+      "price": 58.59,
+      "changePct": 9.21,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.2714,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -336,11 +336,11 @@
     {
       "ticker": "NVDA",
       "name": "NVIDIA Corp.",
-      "weightPct": 3.2711,
-      "price": 123.28,
-      "changePct": 3.41,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1115,
+      "weightPct": 2.7453,
+      "price": 137.77,
+      "changePct": 11.75,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.3226,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -353,27 +353,9 @@
       ]
     },
     {
-      "ticker": "TXN",
-      "name": "Texas Instruments Incorporated",
-      "weightPct": 3.0072,
-      "price": 273.26,
-      "changePct": 5.49,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1651,
-      "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
-      "instrumentType": "equity",
-      "reasons": [
-        "近期沒有公開報導特別點名這檔；權重來自 Direxion 每日持股檔，漲跌取最近一個美股交易日收盤。"
-      ],
-      "sources": [
-        "https://www.direxion.com/holdings/SOXL.csv",
-        "https://finance.yahoo.com/quote/TXN/"
-      ]
-    },
-    {
       "ticker": null,
       "name": "Goldman Sachs Financial Government 465 Institutional",
-      "weightPct": 2.8105,
+      "weightPct": 2.6697,
       "price": null,
       "changePct": null,
       "changePctAsOf": null,
@@ -388,13 +370,31 @@
       ]
     },
     {
+      "ticker": "TXN",
+      "name": "Texas Instruments Incorporated",
+      "weightPct": 2.5743,
+      "price": 290.88,
+      "changePct": 6.45,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.166,
+      "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
+      "instrumentType": "equity",
+      "reasons": [
+        "近期沒有公開報導特別點名這檔；權重來自 Direxion 每日持股檔，漲跌取最近一個美股交易日收盤。"
+      ],
+      "sources": [
+        "https://www.direxion.com/holdings/SOXL.csv",
+        "https://finance.yahoo.com/quote/TXN/"
+      ]
+    },
+    {
       "ticker": "ADI",
       "name": "Analog Devices Inc.",
-      "weightPct": 2.7025,
-      "price": 339.24,
-      "changePct": 4.97,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1343,
+      "weightPct": 2.302,
+      "price": 362.86,
+      "changePct": 6.96,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.1602,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -408,11 +408,11 @@
     {
       "ticker": "QCOM",
       "name": "Qualcomm Inc",
-      "weightPct": 2.5934,
-      "price": 157.21,
-      "changePct": 7.69,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1994,
+      "weightPct": 2.2665,
+      "price": 168.01,
+      "changePct": 6.87,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.1557,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -424,31 +424,13 @@
       ]
     },
     {
-      "ticker": "NXPI",
-      "name": "NXP Semiconductors NV",
-      "weightPct": 2.5482,
-      "price": 252.66,
-      "changePct": 4.55,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1159,
-      "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
-      "instrumentType": "equity",
-      "reasons": [
-        "近期沒有公開報導特別點名這檔；權重來自 Direxion 每日持股檔，漲跌取最近一個美股交易日收盤。"
-      ],
-      "sources": [
-        "https://www.direxion.com/holdings/SOXL.csv",
-        "https://finance.yahoo.com/quote/NXPI/"
-      ]
-    },
-    {
       "ticker": "MPWR",
       "name": "Monolithic Power Systems Inc.",
-      "weightPct": 2.5378,
-      "price": 1382.66,
-      "changePct": 7.99,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.2028,
+      "weightPct": 2.2237,
+      "price": 1539.97,
+      "changePct": 11.38,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.2531,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -460,13 +442,31 @@
       ]
     },
     {
+      "ticker": "NXPI",
+      "name": "NXP Semiconductors NV",
+      "weightPct": 2.162,
+      "price": 272.76,
+      "changePct": 7.96,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.1721,
+      "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
+      "instrumentType": "equity",
+      "reasons": [
+        "近期沒有公開報導特別點名這檔；權重來自 Direxion 每日持股檔，漲跌取最近一個美股交易日收盤。"
+      ],
+      "sources": [
+        "https://www.direxion.com/holdings/SOXL.csv",
+        "https://finance.yahoo.com/quote/NXPI/"
+      ]
+    },
+    {
       "ticker": "KLAC",
       "name": "KLA Corporation",
-      "weightPct": 2.2909,
-      "price": 140.91,
-      "changePct": 6.18,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1416,
+      "weightPct": 1.9742,
+      "price": 151.3,
+      "changePct": 7.37,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.1455,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -480,11 +480,11 @@
     {
       "ticker": "MRVL",
       "name": "Marvell Technology Inc",
-      "weightPct": 2.135,
-      "price": 159.15,
-      "changePct": 6.7,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.143,
+      "weightPct": 1.8488,
+      "price": 176.68,
+      "changePct": 11.02,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.2037,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -498,11 +498,11 @@
     {
       "ticker": "AMAT",
       "name": "Applied Materials Inc.",
-      "weightPct": 1.9171,
-      "price": 304.9,
-      "changePct": 5.09,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0976,
+      "weightPct": 1.6349,
+      "price": 326.57,
+      "changePct": 7.11,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.1162,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -516,11 +516,11 @@
     {
       "ticker": "TSM",
       "name": "Taiwan Semiconductor Manufacturing Co., Ltd.",
-      "weightPct": 1.7718,
-      "price": 333.4,
-      "changePct": 5.04,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0893,
+      "weightPct": 1.5103,
+      "price": 357.07,
+      "changePct": 7.1,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.1072,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -534,11 +534,11 @@
     {
       "ticker": "LRCX",
       "name": "Lam Research Corp",
-      "weightPct": 1.7209,
-      "price": 184.87,
-      "changePct": 7.94,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1366,
+      "weightPct": 1.5074,
+      "price": 199.65,
+      "changePct": 7.99,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.1204,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -552,11 +552,11 @@
     {
       "ticker": "SKHY",
       "name": "SK Hynix Inc",
-      "weightPct": 1.6545,
-      "price": 128.35,
-      "changePct": 9.27,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1534,
+      "weightPct": 1.4674,
+      "price": 136.82,
+      "changePct": 6.6,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0968,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -570,11 +570,11 @@
     {
       "ticker": "TER",
       "name": "Teradyne Inc",
-      "weightPct": 1.416,
-      "price": 237.69,
-      "changePct": 9.07,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1284,
+      "weightPct": 1.2534,
+      "price": 255.2,
+      "changePct": 7.37,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0924,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -588,11 +588,11 @@
     {
       "ticker": "MCHP",
       "name": "Microchip Technology Inc",
-      "weightPct": 1.268,
-      "price": 59.3,
-      "changePct": 4.47,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0567,
+      "weightPct": 1.0752,
+      "price": 63.6,
+      "changePct": 7.25,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.078,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -606,11 +606,11 @@
     {
       "ticker": "ALAB",
       "name": "Astera Labs Inc",
-      "weightPct": 1.1186,
-      "price": 207.41,
-      "changePct": 10.44,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1168,
+      "weightPct": 1.0025,
+      "price": 237.81,
+      "changePct": 14.66,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.147,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -624,11 +624,11 @@
     {
       "ticker": "ON",
       "name": "On Semiconductor",
-      "weightPct": 0.9815,
-      "price": 64.65,
-      "changePct": 6.67,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0655,
+      "weightPct": 0.8498,
+      "price": 70.8,
+      "changePct": 9.51,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0808,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -640,31 +640,13 @@
       ]
     },
     {
-      "ticker": "ASML",
-      "name": "ASML Holding N.V.",
-      "weightPct": 0.8701,
-      "price": 1329.46,
-      "changePct": 4.52,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0393,
-      "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
-      "instrumentType": "equity",
-      "reasons": [
-        "近期沒有公開報導特別點名這檔；權重來自 Direxion 每日持股檔，漲跌取最近一個美股交易日收盤。"
-      ],
-      "sources": [
-        "https://www.direxion.com/holdings/SOXL.csv",
-        "https://finance.yahoo.com/quote/ASML/"
-      ]
-    },
-    {
       "ticker": "ENTG",
       "name": "Entegris Inc",
-      "weightPct": 0.8575,
-      "price": 151.25,
-      "changePct": 12.2,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1046,
+      "weightPct": 0.781,
+      "price": 161.46,
+      "changePct": 6.75,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0527,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -676,13 +658,13 @@
       ]
     },
     {
-      "ticker": "MTSI",
-      "name": "MACOM Technology Solutions",
-      "weightPct": 0.6892,
-      "price": 247.8,
-      "changePct": 7.1,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0489,
+      "ticker": "ASML",
+      "name": "ASML Holding N.V.",
+      "weightPct": 0.7377,
+      "price": 1396.2,
+      "changePct": 5.02,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.037,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -690,17 +672,17 @@
       ],
       "sources": [
         "https://www.direxion.com/holdings/SOXL.csv",
-        "https://finance.yahoo.com/quote/MTSI/"
+        "https://finance.yahoo.com/quote/ASML/"
       ]
     },
     {
       "ticker": "CBRS",
       "name": "Cerebras Systems Inc",
-      "weightPct": 0.6451,
-      "price": 127.61,
-      "changePct": 17.11,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.1104,
+      "weightPct": 0.613,
+      "price": 141.5,
+      "changePct": 10.88,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0667,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -712,13 +694,31 @@
       ]
     },
     {
+      "ticker": "MTSI",
+      "name": "MACOM Technology Solutions",
+      "weightPct": 0.599,
+      "price": 271.1,
+      "changePct": 9.4,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0563,
+      "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
+      "instrumentType": "equity",
+      "reasons": [
+        "近期沒有公開報導特別點名這檔；權重來自 Direxion 每日持股檔，漲跌取最近一個美股交易日收盤。"
+      ],
+      "sources": [
+        "https://www.direxion.com/holdings/SOXL.csv",
+        "https://finance.yahoo.com/quote/MTSI/"
+      ]
+    },
+    {
       "ticker": "CRDO",
       "name": "Credo Technology Group",
-      "weightPct": 0.5962,
-      "price": 92.63,
-      "changePct": 9.87,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0588,
+      "weightPct": 0.5316,
+      "price": 107.14,
+      "changePct": 15.66,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0832,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -732,11 +732,11 @@
     {
       "ticker": "TSEM",
       "name": "Tower Semiconductor Ltd",
-      "weightPct": 0.5413,
-      "price": 137.1,
-      "changePct": 11.3,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0612,
+      "weightPct": 0.4889,
+      "price": 150.73,
+      "changePct": 9.94,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0486,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -750,11 +750,11 @@
     {
       "ticker": "ASX",
       "name": "ASE Technology Holding",
-      "weightPct": 0.4898,
-      "price": 31.12,
-      "changePct": 8.02,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0393,
+      "weightPct": 0.4294,
+      "price": 33.84,
+      "changePct": 8.74,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0375,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -768,11 +768,11 @@
     {
       "ticker": "UMC",
       "name": "United Microelectronics",
-      "weightPct": 0.282,
-      "price": 12.75,
-      "changePct": 5.99,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0169,
+      "weightPct": 0.2426,
+      "price": 13.68,
+      "changePct": 7.29,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0177,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -786,11 +786,11 @@
     {
       "ticker": "STM",
       "name": "STMicroelectronics N.V.",
-      "weightPct": 0.2644,
-      "price": 43.84,
-      "changePct": 9.71,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0257,
+      "weightPct": 0.2354,
+      "price": 46.48,
+      "changePct": 6.02,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0142,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -804,11 +804,11 @@
     {
       "ticker": "ARM",
       "name": "Arm Holdings PLC",
-      "weightPct": 0.2276,
-      "price": 170.79,
-      "changePct": 9.17,
-      "changePctAsOf": "2026-12-16",
-      "contributionPct": 0.0209,
+      "weightPct": 0.2017,
+      "price": 192.6,
+      "changePct": 12.77,
+      "changePctAsOf": "2026-12-17",
+      "contributionPct": 0.0258,
       "contributionNote": "estimate = weightPct × changePct / 100 (basket pts; SOXL is ~3× daily — not equal to ETF pts)",
       "instrumentType": "equity",
       "reasons": [
@@ -823,7 +823,7 @@
   "overallUpReasons": [
     "半導體指數成分（如美光、AMD、英特爾等）同步上漲時，SOXL 以約 3 倍日槓桿放大指數日報酬（見 Motley Fool／WEEX 對近期急漲的整理）。",
     "基金透過 ICE Semiconductor Index 交換合約取得大部分槓桿曝險；指數上漲日，交換部位損益會主導 ETF 淨值方向（Direxion 每日持股檔可見交換合約名目）。",
-    "持股中最近一個交易日（2026-12-16 美股收盤）上漲的個股包括：AVGO（權重 5.72%、漲 3.07%）、AMD（權重 5.35%、漲 9.30%）、MU（權重 4.69%、漲 7.87%）、INTC（權重 3.47%、漲 4.54%）（貢獻＝權重×漲跌，僅估算）。"
+    "持股中最近一個交易日（2026-12-17 美股收盤）上漲的個股包括：AVGO（權重 4.79%、漲 7.87%）、AMD（權重 4.75%、漲 11.60%）、MU（權重 4.11%、漲 7.24%）、INTC（權重 2.95%、漲 9.21%）（貢獻＝權重×漲跌，僅估算）。"
   ],
   "overallDownReasons": [
     "反向亦然：指數單日下跌時，3x 日重置會放大虧損；連續下跌日還有複利／路徑依賴，報酬不會等於「3 × 區間漲跌」。",
@@ -831,21 +831,22 @@
   ],
   "disclaimers": [
     "非投資建議。SOXL 為 3 倍日槓桿 ETF，波動與虧損風險極高，不適合長期持有假設。",
-    "持股權重來自 Direxion 每日持股檔（交易日 2026-12-16，開盤前部位）；貢獻度為估算（權重×漲跌），未直接等於 ETF 點數。",
+    "持股權重來自 Direxion 每日持股檔（交易日 2026-12-17，開盤前部位）；貢獻度為估算（權重×漲跌），未直接等於 ETF 點數。",
     "報價來自公開 Yahoo Finance 頁面；缺欄不捏造。"
   ],
   "sourcesUsed": [
     "Research seed: /workspace/soxl-research/soxl-holdings-raw.json",
     "SEC N-PORT: https://www.sec.gov/Archives/edgar/data/1424958/000119312526404435/0001193125-26-404435.txt",
-    "Direxion daily holdings CSV (trade date 2026-12-16): https://www.direxion.com/holdings/SOXL.csv",
+    "Direxion daily holdings CSV (trade date 2026-12-17): https://www.direxion.com/holdings/SOXL.csv",
     "Yahoo quote page: https://finance.yahoo.com/quote/SOXL/",
-    "Yahoo quote HTML refresh @ 2026-12-17T00:16:27.247Z",
+    "Quote from Yahoo chart daily closes (live HTML refresh failed; research seed quote discarded)",
     "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SOXL&region=US&lang=en-US",
     "Yahoo chart daily closes for 30 equity holdings"
   ],
   "blockers": [
     "https://query1.finance.yahoo.com/v8/finance/chart/SOXL?range=1d&interval=1m&includePrePost=true: 429 Too Many Requests — Used Yahoo’s public quote page instead for the quote snapshot.",
-    "https://www.etf.com/SOXL: Cloudflare blocked — ETF.com holdings page could not be fetched; no ETF.com weights were used."
+    "https://www.etf.com/SOXL: Cloudflare blocked — ETF.com holdings page could not be fetched; no ETF.com weights were used.",
+    "Yahoo quote HTML: Yahoo quote HTML: no price fields parsed — script fell back to its research seed quote (151.47), which is not a current price; replaced with the Yahoo chart daily close for 2026-12-17 (45.10, prior close 35.96)."
   ],
   "recentPublicCrosscheck": {
     "asof": "2026-09-20",

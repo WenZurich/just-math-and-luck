@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-17T00:09:12.715Z",
+  "asOf": "2026-12-18T00:12:02.302Z",
   "market": "TW",
   "timezone": "Asia/Taipei",
   "timezoneLabel": "台北時間",
   "window": {
-    "from": "2026-12-17",
-    "to": "2027-01-21"
+    "from": "2026-12-18",
+    "to": "2027-01-22"
   },
   "source": {
     "name": "DGBAS / CBC / TWSE / MOEA",
@@ -22,19 +22,6 @@
   },
   "stale": false,
   "events": [
-    {
-      "id": "cbcDecision-2026-12-17T02:00:00.000Z",
-      "eventKey": "cbcDecision",
-      "eventName": "中央銀行理監事聯席會議（貨幣政策）",
-      "shortName": "CBC 利率決議",
-      "importance": "high",
-      "highImpact": true,
-      "scheduledAt": "2026-12-17T02:00:00.000Z",
-      "dayTw": "2026-12-17",
-      "periodLabel": null,
-      "source": "cbc",
-      "officialUrl": "https://www.cbc.gov.tw/tw/cp-357-189514-82841-1.html"
-    },
     {
       "id": "moeaExportOrders-2026-12-21T16:00:00+08:00",
       "eventKey": "moeaExportOrders",
