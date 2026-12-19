@@ -858,7 +858,12 @@ async function main() {
       if (!(dc1 && Math.abs(dc1.changePct - 10) < 1e-9 && dc1.date === "2026-10-26")) fail(`dailyChangeFromChart null-close ${JSON.stringify(dc1)}`);
       else if (dc2 !== null) fail(`dailyChangeFromChart must drop the still-open session ${JSON.stringify(dc2)}`);
       else if (!(dc3 && Math.abs(dc3.changePct - 3) < 1e-9 && dc3.date === "2026-10-27")) fail(`dailyChangeFromChart closed session ${JSON.stringify(dc3)}`);
-      else ok("dailyChangeFromChart: last completed close vs prior close; open session dropped; null closes skipped");
+      const chartMeta = (ts, closes, end, rmp, rmt) => ({ chart: { result: [{ timestamp: ts, meta: { regularMarketPrice: rmp, regularMarketTime: rmt, currentTradingPeriod: { regular: { end } } }, indicators: { quote: [{ close: closes }] } }] } });
+      const dc4 = sxn.dailyChangeFromChart(chartMeta([day(26) - 23400, day(27) - 23400], [100, null], day(27), 104, day(27) + 1), day(27) + 120);
+      const dc5 = sxn.dailyChangeFromChart(chartMeta([day(26) - 23400, day(27) - 23400], [100, null], day(27), 104, day(27) - 600), day(27) - 600);
+      if (!(dc4 && Math.abs(dc4.changePct - 4) < 1e-9 && dc4.date === "2026-10-27")) fail(`dailyChangeFromChart post-close meta fallback ${JSON.stringify(dc4)}`);
+      else if (dc5 !== null) fail(`dailyChangeFromChart must not use meta regularMarketPrice while session is open ${JSON.stringify(dc5)}`);
+      else ok("dailyChangeFromChart: last completed close vs prior close; open session dropped; null closes skipped; post-close meta fallback verified");
       // 2026-12-13: issuer daily holdings (Direxion CSV) replace the quarterly N-PORT weights when newer.
       const sxd = await import(pathToFileURL(path.join(ROOT, "scripts/soxl-direxion.mjs")).href);
       const csvRow = (tk, d, mv, pct) => `"12/11/2026 12:00:00 AM","SOXL","${tk}","${d}","1.0000","1.0000","${mv}","X","${pct}"`;
@@ -3260,6 +3265,38 @@ async function main() {
       }
       if (perrs.length) fail(`今日 財報快到了: ${perrs.join("; ")}`);
     }
+  }
+
+  // 2026-12-19: #letters & #manbao category menu cards — concrete in-site CTA, unit-labelled tabular counts, plain blurbs, accurate about count
+  {
+    const cerrs = [];
+    try {
+      const ltJs = fs.readFileSync(path.join(ROOT, "src/letters.js"), "utf8");
+      const mbJs = fs.readFileSync(path.join(ROOT, "src/manbao.js"), "utf8");
+      const ltCss = fs.readFileSync(path.join(ROOT, "src/letters.css"), "utf8");
+      if (ltJs.includes('t("lettersOpen")')) cerrs.push("letters.js menu card must not use external-link label lettersOpen");
+      if (!ltJs.includes('t("researchOpenCategory")') || !ltJs.includes('t("lettersCountFmt")')) cerrs.push("letters.js menu card missing researchOpenCategory or lettersCountFmt");
+      if (mbJs.includes('about: 4')) cerrs.push("manbao.js must not hardcode about: 4");
+      const { aboutLinks } = await import(pathToFileURL(path.join(ROOT, "src/manbao.js")).href);
+      const mbData = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/manbao.json"), "utf8"));
+      if (aboutLinks(mbData).length !== 5) cerrs.push(`manbao aboutLinks expected 5, got ${aboutLinks(mbData).length}`);
+      if (!mbJs.includes('t("researchOpenCategory")')) cerrs.push("manbao.js menu card missing researchOpenCategory");
+      if (!ltCss.includes(".lt-menu-head") || !ltCss.includes("tabular-nums")) cerrs.push("letters.css missing .lt-menu-head / tabular-nums");
+      const reqKeys = [
+        "lettersCountFmt", "lettersCatEarlyBlurb", "lettersCat90Blurb", "lettersCat00Blurb",
+        "lettersCat10Blurb", "lettersCat20Blurb", "lettersCatSpecialBlurb",
+        "manbaoLinksCountFmt", "manbaoPostsCountFmt", "manbaoCatAboutBlurb", "manbaoCatPublicBlurb",
+        "manbaoCatDecodeBlurb", "manbaoCatTechBlurb", "manbaoCatGiantsBlurb", "manbaoCatClubBlurb",
+      ];
+      for (const f of ["src/i18n.js", "src/i18n/en.js", "src/i18n/zh-Hans.js", "src/i18n/ja.js"]) {
+        const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+        for (const k of reqKeys) if (!src.includes(`${k}:`)) cerrs.push(`${f} missing ${k}`);
+      }
+      if (!cerrs.length) ok("letters & manbao menu cards: in-site CTA, tabular unit counts, blurbs x4 locales, manbao aboutLinks=5");
+    } catch (e) {
+      cerrs.push(e.message);
+    }
+    if (cerrs.length) fail(`letters & manbao menu cards: ${cerrs.join("; ")}`);
   }
 
   if (errors.length) {

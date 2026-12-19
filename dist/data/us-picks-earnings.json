@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-18T00:16:53.716Z",
+  "asOf": "2026-12-19T01:42:53.257Z",
   "scanAsOf": "2026-12-18T00:10:47Z",
   "usCloseDate": "2026-12-17",
   "market": "US",
@@ -32,8 +32,8 @@
       "source": "Yahoo quoteSummary calendarEvents"
     },
     "MU": {
-      "date": "2026-12-17",
-      "isEstimate": false,
+      "date": "2027-03-24",
+      "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
     "INTC": {

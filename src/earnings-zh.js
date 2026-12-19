@@ -94,6 +94,8 @@ export const COMPANY_ZH = {
   ROKU: "Roku：電視串流平台和串流播放器，主要靠平台上的廣告和串流服務分潤賺錢。",
   COIN: "Coinbase：美國最大的加密貨幣交易所，靠交易手續費、穩定幣利息分潤和託管服務收費。",
   FOXA: "福斯（Fox Corporation）：美國電視媒體公司，經營 Fox News 新聞台、Fox 體育台和 FOX 電視網。",
+  CCL: "嘉年華郵輪（Carnival）：全球大型郵輪集團，經營多品牌郵輪旅遊與船上餐飲娛樂服務。",
+  LRCX: "科林研發（Lam Research）：美國半導體設備廠，專做晶圓蝕刻與薄膜沉積機台，賣給各大晶圓代工與記憶體廠。",
 };
 
 /** zh-Hant one-liner for a ticker, or null when we have none (caller shows Yahoo English). */

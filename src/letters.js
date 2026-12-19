@@ -13,12 +13,12 @@ import { t } from "./i18n.js";
 const DATA_URL = "./data/berkshire-letters.json";
 
 const CATS = [
-  { id: "early", labelKey: "lettersCatEarly" },
-  { id: "nineties", labelKey: "lettersCat90" },
-  { id: "twothousands", labelKey: "lettersCat00" },
-  { id: "tens", labelKey: "lettersCat10" },
-  { id: "recent", labelKey: "lettersCat20" },
-  { id: "special", labelKey: "lettersCatSpecial" },
+  { id: "early", labelKey: "lettersCatEarly", blurbKey: "lettersCatEarlyBlurb" },
+  { id: "nineties", labelKey: "lettersCat90", blurbKey: "lettersCat90Blurb" },
+  { id: "twothousands", labelKey: "lettersCat00", blurbKey: "lettersCat00Blurb" },
+  { id: "tens", labelKey: "lettersCat10", blurbKey: "lettersCat10Blurb" },
+  { id: "recent", labelKey: "lettersCat20", blurbKey: "lettersCat20Blurb" },
+  { id: "special", labelKey: "lettersCatSpecial", blurbKey: "lettersCatSpecialBlurb" },
 ];
 
 const CAT_ALIASES = {
@@ -167,11 +167,15 @@ function menuHtml() {
   }
   const cards = CATS.map((c) => {
     const n = counts[c.id] || 0;
+    const countLabel = t("lettersCountFmt").replace("{n}", String(n));
     return `
-      <button type="button" class="pc-menu-card" data-letter-cat="${c.id}">
-        <span class="pc-menu-title">${escapeHtml(t(c.labelKey))}</span>
-        <span class="pc-menu-blurb">${n}</span>
-        <span class="pc-menu-cta">${escapeHtml(t("lettersOpen"))}</span>
+      <button type="button" class="pc-menu-card lt-menu-card" data-letter-cat="${c.id}">
+        <span class="lt-menu-head">
+          <span class="pc-menu-title">${escapeHtml(t(c.labelKey))}</span>
+          <span class="lt-menu-count">${escapeHtml(countLabel)}</span>
+        </span>
+        <span class="pc-menu-blurb">${escapeHtml(t(c.blurbKey))}</span>
+        <span class="pc-menu-cta">${escapeHtml(t("researchOpenCategory"))}</span>
       </button>`;
   }).join("");
   return `

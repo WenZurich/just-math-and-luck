@@ -151,6 +151,24 @@ export function dailyChangeFromChart(chart, nowSec = Math.floor(Date.now() / 100
   }
   const end = res?.meta?.currentTradingPeriod?.regular?.end;
   if (pts.length && Number.isFinite(end) && nowSec < end && nyDate(pts[pts.length - 1].t) === nyDate(end)) pts.pop();
+  // Yahoo's 1d chart bar for a just-completed session sometimes keeps close: null for hours after 16:00 ET,
+  // even though meta.regularMarketPrice & meta.regularMarketTime (>= regular.end) already carry the official close.
+  const rmp = res?.meta?.regularMarketPrice;
+  const rmt = res?.meta?.regularMarketTime;
+  if (
+    Number.isFinite(end) &&
+    nowSec >= end &&
+    typeof rmp === "number" &&
+    Number.isFinite(rmp) &&
+    rmp > 0 &&
+    typeof rmt === "number" &&
+    Number.isFinite(rmt) &&
+    rmt >= end &&
+    nyDate(rmt) === nyDate(end) &&
+    (!pts.length || nyDate(pts[pts.length - 1].t) < nyDate(end))
+  ) {
+    pts.push({ t: rmt, c: rmp });
+  }
   if (pts.length < 2) return null;
   const last = pts[pts.length - 1];
   const prev = pts[pts.length - 2];

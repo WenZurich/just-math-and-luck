@@ -8,13 +8,24 @@ import { t } from "./i18n.js";
 const DATA_URL = "./data/manbao.json";
 
 const CATS = [
-  { id: "about", labelKey: "manbaoCatAbout" },
-  { id: "public", labelKey: "manbaoCatPublic" },
-  { id: "decode", labelKey: "manbaoCatDecode" },
-  { id: "tech", labelKey: "manbaoCatTech" },
-  { id: "giants", labelKey: "manbaoCatGiants" },
-  { id: "club", labelKey: "manbaoCatClub" },
+  { id: "about", labelKey: "manbaoCatAbout", blurbKey: "manbaoCatAboutBlurb", countKey: "manbaoLinksCountFmt" },
+  { id: "public", labelKey: "manbaoCatPublic", blurbKey: "manbaoCatPublicBlurb", countKey: "manbaoPostsCountFmt" },
+  { id: "decode", labelKey: "manbaoCatDecode", blurbKey: "manbaoCatDecodeBlurb", countKey: "manbaoPostsCountFmt" },
+  { id: "tech", labelKey: "manbaoCatTech", blurbKey: "manbaoCatTechBlurb", countKey: "manbaoPostsCountFmt" },
+  { id: "giants", labelKey: "manbaoCatGiants", blurbKey: "manbaoCatGiantsBlurb", countKey: "manbaoPostsCountFmt" },
+  { id: "club", labelKey: "manbaoCatClub", blurbKey: "manbaoCatClubBlurb", countKey: "manbaoPostsCountFmt" },
 ];
+
+export function aboutLinks(d) {
+  if (!d) return [];
+  return [
+    [d.officialSite, "manny-li.com"],
+    [d.essayIndex, "essay"],
+    [d.proHome, "pro.manny-li.com"],
+    [d.proJoin, "join"],
+    [d.proPosts, "posts"],
+  ].filter(([url]) => Boolean(url));
+}
 
 const CAT_ALIASES = {
   menu: "menu",
@@ -54,17 +65,21 @@ export function setManbaoCategory(catId, { syncUrl = true } = {}) {
 }
 
 function menuHtml() {
-  const counts = { about: 4, public: data?.essays?.length || 0 };
+  const counts = { about: aboutLinks(data).length, public: data?.essays?.length || 0 };
   for (const p of data?.posts || []) {
     counts[p.category] = (counts[p.category] || 0) + 1;
   }
   const cards = CATS.map((c) => {
     const n = counts[c.id] || 0;
+    const countLabel = t(c.countKey).replace("{n}", String(n));
     return `
-      <button type="button" class="pc-menu-card" data-manbao-cat="${c.id}">
-        <span class="pc-menu-title">${escapeHtml(t(c.labelKey))}</span>
-        <span class="pc-menu-blurb">${n}</span>
-        <span class="pc-menu-cta">${escapeHtml(t("manbaoOpen"))}</span>
+      <button type="button" class="pc-menu-card lt-menu-card" data-manbao-cat="${c.id}">
+        <span class="lt-menu-head">
+          <span class="pc-menu-title">${escapeHtml(t(c.labelKey))}</span>
+          <span class="lt-menu-count">${escapeHtml(countLabel)}</span>
+        </span>
+        <span class="pc-menu-blurb">${escapeHtml(t(c.blurbKey))}</span>
+        <span class="pc-menu-cta">${escapeHtml(t("researchOpenCategory"))}</span>
       </button>`;
   }).join("");
   return `
@@ -76,13 +91,7 @@ function menuHtml() {
 }
 
 function aboutHtml() {
-  const links = [
-    [data.officialSite, "manny-li.com"],
-    [data.essayIndex, "essay"],
-    [data.proHome, "pro.manny-li.com"],
-    [data.proJoin, "join"],
-    [data.proPosts, "posts"],
-  ];
+  const links = aboutLinks(data);
   return `
     <button type="button" class="lt-back" data-manbao-cat="menu">${escapeHtml(t("manbaoBack"))}</button>
     <h3 class="lt-cat-title">${escapeHtml(t("manbaoCatAbout"))}</h3>
