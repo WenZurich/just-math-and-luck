@@ -1500,18 +1500,38 @@ async function main() {
   if (!/import\("\.\/lookup\.js"\)/.test(mainSrc)) {
     fail("main.js should lazy-import lookup.js");
   } else ok("lookup.js lazy-imported in main.js");
-  // Load speed (2026-10-31): 查股/選擇權/財報日/SOXL/台指期 logic ships as separate chunks.
+  // Load speed (2026-12-20): all 11 non-今日 route views + route CSS ship as on-demand chunks.
   {
     const shellsSrc = fs.readFileSync(path.join(ROOT, "src/section-shells.js"), "utf8");
     let lazyBad = 0;
-    for (const [f, N] of [["lookup", "Lookup"], ["options", "Options"], ["earnings", "Earnings"], ["soxl", "Soxl"], ["txf", "Txf"]]) {
+    const lazyRoutes = [
+      ["lookup", "Lookup"],
+      ["options", "Options"],
+      ["earnings", "Earnings"],
+      ["soxl", "Soxl"],
+      ["txf", "Txf"],
+      ["strategies", "Strategies"],
+      ["research", "Research"],
+      ["podcasts", "Podcasts"],
+      ["letters", "Letters"],
+      ["manbao", "Manbao"],
+    ];
+    for (const [f, N] of lazyRoutes) {
       if (new RegExp(`from ["']\\./${f}\\.js["']`).test(mainSrc)) { fail(`main.js must not statically import ${f}.js (keeps it out of the entry bundle)`); lazyBad++; }
-      if (!mainSrc.includes(`import("./${f}.js").then((mod) => mod.init${N}(`)) { fail(`LAZY_SECTIONS ${f} must import() its chunk`); lazyBad++; }
-      if (!shellsSrc.includes(`export function render${N}Section()`)) { fail(`section-shells.js missing render${N}Section`); lazyBad++; }
+      if (!mainSrc.includes(`import("./${f}.js")`) || !mainSrc.includes(`mod.init${N}(`)) { fail(`LAZY_SECTIONS ${f} must import() its chunk`); lazyBad++; }
+      if (!shellsSrc.includes(`export function render${N}Section(`)) { fail(`section-shells.js missing render${N}Section`); lazyBad++; }
       const modSrc = fs.readFileSync(path.join(ROOT, `src/${f}.js`), "utf8");
       if (!modSrc.includes(`export { render${N}Section } from "./section-shells.js"`)) { fail(`${f}.js should re-export render${N}Section`); lazyBad++; }
     }
-    if (!lazyBad) ok("查股/選擇權/財報日/SOXL/台指期 load as on-demand chunks; shells stay in entry");
+    for (const pf of ["paper", "paper-derivatives"]) {
+      if (new RegExp(`from ["']\\./${pf}\\.js["']`).test(mainSrc)) { fail(`main.js must not statically import ${pf}.js (keeps it out of the entry bundle)`); lazyBad++; }
+      if (!mainSrc.includes(`import("./${pf}.js")`)) { fail(`LAZY_SECTIONS paper must import() ${pf}.js`); lazyBad++; }
+    }
+    if (!shellsSrc.includes("export function renderPaperShell()")) { fail("section-shells.js missing renderPaperShell"); lazyBad++; }
+    for (const css of ["strategies", "research", "options", "earnings", "lookup", "soxl", "txf", "podcasts", "letters"]) {
+      if (new RegExp(`^import ["']\\./${css}\\.css["'];`, "m").test(mainSrc)) { fail(`main.js must not statically import ${css}.css (split into lazy route chunk)`); lazyBad++; }
+    }
+    if (!lazyBad) ok("all 11 non-今日 routes (JS + route CSS + paper-portfolio.json) load on demand; shells stay in entry");
   }
   if (!fs.existsSync(path.join(ROOT, "src/lookup.js")) || !fs.existsSync(path.join(ROOT, "src/lookup.css"))) {
     fail("src/lookup.js or lookup.css missing");
@@ -1704,9 +1724,11 @@ async function main() {
     if (!/rel="preload" href="%BASE_URL%data\/latest\.json" as="fetch" crossorigin="anonymous"/.test(htmlSrc)) {
       fail("index.html should preload data/latest.json (as=fetch, crossorigin=anonymous)");
     } else ok("index.html preloads latest.json");
-    if (!/const paperP = loadPaperPortfolio\(\);[\s\S]{0,200}await fetch\(DATA_URL\)/.test(mainSrc)) {
-      fail("main(): paper ledger should be requested in parallel with latest.json");
-    } else ok("main(): paper ledger fetched in parallel with picks");
+    if (!/const corpP = loadCorporateActions\(\);[\s\S]{0,200}await fetch\(DATA_URL\)/.test(mainSrc)) {
+      fail("main(): corporate-actions.json should be requested in parallel with latest.json");
+    } else if (/const paperP = loadPaperPortfolio\(\)/.test(mainSrc)) {
+      fail("main(): paper-portfolio.json (307KB) must be deferred until #paper is visited");
+    } else ok("main(): corporate-actions (2.3KB) fetched in parallel with picks; 307KB paper-portfolio deferred to #paper");
     if (!/Promise\.allSettled\(\[\s*initUsMacroStrip[\s\S]{0,120}initTwMacroStrip/.test(mainSrc)) {
       fail("mountUi: 美股大事 + 台股大事 strips should init in parallel");
     } else ok("mountUi: macro strips init in parallel");
@@ -1723,9 +1745,9 @@ async function main() {
         fail("mountUi: current section must mount before/without waiting on macro strips");
       } else ok("mountUi: current section mounts without waiting on macro strips");
       if (/initPaperDerivatives\(/.test(mu)) fail("mountUi: paper derivatives overlay should be a lazy 模擬 section, not eager");
-      else if (!/\bpaper:\s*\(\)\s*=>\s*\{[\s\S]{0,240}initPaperDerivatives\(app, cachedPaper\)/.test(mount + mainSrc.slice(mainSrc.indexOf("const LAZY_SECTIONS")))) {
+      else if (!/\bpaper:\s*\(\)\s*=>[\s\S]{0,800}initPaperDerivatives\(app, cachedPaper\)/.test(mount + mainSrc.slice(mainSrc.indexOf("const LAZY_SECTIONS")))) {
         fail("LAZY_SECTIONS.paper should mount initPaperDerivatives(app, cachedPaper)");
-      } else ok("模擬 derivatives overlay mounts lazily with the 模擬 view");
+      } else ok("模擬 ledger + derivatives overlay mount lazily with the 模擬 view");
       const warm = mainSrc.slice(mainSrc.indexOf("function scheduleIdleWarmup"), mainSrc.indexOf("function scheduleIdleWarmup") + 300);
       if (/"paper"/.test(warm)) fail("idle warm-up should not prefetch the 模擬 derivatives JSON on 今日");
     }
@@ -1950,7 +1972,7 @@ async function main() {
         const tr = mainSrcD.slice(mainSrcD.indexOf("function tableRows("), mainSrcD.indexOf("function renderListHeaders("));
         const delRowTr = (tr.match(/<tr class="pick-row--delisted">[\s\S]*?<\/tr>/) || [""])[0];
         const delCard = (tr.match(/<div class="list-card list-card--delisted">[\s\S]*?pickDelistedNote\(/) || [""])[0];
-        if (!/function buildPickDelisted\(/.test(mainSrcD) || !/pickDelisted = buildPickDelisted\(paper, data\.asOf\)/.test(mainSrcD)) fail("main.js should build the delisted-pick map from corporate-actions (paper.corporateActions)");
+        if (!/function buildPickDelisted\(/.test(mainSrcD) || !/pickDelisted = buildPickDelisted\(corpActions, data\.asOf\)/.test(mainSrcD)) fail("main.js should build the delisted-pick map from corporate-actions.json");
         else if ((tr.match(/return liveFirst\(list\)/g) || []).length !== 2) fail("tableRows + mobileCards should both sort delisted picks last (liveFirst)");
         else if (!delRowTr || !delCard || /data-lq/.test(delRowTr) || /data-lq/.test(delCard)) fail("delisted pick rows/cards must exist and must not carry data-lq (no live quote for a delisted ticker)");
         else if (missD.length) fail(`delisted-pick i18n keys missing: ${missD.join(", ")}`);

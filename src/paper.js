@@ -736,6 +736,8 @@ function heldFor(hq, market, asOfDate, ca) {
   };
 }
 
+export { renderPaperShell } from "./section-shells.js";
+
 export function renderPaperSection(paper) {
   if (!paper || !paper.books) {
     return `

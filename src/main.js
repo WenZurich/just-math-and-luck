@@ -9,40 +9,23 @@ import {
   onLangChange,
   i18nReady,
 } from "./i18n.js";
-import {
-  renderPaperSection,
-  bindPaperTabs,
-  loadPaperPortfolio,
-} from "./paper.js";
-import { initPaperDerivatives } from "./paper-derivatives.js";
 import { whyListHtml, whyPoints, riskPoints } from "./why-plain.js";
 import { nyToday, pickEarningsInfo, pickEarningsDateLabel } from "./pick-earnings.js";
-import "./strategies.css";
-import {
-  renderStrategiesSection,
-  initStrategies,
-} from "./strategies.js";
 import { renderLogicSection, renderRegimeStrip } from "./logic.js";
-// 查股/選擇權/財報日/SOXL/台指期: shells from the entry bundle, logic chunks via import() on first visit.
+// All 11 non-今日 routes: static shells from entry bundle, logic + route CSS via import() on first visit.
 import {
   renderLookupSection,
   renderOptionsSection,
   renderEarningsSection,
   renderSoxlSection,
   renderTxfSection,
-} from "./section-shells.js";
-import "./research.css";
-import {
+  renderStrategiesSection,
   renderResearchSection,
-  initResearch,
-  setResearchCategory,
-  normalizeResearchCategory,
-} from "./research.js";
-import "./options.css";
-import "./earnings.css";
-import "./lookup.css";
-import "./soxl.css";
-import "./txf.css";
+  renderPodcastsSection,
+  renderLettersSection,
+  renderManbaoSection,
+  renderPaperShell,
+} from "./section-shells.js";
 import { startLiveQuotes, stopLiveQuotes, repaintLiveQuotes } from "./live-quotes.js";
 import { initTablistA11y } from "./a11y-tabs.js";
 import {
@@ -53,27 +36,6 @@ import {
   renderTwMacroStripSlot,
   initTwMacroStrip,
 } from "./tw-macro.js";
-import "./podcasts.css";
-import {
-  renderPodcastsSection,
-  initPodcasts,
-  setPodcastCategory,
-  normalizePodcastCategory,
-} from "./podcasts.js";
-import "./letters.css";
-import {
-  renderLettersSection,
-  initLetters,
-  setLettersCategory,
-  normalizeLettersCategory,
-} from "./letters.js";
-import {
-
-  renderManbaoSection,
-  initManbao,
-  setManbaoCategory,
-  normalizeManbaoCategory,
-} from "./manbao.js";
 
 
 /** Archive notes end with「以 asOf 為準」(field-name jargon); the note already leads with the fetch time. */
@@ -84,6 +46,7 @@ const DATA_URL = "./data/latest.json";
 const TAIPEI_FX_URL = "./data/usd-twd-taipei.json";
 const TW_INDEX_CLOSES_URL = "./data/tw-index-closes.json";
 const PICK_EARNINGS_URL = "./data/us-picks-earnings.json";
+const CORPORATE_ACTIONS_URL = "./data/corporate-actions.json";
 
 /** Taiwan convention: 紅漲綠跌 */
 function pctClass(n) {
@@ -409,14 +372,25 @@ function taipeiDay(iso) {
   }
 }
 
-function buildPickDelisted(paper, asOf) {
+function buildPickDelisted(source, asOf) {
   const day = taipeiDay(asOf);
   const m = new Map();
-  for (const a of paper?.corporateActions?.actions || []) {
+  const list = source?.corporateActions?.actions || source?.actions || [];
+  for (const a of list) {
     const from = a.suspendedFrom || a.lastTradingDate;
     if (a?.ticker && from && day && day >= from) m.set(String(a.ticker).toUpperCase(), a);
   }
   return m;
+}
+
+async function loadCorporateActions() {
+  try {
+    const r = await fetch(CORPORATE_ACTIONS_URL);
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  }
 }
 
 function delistedOfPick(s) {
@@ -846,9 +820,6 @@ function parseHashRoute() {
   const view = HASH_ALIASES[key] || HASH_ALIASES[first] || "today";
   const parts = decoded.slice(1);
   let sub = parts[0] || null;
-  if (view === "podcasts" && sub) {
-    sub = normalizePodcastCategory(sub);
-  }
   let letterYear = null;
   if (view === "letters") {
     const yearSeg = parts.find((p) => /^\d{4}$/.test(p));
@@ -856,15 +827,13 @@ function parseHashRoute() {
     if (wantsSpecial) letterYear = "special";
     else if (yearSeg) letterYear = yearSeg;
     const catSrc = wantsSpecial ? "special" : yearSeg || sub;
-    if (catSrc) sub = normalizeLettersCategory(catSrc);
+    if (catSrc) sub = catSrc;
   }
-  if (view === "manbao" && sub) sub = normalizeManbaoCategory(sub);
   if (view === "research" && sub) {
     // shelf deep-link: #research/shelf/<id>
     if (sub.toLowerCase() === "shelf" && parts[1]) {
       return { view, sub: "menu", shelf: parts[1], parts };
     }
-    sub = normalizeResearchCategory(sub);
   }
   return { view, sub, parts, shelf: null, letterYear };
 }
@@ -940,14 +909,14 @@ function renderMobileBottomNav() {
     </div>`;
 }
 
-function renderApp(data, paper) {
+function renderApp(data, corpActions) {
   const top5 = data.top5 || [];
   const us = data.us || [];
   const tw = data.tw || [];
   const disclaimer = escapeHtml(t("disclaimer"));
   const headers = renderListHeaders();
   const logoUrl = `${import.meta.env.BASE_URL}logo.svg?v=5`;
-  pickDelisted = buildPickDelisted(paper, data.asOf);
+  pickDelisted = buildPickDelisted(corpActions, data.asOf);
 
   return `
     <a class="skip-link" href="#main-content">${escapeHtml(t("skipToContent"))}</a>
@@ -1091,7 +1060,7 @@ function renderApp(data, paper) {
 
       <div class="view" id="view-paper" data-view="paper" hidden>
         <span id="paper" class="view-anchor" tabindex="-1"></span>
-        ${renderPaperSection(paper)}
+        <div id="paper-root">${renderPaperShell()}</div>
       </div>
     </main>
 
@@ -1266,19 +1235,22 @@ function bindAppNav(root) {
 function applyCategoryRoute(route) {
   if (!route) return;
   if (route.view === "podcasts") {
-    setPodcastCategory(route.sub || "menu", { syncUrl: false });
+    sectionMods.get("podcasts")?.setPodcastCategory?.(route.sub || "menu", { syncUrl: false });
   }
   if (route.view === "research") {
-    setResearchCategory(route.sub || "menu", {
+    sectionMods.get("research")?.setResearchCategory?.(route.sub || "menu", {
       syncUrl: false,
       shelf: route.shelf || null,
     });
   }
   if (route.view === "letters") {
-    setLettersCategory(route.sub || "menu", { syncUrl: false, year: route.letterYear });
+    sectionMods.get("letters")?.setLettersCategory?.(route.sub || "menu", {
+      syncUrl: false,
+      year: route.letterYear,
+    });
   }
   if (route.view === "manbao") {
-    setManbaoCategory(route.sub || "menu", { syncUrl: false });
+    sectionMods.get("manbao")?.setManbaoCategory?.(route.sub || "menu", { syncUrl: false });
   }
 }
 
@@ -1370,12 +1342,12 @@ function bindTabs(root) {
 
 /** Cached fetch for lang re-render without reload */
 let cachedData = null;
+let cachedCorporateActions = null;
 let cachedPaper = null;
 async function mountUi(app) {
   const data = cachedData;
-  const paper = cachedPaper;
   const viewBefore = parseViewFromHash();
-  app.innerHTML = renderApp(data, paper);
+  app.innerHTML = renderApp(data, cachedCorporateActions);
   sectionInits = new Map(); // fresh DOM → sections mount again on demand
   document.title = t("siteTitle");
   applyDocumentLang();
@@ -1389,7 +1361,6 @@ async function mountUi(app) {
   bindWhyAll(app);
   bindMarketMarquee(app);
   bindMarqueeToggle(app);
-  bindPaperTabs(app);
   bindLangSwitcher(app);
   // Load speed: the 美股大事 / 台股大事 strips fetch their own small JSON into
   // their own DOM slot. Start them, but do NOT make the page being opened wait
@@ -1418,41 +1389,85 @@ async function mountUi(app) {
  * Category/shelf from the URL are passed through on that first init.
  */
 let sectionInits = new Map();
+const sectionMods = new Map();
 const LAZY_SECTIONS = {
-  strategies: () => initStrategies("#xq-root"),
+  strategies: () =>
+    Promise.all([import("./strategies.css"), import("./strategies.js")]).then(([, mod]) =>
+      mod.initStrategies("#xq-root"),
+    ),
   research: (r) =>
-    initResearch("#rl-root", undefined, {
-      category: r.view === "research" ? r.sub || "menu" : "menu",
-      shelf: r.view === "research" ? r.shelf : null,
-      syncUrl: false,
+    Promise.all([import("./research.css"), import("./research.js")]).then(([, mod]) => {
+      sectionMods.set("research", mod);
+      return mod.initResearch("#rl-root", undefined, {
+        category: r.view === "research" ? r.sub || "menu" : "menu",
+        shelf: r.view === "research" ? r.shelf : null,
+        syncUrl: false,
+      });
     }),
-  options: () => import("./options.js").then((mod) => mod.initOptions("#uo-root")),
-  earnings: () => import("./earnings.js").then((mod) => mod.initEarnings("#er-root")),
-  lookup: () => import("./lookup.js").then((mod) => mod.initLookup("#lk-root")),
-  soxl: () => import("./soxl.js").then((mod) => mod.initSoxl("#sx-root")),
-  txf: () => import("./txf.js").then((mod) => mod.initTxf("#txf-root")),
+  options: () =>
+    Promise.all([import("./options.css"), import("./options.js")]).then(([, mod]) =>
+      mod.initOptions("#uo-root"),
+    ),
+  earnings: () =>
+    Promise.all([import("./earnings.css"), import("./earnings.js")]).then(([, mod]) =>
+      mod.initEarnings("#er-root"),
+    ),
+  lookup: () =>
+    Promise.all([import("./lookup.css"), import("./lookup.js")]).then(([, mod]) =>
+      mod.initLookup("#lk-root"),
+    ),
+  soxl: () =>
+    Promise.all([import("./soxl.css"), import("./soxl.js")]).then(([, mod]) =>
+      mod.initSoxl("#sx-root"),
+    ),
+  txf: () =>
+    Promise.all([import("./txf.css"), import("./txf.js")]).then(([, mod]) =>
+      mod.initTxf("#txf-root"),
+    ),
   podcasts: (r) =>
-    initPodcasts("#pc-root", {
-      category: r.view === "podcasts" ? r.sub || "menu" : "menu",
-      syncUrl: false,
+    Promise.all([import("./podcasts.css"), import("./podcasts.js")]).then(([, mod]) => {
+      sectionMods.set("podcasts", mod);
+      return mod.initPodcasts("#pc-root", {
+        category: r.view === "podcasts" ? r.sub || "menu" : "menu",
+        syncUrl: false,
+      });
     }),
   letters: (r) =>
-    initLetters("#lt-root", {
-      category: r.view === "letters" ? r.sub || "menu" : "menu",
-      year: r.view === "letters" ? r.letterYear : undefined,
-      syncUrl: false,
-    }),
+    Promise.all([import("./podcasts.css"), import("./letters.css"), import("./letters.js")]).then(
+      ([, , mod]) => {
+        sectionMods.set("letters", mod);
+        return mod.initLetters("#lt-root", {
+          category: r.view === "letters" ? r.sub || "menu" : "menu",
+          year: r.view === "letters" ? r.letterYear : undefined,
+          syncUrl: false,
+        });
+      },
+    ),
   manbao: (r) =>
-    initManbao("#mb-root", {
-      category: r.view === "manbao" ? r.sub || "menu" : "menu",
-      syncUrl: false,
-    }),
-  // 模擬: the ledger itself renders with the page; only the 台指期／選擇權 derivatives
-  // overlay (us-options-snapshot + txf-desk + paper-derivatives JSON) waits for the view.
-  paper: () => {
-    const app = document.getElementById("app");
-    return app && cachedPaper ? initPaperDerivatives(app, cachedPaper) : null;
-  },
+    Promise.all([import("./podcasts.css"), import("./letters.css"), import("./manbao.js")]).then(
+      ([, , mod]) => {
+        sectionMods.set("manbao", mod);
+        return mod.initManbao("#mb-root", {
+          category: r.view === "manbao" ? r.sub || "menu" : "menu",
+          syncUrl: false,
+        });
+      },
+    ),
+  // 模擬: defer 307KB paper-portfolio.json + paper.js + paper-derivatives.js until #paper is visited.
+  paper: () =>
+    Promise.all([import("./paper.js"), import("./paper-derivatives.js")]).then(
+      async ([paperMod, derivMod]) => {
+        if (!cachedPaper) cachedPaper = await paperMod.loadPaperPortfolio();
+        const app = document.getElementById("app");
+        const host = document.getElementById("paper-root");
+        if (host) {
+          host.innerHTML = paperMod.renderPaperSection(cachedPaper);
+          paperMod.bindPaperTabs(host);
+          initTablistA11y();
+        }
+        return app && cachedPaper ? derivMod.initPaperDerivatives(app, cachedPaper) : null;
+      },
+    ),
 };
 
 function ensureSection(viewId, route = null) {
@@ -1576,19 +1591,18 @@ async function main() {
   const loading = document.getElementById("loading");
   if (loading) loading.textContent = t("loading");
   try {
-    // Load speed: picks, 台北收匯率 and the paper ledger are independent files —
-    // request them together (index.html also preloads latest.json) instead of
-    // waiting for latest.json before asking for the paper book.
+    // Load speed: picks, 台北收匯率 and corporate-actions (2.3KB) are independent files —
+    // request them together; 307KB paper-portfolio.json waits until #paper is opened.
     const fxP = loadTaipeiFx();
     const twCloseP = loadTwIndexCloses();
-    const paperP = loadPaperPortfolio();
+    const corpP = loadCorporateActions();
     const pickEarnP = loadPickEarnings();
     const res = await fetch(DATA_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedData = await res.json();
     mergeTaipeiFx(cachedData, await fxP);
     mergeTwIndexCloses(cachedData, await twCloseP);
-    cachedPaper = await paperP;
+    cachedCorporateActions = await corpP;
     setPickEarnings(await pickEarnP);
     await langReady;
     applyDocumentLang();

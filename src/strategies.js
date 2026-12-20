@@ -579,21 +579,7 @@ export function renderStrategyPanel(strategy, data, marketFilter = "TW") {
   `;
 }
 
-export function renderStrategiesSection(placeholder = true) {
-  return `
-    <section class="section xq-section" id="strategies">
-      <h2 class="section-title">${term("strategyScreen", t("strategyScreen"))}</h2>
-      <p class="view-lead-tight">${escapeHtml(t("strategyLead"))}</p>
-      <div id="xq-root" class="xq-root" aria-label="${escapeHtml(t("strategyScreen"))}">
-        ${
-          placeholder
-            ? `<p class="xq-loading">${escapeHtml(t("strategyLoading"))}</p>`
-            : ""
-        }
-      </div>
-    </section>
-  `;
-}
+export { renderStrategiesSection } from "./section-shells.js";
 
 export async function loadStrategyScreener(url = DATA_URL) {
   const res = await fetch(url, { cache: "no-cache" });

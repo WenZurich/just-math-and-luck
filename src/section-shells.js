@@ -1,11 +1,11 @@
 /**
- * Section shells (load speed, 2026-10-31).
- * The static header/disclaimer/root markup for 查股, 選擇權, 財報日, SOXL and 台指期 lives here so
- * main.js can paint every view's shell from the entry bundle, while the heavy logic modules
- * (lookup.js, options.js, earnings.js, soxl.js, txf.js) load as separate chunks on first visit.
+ * Section shells (load speed, 2026-10-31; expanded to all 11 lazy routes, 2026-12-20).
+ * The static header/disclaimer/root markup for every non-今日 route lives here so main.js can
+ * paint every view's shell from the entry bundle, while heavy logic modules + route CSS load
+ * as separate chunks on first visit.
  * Markup is moved verbatim; each module re-exports its render function for tests/back-compat.
  */
-import { escapeHtml } from "./glossary.js";
+import { term, escapeHtml } from "./glossary.js";
 import { t } from "./i18n.js";
 
 export function renderLookupSection() {
@@ -88,5 +88,79 @@ export function renderTxfSection() {
       <div id="txf-root" class="txf-root">
         <p class="txf-loading">${escapeHtml(t("loading"))}</p>
       </div>
+    </section>`;
+}
+
+export function renderStrategiesSection(placeholder = true) {
+  return `
+    <section class="section xq-section" id="strategies">
+      <h2 class="section-title">${term("strategyScreen", t("strategyScreen"))}</h2>
+      <p class="view-lead-tight">${escapeHtml(t("strategyLead"))}</p>
+      <div id="xq-root" class="xq-root" aria-label="${escapeHtml(t("strategyScreen"))}">
+        ${
+          placeholder
+            ? `<p class="xq-loading">${escapeHtml(t("strategyLoading"))}</p>`
+            : ""
+        }
+      </div>
+    </section>
+  `;
+}
+
+export function renderResearchSection(placeholder = true) {
+  return `
+    <section class="section research-section" aria-labelledby="research-heading">
+      <header class="view-header view-header-tight">
+        <h2 class="view-title" id="research-heading">${escapeHtml(t("researchTitle"))}</h2>
+        <p class="view-lead view-lead-tight">${escapeHtml(t("researchLead"))}</p>
+      </header>
+      <p class="rl-banner" role="note">${escapeHtml(t("researchMathGateBanner"))}</p>
+      <div id="rl-root" class="rl-root" data-placeholder="${placeholder ? "1" : "0"}">
+        <p class="rl-loading">${escapeHtml(t("loading"))}</p>
+      </div>
+    </section>`;
+}
+
+export function renderPodcastsSection() {
+  return `
+    <section class="section podcasts-section" aria-label="${escapeHtml(t("podcastsTitle"))}">
+      <header class="view-header">
+        <h2 class="view-title">${escapeHtml(t("podcastsTitle"))}</h2>
+        <p class="view-lead">${escapeHtml(t("podcastsLead"))}</p>
+      </header>
+      <p class="pc-disclaimer" role="note">${escapeHtml(t("podcastsDisclaimer"))}</p>
+      <div id="pc-root" class="pc-root"></div>
+    </section>`;
+}
+
+export function renderLettersSection() {
+  return `
+    <section class="section letters-section" aria-label="${escapeHtml(t("lettersTitle"))}">
+      <header class="view-header">
+        <h2 class="view-title">${escapeHtml(t("lettersTitle"))}</h2>
+        <p class="view-lead">${escapeHtml(t("lettersLead"))}</p>
+      </header>
+      <p class="pc-disclaimer" role="note">${escapeHtml(t("lettersDisclaimer"))}</p>
+      <div id="lt-root"><div id="lt-host"></div></div>
+    </section>`;
+}
+
+export function renderManbaoSection() {
+  return `
+    <section class="section manbao-section" aria-label="${escapeHtml(t("manbaoTitle"))}">
+      <header class="view-header">
+        <h2 class="view-title">${escapeHtml(t("manbaoTitle"))}</h2>
+        <p class="view-lead">${escapeHtml(t("manbaoLead"))}</p>
+      </header>
+      <p class="pc-disclaimer" role="note">${escapeHtml(t("manbaoDisclaimer"))}</p>
+      <div id="mb-root"><div id="mb-host"></div></div>
+    </section>`;
+}
+
+export function renderPaperShell() {
+  return `
+    <section class="section paper-section">
+      <h2 class="section-title">${term("paperTrade", t("paper"))}</h2>
+      <p class="paper-loading">${escapeHtml(t("loading"))}</p>
     </section>`;
 }

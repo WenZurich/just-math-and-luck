@@ -376,17 +376,7 @@ function paintPodcasts(root, catId, { syncUrl = true } = {}) {
   if (panel && SHOW_LOADERS[cat]) mountShow(root, cat, panel);
 }
 
-export function renderPodcastsSection() {
-  return `
-    <section class="section podcasts-section" aria-label="${escapeHtml(t("podcastsTitle"))}">
-      <header class="view-header">
-        <h2 class="view-title">${escapeHtml(t("podcastsTitle"))}</h2>
-        <p class="view-lead">${escapeHtml(t("podcastsLead"))}</p>
-      </header>
-      <p class="pc-disclaimer" role="note">${escapeHtml(t("podcastsDisclaimer"))}</p>
-      <div id="pc-root" class="pc-root"></div>
-    </section>`;
-}
+export { renderPodcastsSection } from "./section-shells.js";
 
 export function setPodcastCategory(raw, { syncUrl = true } = {}) {
   if (!podcastRootEl) return { ok: false, reason: "missing-root" };

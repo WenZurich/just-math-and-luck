@@ -184,17 +184,7 @@ function paint() {
   });
 }
 
-export function renderManbaoSection() {
-  return `
-    <section class="section manbao-section" aria-label="${escapeHtml(t("manbaoTitle"))}">
-      <header class="view-header">
-        <h2 class="view-title">${escapeHtml(t("manbaoTitle"))}</h2>
-        <p class="view-lead">${escapeHtml(t("manbaoLead"))}</p>
-      </header>
-      <p class="pc-disclaimer" role="note">${escapeHtml(t("manbaoDisclaimer"))}</p>
-      <div id="mb-root"><div id="mb-host"></div></div>
-    </section>`;
-}
+export { renderManbaoSection } from "./section-shells.js";
 
 export async function initManbao(selector, { category = "menu", syncUrl = false } = {}) {
   rootEl = document.querySelector(selector);

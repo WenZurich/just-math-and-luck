@@ -296,19 +296,7 @@ function bindMoreButtons(root) {
   });
 }
 
-export function renderResearchSection(placeholder = true) {
-  return `
-    <section class="section research-section" aria-labelledby="research-heading">
-      <header class="view-header view-header-tight">
-        <h2 class="view-title" id="research-heading">${escapeHtml(t("researchTitle"))}</h2>
-        <p class="view-lead view-lead-tight">${escapeHtml(t("researchLead"))}</p>
-      </header>
-      <p class="rl-banner" role="note">${escapeHtml(t("researchMathGateBanner"))}</p>
-      <div id="rl-root" class="rl-root" data-placeholder="${placeholder ? "1" : "0"}">
-        <p class="rl-loading">${escapeHtml(t("loading"))}</p>
-      </div>
-    </section>`;
-}
+export { renderResearchSection } from "./section-shells.js";
 
 function filterItems(items, { market, type, shelf, status, candidate }) {
   return items.filter((it) => {

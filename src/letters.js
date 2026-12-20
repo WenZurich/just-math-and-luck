@@ -208,17 +208,7 @@ function paint() {
   });
 }
 
-export function renderLettersSection() {
-  return `
-    <section class="section letters-section" aria-label="${escapeHtml(t("lettersTitle"))}">
-      <header class="view-header">
-        <h2 class="view-title">${escapeHtml(t("lettersTitle"))}</h2>
-        <p class="view-lead">${escapeHtml(t("lettersLead"))}</p>
-      </header>
-      <p class="pc-disclaimer" role="note">${escapeHtml(t("lettersDisclaimer"))}</p>
-      <div id="lt-root"><div id="lt-host"></div></div>
-    </section>`;
-}
+export { renderLettersSection } from "./section-shells.js";
 
 export async function initLetters(selector, { category = "menu", year, syncUrl = false } = {}) {
   rootEl = document.querySelector(selector);
