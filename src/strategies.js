@@ -414,7 +414,7 @@ function renderHits(strategy, marketFilter = "TW") {
 
   const cols = metricColumns(strategy.id);
   const head = cols
-    .map((c) => `<th>${c.rawLabel ? c.label : escapeHtml(c.label)}</th>`)
+    .map((c) => `<th scope="col">${c.rawLabel ? c.label : escapeHtml(c.label)}</th>`)
     .join("");
   const body = hits
     .map((h) => {
@@ -465,7 +465,7 @@ function renderHits(strategy, marketFilter = "TW") {
       <h5 class="xq-market-title">${mktLabel}（${hits.length}）</h5>
       <div class="table-wrap xq-table-wrap">
         <table class="stock-table xq-table">
-          <thead><tr><th>代碼</th><th>名稱</th>${head}</tr></thead>
+          <thead><tr><th scope="col">代碼</th><th scope="col">名稱</th>${head}</tr></thead>
           <tbody>${body}</tbody>
         </table>
       </div>

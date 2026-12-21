@@ -895,7 +895,7 @@ function renderMobileBottomNav() {
       ${moreBtn}
     </nav>
     <div id="nav-more-sheet" class="nav-more-sheet" hidden>
-      <button type="button" class="nav-more-backdrop" data-more-close aria-label="${escapeHtml(t("navMoreClose"))}"></button>
+      <button type="button" class="nav-more-backdrop" data-more-close tabindex="-1" aria-label="${escapeHtml(t("navMoreClose"))}"></button>
       <div class="nav-more-panel" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("navMore"))}">
         <div class="nav-more-grabber" aria-hidden="true"></div>
         <div class="nav-more-head">
@@ -920,10 +920,11 @@ function renderApp(data, corpActions) {
 
   return `
     <a class="skip-link" href="#main-content">${escapeHtml(t("skipToContent"))}</a>
+    <div id="route-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <header class="site-chrome">
       <div class="chrome-row">
         <div class="chrome-brand">
-          <img class="brand-mark" src="${logoUrl}" width="40" height="40" alt="每日數學選股" decoding="async" />
+          <img class="brand-mark" src="${logoUrl}" width="40" height="40" alt="" decoding="async" />
           <div class="brand-text">
             <h1>${escapeHtml(t("siteTitle"))}</h1>
             <p class="brand-meta"><span id="brand-asof">${escapeHtml(t("dataAsOf"))} ${fmtAsOf(data.asOf)}</span><span id="lq-live-suffix" class="lq-live-suffix" hidden aria-live="polite"></span></p>
@@ -1080,7 +1081,21 @@ function prefersReducedMotion() {
   }
 }
 
-function setMoreSheetOpen(root, open) {
+let moreSheetTrapHandler = null;
+
+function setMoreBackgroundInert(root, inert) {
+  root.querySelectorAll("header.site-chrome, #main-content, footer, .nav-bottom").forEach((el) => {
+    if (inert) {
+      el.setAttribute("inert", "");
+      el.inert = true;
+    } else {
+      el.removeAttribute("inert");
+      el.inert = false;
+    }
+  });
+}
+
+function setMoreSheetOpen(root, open, { restoreFocus = true } = {}) {
   const sheet = root.querySelector("#nav-more-sheet");
   const btn = root.querySelector("[data-nav-more]");
   if (!sheet || !btn) return;
@@ -1089,11 +1104,41 @@ function setMoreSheetOpen(root, open) {
     clearTimeout(moreSheetCloseTimer);
     moreSheetCloseTimer = null;
   }
+  if (moreSheetTrapHandler) {
+    window.removeEventListener("keydown", moreSheetTrapHandler);
+    moreSheetTrapHandler = null;
+  }
 
   if (open) {
     sheet.hidden = false;
+    setMoreBackgroundInert(root, true);
+    const panel = sheet.querySelector(".nav-more-panel");
+    const focusables = () => [...(panel?.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])') || [])];
+    moreSheetTrapHandler = (e) => {
+      if (e.key !== "Tab" || sheet.hidden) return;
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !panel.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !panel.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", moreSheetTrapHandler);
     // Two rAFs so display:flex paints before .is-open starts the slide/fade.
     requestAnimationFrame(() => {
+      if (!sheet.hidden) {
+        const target = panel?.querySelector('.nav-more-item[aria-current="page"]')
+          || panel?.querySelector(".nav-more-item")
+          || panel?.querySelector(".nav-more-close");
+        target?.focus?.({ preventScroll: true });
+      }
       requestAnimationFrame(() => {
         if (!sheet.hidden) sheet.classList.add("is-open");
       });
@@ -1107,6 +1152,10 @@ function setMoreSheetOpen(root, open) {
   sheet.classList.remove("is-open");
   btn.setAttribute("aria-expanded", "false");
   document.body.classList.remove("nav-more-open");
+  setMoreBackgroundInert(root, false);
+  if (wasVisible && restoreFocus) {
+    try { btn.focus({ preventScroll: true }); } catch { btn.focus(); }
+  }
   if (!wasVisible || prefersReducedMotion()) {
     sheet.hidden = true;
     return;
@@ -1160,8 +1209,11 @@ function showView(root, viewId, { updateHash = true, scrollTop = true } = {}) {
     el.classList.toggle("is-active", on);
   });
   setNavActive(root, id);
-  setMoreSheetOpen(root, false);
+  setMoreSheetOpen(root, false, { restoreFocus: false });
   syncDocumentTitle(id);
+  const viewLabel = getViews().find((v) => v.id === id)?.label || t("siteTitle");
+  const mainEl = root.querySelector("#main-content");
+  if (mainEl) mainEl.setAttribute("aria-label", viewLabel);
   if (updateHash) {
     const next = `#${id}`;
     if (location.hash !== next) {
@@ -1169,6 +1221,8 @@ function showView(root, viewId, { updateHash = true, scrollTop = true } = {}) {
     }
   }
   if (scrollTop) {
+    const announcer = root.querySelector("#route-announcer");
+    if (announcer) announcer.textContent = viewLabel;
     window.scrollTo(0, 0);
     // Keyboard / SR: after SPA nav, land in main (pairs with skip-link).
     focusMainContent(root);
@@ -1270,11 +1324,11 @@ function applyMarqueeStatic(on) {
 const MARQUEE_ICON_PAUSE = '<svg class="marquee-toggle-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><rect x="3.5" y="3" width="3" height="10" rx="1"/><rect x="9.5" y="3" width="3" height="10" rx="1"/></svg>';
 const MARQUEE_ICON_PLAY = '<svg class="marquee-toggle-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .92.5l8.1-5.2a.6.6 0 0 0 0-1L5.42 2.3a.6.6 0 0 0-.92.5z"/></svg>';
 function marqueeToggleInner(isStatic) {
-  return `${isStatic ? MARQUEE_ICON_PLAY : MARQUEE_ICON_PAUSE}<span class="marquee-toggle-text">${escapeHtml(t(isStatic ? "marqueePlay" : "marqueePause"))}</span>`;
+  return `${isStatic ? MARQUEE_ICON_PLAY : MARQUEE_ICON_PAUSE}<span class="marquee-toggle-text">${escapeHtml(t(isStatic ? "marqueePlay" : "marqueePause"))}</span><span class="sr-only"> — ${escapeHtml(t(isStatic ? "marqueePlayHint" : "marqueePauseHint"))}</span>`;
 }
 function renderMarqueeToggle() {
   const isStatic = readMarqueeStatic();
-  return `<button type="button" class="marquee-toggle" data-marquee-toggle
+  return `<button type="button" class="marquee-toggle" data-marquee-toggle aria-pressed="${isStatic ? "true" : "false"}"
     title="${escapeHtml(t(isStatic ? "marqueePlayHint" : "marqueePauseHint"))}">${marqueeToggleInner(isStatic)}</button>`;
 }
 function bindMarqueeToggle(root) {
@@ -1286,6 +1340,7 @@ function bindMarqueeToggle(root) {
     const next = !document.documentElement.classList.contains("marquee-static");
     try { localStorage.setItem(MARQUEE_PREF_KEY, next ? "1" : "0"); } catch { /* private mode */ }
     applyMarqueeStatic(next);
+    btn.setAttribute("aria-pressed", next ? "true" : "false");
     btn.innerHTML = marqueeToggleInner(next);
     btn.title = t(next ? "marqueePlayHint" : "marqueePauseHint");
     if (next) document.querySelectorAll(".index-marquee").forEach((m) => { m.scrollLeft = 0; });

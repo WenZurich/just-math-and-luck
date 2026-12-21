@@ -415,13 +415,13 @@ function renderTradeTable(title, trades, currency, { showSessionRealized = false
         <table class="stock-table paper-table">
           <thead>
             <tr>
-              <th>${term("ticker", t("ticker"))}</th>
-              <th>${escapeHtml(t("name"))}</th>
-              <th>${escapeHtml(t("qty"))}</th>
-              <th>${escapeHtml(t("price"))}</th>
-              <th class="num">${escapeHtml(t("realizedPnl"))}</th>
-              <th>${escapeHtml(t("reason"))}</th>
-              <th>${escapeHtml(t("note"))}</th>
+              <th scope="col">${term("ticker", t("ticker"))}</th>
+              <th scope="col">${escapeHtml(t("name"))}</th>
+              <th scope="col">${escapeHtml(t("qty"))}</th>
+              <th scope="col">${escapeHtml(t("price"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("realizedPnl"))}</th>
+              <th scope="col">${escapeHtml(t("reason"))}</th>
+              <th scope="col">${escapeHtml(t("note"))}</th>
             </tr>
           </thead>
           <tbody>${tradeRows(trades, currency)}</tbody>
@@ -470,13 +470,13 @@ function renderTradeHistory(all, currency, asOfDate) {
           <table class="stock-table paper-table">
             <thead>
               <tr>
-                <th>${term("ticker", t("ticker"))}</th>
-                <th>${escapeHtml(t("name"))}</th>
-                <th>${escapeHtml(t("qty"))}</th>
-                <th>${escapeHtml(t("price"))}</th>
-                <th class="num">${escapeHtml(t("realizedPnl"))}</th>
-                <th>${escapeHtml(t("reason"))}</th>
-                <th>${escapeHtml(t("note"))}</th>
+                <th scope="col">${term("ticker", t("ticker"))}</th>
+                <th scope="col">${escapeHtml(t("name"))}</th>
+                <th scope="col">${escapeHtml(t("qty"))}</th>
+                <th scope="col">${escapeHtml(t("price"))}</th>
+                <th scope="col" class="num">${escapeHtml(t("realizedPnl"))}</th>
+                <th scope="col">${escapeHtml(t("reason"))}</th>
+                <th scope="col">${escapeHtml(t("note"))}</th>
               </tr>
             </thead>
             <tbody>${tradeRows(trades, currency)}</tbody>
@@ -599,17 +599,17 @@ function renderPosTable(positions, currency, positionsValue, held) {
         <table class="pos-table pos-table--cards">
           <thead>
             <tr>
-              <th class="pos-sym">${term("ticker", t("ticker"))}</th>
-              <th class="num">${escapeHtml(t("qty"))}</th>
-              <th class="num">${escapeHtml(t("mark"))}</th>
-              <th class="num">${escapeHtml(t("mktValue"))}</th>
-              <th class="num">${escapeHtml(t("dayPnl"))}</th>
-              <th class="num">${escapeHtml(t("dayPct"))}</th>
-              <th class="num">${escapeHtml(t("unrealizedPnl"))}</th>
-              <th class="num">${escapeHtml(t("unrealizedPct"))}</th>
-              <th class="num">${escapeHtml(t("costBasis"))}</th>
-              <th class="num">${escapeHtml(t("avgCost"))}</th>
-              <th class="num">${escapeHtml(t("weightPct"))}</th>
+              <th scope="col" class="pos-sym">${term("ticker", t("ticker"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("qty"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("mark"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("mktValue"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("dayPnl"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("dayPct"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("unrealizedPnl"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("unrealizedPct"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("costBasis"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("avgCost"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("weightPct"))}</th>
             </tr>
           </thead>
           <tbody>${positionRows(positions, currency, positionsValue, bookHeld)}</tbody>

@@ -1327,9 +1327,9 @@ function paintOfficialFilings(filings) {
         <div class="lk-ofil-table-wrap">
           <table class="lk-ofil-table">
             <thead><tr>
-              <th>${escapeHtml(t("lookupFilingForm"))}</th>
-              <th>${escapeHtml(t("lookupFilingDate"))}</th>
-              <th>${escapeHtml(t("lookupFilingDoc"))}</th>
+              <th scope="col">${escapeHtml(t("lookupFilingForm"))}</th>
+              <th scope="col">${escapeHtml(t("lookupFilingDate"))}</th>
+              <th scope="col">${escapeHtml(t("lookupFilingDoc"))}</th>
             </tr></thead>
             <tbody>${rows}</tbody>
           </table>

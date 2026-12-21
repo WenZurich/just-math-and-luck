@@ -169,13 +169,13 @@ function paintContracts(data) {
           <table class="txf-table">
             <thead>
               <tr>
-                <th>${escapeHtml(t("txfColMonth"))}</th>
-                <th>${escapeHtml(t("txfColLast"))}</th>
-                <th>${escapeHtml(t("txfColSettle"))}</th>
-                <th>${escapeHtml(t("txfColChange"))}</th>
-                <th>${escapeHtml(t("txfColVolume"))}</th>
-                <th>${escapeHtml(t("txfColOI"))}</th>
-                <th>${escapeHtml(t("txfColLTD"))}</th>
+                <th scope="col">${escapeHtml(t("txfColMonth"))}</th>
+                <th scope="col">${escapeHtml(t("txfColLast"))}</th>
+                <th scope="col">${escapeHtml(t("txfColSettle"))}</th>
+                <th scope="col">${escapeHtml(t("txfColChange"))}</th>
+                <th scope="col">${escapeHtml(t("txfColVolume"))}</th>
+                <th scope="col">${escapeHtml(t("txfColOI"))}</th>
+                <th scope="col">${escapeHtml(t("txfColLTD"))}</th>
               </tr>
             </thead>
             <tbody>${contractRows(b)}</tbody>
@@ -236,11 +236,11 @@ function paintInstitutional(data) {
             <table class="txf-table">
               <thead>
                 <tr>
-                  <th>${escapeHtml(t("txfColParty"))}</th>
-                  <th>${escapeHtml(t("txfColLongOI"))}</th>
-                  <th>${escapeHtml(t("txfColShortOI"))}</th>
-                  <th>${escapeHtml(t("txfColNetOI"))}</th>
-                  <th>${escapeHtml(t("txfColNetVol"))}</th>
+                  <th scope="col">${escapeHtml(t("txfColParty"))}</th>
+                  <th scope="col">${escapeHtml(t("txfColLongOI"))}</th>
+                  <th scope="col">${escapeHtml(t("txfColShortOI"))}</th>
+                  <th scope="col">${escapeHtml(t("txfColNetOI"))}</th>
+                  <th scope="col">${escapeHtml(t("txfColNetVol"))}</th>
                 </tr>
               </thead>
               <tbody>${rows}</tbody>

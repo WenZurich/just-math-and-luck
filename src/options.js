@@ -442,14 +442,14 @@ function paint(root, data, state) {
           <table class="stock-table uo-table">
             <thead>
               <tr>
-                <th>${escapeHtml(t("ticker"))}</th>
-                <th>${escapeHtml(t("optionsPe"))}</th>
-                <th>${escapeHtml(t("optionsPb"))}</th>
-                <th>${escapeHtml(t("optionsDebt"))}</th>
-                <th>${escapeHtml(t("optionsRoe"))}</th>
-                <th>${escapeHtml(t("optionsRevTrend"))}</th>
-                <th>${escapeHtml(t("optionsEarnTrend"))}</th>
-                <th>${escapeHtml(t("optionsGate"))}</th>
+                <th scope="col">${escapeHtml(t("ticker"))}</th>
+                <th scope="col">${escapeHtml(t("optionsPe"))}</th>
+                <th scope="col">${escapeHtml(t("optionsPb"))}</th>
+                <th scope="col">${escapeHtml(t("optionsDebt"))}</th>
+                <th scope="col">${escapeHtml(t("optionsRoe"))}</th>
+                <th scope="col">${escapeHtml(t("optionsRevTrend"))}</th>
+                <th scope="col">${escapeHtml(t("optionsEarnTrend"))}</th>
+                <th scope="col">${escapeHtml(t("optionsGate"))}</th>
               </tr>
             </thead>
             <tbody>

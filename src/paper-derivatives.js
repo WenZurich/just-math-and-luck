@@ -1064,13 +1064,13 @@ function renderDerivFills(trades, currency) {
         <table class="stock-table paper-table">
           <thead>
             <tr>
-              <th>${escapeHtml(t("tradeDate"))}</th>
-              <th>${escapeHtml(t("paperDerivContract"))}</th>
-              <th>${escapeHtml(t("buy"))}/${escapeHtml(t("sell"))}</th>
-              <th class="num">${escapeHtml(t("qty"))}</th>
-              <th class="num">${escapeHtml(t("price"))}</th>
-              <th class="num">${escapeHtml(t("realizedPnl"))}</th>
-              <th>${escapeHtml(t("note"))}</th>
+              <th scope="col">${escapeHtml(t("tradeDate"))}</th>
+              <th scope="col">${escapeHtml(t("paperDerivContract"))}</th>
+              <th scope="col">${escapeHtml(t("buy"))}/${escapeHtml(t("sell"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("qty"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("price"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("realizedPnl"))}</th>
+              <th scope="col">${escapeHtml(t("note"))}</th>
             </tr>
           </thead>
           <tbody>${body}</tbody>
@@ -1118,15 +1118,15 @@ export function renderDerivOverlay(market, paper, state, { optSnap, txf }) {
         <div class="pos-scroll" role="region" tabindex="0" aria-label="${escapeHtml(t("paperDerivContract"))}"${optPos.length ? "" : " hidden"}>
           <table class="pos-table deriv-table">
             <thead><tr>
-              <th>${escapeHtml(t("paperDerivContract"))}</th>
-              <th class="num">${escapeHtml(t("qty"))}</th>
-              <th class="num">${escapeHtml(t("avgCost"))}</th>
-              <th class="num">${escapeHtml(t("mark"))}</th>
-              <th class="num">${escapeHtml(t("mktValue"))}</th>
-              <th class="num">${escapeHtml(t("unrealizedPnl"))}</th>
-              <th class="num">${escapeHtml(t("paperDerivMarkSrc"))}</th>
-              <th class="num">asOf</th>
-              <th class="num">mult</th>
+              <th scope="col">${escapeHtml(t("paperDerivContract"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("qty"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("avgCost"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("mark"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("mktValue"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("unrealizedPnl"))}</th>
+              <th scope="col" class="num">${escapeHtml(t("paperDerivMarkSrc"))}</th>
+              <th scope="col" class="num">asOf</th>
+              <th scope="col" class="num">mult</th>
             </tr></thead>
             <tbody>${renderUsOptionRows(optPos, paper)}</tbody>
           </table>
@@ -1167,15 +1167,15 @@ export function renderDerivOverlay(market, paper, state, { optSnap, txf }) {
       <div class="pos-scroll" role="region" tabindex="0" aria-label="${escapeHtml(t("paperDerivContract"))}"${futPos.length ? "" : " hidden"}>
         <table class="pos-table deriv-table pos-table">
           <thead><tr>
-            <th>${escapeHtml(t("paperDerivContract"))}</th>
-            <th class="num">${escapeHtml(t("qty"))}</th>
-            <th class="num">${escapeHtml(t("avgCost"))}</th>
-            <th class="num">${escapeHtml(t("mark"))}</th>
-            <th class="num">${escapeHtml(t("unrealizedPnl"))}</th>
-            <th class="num">${escapeHtml(t("paperDerivMarginHold"))}</th>
-            <th class="num">mult</th>
-            <th class="num">${escapeHtml(t("paperDerivMarkSrc"))}</th>
-            <th class="num">${escapeHtml(t("paperDerivLastDay"))}</th>
+            <th scope="col">${escapeHtml(t("paperDerivContract"))}</th>
+            <th scope="col" class="num">${escapeHtml(t("qty"))}</th>
+            <th scope="col" class="num">${escapeHtml(t("avgCost"))}</th>
+            <th scope="col" class="num">${escapeHtml(t("mark"))}</th>
+            <th scope="col" class="num">${escapeHtml(t("unrealizedPnl"))}</th>
+            <th scope="col" class="num">${escapeHtml(t("paperDerivMarginHold"))}</th>
+            <th scope="col" class="num">mult</th>
+            <th scope="col" class="num">${escapeHtml(t("paperDerivMarkSrc"))}</th>
+            <th scope="col" class="num">${escapeHtml(t("paperDerivLastDay"))}</th>
           </tr></thead>
           <tbody>${renderTwFutRows(futPos)}</tbody>
         </table>

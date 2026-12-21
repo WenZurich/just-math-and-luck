@@ -3321,6 +3321,32 @@ async function main() {
     if (cerrs.length) fail(`letters & manbao menu cards: ${cerrs.join("; ")}`);
   }
 
+  // —— A11y (2026-12-21): modal focus trap/inert/restore, marquee aria-pressed, route-announcer, 100% <th scope="col"> ——
+  {
+    const aerrs = [];
+    try {
+      const mSrc = fs.readFileSync(path.join(ROOT, "src/main.js"), "utf8");
+      if (!mSrc.includes('class="nav-more-backdrop" data-more-close tabindex="-1"')) aerrs.push("nav-more-backdrop missing tabindex=-1");
+      if (!mSrc.includes("setMoreBackgroundInert") || !mSrc.includes("moreSheetTrapHandler")) aerrs.push("nav-more-sheet missing inert background or Tab focus trap");
+      if (!mSrc.includes('id="route-announcer"') || !mSrc.includes('aria-live="polite"')) aerrs.push("missing #route-announcer polite live region");
+      if (!mSrc.includes('mainEl.setAttribute("aria-label", viewLabel)')) aerrs.push("showView must sync #main-content aria-label");
+      if (!mSrc.includes('data-marquee-toggle aria-pressed=')) aerrs.push("marquee-toggle missing aria-pressed");
+      if (!mSrc.includes('alt="" decoding="async"')) aerrs.push("brand-mark decorative icon should use alt=\"\"");
+      // Verify 100% of <th> across src/*.js carry scope=
+      const srcDir = path.join(ROOT, "src");
+      for (const f of fs.readdirSync(srcDir).filter((x) => x.endsWith(".js"))) {
+        const s = fs.readFileSync(path.join(srcDir, f), "utf8");
+        const matches = s.match(/<th(\s+[^>]*?)?>/g) || [];
+        const bare = matches.filter((m) => !/\bscope=/.test(m));
+        if (bare.length) aerrs.push(`${f}: ${bare.length} <th> missing scope=`);
+      }
+      if (!aerrs.length) ok("a11y 2026-12-21: nav-more dialog focus trap/inert/restore, marquee aria-pressed, route-announcer + main aria-label, 100% <th scope=col>");
+    } catch (e) {
+      aerrs.push(e.message);
+    }
+    if (aerrs.length) fail(`a11y 2026-12-21: ${aerrs.join("; ")}`);
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }
