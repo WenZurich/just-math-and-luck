@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-18T09:10:00+08:00",
+    "updated": "2026-12-21T09:15:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -16267,6 +16267,168 @@
         "machine-learning",
         "out-of-sample",
         "derivatives"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-lexicon-language-grounded-factor-anchors-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "LEXICON: Making Factors Talk with Language-Grounded Anchors in Stock Return Prediction",
+      "titleLocalized": {
+        "zh-Hant": "讓選股因子會說話：用語言錨點同時做報酬預測與白話解釋（LEXICON）",
+        "en": "LEXICON: Making Factors Talk with Language-Grounded Anchors in Stock Return Prediction",
+        "zh-Hans": "让选股因子会说话：用语言锚点同时做收益预测与白话解释（LEXICON）",
+        "ja": "言語アンカーでファクターに語らせる株式リターン予測モデル（LEXICON）"
+      },
+      "authors": [
+        "Namhyoung Kim",
+        "Jiwon Park",
+        "Yosep Na",
+        "Jae Wook Song"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv working paper (2612.23417, Dec 2026) by Namhyoung Kim, Jiwon Park, Yosep Na, and Jae Wook Song addressing why neural stock-return models often produce latent factors with no stable financial meaning across stocks or dates. Their framework, LEXICON, uses one shared computation path for both prediction and explanation: a frozen dictionary of atomic financial propositions tied to observable market states (embedded by a frozen language model), a temporal-cross-sectional encoder grounded on those states, and balanced Optimal Transport that composes anchors into factors. Each factor's composition defines its financial meaning and supplies stock-specific loadings, so every systematic score decomposes exactly into factor- and anchor-level contributions plus a bounded idiosyncratic alpha. Across 11 baselines on CSI 300 and S&P 500, LEXICON reports the highest mean RankIC (0.0773 on CSI 300; 0.0128 on S&P 500) and the highest gross annualized return and Sharpe ratio in both markets. Note that the abstract reports gross (pre-cost) performance and a modest 0.0128 mean RankIC on large-cap US stocks. For this site: a strong interpretability principle — every stock score should decompose into observable, human-readable reasons rather than a black-box number — though the full neural + Optimal Transport pipeline is outside our static site, so watch only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.23417 (Dec 2026). Combines a frozen dictionary of language-grounded market-state anchors, a state-grounded temporal-cross-sectional encoder, and balanced Optimal Transport so stock-return prediction and factor explanation share one computation path. Reports highest mean RankIC among 11 baselines on CSI 300 (0.0773) and S&P 500 (0.0128), plus highest gross annualized return and Sharpe ratio (pre-cost). Site idea: reinforces decomposing stock scores into observable plain-language reasons; full neural pipeline is out of scope, so watch only.",
+        "zh-Hant": "arXiv 2612.23417（2026 年 12 月），作者 Namhyoung Kim、Jiwon Park、Yosep Na、Jae Wook Song。神經網路選股模型常有「黑盒子」問題——學出來的隱含因子在不同股票或不同日期裡沒有固定意義。LEXICON 把預測與解釋放進同一條計算路徑：先建立一組綁定當下可觀察市場狀態的文字概念錨點（由固定語言模型編碼），再用狀態對齊的時序橫斷面編碼器，搭配平衡最佳傳輸（Balanced Optimal Transport）把錨點組合成因子。每個系統分數都能精確拆解回各因子與概念錨點的貢獻，並另外列出有上限的個股殘差項。在 CSI 300 與標普 500（S&P 500）上與 11 種基準模型比較，平均排序相關係數（RankIC）分別為 0.0773 與 0.0128，且稅費前年化報酬與夏普值皆居首。需留意摘要呈現的是未扣交易成本的毛績效，且美股大型股的 RankIC 僅 0.0128 屬溫和水準。本站想法：印證「選股分數應該能拆解成普通人看得懂的可觀察理由」的設計方向；完整深度學習架構不在本站靜態選股範圍內，列觀察候選。",
+        "zh-Hans": "arXiv 2612.23417（2026 年 12 月）。通过固定语言模型编码的可观察市场状态锚点字典、状态对齐编码器与平衡最优传输，把股票收益预测与因子解释放进同一计算路径。在 CSI 300 与标普 500 上相对 11 个基准取得最高平均 RankIC（0.0773 与 0.0128）及最高毛年化收益与夏普比率（未扣交易成本）。本站想法：呼应把选股分数拆解成可读理由的方向；深度神经网络流程超出静态站范围，仅观察。",
+        "ja": "arXiv 2612.23417（2026年12月）。観測可能な市場状態に紐づく固定言語アンカー辞書、状態接地エンコーダ、均衡最適輸送により、株式リターン予測とファクター説明を単一の計算経路で統合。CSI 300（RankIC 0.0773）とS&P 500（同0.0128）で11基準を上回る平均RankICおよびコスト控除前の年率リターン・シャープレシオを報告。本サイト：スコアを観測可能な平易な理由に分解する設計方針の参考；ウォッチのみ。"
+      },
+      "formulas": [
+        "Exact additive score decomposition: y_hat_{i,t} = sum_k B_{i,k,t} * f_{k,t} + alpha_tilde_{i,t}, where factor composition weights W_{k,m} (via balanced Optimal Transport over frozen language-grounded state anchors m) map each factor k back to observable market-state anchor contributions",
+        "Cross-sectional ranking metric: RankIC_t = SpearmanCorr(y_hat_{:,t}, r_{:,t+1}); paper reports mean RankIC 0.0128 on S&P 500 and 0.0773 on CSI 300 (gross returns/Sharpe before transaction costs)",
+        "Site transparency sketch: any candidate multi-factor score must expose additive per-rule contributions tied to observable price/fundamental states and pass net-of-cost OOS RankIC checks before adoption (passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "許多 AI 選股模型雖能打分，卻說不清楚今天為什麼看好這檔股票；這篇把「預測分數」和「白話原因」綁在同一個算式裡",
+        "分數可精確拆解成每個可觀察市場狀態（例如趨勢、估值、動能狀態）各自貢獻了多少，外加一個有上限的個股差異項",
+        "在標普 500 上平均排序相關係數（RankIC）為 0.0128、雖居 11 種模型之首，但幅度溫和，且摘要數據是未扣交易成本的毛績效",
+        "本站想法：強化我們「每個選股分數都要拆成看得懂的理由」的原則，但整套神經網路不在靜態站範圍內，列為觀察候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "許多 AI 選股模型雖能打分，卻說不清楚今天為什麼看好這檔股票；這篇把「預測分數」和「白話原因」綁在同一個算式裡",
+          "分數可精確拆解成每個可觀察市場狀態（例如趨勢、估值、動能狀態）各自貢獻了多少，外加一個有上限的個股差異項",
+          "在標普 500 上平均排序相關係數（RankIC）為 0.0128、雖居 11 種模型之首，但幅度溫和，且摘要數據是未扣交易成本的毛績效",
+          "本站想法：強化我們「每個選股分數都要拆成看得懂的理由」的原則，但整套神經網路不在靜態站範圍內，列為觀察候選"
+        ],
+        "zh-Hans": [
+          "许多 AI 选股模型虽能打分，却说不清楚今天为什么看好这只股票；这篇把“预测分数”和“白话原因”绑在同一个算式里",
+          "分数可精确拆解成每个可观察市场状态各自贡献了多少，外加一个有上限的个股差异项",
+          "在标普 500 上平均排序相关系数（RankIC）为 0.0128，虽居 11 种模型之首但幅度温和，且摘要数据为未扣交易成本的毛绩效",
+          "本站想法：强化“每个选股分数都要拆成看得懂的理由”的原则，但整套神经网络不在静态站范围内，列为观察候选"
+        ],
+        "en": [
+          "Many neural stock models output scores without stable financial meaning; LEXICON ties prediction and explanation into one computation path",
+          "Each stock's systematic score decomposes cleanly into observable market-state anchor contributions plus a bounded idiosyncratic term",
+          "On S&P 500, mean RankIC is 0.0128 (top among 11 baselines, though modest for large-cap US), and reported returns/Sharpe are gross before trading costs",
+          "Site idea: reinforces exposing plain-language additive reasons behind every pick score; full neural pipeline is out of scope, so watch only"
+        ],
+        "ja": [
+          "多くのAI選株モデルは点数を出しても理由が不透明だが、本研究は予測と説明を同じ計算経路に統合",
+          "各銘柄のスコアを観測可能な市場状態アンカーごとの寄与と上限付きの個別残差に厳密分解できる",
+          "S&P 500での平均RankICは0.0128（11基準中トップだが大型株らしく穏やか）で、報告リターン・シャープはコスト控除前のグロス値",
+          "本サイト：スコアの根拠を平易な要因寄与に分解する設計原則の参考；ディープラーニング実装は範囲外のためウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2612.23417 (Kim, Park, Na, Song, Dec 2026) evaluated on CSI 300 (mean RankIC 0.0773) and S&P 500 (mean RankIC 0.0128) with gross pre-cost returns/Sharpe. Paraphrased from the arXiv abstract; formulas are our own evaluation sketch. Useful interpretability principle for additive plain-language score attribution, but neural + Optimal Transport pipeline is outside our static screener, so strategyCandidate=watch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.23417",
+        "https://arxiv.org/pdf/2612.23417"
+      ],
+      "tags": [
+        "us",
+        "sp500",
+        "factor-model",
+        "interpretability",
+        "optimal-transport",
+        "rank-ic",
+        "machine-learning"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-both-geometry-signal-driven-allocations-irmv-2026",
+      "market": "BOTH",
+      "type": "paper",
+      "title": "On the Geometry of Signal-Driven Allocations: Between Mean-Variance and Isotropy",
+      "titleLocalized": {
+        "zh-Hant": "多訊號配置為何容易失真？在「追求高報酬」與「真正分散押注」之間找平衡（IRMV）",
+        "en": "On the Geometry of Signal-Driven Allocations: Between Mean-Variance and Isotropy",
+        "zh-Hans": "多信号配置为何容易失真？在“追求高收益”与“真正分散押注”之间找平衡（IRMV）",
+        "ja": "シグナル駆動配分の幾何学：平均分散と等方性（分散度）のあいだ（IRMV）"
+      },
+      "authors": [
+        "Louis Jeannerod",
+        "Maxime Lapides",
+        "Florent Segonne"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "An arXiv working paper (2612.26674, Dec 2026) by Louis Jeannerod, Maxime Lapides, and Florent Segonne unifying signal-driven portfolio allocation rules under one geometric framework. Mean-Variance portfolios built from predictive signals are notoriously fragile because inverting noisy covariance matrices amplifies correlated signal errors and concentrates risk on poorly estimated directions. Working in whitened coordinates, the authors represent any linear signal strategy as a single matrix whose norm is risk, whose alignment with the normalized predictability matrix is expected return, and whose diversification (anisotropy / effective number of bets) does not depend on the arbitrary asset basis. Mean-Variance, Eigenrisk Parity (ERP), Geometric-Mean allocation, and Principal Portfolios all appear as points in this same geometry. The isotropic allocations correspond to partial isometries; the best-aligned one (Isotropic-Mean) extends ERP to settings with more signals than assets, removes asset-basis dependence, and matches Principal Portfolios in whitened coordinates. Between Mean-Variance and Isotropic-Mean sits a smooth family — including Isotropy-Regularized Mean-Variance (IRMV), which reduces to n scalar cubic equations — trading expected return against diversification. Crucial caveat: the authors explicitly note all results are population-level under Gaussian assumptions with known covariances and predictability, with no out-of-sample performance claim. For this site: a clean conceptual reminder not to over-concentrate weights on correlated stock signals, though purely theoretical so watch only.",
+      "summaryLocalized": {
+        "en": "arXiv 2612.26674 (Dec 2026). Unifies Mean-Variance, Eigenrisk Parity (ERP), Geometric-Mean, and Principal Portfolios in whitened coordinates where expected return, risk, and basis-independent effective number of bets sit on one geometry. Introduces Isotropic-Mean and Isotropy-Regularized Mean-Variance (IRMV, solving n scalar cubics) to trade expected return against diversification. Strictly population-level under Gaussian assumptions with known parameters — no out-of-sample empirical claim. Site idea: useful conceptual caution against concentrating weights on noisy correlated signals; theory-only, so watch.",
+        "zh-Hant": "arXiv 2612.26674（2026 年 12 月），作者 Louis Jeannerod、Maxime Lapides、Florent Segonne。用預測訊號直接做傳統平均數—變異數最佳化（Mean-Variance）往往非常脆弱，因為反矩陣會把相關聯的訊號估計誤差放大，導致風險過度集中在最容易估錯的方向。作者在白化座標下把所有線性訊號配置放進同一個幾何框架：策略矩陣的範數就是風險、與正規化可預測矩陣的對齊程度就是預期報酬，而分散度（有效押注數）不再受資產表法影響。平均數—變異數、特徵風險平價（ERP）、幾何平均配置與主成分投資組合都只是這套幾何裡的不同點；介於最積極（Mean-Variance）與最均衡分散（Isotropic-Mean）之間，有一組可調權衡的配置族（如 IRMV，可化簡為 n 個三次純量方程）。重要前提：作者明言本文皆為高斯假設且已知共變異數與可預測性下的母體理論推導，並未宣稱樣本外實盤績效。本站想法：提醒我們若未來結合多組美台股訊號配重，切忌只追最高預期分數而忽略「真正獨立的押注數」；純理論階段，列觀察候選。",
+        "zh-Hans": "arXiv 2612.26674（2026 年 12 月）。在白化坐标下将均值—方差、特征风险平价（ERP）、几何平均与主成分组合统一在同一几何框架中，并提出等方性正则化均值—方差（IRMV，可化简为 n 个三次标量方程），在预期收益与独立押注数之间做权衡。作者明确说明结果仅限于高斯假设下已知参数的总体理论推导，未作样本外实证宣称。本站想法：提醒多信号配重避免过度集中于相关噪音；纯理论，仅观察。",
+        "ja": "arXiv 2612.26674（2026年12月）。白色化座標上で平均分散、固有リスクパリティ（ERP）、幾何平均配分、主成分ポートフォリオを単一の幾何枠組みに統合し、期待リターンと独立ベット数（分散度）を調整する等方性正則化平均分散（IRMV、n個の3次方程式に帰着）を提案。ガウス仮定・既知パラメータ下の母集団理論であり、アウトオブサンプル実績の主張はないと明記。本サイト：相関ノイズへの過度な集中を避ける理論指針；ウォッチのみ。"
+      },
+      "formulas": [
+        "Whitened signal-strategy representation: map asset returns and signals into whitened coordinates so linear allocation matrix M has portfolio risk = ||M||_F and expected return = <M, Pi>, where Pi is the normalized predictability matrix",
+        "Diversification / effective number of bets: measure basis-independent anisotropy of M (partial isometries achieve maximum isotropic diversification; Isotropic-Mean aligns best with Pi among partial isometries)",
+        "Isotropy-Regularized Mean-Variance (IRMV): regularize Mean-Variance toward isotropy along singular directions of Pi, reducing to n independent scalar cubic equations (population Gaussian theory only; requires OOS shrinkage & transaction-cost testing before any live use, passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "拿多個選股訊號直接套傳統最佳化公式很容易翻車：只要訊號彼此相關又有雜訊，權重就會過度集中在最容易估錯的方向",
+        "這篇把平均數—變異數、風險平價（ERP）、主成分組合放進同一張地圖，衡量「預期報酬」與「真正獨立的押注數」怎麼取捨",
+        "作者誠實提醒：整篇是假設參數已知的純數學理論推導，沒有做樣本外實盤回測，不能直接當成實戰公式照搬",
+        "本站想法：提醒未來做多策略配重時要兼顧分散度而非只押單一強訊號，但尚未經過實盤與數學閘門驗證，列為觀察候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "拿多個選股訊號直接套傳統最佳化公式很容易翻車：只要訊號彼此相關又有雜訊，權重就會過度集中在最容易估錯的方向",
+          "這篇把平均數—變異數、風險平價（ERP）、主成分組合放進同一張地圖，衡量「預期報酬」與「真正獨立的押注數」怎麼取捨",
+          "作者誠實提醒：整篇是假設參數已知的純數學理論推導，沒有做樣本外實盤回測，不能直接當成實戰公式照搬",
+          "本站想法：提醒未來做多策略配重時要兼顧分散度而非只押單一強訊號，但尚未經過實盤與數學閘門驗證，列為觀察候選"
+        ],
+        "zh-Hans": [
+          "拿多个选股信号直接套传统优化公式很容易翻车：只要信号彼此相关又有噪音，权重就会过度集中在最容易估错的方向",
+          "这篇把均值—方差、风险平价（ERP）、主成分组合放进同一张地图，衡量“预期收益”与“真正独立的押注数”如何取舍",
+          "作者诚实提醒：整篇是假设参数已知的纯数学理论推导，没有做样本外实盘回测，不能直接当成实战公式照搬",
+          "本站想法：提醒未来做多策略配重时要兼顾分散度而非只押单一强信号，但尚未经过实盘与数学闸门验证，列为观察候选"
+        ],
+        "en": [
+          "Naive Mean-Variance on noisy, correlated stock signals breaks easily because inverse covariances amplify estimation error into concentrated bets",
+          "Unifies Mean-Variance, Eigenrisk Parity, Geometric-Mean, and Principal Portfolios on one map trading expected return against independent bets",
+          "Authors explicitly warn all results are population-level Gaussian theory with known parameters — no out-of-sample backtest claim",
+          "Site idea: useful conceptual reminder to preserve diversification when combining signals, but pure theory so watch only"
+        ],
+        "ja": [
+          "相関ノイズを含む予測シグナルに単純な平均分散最適化を使うと、逆共分散が誤差を増幅し特定方向にリスクが集中しやすい",
+          "平均分散・固有リスクパリティ・幾何平均・主成分ポートフォリオを一つの幾何枠組みに整理し、期待リターンと独立ベット数のトレードオフを示す",
+          "著者はガウス仮定・既知パラメータ下の理論結果でありアウトオブサンプル性能を主張しないと明記",
+          "本サイト：複数シグナル統合時に分散度を保つ指針として参考；理論段階のためウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2612.26674 (Jeannerod, Lapides, Segonne, Dec 2026) unifies signal-driven portfolio allocations between Mean-Variance and Isotropic-Mean (IRMV reduces to n scalar cubics). Strictly population-level under Gaussian assumptions with known covariances and predictability; authors make no out-of-sample performance claim. Paraphrased from the arXiv abstract; formulas are our own conceptual sketch. Theory-only reference, so strategyCandidate=watch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.26674",
+        "https://arxiv.org/pdf/2612.26674"
+      ],
+      "tags": [
+        "portfolio-allocation",
+        "mean-variance",
+        "eigenrisk-parity",
+        "isotropy",
+        "diversification",
+        "signal-combination"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
