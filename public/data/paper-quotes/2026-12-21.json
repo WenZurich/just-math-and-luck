@@ -1,0 +1,115 @@
+{
+  "sessionSource": {
+    "TW": "加權指數收盤先比 Yahoo ^TWII；Yahoo 該日 close 為空時改用證交所 MI_5MINS_HIST 官方收盤"
+  },
+  "scanAsOf": "2026-12-21T00:05:25Z",
+  "date": "2026-12-21",
+  "sessions": {
+    "US": "2026-12-18",
+    "TW": "2026-12-18"
+  },
+  "note": "只補持有中、但當天掃描沒有的股票；掃描有報價的一律用掃描價。抓不到就列在 missing，當天不對該檔做買賣。",
+  "quotes": [
+    {
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "market": "US",
+      "session": "2026-12-18",
+      "price": 712.46,
+      "dayPct": 1.23,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom",
+      "market": "US",
+      "session": "2026-12-18",
+      "price": 391.05,
+      "dayPct": 0.51,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "CLS",
+      "name": "Celestica",
+      "market": "US",
+      "session": "2026-12-18",
+      "price": 243.8,
+      "dayPct": 1.85,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "MU",
+      "name": "Micron",
+      "market": "US",
+      "session": "2026-12-18",
+      "price": 806.37,
+      "dayPct": -6.22,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "market": "US",
+      "session": "2026-12-18",
+      "price": 512.84,
+      "dayPct": 1.12,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "HOOD",
+      "name": "Robinhood",
+      "market": "US",
+      "session": "2026-12-18",
+      "price": 73.14,
+      "dayPct": 0.98,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "INTC",
+      "name": "Intel",
+      "market": "US",
+      "session": "2026-12-18",
+      "price": 58.8,
+      "dayPct": 0.36,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "2468.TW",
+      "name": "華經",
+      "market": "TW",
+      "session": "2026-12-18",
+      "price": 71.1,
+      "dayPct": -4.31,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "2881.TW",
+      "name": "富邦金",
+      "market": "TW",
+      "session": "2026-12-18",
+      "price": 128.5,
+      "dayPct": -1.53,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "1303.TW",
+      "name": "南亞",
+      "market": "TW",
+      "session": "2026-12-18",
+      "price": 197,
+      "dayPct": -8.58,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    }
+  ],
+  "missing": []
+}

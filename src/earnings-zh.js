@@ -96,6 +96,8 @@ export const COMPANY_ZH = {
   FOXA: "福斯（Fox Corporation）：美國電視媒體公司，經營 Fox News 新聞台、Fox 體育台和 FOX 電視網。",
   CCL: "嘉年華郵輪（Carnival）：全球大型郵輪集團，經營多品牌郵輪旅遊與船上餐飲娛樂服務。",
   LRCX: "科林研發（Lam Research）：美國半導體設備廠，專做晶圓蝕刻與薄膜沉積機台，賣給各大晶圓代工與記憶體廠。",
+  T: "AT&T：美國大型電信公司，提供無線、寬頻網路與企業通訊服務，另在拉丁美洲經營業務。",
+  KLAC: "科磊（KLA）：美國半導體設備廠，專做晶圓檢測與製程控制設備，幫晶片廠找出製程缺陷、提高良率。",
 };
 
 /** zh-Hant one-liner for a ticker, or null when we have none (caller shows Yahoo English). */

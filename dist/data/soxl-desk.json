@@ -2,7 +2,7 @@
   "market": "US",
   "ticker": "SOXL",
   "fundName": "Direxion Daily Semiconductor Bull 3X ETF",
-  "asOf": "2026-12-19T01:46:06.889Z",
+  "asOf": "2026-12-21T00:13:09.056Z",
   "quote": {
     "price": 45.27,
     "change": 0.17,
@@ -830,7 +830,7 @@
     "SEC N-PORT: https://www.sec.gov/Archives/edgar/data/1424958/000119312526404435/0001193125-26-404435.txt",
     "Direxion daily holdings CSV (trade date 2026-12-18): https://www.direxion.com/holdings/SOXL.csv",
     "Yahoo quote page: https://finance.yahoo.com/quote/SOXL/",
-    "Yahoo chart daily close fallback (2026-12-18) @ 2026-12-19T01:46:06.889Z",
+    "Yahoo chart daily close fallback (2026-12-18) @ 2026-12-21T00:13:09.056Z",
     "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SOXL&region=US&lang=en-US",
     "Yahoo chart daily closes for 30 equity holdings"
   ],
