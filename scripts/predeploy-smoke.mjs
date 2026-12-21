@@ -3332,6 +3332,8 @@ async function main() {
       if (!mSrc.includes('mainEl.setAttribute("aria-label", viewLabel)')) aerrs.push("showView must sync #main-content aria-label");
       if (!mSrc.includes('data-marquee-toggle aria-pressed=')) aerrs.push("marquee-toggle missing aria-pressed");
       if (!mSrc.includes('alt="" decoding="async"')) aerrs.push("brand-mark decorative icon should use alt=\"\"");
+      const stCss = fs.readFileSync(path.join(ROOT, "src/style.css"), "utf8");
+      if (!/\.sr-only\s*\{[\s\S]*?position:\s*absolute/.test(stCss)) aerrs.push("src/style.css missing .sr-only utility rule");
       // Verify 100% of <th> across src/*.js carry scope=
       const srcDir = path.join(ROOT, "src");
       for (const f of fs.readdirSync(srcDir).filter((x) => x.endsWith(".js"))) {
