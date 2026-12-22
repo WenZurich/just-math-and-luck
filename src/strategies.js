@@ -58,6 +58,20 @@ function catLabel(cat) {
   return t(`cat${base}`, base);
 }
 
+/** Stored strategy notes use desk shorthand (OHLCV, session); show plain Traditional Chinese instead. Display only. */
+export function plainStrategyNote(n) {
+  return String(n ?? "")
+    .replace(/^技術欄位 OHLCV 最後一根日K：/, "技術指標用的最後一根日K：")
+    .replace(/（證交所 session (\d{4}-\d{2}-\d{2})/g, "（證交所交易日 $1")
+    .replace(/；非「今日」若不同日）/, "；兩者日期不同時，表示日K尚未更新到該交易日）")
+    .replace(/台股宇宙/g, "台股篩選範圍")
+    .replace(/美股宇宙/g, "美股篩選範圍")
+    .replace(/宇宙內/g, "篩選範圍內")
+    .replace(/宇宙取決於/g, "篩選範圍取決於")
+    .replace(/OHLCV 規則/g, "日K規則")
+    .replace(/status=adopted/g, "狀態：採用");
+}
+
 function fmtAsOf(iso) {
   try {
     return (
@@ -375,7 +389,7 @@ function renderConditions(strategy) {
       const st = c.status || "pass";
       return `<li class="xq-cond ${st}">
         <span class="xq-cond-num">${i + 1}</span>
-        <span class="xq-cond-text">${linkJargon(c.text)}</span>
+        <span class="xq-cond-text">${linkJargon(plainStrategyNote(c.text))}</span>
         ${statusBadge(st)}
       </li>`;
     })
@@ -401,7 +415,7 @@ function renderHits(strategy, marketFilter = "TW") {
   if (strategy.incomplete && !raw.length) {
     const label = escapeHtml(strategy.incompleteLabel || t("dataInsufficient"));
     const blockers = (strategy.blockers || [])
-      .map((b) => `<li>${escapeHtml(b)}</li>`)
+      .map((b) => `<li>${escapeHtml(plainStrategyNote(b))}</li>`)
       .join("");
     return `<div class="xq-incomplete" role="status">
       <div class="xq-incomplete-badge">${label}</div>
@@ -427,7 +441,7 @@ function renderHits(strategy, marketFilter = "TW") {
         .join("");
       return `<tr>
         <td><span class="ticker">${escapeHtml(h.ticker)}</span></td>
-        <td class="name-cell">${escapeHtml(h.name || "")}${h.ohlcvBarDate ? `<div class="xq-bar-date">K ${escapeHtml(h.ohlcvBarDate)}</div>` : ""}
+        <td class="name-cell">${escapeHtml(h.name || "")}${h.ohlcvBarDate ? `<div class="xq-bar-date">${escapeHtml(t("barDatePrefix"))} ${escapeHtml(h.ohlcvBarDate)}</div>` : ""}
           <button type="button" class="xq-btn xq-btn-sm xq-watch-inline" data-xq-watch="${escapeHtml(h.ticker)}" data-xq-watch-name="${escapeHtml(h.name || "")}">${escapeHtml(t("addWatchlist"))}</button>
         </td>
         ${tds}
@@ -448,7 +462,7 @@ function renderHits(strategy, marketFilter = "TW") {
           <div>
             <div class="ticker">${escapeHtml(h.ticker)}</div>
             <div class="name">${escapeHtml(h.name || "")}</div>
-            ${h.ohlcvBarDate ? `<div class="xq-bar-date">K棒 ${escapeHtml(h.ohlcvBarDate)}</div>` : ""}
+            ${h.ohlcvBarDate ? `<div class="xq-bar-date">${escapeHtml(t("barDatePrefix"))} ${escapeHtml(h.ohlcvBarDate)}</div>` : ""}
           </div>
           <div class="xq-hit-actions">
             <span class="badge market">${escapeHtml(h.market || marketFilter)}</span>
@@ -481,12 +495,12 @@ export function renderStrategyPanel(strategy, data, marketFilter = "TW") {
     .map((u) => `<li class="xq-unchecked">${escapeHtml(u)}</li>`)
     .join("");
   const notes = (strategy.notes || [])
-    .map((n) => `<li>${escapeHtml(n)}</li>`)
+    .map((n) => `<li>${escapeHtml(plainStrategyNote(n))}</li>`)
     .join("");
   const blockers =
     !strategy.incomplete && (strategy.blockers || []).length
       ? `<ul class="xq-blockers">${(strategy.blockers || [])
-          .map((b) => `<li>${escapeHtml(b)}</li>`)
+          .map((b) => `<li>${escapeHtml(plainStrategyNote(b))}</li>`)
           .join("")}</ul>`
       : "";
 
@@ -506,7 +520,7 @@ export function renderStrategyPanel(strategy, data, marketFilter = "TW") {
           <span class="xq-hit-label">${escapeHtml(t("hitCount"))}</span>
         </div>
       </div>
-      ${strategy.description ? `<details class="fold-block"><summary>${escapeHtml(t("strategyDetails"))}</summary><p class="xq-desc fold-p">${escapeHtml(strategy.description)}</p></details>` : ""}
+      ${strategy.description ? `<details class="fold-block"><summary>${escapeHtml(t("strategyDetails"))}</summary><p class="xq-desc fold-p">${escapeHtml(plainStrategyNote(strategy.description))}</p></details>` : ""}
       <div class="xq-meta-row">
         <span>${escapeHtml(t("sessionTwse"))} ${escapeHtml(data.sessionDate || "—")}</span>
         <span>${escapeHtml(t("ohlcvBar"))} ${escapeHtml(strategy.ohlcvBarDates?.[0] || data.ohlcvBarDate || "—")}</span>

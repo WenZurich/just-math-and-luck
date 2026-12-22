@@ -121,6 +121,58 @@ async function ensureYahooCrumb() {
   }
 }
 
+/**
+ * Daily bars from a Yahoo v8 chart result, keeping only completed sessions.
+ * - A bar for a session that is still trading (now < regular end, same exchange-local day) is dropped,
+ *   so an intraday re-run never screens on a partial bar.
+ * - Yahoo sometimes leaves close=null on the bar of a just-completed session while
+ *   meta.regularMarketPrice / regularMarketTime (>= regular end) already carry the official close.
+ *   In that case the official close (and that bar's own open/high/low/volume) is used. Nothing is invented:
+ *   if the official close is not available, the bar stays dropped as before.
+ */
+export function completedDailyBars(r, nowSec = Math.floor(Date.now() / 1000)) {
+  const q = r.indicators?.quote?.[0] || {};
+  const tz = r.meta?.exchangeTimezoneName || "Asia/Taipei";
+  const ymd = (ts) =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(
+      new Date(ts * 1000),
+    );
+  const end = r.meta?.currentTradingPeriod?.regular?.end;
+  const bars = [];
+  const n = r.timestamp.length;
+  for (let i = 0; i < n; i++) {
+    let c = q.close?.[i];
+    const o = q.open?.[i];
+    const h = q.high?.[i];
+    const l = q.low?.[i];
+    const v = q.volume?.[i];
+    const t = r.timestamp[i];
+    const isLast = i === n - 1;
+    if (Number.isFinite(end) && isLast && nowSec < end && ymd(t) === ymd(end)) continue; // session still open
+    if (c == null && isLast && Number.isFinite(end) && nowSec >= end) {
+      const rmp = r.meta?.regularMarketPrice;
+      const rmt = r.meta?.regularMarketTime;
+      if (
+        typeof rmp === "number" && Number.isFinite(rmp) && rmp > 0 &&
+        typeof rmt === "number" && rmt >= end &&
+        ymd(rmt) === ymd(end) && ymd(t) === ymd(end)
+      ) {
+        c = rmp;
+      }
+    }
+    if (c == null || v == null) continue;
+    bars.push({
+      t,
+      o: o ?? c,
+      h: h ?? c,
+      l: l ?? c,
+      c,
+      v,
+    });
+  }
+  return bars;
+}
+
 async function yahooChart(symbol, range = YAHOO_RANGE) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
     symbol
@@ -131,23 +183,7 @@ async function yahooChart(symbol, range = YAHOO_RANGE) {
   const r = json?.chart?.result?.[0];
   if (!r?.timestamp?.length) return null;
   const q = r.indicators?.quote?.[0] || {};
-  const bars = [];
-  for (let i = 0; i < r.timestamp.length; i++) {
-    const c = q.close?.[i];
-    const o = q.open?.[i];
-    const h = q.high?.[i];
-    const l = q.low?.[i];
-    const v = q.volume?.[i];
-    if (c == null || v == null) continue;
-    bars.push({
-      t: r.timestamp[i],
-      o: o ?? c,
-      h: h ?? c,
-      l: l ?? c,
-      c,
-      v,
-    });
-  }
+  const bars = completedDailyBars(r);
   if (bars.length < 65) return null;
   return {
     symbol,
@@ -1880,8 +1916,8 @@ async function main() {
       s.ohlcvBarDates = uniq;
       const lagNote =
         uniq.length === 1 && uniq[0] !== asOfYmd
-          ? `技術欄位 OHLCV 最後一根日K：${uniq[0]}（證交所 session ${asOfYmd}；非「今日」若不同日）`
-          : `技術欄位 OHLCV 最後一根日K：${uniq.join(", ")}（證交所 session ${asOfYmd}）`;
+          ? `技術指標用的最後一根日K：${uniq[0]}（證交所交易日 ${asOfYmd}；兩者日期不同時，表示日K尚未更新到該交易日）`
+          : `技術指標用的最後一根日K：${uniq.join(", ")}（證交所交易日 ${asOfYmd}）`;
       s.notes = [...(s.notes || []), lagNote];
       if (s.calibrationNotes && typeof s.calibrationNotes === "object") {
         s.calibrationNotes.dataAsOf = {
@@ -1983,7 +2019,10 @@ async function main() {
   console.log("▶ done");
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Only run when executed directly (smoke imports completedDailyBars).
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

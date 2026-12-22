@@ -107,8 +107,8 @@ function main() {
     const uniq = [...new Set(s.hits.map((h) => h.ohlcvBarDate).filter(Boolean))].sort();
     const notes = (s.notes || []).map((n) => (/^技術欄位 OHLCV 最後一根日K：/.test(n)
       ? (uniq.length === 1 && uniq[0] !== sp.sessionDate
-        ? `技術欄位 OHLCV 最後一根日K：${uniq[0]}（證交所 session ${sp.sessionDate}；非「今日」若不同日）`
-        : `技術欄位 OHLCV 最後一根日K：${uniq.join(", ")}（證交所 session ${sp.sessionDate}）`)
+        ? `技術指標用的最後一根日K：${uniq[0]}（證交所交易日 ${sp.sessionDate}；兩者日期不同時，表示日K尚未更新到該交易日）`
+        : `技術指標用的最後一根日K：${uniq.join(", ")}（證交所交易日 ${sp.sessionDate}）`)
       : n));
     const cal = s.calibrationNotes?.dataAsOf ? { ...s.calibrationNotes, dataAsOf: { ...s.calibrationNotes.dataAsOf, ohlcvBarDates: uniq } } : s.calibrationNotes;
     return { ...s, hits: s.hits, ohlcvBarDates: uniq, notes, calibrationNotes: cal };

@@ -3349,6 +3349,69 @@ async function main() {
     if (aerrs.length) fail(`a11y 2026-12-21: ${aerrs.join("; ")}`);
   }
 
+  // —— Plain copy + strategy data freshness (2026-12-22) ——
+  {
+    const perrs = [];
+    try {
+      const zh = fs.readFileSync(path.join(ROOT, "src/i18n.js"), "utf8");
+      if (/sessionTwse: "[^"]*session"/.test(zh) || /ohlcvBar: "[^"]*OHLCV/.test(zh) || /universe(Tw|Us): "[^"]*宇宙"/.test(zh)) perrs.push("zh-Hant strategy meta labels still use session/OHLCV/宇宙 jargon");
+      const stSrc = fs.readFileSync(path.join(ROOT, "src/strategies.js"), "utf8");
+      if (/xq-bar-date">K(棒)? /.test(stSrc)) perrs.push("strategy hit bar-date prefix still bare K/K棒");
+      if (!stSrc.includes("plainStrategyNote(n)")) perrs.push("strategy notes not passed through plainStrategyNote");
+      for (const loc of ["en", "ja", "zh-Hans"]) {
+        const ls = fs.readFileSync(path.join(ROOT, "src/i18n", loc + ".js"), "utf8");
+        if (!ls.includes("barDatePrefix:")) perrs.push(loc + " missing barDatePrefix");
+      }
+      const strat = await import(pathToFileURL(path.join(ROOT, "src/strategies.js")).href).catch(() => null);
+      const rs = await import(pathToFileURL(path.join(ROOT, "scripts/run-strategies.mjs")).href);
+      if (typeof rs.completedDailyBars !== "function") perrs.push("run-strategies must export completedDailyBars");
+      else {
+        const day = 86400;
+        // US: just-completed session bar with close=null, official close in meta after regular end
+        const usEnd = 1797886800; // 2026-12-21 16:00 ET
+        const usTs = [usEnd - 2 * day - 19800, usEnd - day - 19800 - 3 * day, usEnd - 3 * day - 19800, usEnd - 19800];
+        const us = {
+          meta: { exchangeTimezoneName: "America/New_York", regularMarketPrice: 195.13, regularMarketTime: usEnd + 1, currentTradingPeriod: { regular: { end: usEnd } } },
+          timestamp: usTs,
+          indicators: { quote: [{ open: [1, 1, 1, 192.5], high: [1, 1, 1, 196], low: [1, 1, 1, 190], close: [1, 1, 1, null], volume: [9, 9, 9, 5253011] }] },
+        };
+        const ub = rs.completedDailyBars(us, usEnd + 3600);
+        if (ub.length !== 4 || ub[3].c !== 195.13) perrs.push("US null-close completed bar not filled from official regularMarketPrice");
+        const ub2 = rs.completedDailyBars({ ...us, meta: { ...us.meta, regularMarketTime: usEnd - 600 } }, usEnd + 3600);
+        if (ub2.length !== 3) perrs.push("US null-close bar filled without an official post-close price");
+        // TW: intraday bar for a session still trading must be dropped
+        const twStart = 1797891600; // 2026-12-22 09:00 Taipei (01:00 UTC)
+        const twEnd = twStart + 4.5 * 3600;
+        const tw = {
+          meta: { exchangeTimezoneName: "Asia/Taipei", regularMarketPrice: 2175, regularMarketTime: twStart + 1800, currentTradingPeriod: { regular: { end: twEnd } } },
+          timestamp: [twStart - 3 * day, twStart - day, twStart],
+          indicators: { quote: [{ open: [2125, 2195, 2180], high: [1, 1, 1], low: [1, 1, 1], close: [2125, 2195, 2175], volume: [9, 9, 9] }] },
+        };
+        const tb = rs.completedDailyBars(tw, twStart + 1800);
+        if (tb.length !== 2 || tb[1].c !== 2195) perrs.push("TW intraday (still-open) bar not dropped");
+        const tb2 = rs.completedDailyBars(tw, twEnd + 60);
+        if (tb2.length !== 3) perrs.push("TW completed bar dropped after session end");
+      }
+      // Live strategy data: every dated hit bar must be on the strategy session date (no stale / partial bars)
+      const sd = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/strategy-screener.json"), "utf8"));
+      const off = [];
+      for (const s of sd.strategies || []) for (const h of s.hits || []) if (h.ohlcvBarDate && h.ohlcvBarDate !== sd.sessionDate) off.push(h.ticker + "@" + h.ohlcvBarDate);
+      if (off.length) perrs.push("strategy hits with daily bar not on session " + sd.sessionDate + ": " + off.slice(0, 5).join(", ") + " (" + off.length + ")");
+      const noteBad = (sd.strategies || []).some((s) => (s.notes || []).some((n) => /技術欄位 OHLCV|證交所 session/.test(n)));
+      if (noteBad) perrs.push("stored strategy notes still contain OHLCV/session jargon");
+      if (strat?.plainStrategyNote) {
+        const pn = strat.plainStrategyNote("技術欄位 OHLCV 最後一根日K：2026-12-18（證交所 session 2026-12-21；非「今日」若不同日）");
+        if (/OHLCV|session/.test(pn) || !pn.includes("證交所交易日 2026-12-21")) perrs.push("plainStrategyNote did not rewrite legacy note: " + pn);
+        if (strat.plainStrategyNote("台股宇宙；收盤站上 SMA20") !== "台股篩選範圍；收盤站上 SMA20") perrs.push("plainStrategyNote did not rewrite 宇宙");
+      } else perrs.push("src/strategies.js plainStrategyNote not importable");
+      void strat;
+      if (!perrs.length) ok("策略選股 plain labels (證交所交易日/最後一根日K/篩選檔數 x4 locales, 日K prefix, plain notes) + completed-bar guard (US null close filled, TW intraday dropped) + all hit bars on session " + sd.sessionDate);
+    } catch (e) {
+      perrs.push(e.message);
+    }
+    if (perrs.length) fail("strategy plain copy/freshness 2026-12-22: " + perrs.join("; "));
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }
