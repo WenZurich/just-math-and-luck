@@ -1,28 +1,13 @@
 {
-  "asOf": "2026-12-21T00:09:40.157Z",
-  "scanAsOf": "2026-12-21T00:05:25Z",
-  "usCloseDate": "2026-12-18",
+  "asOf": "2026-12-22T00:13:27.536Z",
+  "scanAsOf": "2026-12-22T00:11:33Z",
+  "usCloseDate": "2026-12-21",
   "market": "US",
   "source": "Yahoo Finance quoteSummary calendarEvents (public)",
   "note": "Display-only next earnings date per US pick (US calendar day). null = Yahoo has no date; never guessed.",
   "tickers": {
-    "APP": {
-      "date": "2027-02-10",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
     "FTNT": {
       "date": "2027-02-04",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "ZS": {
-      "date": "2027-02-25",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "PANW": {
-      "date": "2027-02-16",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
@@ -31,19 +16,19 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "QLYS": {
-      "date": "2027-02-02",
+    "ARM": {
+      "date": "2027-02-03",
+      "isEstimate": false,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "PANW": {
+      "date": "2027-02-16",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "OKTA": {
+    "AVGO": {
       "date": "2027-03-03",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "CRWD": {
-      "date": "2027-03-02",
-      "isEstimate": true,
+      "isEstimate": false,
       "source": "Yahoo quoteSummary calendarEvents"
     },
     "SMCI": {
@@ -51,13 +36,28 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "ARM": {
-      "date": "2027-02-03",
-      "isEstimate": false,
+    "APP": {
+      "date": "2027-02-10",
+      "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "SNOW": {
-      "date": "2027-02-24",
+    "ZS": {
+      "date": "2027-02-25",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "META": {
+      "date": "2027-01-27",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "HOOD": {
+      "date": "2027-02-10",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "ISRG": {
+      "date": "2027-01-21",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
