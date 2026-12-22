@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-21T09:15:00+08:00",
+    "updated": "2026-12-22T09:10:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -16429,6 +16429,164 @@
         "isotropy",
         "diversification",
         "signal-combination"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-risk-budgeted-mean-variance-rbmv-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Risk-Budgeted Mean-Variance Portfolios",
+      "titleLocalized": {
+        "zh-Hant": "兼顧報酬與風險分散的凸最佳化：風險預算平均數—變異數組合（RBMV）",
+        "en": "Risk-Budgeted Mean-Variance Portfolios",
+        "zh-Hans": "兼顾收益与风险分散的凸优化：风险预算均值—方差组合（RBMV）",
+        "ja": "リターンとリスク分散を両立する凸最適化：リスク・バジェテッド平均分散ポートフォリオ（RBMV）"
+      },
+      "authors": [
+        "Bernardo Freitas Paulo da Costa",
+        "Raul Riva",
+        "Rodrigo Targino"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "An arXiv working paper (2612.29469, Dec 2026) by Bernardo Freitas Paulo da Costa, Raul Riva, and Rodrigo Targino bridging mean-variance optimization and risk budgeting. Classic mean-variance portfolios chase expected returns but concentrate risk in a few bets, while risk budgeting controls risk contributions but ignores expected returns. The authors formulate the Risk-Budgeted Mean-Variance (RBMV) portfolio by adding a minimum expected return floor and a maximum volatility cap directly to the risk budgeting problem. The resulting optimization is convex, has a unique solution whenever feasible, and nests standard risk budgeting as a special case. Measuring how far the solution moves from the target risk budget traces an explicit cost curve showing how much risk diversification is traded for each extra unit of expected return. Out-of-sample tests across U.S. stocks, industry portfolios, and multi-asset ETFs report higher average returns than risk parity with much lower turnover and concentration than standard mean-variance. Caveat: abstract-level summary only; exact net-of-cost Sharpe and transaction-cost assumptions require full-paper verification. For this site: promising future portfolio-sizing candidate for US stock baskets once the math gate passes.",
+      "summaryLocalized": {
+        "en": "An arXiv working paper (2612.29469, Dec 2026) by Bernardo Freitas Paulo da Costa, Raul Riva, and Rodrigo Targino bridging mean-variance optimization and risk budgeting. Classic mean-variance portfolios chase expected returns but concentrate risk in a few bets, while risk budgeting controls risk contributions but ignores expected returns. The authors formulate the Risk-Budgeted Mean-Variance (RBMV) portfolio by adding a minimum expected return floor and a maximum volatility cap directly to the risk budgeting problem. The resulting optimization is convex, has a unique solution whenever feasible, and nests standard risk budgeting as a special case. Measuring how far the solution moves from the target risk budget traces an explicit cost curve showing how much risk diversification is traded for each extra unit of expected return. Out-of-sample tests across U.S. stocks, industry portfolios, and multi-asset ETFs report higher average returns than risk parity with much lower turnover and concentration than standard mean-variance. Caveat: abstract-level summary only; exact net-of-cost Sharpe and transaction-cost assumptions require full-paper verification. For this site: promising future portfolio-sizing candidate for US stock baskets once the math gate passes.",
+        "zh-Hant": "arXiv 2612.29469（2026 年 12 月），作者 Bernardo Freitas Paulo da Costa、Raul Riva、Rodrigo Targino。傳統平均數—變異數組合（Mean-Variance）為了追預期報酬常把風險集中在少數幾檔標的，而風險預算（Risk Budgeting）雖能控制每檔資產的風險占比，卻完全不管預期報酬。作者提出「風險預算平均數—變異數組合（RBMV）」，直接在風險預算架構裡加上「最低預期報酬門檻」與「最高波動度上限」。整個最佳化問題保持凸性，只要可行就有唯一解，也把標準風險預算包含在內；組合偏離目標風險預算的距離更可直接畫出「多換一單位預期報酬要犧牲多少風險分散」的成本曲線。在美股個股、產業組合與多資產 ETF 的樣本外測試中，RBMV 平均報酬高於風險平價，且周轉率與集中度遠低於傳統平均數—變異數。提醒：此處整理自公開摘要，扣除交易成本後的細部表現仍待查核全文；列為美股持股配重觀察候選，數學閘門通過前不進實盤。",
+        "zh-Hans": "arXiv 2612.29469（2026 年 12 月），作者 Bernardo Freitas Paulo da Costa、Raul Riva、Rodrigo Targino。传统均值—方差组合（Mean-Variance）为了追预期收益常把风险集中在少数几只标的，而风险预算（Risk Budgeting）虽能控制每项资产的风险占比，却完全不管预期收益。作者提出“风险预算均值—方差组合（RBMV）”，直接在风险预算框架里加上“最低预期收益门槛”与“最高波动率上限”。整个优化问题保持凸性，只要可行就有唯一解，也把标准风险预算包含在内；组合偏离目标风险预算的距离更可直接画出“多换一单位预期收益要牺牲多少风险分散”的成本曲线。在美股个股、行业组合与多资产 ETF 的样本外测试中，RBMV 平均收益高于风险平价，且换手率与集中度远低于传统均值—方差。提醒：此处整理自公开摘要，扣除交易成本后的细部表现仍待核查全文；列为美股持仓配重观察候选，数学闸门通过前不进实盘。",
+        "ja": "arXiv 2612.29469（2026年12月）、Bernardo Freitas Paulo da Costa・Raul Riva・Rodrigo Targino 著。従来の平均分散ポートフォリオは期待リターンを追うあまりリスクが少数銘柄に集中しやすく、逆にリスク・バジェティングはリスク配分を均等に保てるが期待リターンを無視する。著者らはリスク・バジェティング問題に「最低期待リターン下限」と「最大ボラティリティ上限」を加えた RBMV（Risk-Budgeted Mean-Variance）を提案。問題は凸最適化となり実行可能なら一意解を持ち、従来のリスク・バジェティングを特殊ケースとして包含する。目標リスク予算からの距離で「追加リターン1単位あたりどれだけ分散を譲るか」のコスト曲線も描ける。米国株・セクター・マルチアセットETFのアウトオブサンプル検証ではリスクパリティより高い平均リターンを示し、通常の平均分散より回転率と集中度を大幅に抑えた。抄録ベースの要約であり、取引コスト控除後の詳細検証および数学ゲート通過前は観察候補のみ。"
+      },
+      "formulas": [
+        "Risk-Budgeted Mean-Variance (RBMV) convex program: minimize risk-budgeting objective subject to portfolio expected return mu^T w >= mu_min, volatility sqrt(w^T Sigma w) <= sigma_max, and budget/long-only constraints (convex with unique solution when feasible; nests standard risk budgeting)",
+        "Risk-budget trade-off cost curve: track distance D(w*(mu_min), w_RB) as a function of target return floor mu_min to quantify diversification sacrificed per incremental unit of expected return",
+        "Evaluation guard: benchmark out-of-sample turnover, concentration (effective N), and net-of-cost return against equal-weight, risk parity, and unconstrained mean-variance before any adoption (passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "只看預期報酬容易重押少數股票、只看風險平價又會忽略強弱勢；RBMV 把「最低報酬要求」和「最高波動上限」直接放進風險分散框架裡",
+        "數學上是穩定有唯一解的凸問題，還能畫出「想多賺一點報酬，得放棄多少分散度」的清楚取捨曲線",
+        "美股個股、產業組合與多資產 ETF 的樣本外測試顯示，平均報酬勝過風險平價，而且換股頻率與集中度遠低於傳統最佳化",
+        "本站想法：很適合未來用來決定美股選股清單的持股權重，但目前僅摘要檢視且數學閘門未通過，列為觀察候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "只看預期報酬容易重押少數股票、只看風險平價又會忽略強弱勢；RBMV 把「最低報酬要求」和「最高波動上限」直接放進風險分散框架裡",
+          "數學上是穩定有唯一解的凸問題，還能畫出「想多賺一點報酬，得放棄多少分散度」的清楚取捨曲線",
+          "美股個股、產業組合與多資產 ETF 的樣本外測試顯示，平均報酬勝過風險平價，而且換股頻率與集中度遠低於傳統最佳化",
+          "本站想法：很適合未來用來決定美股選股清單的持股權重，但目前僅摘要檢視且數學閘門未通過，列為觀察候選"
+        ],
+        "zh-Hans": [
+          "只看预期收益容易重仓少数股票、只看风险平价又会忽略强弱势；RBMV 把“最低收益要求”和“最高波动上限”直接放进风险分散框架里",
+          "数学上是稳定有唯一解的凸问题，还能画出“想多赚一点收益，得放弃多少分散度”的清楚取舍曲线",
+          "美股个股、行业组合与多资产 ETF 的样本外测试显示，平均收益胜过风险平价，而且换股频率与集中度远低于传统优化",
+          "本站想法：很适合未来用来决定美股选股清单的持仓权重，但目前仅摘要检视且数学闸门未通过，列为观察候选"
+        ],
+        "en": [
+          "Chasing return concentrates bets while pure risk parity ignores return; RBMV adds a return floor and volatility cap directly into risk budgeting",
+          "Stays convex with a unique feasible solution and traces a clear cost curve of diversification given up per extra unit of expected return",
+          "Out-of-sample tests in U.S. stocks, industry portfolios, and multi-asset ETFs beat risk parity on average return with much lower turnover and concentration than mean-variance",
+          "Site idea: promising future position-sizing method for US stock baskets; watch only until full cost checks and math gate pass"
+        ],
+        "ja": [
+          "期待リターン重視は集中投資になりやすく、リスクパリティはリターンを無視しがち；RBMVは最低リターンと最大ボラティリティをリスク予算に組み込む",
+          "実行可能なら一意解を持つ凸最適化で、追加リターン1単位あたりの分散度トレードオフを可視化できる",
+          "米国株・業種・マルチアセットETFのサンプル外検証でリスクパリティを上回る平均リターンと、平均分散より低い回転率・集中度を報告",
+          "本サイト：将来の米国株バスケット配分候補として有望だが、コスト検証と数学ゲート通過まではウォッチのみ"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2612.29469 (da Costa, Riva, Targino, Dec 2026) introduces Risk-Budgeted Mean-Variance (RBMV), a convex optimization nesting risk budgeting with minimum expected return and maximum volatility constraints, reporting higher OOS average returns than risk parity and lower turnover/concentration than mean-variance on U.S. stocks, industry portfolios, and multi-asset ETFs. Paraphrased from the public arXiv abstract; formulas are our own conceptual sketch. Watch only until full-paper transaction-cost verification and math gate pass. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.29469",
+        "https://arxiv.org/pdf/2612.29469"
+      ],
+      "tags": [
+        "risk-budgeting",
+        "mean-variance",
+        "convex-optimization",
+        "turnover",
+        "us-equities",
+        "position-sizing"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-both-peg-bench-predictive-ranking-post-cost-2026",
+      "market": "BOTH",
+      "type": "paper",
+      "title": "PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance",
+      "titleLocalized": {
+        "zh-Hant": "預測第一名不等於扣成本後會賺錢：PEG-Bench 交易成本與動作規則稽核框架",
+        "en": "PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance",
+        "zh-Hans": "预测第一名不等于扣成本后会赚钱：PEG-Bench 交易成本与动作规则稽核框架",
+        "ja": "予測精度1位＝コスト控除後の利益ではない：PEG-Bench 実行ルール・コスト監査枠組み"
+      },
+      "authors": [
+        "Ke Wang",
+        "Yangyang Liang"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv working paper (2612.23048, Dec 2026) by Ke Wang and Yangyang Liang introducing PEG-Bench, an evaluation protocol that audits whether leaderboard predictive rankings survive once forecasts are mapped into cost-bearing trading actions. Using 90 days of cryptocurrency limit-order-book data across two assets and two venues (chronological 60/15/15-day split, three forecast horizons, two sampling views), the authors find that while LightGBM wins pure predictive comparisons in all six settings, adding just 3 bps of trading cost changes the top active method in four of six settings, and the two unchanged settings still have negative post-cost proxy scores. Every positive leading estimate has day-level 95% confidence intervals spanning zero. Holding forecasts fixed, applying validation-selected thresholding and signal smoothing substantially cuts turnover — turning one model's horizon-20 score from -1.331 to +0.927, though LightGBM's post-cost proxy remains negative. Authors carefully note the scores measure forward-return exposure proxies rather than realized portfolio P&L. For this site: not a stock signal itself (empirical test is high-frequency crypto LOB), but an essential evaluation discipline for both US and TW screeners — always judge ranking changes after realistic fees/slippage, turnover smoothing, and confidence intervals.",
+      "summaryLocalized": {
+        "en": "An arXiv working paper (2612.23048, Dec 2026) by Ke Wang and Yangyang Liang introducing PEG-Bench, an evaluation protocol that audits whether leaderboard predictive rankings survive once forecasts are mapped into cost-bearing trading actions. Using 90 days of cryptocurrency limit-order-book data across two assets and two venues (chronological 60/15/15-day split, three forecast horizons, two sampling views), the authors find that while LightGBM wins pure predictive comparisons in all six settings, adding just 3 bps of trading cost changes the top active method in four of six settings, and the two unchanged settings still have negative post-cost proxy scores. Every positive leading estimate has day-level 95% confidence intervals spanning zero. Holding forecasts fixed, applying validation-selected thresholding and signal smoothing substantially cuts turnover — turning one model's horizon-20 score from -1.331 to +0.927, though LightGBM's post-cost proxy remains negative. Authors carefully note the scores measure forward-return exposure proxies rather than realized portfolio P&L. For this site: not a stock signal itself (empirical test is high-frequency crypto LOB), but an essential evaluation discipline for both US and TW screeners — always judge ranking changes after realistic fees/slippage, turnover smoothing, and confidence intervals.",
+        "zh-Hant": "arXiv 2612.23048（2026 年 12 月），作者 Ke Wang、Yangyang Liang。許多量化排行榜只比「誰預測最準」，但真正下單還牽涉「怎麼把預測轉成買賣動作」以及交易成本。作者提出 PEG-Bench 稽核協議，在 90 天加密貨幣委託簿資料（60/15/15 天時間序切分、3 種預測期、2 種取樣視角）中發現：LightGBM 在 6 種純預測比較全部拿第一，但只要加上 3 bps 交易成本，有 4 種情境的冠軍換人，剩下 2 種沒換人的情境扣成本後仍是負分；且所有正分的領先估計，日級別 95% 信賴區間都跨過零。固定預測不變、只靠驗證集挑選「門檻過濾＋訊號平滑」就能大幅降周轉率，讓部分模型分數由 -1.331 翻正到 +0.927。作者也誠實註明該指標是前瞻報酬曝險代理值而非實盤損益。對本站的啟示：雖然實證資料是高頻加密幣而非股票，但對美股與台股選股都非常重要——評估新策略不能只看排序準度，一定要把換股門檻、訊號平滑、手續費與滑價、以及統計信賴區間算進去。",
+        "zh-Hans": "arXiv 2612.23048（2026 年 12 月），作者 Ke Wang、Yangyang Liang。许多量化排行榜只比“谁预测最准”，但真正下单还牵涉“怎么把预测转成买卖动作”以及交易成本。作者提出 PEG-Bench 稽核协议，在 90 天加密货币订单簿数据（60/15/15 天时间序切分、3 种预测期、2 种抽样视角）中发现：LightGBM 在 6 种纯预测比较全部拿第一，但只要加上 3 bps 交易成本，有 4 种情境的冠军换人，剩下 2 种没换人的情境扣成本后仍是负分；且所有正分的领先估计，日级别 95% 置信区间都跨过零。固定预测不变、只靠验证集挑选“门槛过滤＋信号平滑”就能大幅降换手率，让部分模型分数由 -1.331 翻正到 +0.927。作者也诚实注明该指标是前瞻收益敞口代理值而非实盘损益。对本站的启示：虽然实证数据是高频加密币而非股票，但对美股与台股选股都非常重要——评估新策略不能只看排序准度，一定要把换股门槛、信号平滑、手续费与滑点、以及统计置信区间算进去。",
+        "ja": "arXiv 2612.23048（2026年12月）、Ke Wang・Yangyang Liang 著。予測精度ランキング上位のモデルが、取引コストを伴う実際の売買ルールに通した後も勝てるかを監査するプロトコル PEG-Bench を提案。90日間の暗号資産板データ（60/15/15日の時系列分割・3ホライズン・2サンプリング）では、純粋な予測精度では LightGBM が全6設定で1位だった一方、片道3bpsのコストを加えると4設定で首位が入れ替わり、残り2設定もコスト後スコアはマイナスとなった。プラスの首位推定値も日次95%信頼区間がゼロを跨ぐ。予測を固定したまま閾値処理と平滑化を加えるだけで回転率が大きく下がり、一部モデルではスコアが -1.331 から +0.927 に改善。実測データは暗号資産の板情報だが、米国株・台湾株のスクリーナー評価でも「コスト控除後・回転率抑制・信頼区間」を同時に見るべきという重要な評価規律としてウォッチ対象。"
+      },
+      "formulas": [
+        "Post-cost action-mapping audit: fix forecast series y_hat_t and compare position mappings a_t = g(y_hat_t; tau, lambda) via thresholding tau and exponential smoothing lambda to penalize turnover c * |a_t - a_{t-1}|",
+        "Day-level uncertainty check: compute 95% confidence interval across daily post-cost proxy scores to verify whether positive net-of-cost gains are distinguishable from zero",
+        "Screener evaluation guard (US & TW): never promote a ranking model on raw IC/accuracy alone; require chronological train/val/test split, realistic fee+slippage sensitivity, and turnover-controlled action rules (passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "排行榜預測最準的模型，加上一點點交易成本後常會大洗牌——研究裡 6 種情境就有 4 種冠軍換人，沒換人的也扣成本虧錢",
+        "就算預測模型完全不改，單靠「設進出場門檻＋把訊號平滑化」減少頻繁換股，就可能把原本虧損的動作規則救回來",
+        "正報酬也要看穩定度：研究裡所有看似正分的模型，把每日結果算成 95% 信賴區間後全部跨過零，代表樣本還不足以證明真的穩定賺錢",
+        "本站想法：雖然原文測試的是高頻加密幣資料而非股票，但對美股、台股選股與模擬單的回測檢驗很實用，列為評估紀律觀察候選"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "排行榜預測最準的模型，加上一點點交易成本後常會大洗牌——研究裡 6 種情境就有 4 種冠軍換人，沒換人的也扣成本虧錢",
+          "就算預測模型完全不改，單靠「設進出場門檻＋把訊號平滑化」減少頻繁換股，就可能把原本虧損的動作規則救回來",
+          "正報酬也要看穩定度：研究裡所有看似正分的模型，把每日結果算成 95% 信賴區間後全部跨過零，代表樣本還不足以證明真的穩定賺錢",
+          "本站想法：雖然原文測試的是高頻加密幣資料而非股票，但對美股、台股選股與模擬單的回測檢驗很實用，列為評估紀律觀察候選"
+        ],
+        "zh-Hans": [
+          "排行榜预测最准的模型，加上一点点交易成本后常会大洗牌——研究里 6 种情境就有 4 种冠军换人，没换人的也扣成本亏钱",
+          "就算预测模型完全不改，单靠“设进出场门槛＋把信号平滑化”减少频繁换股，就可能把原本亏损的动作规则救回来",
+          "正收益也要看稳定度：研究里所有看似正分的模型，把每日结果算成 95% 置信区间后全部跨过零，代表样本还不足以证明真的稳定赚钱",
+          "本站想法：虽然原文测试的是高频加密币数据而非股票，但对美股、台股选股与模拟单的回测检验很实用，列为评估纪律观察候选"
+        ],
+        "en": [
+          "Top predictive leaderboard models often flip once tiny trading costs apply — 4 of 6 settings changed winners at 3 bps, and the other 2 turned negative",
+          "Even with forecasts held fixed, thresholding plus signal smoothing cuts turnover dramatically and can turn a losing action rule positive",
+          "Every positive leading score had day-level 95% confidence intervals spanning zero, underscoring why point estimates alone can mislead",
+          "Site idea: empirical data is crypto LOB rather than equities, so watch only as a US/TW screener backtest and turnover-control evaluation guard"
+        ],
+        "ja": [
+          "予測精度1位のモデルでもわずかな取引コストで順位が覆る——3bpsのコストで6設定中4設定の首位が交代し、残り2つもマイナスに",
+          "予測モデルを変えずに閾値と平滑化で回転率を抑えるだけでも、コスト後の成績が大きく改善しうる",
+          "プラスの首位モデルも日次95%信頼区間がすべてゼロを跨ぎ、点推定だけで判断する危険性を示す",
+          "本サイト：実証は暗号資産板だが、米国株・台湾株のバックテスト監査と回転率抑制の規律としてウォッチ対象"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2612.23048 (Wang, Liang, Dec 2026) proposes PEG-Bench to audit predictive rankings against post-cost proxy performance and action-mapping rules (thresholding + smoothing) on 90-day crypto LOB data (60/15/15 chronological split). Empirical domain is high-frequency crypto rather than US/TW equities and scores are forward-return exposure proxies rather than realized portfolio P&L. Paraphrased from the public arXiv abstract; formulas are our own conceptual sketch. Useful evaluation/turnover discipline only, so strategyCandidate=watch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.23048",
+        "https://arxiv.org/pdf/2612.23048"
+      ],
+      "tags": [
+        "evaluation-protocol",
+        "transaction-costs",
+        "turnover-control",
+        "signal-smoothing",
+        "backtest-audit"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
