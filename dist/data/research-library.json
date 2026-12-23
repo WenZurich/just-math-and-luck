@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-22T09:10:00+08:00",
+    "updated": "2026-12-23T09:06:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -16587,6 +16587,163 @@
         "turnover-control",
         "signal-smoothing",
         "backtest-audit"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-aps-multi-resolution-price-path-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "APS: Multi-Resolution Neural and Linear Price-Path Signals Beyond Momentum in Large U.S. Stocks",
+      "titleLocalized": {
+        "zh-Hant": "超越動能的多尺度價量路徑訊號：大型美股 APS 線性與神經融合模型",
+        "en": "APS: Multi-Resolution Neural and Linear Price-Path Signals Beyond Momentum in Large U.S. Stocks",
+        "zh-Hans": "超越动量的多尺度价量路径信号：大型美股 APS 线性与神经融合模型",
+        "ja": "モメンタムを超えるマルチ解像度価格・出来高パス信号：米国大型株 APS モデル"
+      },
+      "authors": [
+        "Sparsh Sumani",
+        "Shreya Jain",
+        "Divya Agrawal",
+        "Paridhi Ramtani"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv working paper (2612.31420, 2026) by Sparsh Sumani, Shreya Jain, Divya Agrawal, and Paridhi Ramtani introduces APS, a purely price-and-volume cross-sectional stock-ranking signal tested on 501 large U.S. stocks (Jan 2017–Jun 2026). It compares APS-Linear (69 monthly price-path features) with APS-MRCR, a multi-resolution convolutional-recurrent model that combines 60-day daily price/volume paths, stock–market co-movement, and monthly features via an uncertainty-aware gate weighting each branch by predicted variance. APS-MRCR more than doubles monthly rank correlation vs. APS-Linear (0.032 vs. 0.014), remains statistically significant in Fama-MacBeth regressions after controlling for momentum, short-term reversal, size, and APS-Linear (t = 2.0 to 3.6 across all six windows, value- and equal-weighted), and persists even inside the largest third of stocks. Blending APS-MRCR with APS-Linear improves over pure linear and momentum benchmarks across all 48 portfolio categories; authors note results are predictive, not causal.",
+      "summaryLocalized": {
+        "en": "An arXiv working paper (2612.31420, 2026) by Sparsh Sumani, Shreya Jain, Divya Agrawal, and Paridhi Ramtani introduces APS, a purely price-and-volume cross-sectional stock-ranking signal tested on 501 large U.S. stocks (Jan 2017–Jun 2026). It compares APS-Linear (69 monthly price-path features) with APS-MRCR, a multi-resolution convolutional-recurrent model that combines 60-day daily price/volume paths, stock–market co-movement, and monthly features via an uncertainty-aware gate weighting each branch by predicted variance. APS-MRCR more than doubles monthly rank correlation vs. APS-Linear (0.032 vs. 0.014), remains statistically significant in Fama-MacBeth regressions after controlling for momentum, short-term reversal, size, and APS-Linear (t = 2.0 to 3.6 across all six windows, value- and equal-weighted), and persists even inside the largest third of stocks. Blending APS-MRCR with APS-Linear improves over pure linear and momentum benchmarks across all 48 portfolio categories; authors note results are predictive, not causal.",
+        "zh-Hant": "Sumani、Jain、Agrawal 與 Ramtani（arXiv 2612.31420，2026）提出純以歷史價量建構的橫斷面選股訊號 APS，並以 2017 年 1 月至 2026 年 6 月的 501 檔大型美股實證。研究比較只用 69 項月頻價量特徵的線性模型 APS-Linear，與同時納入過去 60 個交易日日頻價量路徑、個股與大盤連動及月頻特徵的多尺度模型 APS-MRCR，並由不確定性閘門依各分支預測變異數加權融合。結果顯示 APS-MRCR 與下月報酬的排序相關係數達 0.032（為 APS-Linear 0.014 的兩倍以上），在控制動能、短期反轉、規模與線性訊號後，六個評估視窗於市值加權與等權皆具顯著正向係數（t = 2.0 至 3.6），且在市值前三分之一超大型股仍成立；與線性訊號固定權重混搭在 48 種組合分類皆優於純線性與動能基準。作者亦強調此為預測相關而非因果關係。",
+        "zh-Hans": "Sumani、Jain、Agrawal 与 Ramtani（arXiv 2612.31420，2026）提出纯以历史价量构建的横截面选股信号 APS，并在 2017 年 1 月至 2026 年 6 月的 501 只大型美股上实证。研究对比仅用 69 项月频价量特征的线性模型 APS-Linear，与同时纳入过去 60 个交易日日频价量路径、个股与大盘联动及月频特征的多尺度模型 APS-MRCR，并通过不确定性门控按各分支预测方差加权融合。结果显示 APS-MRCR 与下月收益的排序相关性达 0.032（超 APS-Linear 0.014 两倍），在控制动量、短期反转、规模与线性信号后，六个评估窗口在市值加权与等权下均显著为正（t = 2.0 至 3.6），且在市值前三分之一超大盘股中依然有效；与线性信号固定权重组合在 48 个组合类别均优于纯线性与动量基准。作者强调结果为预测相关而非因果。",
+        "ja": "Sumani・Jain・Agrawal・Ramtani（arXiv 2612.31420、2026年）は、過去の価格と出来高のみから米国大型株501銘柄（2017年1月〜2026年6月）を横断面で順位付けする信号APSを提案した。69個の月次特徴を使う線形モデルAPS-Linearに対し、過去60営業日の日次価格・出来高パス、市場連動、月次特徴を統合し予測分散に基づく不確実性ゲートで重み付けするAPS-MRCRを比較。APS-MRCRは翌月リターンとの順位相関が0.032と線形の0.014の2倍超に達し、モメンタム・短期リバーサル・規模・線形信号を統制したFama-MacBeth回帰でも全6期間（時価総額加重・等加重とも）で有意（t = 2.0〜3.6）、最上位3分の1の超大型株でも有効だった。線形信号とのブレンドは全48カテゴリで線形・モメンタム基準を上回るが、著者は因果ではなく予測関係にとどまると明記している。"
+      },
+      "formulas": [
+        "Multi-resolution branch inputs (conceptual sketch): B_daily = 60-day OHLCV path, B_comove = 60-day stock-vs-market co-movement, B_monthly = 69 monthly price-path features",
+        "Uncertainty-aware gated rank blend: r_hat_i = sum_b [ g_b(sigma_hat_{i,b}^2) * r_hat_{i,b} ] where lower predicted branch variance receives higher weight",
+        "Hybrid monthly score: S_i = lambda * z(APS_MRCR_i) + (1 - lambda) * z(APS_Linear_i), evaluated out-of-sample with monthly rebalancing and Fama-MacBeth controls for momentum, short-term reversal, and size"
+      ],
+      "plainTakeaways": [
+        "只用公開價量資料，把「近 60 天日線走勢＋與大盤連動＋月線特徵」分開看再融合，比只看傳統動能或單一月線指標更能挑出下個月相對強勢的大型美股",
+        "模型不只猜漲跌，還會估計每個視角的「把握度（不確定性）」，把握度較低的訊號會自動降權，避免單一雜訊干擾排名",
+        "即使在市值前三分之一的超大型美股裡，這個日線＋月線融合訊號仍然顯著有效，代表不只是靠小股票效應撐出來的",
+        "本站應用：資料完全屬於公開價量範疇，列為美股候選觀察（watch），待數學閘門通過並補齊實盤扣成本驗證前不改動現有選股器"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "只用公開價量資料，把「近 60 天日線走勢＋與大盤連動＋月線特徵」分開看再融合，比只看傳統動能或單一月線指標更能挑出下個月相對強勢的大型美股",
+          "模型不只猜漲跌，還會估計每個視角的「把握度（不確定性）」，把握度較低的訊號會自動降權，避免單一雜訊干擾排名",
+          "即使在市值前三分之一的超大型美股裡，這個日線＋月線融合訊號仍然顯著有效，代表不只是靠小股票效應撐出來的",
+          "本站應用：資料完全屬於公開價量範疇，列為美股候選觀察（watch），待數學閘門通過並補齊實盤扣成本驗證前不改動現有選股器"
+        ],
+        "zh-Hans": [
+          "仅用公开价量数据，将近 60 天日线走势、与大盘联动和月线特征分开评估再融合，比传统动量或单一月线指标更能筛出下月相对强势的大型美股",
+          "模型不仅预测排序，还会估计每个视角的把握度（不确定性），把握度较低的分支会自动降权，减少单一噪声干扰",
+          "即使在市值前三分之一的超大盘美股中，日线与月线融合信号依然显著有效，说明并非仅靠小盘股效应驱动",
+          "本站应用：所需数据均为公开价量，列为美股候选观察（watch），在数学闸门通过并完成扣成本实测前不改动现有选股器"
+        ],
+        "en": [
+          "Using only public price and volume data, combining 60-day daily paths, stock-market co-movement, and monthly features beats plain momentum and linear monthly signals on large U.S. stocks",
+          "Each branch outputs both a return-rank forecast and a predicted variance, so an uncertainty-aware gate automatically down-weights noisier branches",
+          "The incremental signal survives even inside the largest third of U.S. stocks and after controlling for momentum, short-term reversal, and size",
+          "Site note: fully public OHLCV inputs make this a US watch candidate only; no live screener change until the math gate passes and post-cost checks are verified"
+        ],
+        "ja": [
+          "公開の価格・出来高データのみを使い、直近60営業日の日次パス・市場連動・月次特徴を統合すると、従来モメンタムや線形月次指標を上回る順位付け性能が得られる",
+          "各ブランチが順位予測と同時に予測分散を出力し、不確実性の高い信号を自動で減重する仕組みになっている",
+          "時価総額上位3分の1の超大型米国株でも有効性が残り、小型株効果のみに依存しない点が特徴",
+          "本サイト：公開価格・出来高のみで検証可能な米国株ウォッチ候補。数学ゲート通過とコスト後検証まで本番スクリーナーは変更しない"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2612.31420 (Sumani, Jain, Agrawal, Ramtani, 2026) tests purely public OHLCV multi-resolution price-path signals (APS-MRCR + APS-Linear) across 501 large U.S. stocks (2017-01 to 2026-06) with monthly rebalancing; APS-MRCR achieves 0.032 rank correlation vs 0.014 for APS-Linear and significant Fama-MacBeth t-stats (2.0–3.6). Paraphrased from the public arXiv abstract; formulas are our own conceptual sketch. Abstract reports predictive signals without explicit live execution slippage details, so strategyCandidate=watch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.31420",
+        "https://arxiv.org/pdf/2612.31420"
+      ],
+      "tags": [
+        "price-path",
+        "multi-resolution",
+        "cross-sectional-ranking",
+        "beyond-momentum",
+        "uncertainty-gating"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-both-implicit-wage-individual-stock-traders-2026",
+      "market": "BOTH",
+      "type": "paper",
+      "title": "How Much Do You Earn as a Stock Trader? Investment Performance, Trading Costs, and the Implicit Wage of Individual Investors",
+      "titleLocalized": {
+        "zh-Hant": "當散戶短線交易員時薪多少？投資績效、交易成本與個人投資者的隱含工資",
+        "en": "How Much Do You Earn as a Stock Trader? Investment Performance, Trading Costs, and the Implicit Wage of Individual Investors",
+        "zh-Hans": "当散户短线交易员时薪多少？投资绩效、交易成本与个人投资者的隐含工资",
+        "ja": "個人株式トレーダーの時給はいくらか？投資成果・取引コスト・暗黙の賃金"
+      },
+      "authors": [
+        "Honggao Cao"
+      ],
+      "year": 2026,
+      "shelf": "psych_randomness",
+      "summary": "An arXiv working paper (2612.31948, Dec 2026) by Honggao Cao evaluates self-directed stock trading as both capital allocation and labor by defining an investor's implicit hourly wage: after-cost ending wealth minus buy-and-hold ending wealth, divided by extra hours spent researching and trading. Because brokerage datasets omit time spent, the author runs five-year simulations of 10,000 individual investors across varying forecasting skill, trading costs, and trading frequencies. With modest forecasting ability and a 0.05% round-trip cost, roughly two-thirds of daily traders whose accounts grew still finished behind buy-and-hold, with a median shortfall of -$0.75 per hour worked. Even with zero trading costs from day one, the median hourly gain over buy-and-hold was only $0.06/hour. Waiting for higher-conviction forecasts narrowed the average gap versus buy-and-hold while keeping monitoring hours unchanged; the paper also discusses how AI tools may shift research time and why traders may still value lottery-like upside.",
+      "summaryLocalized": {
+        "en": "An arXiv working paper (2612.31948, Dec 2026) by Honggao Cao evaluates self-directed stock trading as both capital allocation and labor by defining an investor's implicit hourly wage: after-cost ending wealth minus buy-and-hold ending wealth, divided by extra hours spent researching and trading. Because brokerage datasets omit time spent, the author runs five-year simulations of 10,000 individual investors across varying forecasting skill, trading costs, and trading frequencies. With modest forecasting ability and a 0.05% round-trip cost, roughly two-thirds of daily traders whose accounts grew still finished behind buy-and-hold, with a median shortfall of -$0.75 per hour worked. Even with zero trading costs from day one, the median hourly gain over buy-and-hold was only $0.06/hour. Waiting for higher-conviction forecasts narrowed the average gap versus buy-and-hold while keeping monitoring hours unchanged; the paper also discusses how AI tools may shift research time and why traders may still value lottery-like upside.",
+        "zh-Hant": "Honggao Cao（arXiv 2612.31948，2026 年 12 月）從「資金＋時間勞力」雙重投入切入，提出散戶交易員的「隱含時薪」概念：將扣除交易成本後的期末資產減去單純買進持有（buy-and-hold）的結果，再除以額外花在盯盤與交易上的工時。由於券商帳本無法記錄工時，作者以 10,000 名個人投資人進行五年模擬，測試不同預測能力、交易成本與交易頻率。結果發現，在具備溫和預測力且來回交易成本僅 0.05% 的設定下，即使帳面有賺錢的每日交易者中，仍有約三分之二落後單純持有，中位數相當於每小時倒貼 0.75 美元；就算把交易成本降到零，中位數時薪也僅多出 0.06 美元。若提高進場門檻、只等更強訊號才出手，平均績效會明顯貼近買進持有，但等待與看盤時間並未減少；論文並探討 AI 如何改變研究工時與散戶為何仍願意為高賠率機會付費。",
+        "zh-Hans": "Honggao Cao（arXiv 2612.31948，2026 年 12 月）从资金与时间劳力双重投入出发，提出个人交易者的“隐含时薪”概念：将扣除交易成本后的期末财富减去单纯买入持有的结果，再除以额外花费在研究与交易上的工时。由于券商数据缺少工时记录，作者对 10,000 名个人投资者进行五年模拟，测试不同预测能力、交易成本与频率。在具有温和预测力且双边成本仅 0.05% 的条件下，即便账户盈利的日频交易者中仍有约三分之二跑输买入持有，中位数折合每小时倒贴 0.75 美元；即使成本为零，中位数每小时也仅多赚 0.06 美元。提高出手门槛、等待更强信号可缩小与买入持有的平均差距，但看盘时间并未减少；论文同时讨论了 AI 对研究工时的影响及散户偏好高赔率机会的原因。",
+        "ja": "Honggao Cao（arXiv 2612.31948、2026年12月）は、個人投資家の裁量売買を資本と労働の両面から評価するため、コスト控除後の最終資産とバイ・アンド・ホールドの差額を追加の取引・調査時間で割った「暗黙の時給」を定義した。証券口座データには労働時間がないため、1万人の個人投資家を5年間シミュレーションした結果、穏やかな予測力と往復0.05%のコストの下では、資産が増えた日次トレーダーの約3分の2が単純保有を下回り、中央値は1時間あたりマイナス0.75ドルだった。コストをゼロにしても中央値の超過時給は0.06ドルにとどまる。より強い予測シグナルを待つことで平均成績は単純保有に近づくが監視時間は減らない点や、AIによる時間短縮、宝くじ的な大勝ち志向も議論している。"
+      },
+      "formulas": [
+        "Implicit hourly wage of active trading: w_implicit = (W_active_net - W_buy_and_hold) / H_extra_hours",
+        "Conviction-threshold trade filter: execute trade only when |signal_t| > tau_conviction so expected net edge E[r_t | signal_t] exceeds round-trip cost c_rt (e.g., 0.05% in US or brokerage + 0.3%/0.15% tax in TW)",
+        "Frequency-cost drag check: track cumulative turnover * c_rt against gross active alpha vs. passive benchmark before increasing rebalance frequency"
+      ],
+      "plainTakeaways": [
+        "短線頻繁進出就算帳面有賺錢，扣掉手續費與滑價後，模擬裡仍有約三分之二的日交易者輸給「買著不動」，換算花掉的看盤時間反而是負時薪",
+        "把交易成本壓到零也不等於能輕鬆賺高時薪（中位數每小時只多賺 6 美分），真正拉開差距的是訊號品質與克制出手次數",
+        "台股還有交易稅與手續費，比論文裡 0.05% 的來回成本更高，因此「只在訊號夠強時才換股」對台美兩邊都格外重要",
+        "本站應用：列為台美共用交易頻率與出手門檻紀律候選（watch），提醒模擬帳與策略評估都必須對照買進持有並控管週轉率"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "短線頻繁進出就算帳面有賺錢，扣掉手續費與滑價後，模擬裡仍有約三分之二的日交易者輸給「買著不動」，換算花掉的看盤時間反而是負時薪",
+          "把交易成本壓到零也不等於能輕鬆賺高時薪（中位數每小時只多賺 6 美分），真正拉開差距的是訊號品質與克制出手次數",
+          "台股還有交易稅與手續費，比論文裡 0.05% 的來回成本更高，因此「只在訊號夠強時才換股」對台美兩邊都格外重要",
+          "本站應用：列為台美共用交易頻率與出手門檻紀律候選（watch），提醒模擬帳與策略評估都必須對照買進持有並控管週轉率"
+        ],
+        "zh-Hans": [
+          "短线频繁交易即便账面盈利，扣除费用与滑点后，模拟中仍有约三分之二的日频交易者跑输买入持有，折算看盘时间反而是负时薪",
+          "即便交易成本降为零也不等于高时薪（中位数每小时仅多赚 6 美分），真正决定胜负的是信号质量与克制出手频率",
+          "实际市场摩擦（尤其台股交易税与佣金）往往高于论文 0.05% 的设定，因此只在高把握度信号时才换股对美台股都很关键",
+          "本站应用：列为美台共用交易频率与出手门槛纪律候选（watch），提醒模拟盘与策略评估必须对照买入持有并严控换手率"
+        ],
+        "en": [
+          "Even among daily traders whose accounts grew, roughly two-thirds trailed buy-and-hold after just 0.05% round-trip cost, yielding a negative median implicit wage (-$0.75/hour)",
+          "Cutting trading costs to zero still leaves only $0.06/hour median gain—signal strength and selectivity matter far more than zero commissions alone",
+          "Higher-conviction trade thresholds reduce the drag from overtrading, which is even more important in markets with higher friction such as Taiwan's transaction tax",
+          "Site note: BOTH-market discipline watch candidate for benchmarking active turnover against buy-and-hold; no live screener change"
+        ],
+        "ja": [
+          "口座資産が増えた日次トレーダーでも、往復0.05%のコスト後には約3分の2が単純保有を下回り、中央値は時給マイナス0.75ドルとなる",
+          "取引コストをゼロにしても中央値の超過時給は0.06ドルにとどまり、手数料の安さより信号強度と売買の厳選が重要",
+          "取引税などが加わる市場では摩擦がさらに大きく、強い確信シグナルに絞る規律が米国株・台湾株の双方で有効",
+          "本サイト：バイ・アンド・ホールド比較と回転率抑制の規律として米国株・台湾株共通のウォッチ候補（本番変更なし）"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2612.31948 (Honggao Cao, Dec 2026) is a simulation study (10,000 investors over 5 years) quantifying the implicit hourly wage of active individual stock trading under varying forecasting ability, trading costs (0.05% round-trip vs 0%), and conviction thresholds. Simulation-based behavioral/cost discipline rather than an empirical alpha factor, so strategyCandidate=watch for both US and TW trading-frequency/threshold design. Paraphrased from the public arXiv abstract; formulas are our own conceptual sketch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.31948",
+        "https://arxiv.org/pdf/2612.31948"
+      ],
+      "tags": [
+        "trading-costs",
+        "overtrading",
+        "conviction-threshold",
+        "implicit-wage",
+        "individual-investors"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
