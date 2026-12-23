@@ -99,6 +99,7 @@ export const COMPANY_ZH = {
   T: "AT&T：美國大型電信公司，提供無線、寬頻網路與企業通訊服務，另在拉丁美洲經營業務。",
   KLAC: "科磊（KLA）：美國半導體設備廠，專做晶圓檢測與製程控制設備，幫晶片廠找出製程缺陷、提高良率。",
   SBUX: "星巴克（Starbucks）：全球連鎖咖啡店，賣咖啡、茶飲和糕點，也透過授權與通路販售包裝咖啡和即飲飲品。",
+  AAL: "美國航空（American Airlines）：美國大型航空公司，旗下子公司經營美國國內以及拉丁美洲、大西洋與太平洋航線的航空客運網路。",
 };
 
 /** zh-Hant one-liner for a ticker, or null when we have none (caller shows Yahoo English). */

@@ -1,0 +1,126 @@
+{
+  "sessionSource": {
+    "TW": "加權指數收盤先比 Yahoo ^TWII；Yahoo 該日 close 為空時改用證交所 MI_5MINS_HIST 官方收盤",
+    "US": "Yahoo ^GSPC 12/22 日線 close 為空，改用掃描檔 usCloseDate（掃描記錄的 ^GSPC 最後一根日線日期 2026-12-22，掃描 ^GSPC 收盤 7318.07）"
+  },
+  "scanAsOf": "2026-12-23T00:06:25Z",
+  "date": "2026-12-23",
+  "sessions": {
+    "US": "2026-12-22",
+    "TW": "2026-12-22"
+  },
+  "note": "只補持有中、但當天掃描沒有的股票；掃描有報價的一律用掃描價。抓不到就列在 missing，當天不對該檔做買賣。",
+  "quotes": [
+    {
+      "ticker": "2468.TW",
+      "name": "華經",
+      "market": "TW",
+      "session": "2026-12-22",
+      "price": 70.7,
+      "dayPct": -1.39,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "3231.TW",
+      "name": "緯創",
+      "market": "TW",
+      "session": "2026-12-22",
+      "price": 148,
+      "dayPct": -2.95,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "2303.TW",
+      "name": "聯電",
+      "market": "TW",
+      "session": "2026-12-22",
+      "price": 85.9,
+      "dayPct": -3.05,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom",
+      "market": "US",
+      "session": "2026-12-22",
+      "price": 388.94,
+      "dayPct": -2.71,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "CLS",
+      "name": "Celestica",
+      "market": "US",
+      "session": "2026-12-22",
+      "price": 226.54,
+      "dayPct": -6.92,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "MU",
+      "name": "Micron",
+      "market": "US",
+      "session": "2026-12-22",
+      "price": 773.91,
+      "dayPct": -3.26,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "SNOW",
+      "name": "Snowflake",
+      "market": "US",
+      "session": "2026-12-22",
+      "price": 294.59,
+      "dayPct": -0.78,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "ARM",
+      "name": "Arm Holdings",
+      "market": "US",
+      "session": "2026-12-22",
+      "price": 187.13,
+      "dayPct": -5.11,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "market": "US",
+      "session": "2026-12-22",
+      "price": 475.64,
+      "dayPct": -5.8,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "INTC",
+      "name": "Intel",
+      "market": "US",
+      "session": "2026-12-22",
+      "price": 56.87,
+      "dayPct": -3.94,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "CRWD",
+      "name": "CrowdStrike",
+      "market": "US",
+      "session": "2026-12-22",
+      "price": 253.46,
+      "dayPct": -1.04,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    }
+  ],
+  "missing": []
+}
