@@ -1102,6 +1102,7 @@ export default {
   cat基本: "ファンダ",
   cat綜合: "総合",
   addWatchlist: "ウォッチ追加",
+  watchlistCol: "ウォッチ",
   watchlistAdded: "{ticker} を追加しました",
   watchlistExists: "{ticker} は登録済み",
   copyFailed: "コピー失敗",

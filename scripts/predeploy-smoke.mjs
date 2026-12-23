@@ -3412,6 +3412,25 @@ async function main() {
     if (perrs.length) fail("strategy plain copy/freshness 2026-12-22: " + perrs.join("; "));
   }
 
+  // 2026-12-23: 策略選股 design/layout + mobile UX (dedicated desktop watchlist col, quote-in-header mobile cards, zero orphan metric cell)
+  {
+    const lerrs = [];
+    const stratSrc = fs.readFileSync(path.join(ROOT, "src/strategies.js"), "utf8");
+    const stratCssSrc = fs.readFileSync(path.join(ROOT, "src/strategies.css"), "utf8");
+    if (!/<th scope="col" class="xq-act-col">/.test(stratSrc)) lerrs.push("desktop table missing <th scope=col class=xq-act-col>");
+    if (!/<td class="xq-act-cell">/.test(stratSrc)) lerrs.push("desktop table missing <td class=xq-act-cell>");
+    const nameCellMatch = stratSrc.match(/<td class="name-cell">[\s\S]*?<\/td>/);
+    if (!nameCellMatch || /data-xq-watch/.test(nameCellMatch[0])) lerrs.push("name-cell must not stack data-xq-watch button vertically");
+    if (!/class="xq-hit-quote"/.test(stratSrc) || !/class="xq-hit-foot"/.test(stratSrc)) lerrs.push("mobile card missing xq-hit-quote or xq-hit-foot");
+    if (!/\.xq-m:last-child:nth-child\(odd\)[\s\S]*?grid-column:\s*1\s*\/\s*-1/.test(stratCssSrc)) lerrs.push("strategies.css missing odd-last-child full-span guard");
+    for (const f of ["src/i18n.js", "src/i18n/zh-Hans.js", "src/i18n/en.js", "src/i18n/ja.js"]) {
+      const s = fs.readFileSync(path.join(ROOT, f), "utf8");
+      if (!/\bwatchlistCol:/.test(s)) lerrs.push(f + " missing watchlistCol");
+    }
+    if (lerrs.length) fail("策略選股 layout/mobile-ux 2026-12-23: " + lerrs.join("; "));
+    else ok("策略選股 layout/mobile-ux 2026-12-23: desktop watchlist col, mobile quote-in-header + xq-hit-foot, zero orphan metric cell, watchlistCol x4 locales");
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }

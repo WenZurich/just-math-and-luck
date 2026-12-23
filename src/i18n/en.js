@@ -1116,6 +1116,7 @@ export default {
   cat基本: "Fundamentals",
   cat綜合: "Composite",
   addWatchlist: "Watchlist",
+  watchlistCol: "Watch",
   watchlistAdded: "Added {ticker}",
   watchlistExists: "{ticker} already watched",
   copyFailed: "Copy failed — select manually",

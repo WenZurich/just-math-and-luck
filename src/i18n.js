@@ -1191,6 +1191,7 @@ const zhHant = {
   cat基本: "基本",
   cat綜合: "綜合",
   addWatchlist: "加入自選",
+  watchlistCol: "自選",
   watchlistAdded: "已加入自選 {ticker}",
   watchlistExists: "{ticker} 已在自選",
   copyFailed: "複製失敗（請手動選取）",

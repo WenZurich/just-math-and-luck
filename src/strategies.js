@@ -427,6 +427,9 @@ function renderHits(strategy, marketFilter = "TW") {
   }
 
   const cols = metricColumns(strategy.id);
+  const priceCol = cols.find((c) => c.key === "price") || null;
+  const dayPctCol = cols.find((c) => c.key === "dayPct") || null;
+  const cardMetricCols = cols.filter((c) => c !== priceCol && c !== dayPctCol);
   const head = cols
     .map((c) => `<th scope="col">${c.rawLabel ? c.label : escapeHtml(c.label)}</th>`)
     .join("");
@@ -441,17 +444,20 @@ function renderHits(strategy, marketFilter = "TW") {
         .join("");
       return `<tr>
         <td><span class="ticker">${escapeHtml(h.ticker)}</span></td>
-        <td class="name-cell">${escapeHtml(h.name || "")}${h.ohlcvBarDate ? `<div class="xq-bar-date">${escapeHtml(t("barDatePrefix"))} ${escapeHtml(h.ohlcvBarDate)}</div>` : ""}
-          <button type="button" class="xq-btn xq-btn-sm xq-watch-inline" data-xq-watch="${escapeHtml(h.ticker)}" data-xq-watch-name="${escapeHtml(h.name || "")}">${escapeHtml(t("addWatchlist"))}</button>
-        </td>
+        <td class="name-cell">${escapeHtml(h.name || "")}${h.ohlcvBarDate ? `<div class="xq-bar-date">${escapeHtml(t("barDatePrefix"))} ${escapeHtml(h.ohlcvBarDate)}</div>` : ""}</td>
         ${tds}
+        <td class="xq-act-cell"><button type="button" class="xq-btn xq-btn-sm xq-watch-btn" data-xq-watch="${escapeHtml(h.ticker)}" data-xq-watch-name="${escapeHtml(h.name || "")}">${escapeHtml(t("addWatchlist"))}</button></td>
       </tr>`;
     })
     .join("");
   const cards = hits
     .map((h) => {
       const m = h.metrics || {};
-      const metrics = cols
+      const quoteHtml =
+        priceCol || dayPctCol
+          ? `<div class="xq-hit-quote">${priceCol ? `<div class="xq-hit-price">${priceCol.fmt(m)}</div>` : ""}${dayPctCol ? `<div class="xq-hit-chg ${dayPctCol.cls ? dayPctCol.cls(m) : ""}">${dayPctCol.fmt(m)}</div>` : ""}</div>`
+          : "";
+      const metrics = cardMetricCols
         .map((c) => {
           const cls = c.cls ? c.cls(m) : "";
           return `<div class="xq-m"><span class="xq-ml">${c.rawLabel ? c.label : escapeHtml(c.label)}</span><span class="xq-mv ${cls}">${c.fmt(m)}</span></div>`;
@@ -459,17 +465,17 @@ function renderHits(strategy, marketFilter = "TW") {
         .join("");
       return `<article class="xq-hit-card">
         <div class="xq-hit-head">
-          <div>
+          <div class="xq-hit-id">
             <div class="ticker">${escapeHtml(h.ticker)}</div>
             <div class="name">${escapeHtml(h.name || "")}</div>
-            ${h.ohlcvBarDate ? `<div class="xq-bar-date">${escapeHtml(t("barDatePrefix"))} ${escapeHtml(h.ohlcvBarDate)}</div>` : ""}
           </div>
-          <div class="xq-hit-actions">
-            <span class="badge market">${escapeHtml(h.market || marketFilter)}</span>
-            <button type="button" class="xq-btn xq-btn-sm" data-xq-watch="${escapeHtml(h.ticker)}" data-xq-watch-name="${escapeHtml(h.name || "")}">${escapeHtml(t("addWatchlist"))}</button>
-          </div>
+          ${quoteHtml}
         </div>
-        <div class="xq-hit-metrics">${metrics}</div>
+        ${metrics ? `<div class="xq-hit-metrics">${metrics}</div>` : ""}
+        <div class="xq-hit-foot">
+          <span class="xq-bar-date">${h.ohlcvBarDate ? `${escapeHtml(t("barDatePrefix"))} ${escapeHtml(h.ohlcvBarDate)}` : ""}</span>
+          <button type="button" class="xq-btn xq-btn-sm xq-watch-btn" data-xq-watch="${escapeHtml(h.ticker)}" data-xq-watch-name="${escapeHtml(h.name || "")}">${escapeHtml(t("addWatchlist"))}</button>
+        </div>
       </article>`;
     })
     .join("");
@@ -479,7 +485,7 @@ function renderHits(strategy, marketFilter = "TW") {
       <h5 class="xq-market-title">${mktLabel}（${hits.length}）</h5>
       <div class="table-wrap xq-table-wrap">
         <table class="stock-table xq-table">
-          <thead><tr><th scope="col">代碼</th><th scope="col">名稱</th>${head}</tr></thead>
+          <thead><tr><th scope="col">代碼</th><th scope="col">名稱</th>${head}<th scope="col" class="xq-act-col">${escapeHtml(t("watchlistCol"))}</th></tr></thead>
           <tbody>${body}</tbody>
         </table>
       </div>

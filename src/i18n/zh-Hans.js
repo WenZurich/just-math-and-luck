@@ -1102,6 +1102,7 @@ export default {
   cat基本: "基本",
   cat綜合: "综合",
   addWatchlist: "加入自选",
+  watchlistCol: "自选",
   watchlistAdded: "已加入自选 {ticker}",
   watchlistExists: "{ticker} 已在自选",
   copyFailed: "复制失败（请手动选取）",
