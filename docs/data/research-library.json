@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-23T09:06:00+08:00",
+    "updated": "2026-12-24T09:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -16744,6 +16744,164 @@
         "conviction-threshold",
         "implicit-wage",
         "individual-investors"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-tw-esg-transparency-peer-herding-ssf-2026",
+      "market": "TW",
+      "type": "paper",
+      "title": "ESG Transparency and Peer Herding in Single Stock Futures: Evidence from CSAD Tests in Taiwan",
+      "titleLocalized": {
+        "zh-Hant": "ESG 資訊透明度與個股期貨的同業從眾：台灣 CSAD 檢定證據",
+        "en": "ESG Transparency and Peer Herding in Single Stock Futures: Evidence from CSAD Tests in Taiwan",
+        "zh-Hans": "ESG 信息透明度与个股期货的同业羊群效应：台湾 CSAD 检验证据",
+        "ja": "ESG情報の透明性と個別株先物の同業ハーディング：台湾のCSAD検定による証拠"
+      },
+      "authors": [
+        "Chuan-Po Lin"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An SSRN working paper (abstract_id 7784838, posted December 2026) by Chuan-Po Lin asks whether ESG disclosure transparency is linked to herding in Taiwan's institution-dominated single stock futures market. The sample covers daily futures returns for 139 underlying stocks on the Taiwan Futures Exchange over 2,029 trading days from January 2016 to April 2024, with stocks sorted each year by the prior year's TEJ TESG score. Using the nonlinear CSAD model of Chang, Cheng, and Khorana (2000), the author compares a within-group return benchmark (peer herding) with a market-wide benchmark (market herding). The low-ESG group shows significant peer herding (quadratic coefficient -0.0218), the medium-ESG group is next, and the high-ESG group does not (0.0089); quintile portfolios show a monotonic pattern. The result holds under size-neutral sorting, separate E, S, and G pillar scores, a no-sustainability-report classification, spot returns, and a random reassignment test (p = 0.002). When the benchmark is the whole market, low-ESG herding becomes insignificant, which the author reads as opaque firms' returns converging toward one another rather than toward the market. A CSAD decomposition attributes low-ESG herding almost entirely to the non-fundamental component, and stock-level fixed-effects regressions keep a positive interaction between squared market returns and ESG after controlling for size, institutional ownership, and the day-trading ratio. Low-ESG herding did not change significantly after continuous trading was fully implemented in the spot market in 2020. Caveat: abstract-level summary; the coefficient on the high-ESG group is reported as positive, consistent with no herding. For this site: a Taiwan risk-context watch candidate, not a buy or sell rule.",
+      "summaryLocalized": {
+        "en": "An SSRN working paper (abstract_id 7784838, posted December 2026) by Chuan-Po Lin asks whether ESG disclosure transparency is linked to herding in Taiwan's institution-dominated single stock futures market. The sample covers daily futures returns for 139 underlying stocks on the Taiwan Futures Exchange over 2,029 trading days from January 2016 to April 2024, with stocks sorted each year by the prior year's TEJ TESG score. Using the nonlinear CSAD model of Chang, Cheng, and Khorana (2000), the author compares a within-group return benchmark (peer herding) with a market-wide benchmark (market herding). The low-ESG group shows significant peer herding (quadratic coefficient -0.0218), the medium-ESG group is next, and the high-ESG group does not (0.0089); quintile portfolios show a monotonic pattern. The result holds under size-neutral sorting, separate E, S, and G pillar scores, a no-sustainability-report classification, spot returns, and a random reassignment test (p = 0.002). When the benchmark is the whole market, low-ESG herding becomes insignificant, which the author reads as opaque firms' returns converging toward one another rather than toward the market. A CSAD decomposition attributes low-ESG herding almost entirely to the non-fundamental component, and stock-level fixed-effects regressions keep a positive interaction between squared market returns and ESG after controlling for size, institutional ownership, and the day-trading ratio. Low-ESG herding did not change significantly after continuous trading was fully implemented in the spot market in 2020. Caveat: abstract-level summary; the coefficient on the high-ESG group is reported as positive, consistent with no herding. For this site: a Taiwan risk-context watch candidate, not a buy or sell rule.",
+        "zh-Hant": "林傳博（Chuan-Po Lin）的 SSRN 工作論文（編號 7784838，2026 年 12 月）探討 ESG 揭露透明度是否與台灣以法人為主的個股期貨市場從眾行為有關。樣本為台灣期貨交易所 139 檔標的股票的個股期貨日報酬，期間為 2016 年 1 月至 2024 年 4 月共 2,029 個交易日，每年依前一年 TEJ TESG 評分分組。作者採用 Chang、Cheng 與 Khorana（2000）的非線性 CSAD 模型，分別以組內報酬（同業從眾）與整體市場報酬（市場從眾）作為比較基準。低 ESG 組出現顯著的同業從眾（二次項係數 -0.0218），中 ESG 組次之，高 ESG 組則沒有（0.0089），五分位組合呈現單調變化。此結果在規模中性分組、E／S／G 分項評分、以未發布永續報告書分類、現貨報酬及隨機重新分組檢定（p = 0.002）下仍成立。改用整體市場報酬為基準時，低 ESG 組的從眾變得不顯著，作者解讀為資訊不透明公司的報酬是彼此靠攏，而非一起跟著大盤。CSAD 分解顯示低 ESG 組的從眾幾乎全來自非基本面成分；個股固定效果迴歸在控制規模、法人持股與當沖比率後，市場報酬平方與 ESG 的交互作用仍顯著為正。2020 年現貨全面實施逐筆交易後，低 ESG 組的從眾沒有顯著改變。注意：本摘要僅根據公開摘要撰寫。本站定位：台股風險情境的觀察候選，不是買賣規則。",
+        "zh-Hans": "林传博（Chuan-Po Lin）的 SSRN 工作论文（编号 7784838，2026 年 12 月）探讨 ESG 披露透明度是否与台湾以机构为主的个股期货市场羊群行为有关。样本为台湾期货交易所 139 只标的股票的个股期货日收益，期间为 2016 年 1 月至 2024 年 4 月共 2,029 个交易日，每年按前一年 TEJ TESG 评分分组。作者采用 Chang、Cheng 与 Khorana（2000）的非线性 CSAD 模型，分别以组内收益（同业羊群）与整体市场收益（市场羊群）作为比较基准。低 ESG 组出现显著的同业羊群（二次项系数 -0.0218），中 ESG 组次之，高 ESG 组则没有（0.0089），五分位组合呈单调变化。该结果在规模中性分组、E／S／G 分项评分、以未发布可持续报告分类、现货收益及随机重新分组检验（p = 0.002）下仍然成立。改用整体市场收益为基准时，低 ESG 组的羊群效应变得不显著，作者解读为信息不透明公司的收益是彼此靠拢，而非一起跟随大盘。CSAD 分解显示低 ESG 组的羊群效应几乎全部来自非基本面成分；个股固定效应回归在控制规模、机构持股与当日冲销比率后，市场收益平方与 ESG 的交互作用仍显著为正。2020 年现货全面实施连续交易后，低 ESG 组的羊群效应没有显著变化。注意：本摘要仅根据公开摘要撰写。本站定位：台股风险情境的观察候选，不是买卖规则。",
+        "ja": "林伝博（Chuan-Po Lin）によるSSRNワーキングペーパー（番号7784838、2026年12月）は、ESG開示の透明性が、機関投資家中心の台湾の個別株先物市場におけるハーディングと関係するかを検証する。対象は台湾先物取引所の139銘柄の個別株先物の日次リターンで、2016年1月から2024年4月までの2,029営業日。毎年、前年のTEJ TESGスコアで銘柄を分類する。Chang・Cheng・Khorana（2000）の非線形CSADモデルを用い、グループ内リターン（同業ハーディング）と市場全体のリターン（市場ハーディング）を基準に比較する。低ESGグループでは有意な同業ハーディング（二次項係数-0.0218）が見られ、中ESGグループがそれに続き、高ESGグループでは見られない（0.0089）。五分位でも単調なパターンとなる。規模中立の分類、E・S・G各項目のスコア、サステナビリティ報告書の有無による分類、現物リターン、ランダム再割当検定（p = 0.002）でも結果は維持される。市場全体を基準にすると低ESGグループのハーディングは有意でなくなり、著者は不透明な企業のリターンが市場ではなく互いの方向へ収束していると解釈する。CSAD分解では低ESGグループのハーディングはほぼすべて非ファンダメンタル成分に由来し、銘柄固定効果回帰では規模・機関投資家保有・デイトレード比率を統制しても市場リターンの二乗とESGの交互作用が有意に正のままである。2020年に現物市場で継続取引が全面実施された後も、低ESGグループのハーディングに有意な変化はなかった。注意：公開要旨のみに基づく要約。本サイトでは台湾株のリスク状況を見るウォッチ候補とし、売買ルールにはしない。"
+      },
+      "formulas": [
+        "Cross-sectional absolute deviation for group g on day t: CSAD_{g,t} = (1/N_g) * sum_{i in g} |R_{i,t} - R_{bench,t}|, where R_bench is the within-group mean return (peer herding) or the market-wide mean return (market herding)",
+        "Nonlinear CSAD regression: CSAD_{g,t} = alpha + gamma1 * |R_{bench,t}| + gamma2 * R_{bench,t}^2 + e_t; herding is indicated by gamma2 < 0 (dispersion rises less than proportionally, or falls, when the benchmark moves sharply)",
+        "Reported peer-herding coefficients: gamma2 = -0.0218 (low-ESG group, significant) vs gamma2 = 0.0089 (high-ESG group, no herding); random reassignment test p = 0.002",
+        "Conceptual risk flag (our sketch, not in the paper): flag_peer_crowding_g = 1 if gamma2_peer,g < 0 and gamma2_market,g is not < 0, i.e. returns cluster within the peer group rather than around the market"
+      ],
+      "plainTakeaways": [
+        "在台灣個股期貨裡，ESG 揭露較不透明的公司，報酬比較容易彼此靠攏（同業從眾），揭露透明的公司則不明顯",
+        "這種靠攏主要不是跟著大盤，而是同一類資訊不透明的股票之間互相跟隨，而且多半來自非基本面因素",
+        "控制公司規模、法人持股與當沖比率後，ESG 透明度與從眾程度的關係仍然存在",
+        "本站應用：可當作台股「族群一起被帶動」的風險情境觀察，列為候選（watch）；數學閘門尚未通過，不改動現有選股器"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "在台灣個股期貨裡，ESG 揭露較不透明的公司，報酬比較容易彼此靠攏（同業從眾），揭露透明的公司則不明顯",
+          "這種靠攏主要不是跟著大盤，而是同一類資訊不透明的股票之間互相跟隨，而且多半來自非基本面因素",
+          "控制公司規模、法人持股與當沖比率後，ESG 透明度與從眾程度的關係仍然存在",
+          "本站應用：可當作台股「族群一起被帶動」的風險情境觀察，列為候選（watch）；數學閘門尚未通過，不改動現有選股器"
+        ],
+        "zh-Hans": [
+          "在台湾个股期货中，ESG 披露较不透明的公司，收益更容易彼此靠拢（同业羊群），披露透明的公司则不明显",
+          "这种靠拢主要不是跟随大盘，而是同一类信息不透明的股票之间互相跟随，且多半来自非基本面因素",
+          "控制公司规模、机构持股与当日冲销比率后，ESG 透明度与羊群程度的关系仍然存在",
+          "本站应用：可作为台股「板块一起被带动」的风险情境观察，列为候选（watch）；数学闸门尚未通过，不改动现有选股器"
+        ],
+        "en": [
+          "In Taiwan single stock futures, firms with less transparent ESG disclosure tend to see their returns cluster together (peer herding); transparent firms do not",
+          "The clustering is mostly among opaque peers rather than toward the whole market, and it comes mainly from non-fundamental factors",
+          "The link between ESG transparency and herding remains after controlling for size, institutional ownership, and the day-trading ratio",
+          "Site note: a Taiwan watch candidate for sector-crowding risk context; the math gate has not passed, so the live screener is unchanged"
+        ],
+        "ja": [
+          "台湾の個別株先物では、ESG開示が不透明な企業ほどリターンが互いに寄りやすく（同業ハーディング）、透明な企業では目立たない",
+          "この寄り合いは市場全体への追随ではなく、不透明な同業同士で起きており、主に非ファンダメンタル要因による",
+          "企業規模、機関投資家保有、デイトレード比率を統制しても、ESG透明性とハーディングの関係は残る",
+          "本サイト：台湾株でセクターが一斉に動くリスク状況を見るウォッチ候補。数学ゲート未通過のため本番スクリーナーは変更しない"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. SSRN 7784838 (Chuan-Po Lin, Dec 2026) studies peer vs market herding with CSAD tests on 139 Taiwan single stock futures, Jan 2016–Apr 2024, grouped by prior-year TEJ TESG score. Herding is a risk-context measure, not a return-ranking signal, so strategyCandidate=watch. Paraphrased from the public abstract; formulas are our own conceptual sketch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7784838",
+        "https://doi.org/10.2139/ssrn.7784838"
+      ],
+      "tags": [
+        "taiwan",
+        "single-stock-futures",
+        "herding",
+        "csad",
+        "esg-transparency",
+        "peer-herding"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-firms-are-portfolios-news-diversification-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Firms Are Portfolios: Measuring Corporate Diversification with Language-Model Representations",
+      "titleLocalized": {
+        "zh-Hant": "企業就是投資組合：用語言模型表徵衡量企業多角化",
+        "en": "Firms Are Portfolios: Measuring Corporate Diversification with Language-Model Representations",
+        "zh-Hans": "企业就是投资组合：用语言模型表征衡量企业多元化",
+        "ja": "企業はポートフォリオである：言語モデル表現で測る企業の多角化"
+      },
+      "authors": [
+        "Marcus Gawronsky",
+        "Chun-Sung Huang"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv working paper (2612.33512, submitted December 2026) by Marcus Gawronsky and Chun-Sung Huang treats a firm's hidden business activities as the spread of language-model representations of its news articles, and uses that spread to measure corporate diversification. Under isotropic threshold shocks, the paper shows that consolidated firm variance depends only on an arcsine kernel mean embedding: it declines linearly with pairwise geodesic breadth, reduces to the Herfindahl-Hirschman index when activities are orthogonal, and needs no optimal transport; the result extends to anisotropic factor covariances. Empirically, across 100 U.S.-listed equities from 2016 to 2026, wider pre-2023 news breadth predicts lower idiosyncratic variance after sector, volume, and topic controls under Qwen3 and TF-IDF representations, though significance varies across encoder families. Within firms, breadth slopes depend on control timing: strictly lagged controls give negative quarterly slopes (t = -2.70 to -2.89), while contemporaneous volume controls weaken lagged breadth. Greater distance from the market moves risk from common factors into firm-specific variance, but the size of that effect depends on controls: doubling the news-implied market gap lowers the systematic variance share by 12.9 percentage points uncontrolled, by 3.46 points (95% interval spanning zero) with sector, foreign-listing, volume, and prior-share controls, and by 6.08 points once prior market beta is added. Slopes frozen on 2016-2022 keep cross-sectional rankings (demeaned out-of-sample R-squared 25.9%) but miss the post-2022 shift in average factor shares. Pairing news factors with prior return covariances recovers 23.6% of 2023-2026 log systematic variance, while prior return variances still dominate cross-sectional variance levels. Caveat: abstract-level summary. For this site: a US risk-measurement watch candidate, not a stock-picking rule.",
+      "summaryLocalized": {
+        "en": "An arXiv working paper (2612.33512, submitted December 2026) by Marcus Gawronsky and Chun-Sung Huang treats a firm's hidden business activities as the spread of language-model representations of its news articles, and uses that spread to measure corporate diversification. Under isotropic threshold shocks, the paper shows that consolidated firm variance depends only on an arcsine kernel mean embedding: it declines linearly with pairwise geodesic breadth, reduces to the Herfindahl-Hirschman index when activities are orthogonal, and needs no optimal transport; the result extends to anisotropic factor covariances. Empirically, across 100 U.S.-listed equities from 2016 to 2026, wider pre-2023 news breadth predicts lower idiosyncratic variance after sector, volume, and topic controls under Qwen3 and TF-IDF representations, though significance varies across encoder families. Within firms, breadth slopes depend on control timing: strictly lagged controls give negative quarterly slopes (t = -2.70 to -2.89), while contemporaneous volume controls weaken lagged breadth. Greater distance from the market moves risk from common factors into firm-specific variance, but the size of that effect depends on controls: doubling the news-implied market gap lowers the systematic variance share by 12.9 percentage points uncontrolled, by 3.46 points (95% interval spanning zero) with sector, foreign-listing, volume, and prior-share controls, and by 6.08 points once prior market beta is added. Slopes frozen on 2016-2022 keep cross-sectional rankings (demeaned out-of-sample R-squared 25.9%) but miss the post-2022 shift in average factor shares. Pairing news factors with prior return covariances recovers 23.6% of 2023-2026 log systematic variance, while prior return variances still dominate cross-sectional variance levels. Caveat: abstract-level summary. For this site: a US risk-measurement watch candidate, not a stock-picking rule.",
+        "zh-Hant": "Marcus Gawronsky 與 Chun-Sung Huang 的 arXiv 工作論文（2612.33512，2026 年 12 月提交）把企業看不見的各項業務活動，用其新聞文章的語言模型表徵分布來近似，並以這個分布的分散程度衡量企業多角化。論文證明，在各方向一致的門檻衝擊下，企業合併後的變異數只取決於反正弦核均值嵌入：它隨兩兩測地距離的廣度線性下降，當各業務彼此正交時退化為赫芬達爾—赫希曼指數，且不需要最適傳輸；此結果也可延伸到非均向的因子共變異。實證上，以 2016 至 2026 年 100 檔美國上市股票為樣本，在 Qwen3 與 TF-IDF 表徵下，2023 年前較寬的新聞廣度，在控制產業、成交量與主題後，預示較低的特有變異數，但顯著性因編碼模型而異。在同一家公司內部，廣度係數取決於控制變數的時間：嚴格落後的控制變數得到負的季度係數（t = -2.70 至 -2.89），同期成交量控制則削弱落後廣度的效果。離市場越遠，風險會從共同因子轉到公司特有變異，但效果大小取決於控制變數：新聞隱含的市場距離加倍時，系統性變異占比在未控制時下降 12.9 個百分點，加入產業、海外上市、成交量與前期占比控制後降為 3.46 個百分點（95% 區間跨過零），再加入前期市場 beta 後為 6.08 個百分點。以 2016–2022 年凍結的係數仍能保留橫斷面排序（去均值樣本外 R² 為 25.9%），但抓不到 2022 年後平均因子占比的變化。新聞因子搭配前期報酬共變異可解釋 2023–2026 年對數系統性變異的 23.6%，但橫斷面變異水準仍主要由前期報酬變異數決定。注意：本摘要僅根據公開摘要撰寫。本站定位：美股風險衡量的觀察候選，不是選股規則。",
+        "zh-Hans": "Marcus Gawronsky 与 Chun-Sung Huang 的 arXiv 工作论文（2612.33512，2026 年 12 月提交）把企业看不见的各项业务活动，用其新闻文章的语言模型表征分布来近似，并以该分布的分散程度衡量企业多元化。论文证明，在各方向一致的门槛冲击下，企业合并后的方差只取决于反正弦核均值嵌入：它随两两测地距离的广度线性下降，当各业务彼此正交时退化为赫芬达尔—赫希曼指数，且不需要最优传输；该结果也可延伸到非各向同性的因子协方差。实证上，以 2016 至 2026 年 100 只美国上市股票为样本，在 Qwen3 与 TF-IDF 表征下，2023 年前较宽的新闻广度，在控制行业、成交量与主题后，预示较低的特质方差，但显著性因编码模型而异。在同一家公司内部，广度系数取决于控制变量的时间：严格滞后的控制变量得到负的季度系数（t = -2.70 至 -2.89），同期成交量控制则削弱滞后广度的效果。离市场越远，风险会从共同因子转向公司特质方差，但效果大小取决于控制变量：新闻隐含的市场距离加倍时，系统性方差占比在未控制时下降 12.9 个百分点，加入行业、海外上市、成交量与前期占比控制后降为 3.46 个百分点（95% 区间跨过零），再加入前期市场 beta 后为 6.08 个百分点。以 2016–2022 年冻结的系数仍能保留横截面排序（去均值样本外 R² 为 25.9%），但捕捉不到 2022 年后平均因子占比的变化。新闻因子搭配前期收益协方差可解释 2023–2026 年对数系统性方差的 23.6%，但横截面方差水平仍主要由前期收益方差决定。注意：本摘要仅根据公开摘要撰写。本站定位：美股风险衡量的观察候选，不是选股规则。",
+        "ja": "Marcus GawronskyとChun-Sung HuangによるarXivワーキングペーパー（2612.33512、2026年12月投稿）は、企業の見えない事業活動を、その企業のニュース記事の言語モデル表現の分布で近似し、その広がりから企業の多角化を測る。各方向に一様な閾値ショックの下では、統合された企業分散はアークサイン・カーネル平均埋め込みだけで決まり、ペアごとの測地的な広がりとともに線形に低下し、事業が直交する場合はハーフィンダール・ハーシュマン指数に一致し、最適輸送を必要としないことを示す。結果は非等方的なファクター共分散にも拡張される。実証では2016年から2026年の米国上場株100銘柄を対象に、Qwen3とTF-IDFの表現の下で、2023年以前のニュースの広がりが大きいほど、業種・出来高・トピックを統制した後の固有分散が低い傾向が見られたが、有意性はエンコーダの種類によって異なる。同一企業内では、広がり係数は統制変数のタイミングに依存し、厳密にラグをとった統制では四半期係数が負（t = -2.70〜-2.89）となる一方、同時点の出来高統制はラグ付きの広がりの効果を弱める。市場から遠いほどリスクは共通ファクターから企業固有分散へ移るが、その大きさは統制次第である。ニュースから推定した市場との距離が2倍になると、システマティック分散の比率は統制なしで12.9ポイント、業種・海外上場・出来高・前期比率を統制すると3.46ポイント（95%区間はゼロを含む）、前期の市場ベータも加えると6.08ポイント低下する。2016〜2022年で固定した係数は横断面の順位を保つが（平均除去後のアウト・オブ・サンプルR²は25.9%）、2022年以降の平均ファクター比率の変化は捉えられない。ニュース・ファクターと過去のリターン共分散を組み合わせると2023〜2026年の対数システマティック分散の23.6%を説明するが、横断面の分散水準は依然として過去のリターン分散が支配的である。注意：公開要旨のみに基づく要約。本サイトでは米国株のリスク測定のウォッチ候補とし、銘柄選択ルールにはしない。"
+      },
+      "formulas": [
+        "News-breadth diversification (conceptual): breadth_f = average over article pairs of geodesic distance d(v_a, v_b) between unit language-model embeddings of firm f's news articles",
+        "Consolidated variance under isotropic threshold shocks (paper's result, stated conceptually): Var_f depends only on the arcsine kernel mean embedding of the news-representation distribution and declines linearly with pairwise geodesic breadth; it reduces to the Herfindahl-Hirschman index when activities are orthogonal",
+        "Within-firm check reported: quarterly slope of idiosyncratic variance on lagged breadth is negative with strictly lagged controls (t = -2.70 to -2.89)",
+        "Systematic share shift: doubling the news-implied market gap changes the systematic variance share by -12.9 pp uncontrolled, -3.46 pp with controls (95% interval spans zero), -6.08 pp with prior beta added"
+      ],
+      "plainTakeaways": [
+        "把一家公司新聞內容的「分散程度」當成它業務多角化的代理指標：新聞主題越分散，代表業務越多元",
+        "在 100 檔美股、2016–2026 年的樣本中，新聞主題較分散的公司，公司特有的波動通常較低，但結果會因使用的語言模型與控制變數時間而不同",
+        "新聞資訊對「風險來自大盤還是公司本身」的比例有一些解釋力，但整體波動大小仍主要由過去的報酬波動決定",
+        "本站應用：可作為美股風險結構的觀察候選（watch），需要新聞文字資料；數學閘門尚未通過，不改動現有選股器"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "把一家公司新聞內容的「分散程度」當成它業務多角化的代理指標：新聞主題越分散，代表業務越多元",
+          "在 100 檔美股、2016–2026 年的樣本中，新聞主題較分散的公司，公司特有的波動通常較低，但結果會因使用的語言模型與控制變數時間而不同",
+          "新聞資訊對「風險來自大盤還是公司本身」的比例有一些解釋力，但整體波動大小仍主要由過去的報酬波動決定",
+          "本站應用：可作為美股風險結構的觀察候選（watch），需要新聞文字資料；數學閘門尚未通過，不改動現有選股器"
+        ],
+        "zh-Hans": [
+          "把一家公司新闻内容的「分散程度」当作其业务多元化的代理指标：新闻主题越分散，代表业务越多元",
+          "在 100 只美股、2016–2026 年的样本中，新闻主题较分散的公司，公司特质波动通常较低，但结果会因所用语言模型与控制变量时间而不同",
+          "新闻信息对「风险来自大盘还是公司本身」的比例有一定解释力，但整体波动大小仍主要由过去的收益波动决定",
+          "本站应用：可作为美股风险结构的观察候选（watch），需要新闻文本数据；数学闸门尚未通过，不改动现有选股器"
+        ],
+        "en": [
+          "How spread out a company's news topics are is used as a stand-in for how diversified its businesses are",
+          "Across 100 U.S. stocks from 2016 to 2026, firms with more spread-out news topics tended to have lower firm-specific volatility, though results vary by language model and control timing",
+          "News information explains part of whether risk comes from the market or from the firm itself, but the overall size of volatility is still driven mostly by past return volatility",
+          "Site note: a US watch candidate for risk structure that needs news text data; the math gate has not passed, so the live screener is unchanged"
+        ],
+        "ja": [
+          "企業のニュース内容の「広がり」を、事業の多角化の代理指標として使う。ニュースの話題が広がるほど事業も多様とみなす",
+          "2016〜2026年の米国株100銘柄では、ニュースの話題が広がっている企業ほど企業固有の変動が低い傾向があるが、言語モデルや統制変数のタイミングで結果が変わる",
+          "ニュース情報はリスクが市場由来か企業固有かの比率をある程度説明するが、変動の大きさ自体は主に過去のリターン変動で決まる",
+          "本サイト：ニュース本文データが必要な米国株のリスク構造のウォッチ候補。数学ゲート未通過のため本番スクリーナーは変更しない"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2612.33512 (Marcus Gawronsky, Chun-Sung Huang, Dec 2026) measures corporate diversification from language-model representations of news for 100 U.S.-listed equities, 2016–2026, and relates news breadth to idiosyncratic and systematic variance. It is a risk-measurement study that depends on news text and encoder choice, with control-dependent effect sizes, so strategyCandidate=watch. Paraphrased from the public arXiv abstract; formulas are our own conceptual sketch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.33512",
+        "https://arxiv.org/pdf/2612.33512"
+      ],
+      "tags": [
+        "corporate-diversification",
+        "news-embeddings",
+        "idiosyncratic-variance",
+        "systematic-variance",
+        "language-models"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
