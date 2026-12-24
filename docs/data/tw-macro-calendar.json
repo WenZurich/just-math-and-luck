@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-23T00:07:29.297Z",
+  "asOf": "2026-12-24T00:26:45.203Z",
   "market": "TW",
   "timezone": "Asia/Taipei",
   "timezoneLabel": "台北時間",
   "window": {
-    "from": "2026-12-23",
-    "to": "2027-01-27"
+    "from": "2026-12-24",
+    "to": "2027-01-28"
   },
   "source": {
     "name": "DGBAS / CBC / TWSE / MOEA",
@@ -22,32 +22,6 @@
   },
   "stale": false,
   "events": [
-    {
-      "id": "dgbasUnemployment-2026-12-23T16:00:00+08:00",
-      "eventKey": "dgbasUnemployment",
-      "eventName": "勞動力、就業人數、失業人數、非勞動力、失業率、勞動力參與率",
-      "shortName": "失業率",
-      "importance": "high",
-      "highImpact": true,
-      "scheduledAt": "2026-12-23T08:00:00.000Z",
-      "dayTw": "2026-12-23",
-      "periodLabel": "(11608)",
-      "source": "行政院主計總處",
-      "officialUrl": "https://www.stat.gov.tw/cl.aspx?n=2700"
-    },
-    {
-      "id": "moeaIndustrialProd-2026-12-23T16:00:00+08:00",
-      "eventKey": "moeaIndustrialProd",
-      "eventName": "工業生產統計",
-      "shortName": "工業生產",
-      "importance": "high",
-      "highImpact": true,
-      "scheduledAt": "2026-12-23T08:00:00.000Z",
-      "dayTw": "2026-12-23",
-      "periodLabel": "(11608)",
-      "source": "經濟部",
-      "officialUrl": "https://www.moea.gov.tw/mns/dos/bulletin/bulletin.aspx?kind=6&html=1&menu_id=6725"
-    },
     {
       "id": "twseHoliday-2027-01-01",
       "eventKey": "twseHoliday",

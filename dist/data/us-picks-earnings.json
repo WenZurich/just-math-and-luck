@@ -1,24 +1,24 @@
 {
-  "asOf": "2026-12-23T00:10:47.692Z",
-  "scanAsOf": "2026-12-23T00:06:25Z",
-  "usCloseDate": "2026-12-22",
+  "asOf": "2026-12-24T00:27:46.302Z",
+  "scanAsOf": "2026-12-24T00:25:43Z",
+  "usCloseDate": "2026-12-23",
   "market": "US",
   "source": "Yahoo Finance quoteSummary calendarEvents (public)",
   "note": "Display-only next earnings date per US pick (US calendar day). null = Yahoo has no date; never guessed.",
   "tickers": {
+    "SMCI": {
+      "date": "2027-02-02",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
     "FTNT": {
       "date": "2027-02-04",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "APP": {
-      "date": "2027-02-10",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "META": {
-      "date": "2027-01-27",
-      "isEstimate": true,
+    "AVGO": {
+      "date": "2027-03-03",
+      "isEstimate": false,
       "source": "Yahoo quoteSummary calendarEvents"
     },
     "PLTR": {
@@ -31,8 +31,8 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "HOOD": {
-      "date": "2027-02-10",
+    "NVDA": {
+      "date": "2027-02-24",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
@@ -46,18 +46,18 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "AMZN": {
-      "date": "2027-02-04",
+    "CRWD": {
+      "date": "2027-03-02",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "SMCI": {
-      "date": "2027-02-02",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "ISRG": {
+    "NFLX": {
       "date": "2027-01-21",
+      "isEstimate": false,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "AMD": {
+      "date": "2027-02-02",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },

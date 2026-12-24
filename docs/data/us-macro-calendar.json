@@ -1,17 +1,17 @@
 {
-  "asOf": "2026-12-23T00:07:28.326Z",
+  "asOf": "2026-12-24T00:26:44.818Z",
   "market": "US",
   "timezone": "America/New_York",
   "timezoneLabel": "US ET",
   "window": {
-    "from": "2026-12-22",
-    "to": "2027-01-26"
+    "from": "2026-12-23",
+    "to": "2027-01-27"
   },
   "source": {
     "name": "XOOMAR",
     "url": "https://xoomar.com/api/markets/calendar",
     "docs": "https://xoomar.com/markets/api/calendar",
-    "remoteUpdatedAt": "2026-12-22T21:31:39.264Z",
+    "remoteUpdatedAt": "2026-12-23T19:03:18.911Z",
     "attribution": "Credit XOOMAR with a link to the dataset page on xoomar.com when you republish this data",
     "license": "https://xoomar.com/terms"
   },
@@ -29,8 +29,8 @@
       "periodLabel": "November 2026",
       "source": "bea",
       "officialUrl": "https://www.bea.gov/data/personal-consumption-expenditures-price-index",
-      "actual": null,
-      "previous": "3.8000",
+      "actual": "3.8000",
+      "previous": "3.9000",
       "unit": "% y/y, PCE price index"
     },
     {
@@ -45,8 +45,8 @@
       "periodLabel": "Week ending 2026-12-19",
       "source": "dol",
       "officialUrl": "https://www.dol.gov/ui/data.pdf",
-      "actual": null,
-      "previous": null,
+      "actual": "181.0000",
+      "previous": "181.0000",
       "unit": "thousands, week ending Saturday"
     },
     {
@@ -61,8 +61,8 @@
       "periodLabel": null,
       "source": "bea",
       "officialUrl": "https://www.bea.gov/data/gdp/gross-domestic-product",
-      "actual": null,
-      "previous": null,
+      "actual": "4.3000",
+      "previous": "2.2000",
       "unit": "% q/q annualized, real GDP"
     },
     {
@@ -208,6 +208,22 @@
       "actual": null,
       "previous": null,
       "unit": "thousands, week ending Saturday"
+    },
+    {
+      "id": "fomcDecision-2027-01-27T19:00:00.000Z",
+      "eventKey": "fomcDecision",
+      "eventName": "FOMC Rate Decision",
+      "shortName": "FOMC Decision",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-01-27T19:00:00.000Z",
+      "dayEt": "2027-01-27",
+      "periodLabel": "January 26-27, 2027 meeting",
+      "source": "fed",
+      "officialUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "actual": null,
+      "previous": null,
+      "unit": "%, target range midpoint"
     }
   ],
   "refreshHint": "npm run fetch-us-macro  （可選 FETCH_US_MACRO=1 接在 daily-scan 後）"
