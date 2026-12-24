@@ -2577,6 +2577,22 @@ async function main() {
       else ok("Top 5 mixed markets: skipped ranks explained + other-market ticker + 44px jump, i18n x4");
     }
     {
+      // 2026-12-24: phone Top note — the skipped-rank sentence folds behind a disclosure so the first Top card
+      // shows above the bottom nav. Guards: <details> present with the same sentence, label i18n x4,
+      // details hidden by default (desktop shows the full sentence), phone rule only inside ≤719px media query.
+      const mainSrc = fs.readFileSync(path.join(ROOT, "src/main.js"), "utf8");
+      const css = fs.readFileSync(path.join(ROOT, "src/style.css"), "utf8");
+      const langs = ["src/i18n.js", "src/i18n/en.js", "src/i18n/zh-Hans.js", "src/i18n/ja.js"];
+      const missing = langs.filter((f) => !/\btopMixedWhy: "/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
+      const phone = css.slice(css.indexOf("/* 2026-12-24 daily site check, phone UX: on a 390"));
+      if (!/<details class="top-mixed-more">\s*<summary>\$\{escapeHtml\(t\("topMixedWhy"\)\)\}<\/summary>\s*<p class="top-mixed-more-text">\$\{escapeHtml\(t\("topMixedNote"/.test(mainSrc)) fail("Top note phone fold: details must carry the same skipped-rank sentence");
+      else if (!/\.top-mixed-more \{ display: none; \}/.test(css)) fail("Top note phone fold: disclosure hidden by default (desktop keeps full sentence)");
+      else if (!/@media \(max-width: 719px\) \{[\s\S]*\.top-mixed-more \{ display: block;/.test(phone)) fail("Top note phone fold: disclosure shown only inside ≤719px media query");
+      else if (!/\.top-mixed-more > summary \{[^}]*min-height: 44px/.test(css)) fail("Top note phone fold: summary must be >=44px tall");
+      else if (missing.length) fail(`Top note phone fold: topMixedWhy missing in ${missing.join(", ")}`);
+      else ok("Top note phone fold: sentence behind 44px disclosure on ≤719px, desktop unchanged, i18n x4");
+    }
+    {
       // 2026-12-12: desktop Top row — note is the first tile beside 1–3 cards (no half-empty row at 1280).
       // Guards: DOM order note → cards (reading/focus order = visual), tiles class only for ≤4 tiles,
       // grid/display:contents only inside desktop media queries (phone keeps note-above-list), no CSS `order`.

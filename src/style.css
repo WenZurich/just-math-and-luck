@@ -4691,3 +4691,80 @@ html.marquee-static .macro-strip .index-marquee-group--clone {
   white-space: nowrap;
   border: 0;
 }
+
+/* 2026-12-24 daily site check, phone UX: on a 390×844 phone the 今日 Top block opened with the full
+   skipped-rank sentence (2 lines) above the other-market tickers and a jump button on its own line (~144px),
+   so the first Top card started at ~771px, under the bottom nav (785px): no pick was visible without scrolling.
+   Phone (≤719px): the sentence folds into a 「為什麼跳號」 disclosure, the other-market entries show rank + ticker
+   (company name stays for screen readers), and the jump button shares that one row (~56px). The first Top card's
+   ticker and price now sit above the bottom nav. Desktop / tablet unchanged: details hidden, sentence shown. */
+.top-mixed-more { display: none; }
+@media (max-width: 719px) {
+  /* sentence stays in the accessibility tree (screen readers still hear it), only visually folded */
+  .top-mixed-note > .top-mixed-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .top-mixed-note { position: relative; }
+  .top-mixed-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.35rem;
+    padding: 0.3rem 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .top-mixed-row { display: contents; }
+  .top-mixed-more { display: block; flex: 0 0 auto; }
+  .top-mixed-more > summary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .top-mixed-more > summary::-webkit-details-marker { display: none; }
+  .top-mixed-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .top-mixed-more[open] { flex: 1 1 100%; }
+  .top-mixed-more-text {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+  .top-mixed-pick { position: relative; }
+  .top-mixed-pick .top-elsewhere-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .top-mixed-btn { margin-left: auto; padding-left: 0.5rem; padding-right: 0.5rem; white-space: nowrap; }
+  .top-mixed-pick { white-space: nowrap; }
+}
+
+/* 2026-12-24 daily site check, phone UX: when live quotes connect, 「· 即時 HH:MM:SS」 lengthens the brand line,
+   and the phone header (flex-wrap) dropped the language menu onto its own row: sticky header 249→289px on 390px,
+   and already 289px at ≤360px even with 「暫緩」. The content jumped down when quotes arrived.
+   Phone (≤640px): the row no longer wraps; the brand shrinks and the live suffix wraps under the data time instead. */
+@media (max-width: 640px) {
+  .chrome-row { flex-wrap: nowrap; }
+  .chrome-brand { flex: 1 1 auto; min-width: 0; }
+  .chrome-brand .brand-text { min-width: 0; }
+  .chrome-actions { flex: 0 0 auto; }
+  .brand-meta { display: flex; flex-wrap: wrap; column-gap: 0.25rem; }
+}

@@ -631,6 +631,10 @@ function renderTop5ByMarket(top5, market) {
     mixedNote = `
       <div class="top-mixed-note" role="note">
         <p class="top-mixed-text">${escapeHtml(t("topMixedNote", { ranks, other: otherLabel }))}</p>
+        <details class="top-mixed-more">
+          <summary>${escapeHtml(t("topMixedWhy"))}</summary>
+          <p class="top-mixed-more-text">${escapeHtml(t("topMixedNote", { ranks, other: otherLabel }))}</p>
+        </details>
         <div class="top-mixed-row">${names}<button type="button" class="top-mixed-btn" data-tab-jump="${otherMarket.toLowerCase()}">${escapeHtml(t("topMixedBtn", { other: otherLabel }))}</button></div>
       </div>`;
   }
