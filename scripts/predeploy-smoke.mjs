@@ -2379,6 +2379,24 @@ async function main() {
     ok("xq-main min-width:0");
   }
 
+  // —— Phone category tabs: podcast + research must wrap so later categories are not clipped ——
+  {
+    const pcCss = fs.readFileSync(path.join(ROOT, "src/podcasts.css"), "utf8");
+    const rlCss = fs.readFileSync(path.join(ROOT, "src/research.css"), "utf8");
+    if (!/@media\s*\(max-width:\s*859px\)[\s\S]*?\.pc-tabs[^{]*\{[\s\S]*?flex-wrap:\s*wrap[\s\S]*?overflow-x:\s*visible/.test(pcCss)) {
+      fail("podcasts.css mobile .pc-tabs must wrap (flex-wrap:wrap; overflow-x:visible) so every category stays visible");
+    } else ok("pc-tabs mobile wrap (all podcast categories visible)");
+    if (!/@media\s*\(max-width:\s*859px\)[\s\S]*?\.pc-tabs-wrap[^{]*\{[\s\S]*?position:\s*static/.test(pcCss)) {
+      fail("podcasts.css mobile .pc-tabs-wrap should be position:static (wrapped tabs must not stick over content)");
+    } else ok("pc-tabs-wrap mobile position:static");
+    if (!/@media\s*\(max-width:\s*859px\)[\s\S]*?\.rl-tabs[^{]*\{[\s\S]*?flex-wrap:\s*wrap[\s\S]*?overflow-x:\s*visible/.test(rlCss)) {
+      fail("research.css mobile .rl-tabs must wrap (flex-wrap:wrap; overflow-x:visible) so every category stays visible");
+    } else ok("rl-tabs mobile wrap (all research categories visible)");
+    if (!/@media\s*\(max-width:\s*859px\)[\s\S]*?\.rl-tabs-wrap[^{]*\{[\s\S]*?position:\s*static/.test(rlCss)) {
+      fail("research.css mobile .rl-tabs-wrap should be position:static (wrapped tabs must not stick over content)");
+    } else ok("rl-tabs-wrap mobile position:static");
+  }
+
   // —— Built docs/data screener stays in sync with public (if both exist) ——
   const docsScreener = path.join(ROOT, "docs/data/strategy-screener.json");
   if (fs.existsSync(docsScreener)) {

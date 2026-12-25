@@ -573,3 +573,22 @@
     transition: none;
   }
 }
+
+/* Phone: show every research category instead of clipping the row with no scroll cue. */
+@media (max-width: 859px) {
+  .rl-tabs-wrap {
+    position: static;
+    top: auto;
+  }
+  .rl-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+    gap: 0.4rem;
+    padding: 0.1rem 0 0.3rem;
+  }
+  .rl-tab {
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
+  }
+}

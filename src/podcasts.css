@@ -339,3 +339,22 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Phone: show every podcast category instead of clipping the row with no scroll cue. */
+@media (max-width: 859px) {
+  .pc-tabs-wrap {
+    position: static;
+    top: auto;
+  }
+  .pc-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+    gap: 0.4rem;
+    padding: 0.1rem 0 0.35rem;
+  }
+  .pc-tab {
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
+  }
+}
