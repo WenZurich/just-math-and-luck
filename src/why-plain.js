@@ -18,12 +18,12 @@ const zero = (s) => Number(abs(s)) === 0;
 
 /** 「漲 5.85%」/「跌 1.2%」/「持平」 */
 function move(n) {
-  if (zero(n)) return "持平";
+  if (zero(n)) return `持平 ${abs(n)}%`;
   return `${neg(n) ? "跌" : "漲"} ${abs(n)}%`;
 }
 /** 「強 7.06 個百分點」/「弱 2 個百分點」 */
 function rel(n) {
-  if (zero(n)) return "差不多";
+  if (zero(n)) return `差不多（${abs(n)} 個百分點）`;
   return `${neg(n) ? "弱" : "強"} ${abs(n)} 個百分點`;
 }
 

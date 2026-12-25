@@ -1,28 +1,18 @@
 {
-  "asOf": "2026-12-24T00:27:46.302Z",
-  "scanAsOf": "2026-12-24T00:25:43Z",
-  "usCloseDate": "2026-12-23",
+  "asOf": "2026-12-25T00:14:49.819Z",
+  "scanAsOf": "2026-12-25T00:12:42Z",
+  "usCloseDate": "2026-12-24",
   "market": "US",
   "source": "Yahoo Finance quoteSummary calendarEvents (public)",
   "note": "Display-only next earnings date per US pick (US calendar day). null = Yahoo has no date; never guessed.",
   "tickers": {
-    "SMCI": {
-      "date": "2027-02-02",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
     "FTNT": {
       "date": "2027-02-04",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "AVGO": {
-      "date": "2027-03-03",
-      "isEstimate": false,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "PLTR": {
-      "date": "2027-02-01",
+    "APP": {
+      "date": "2027-02-10",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
@@ -31,18 +21,13 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "NVDA": {
-      "date": "2027-02-24",
+    "COIN": {
+      "date": "2027-02-11",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "OKTA": {
-      "date": "2027-03-03",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "ZS": {
-      "date": "2027-02-25",
+    "SMCI": {
+      "date": "2027-02-02",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
@@ -51,19 +36,34 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
+    "ZS": {
+      "date": "2027-02-25",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
     "NFLX": {
       "date": "2027-01-21",
       "isEstimate": false,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "AMD": {
+    "META": {
+      "date": "2027-01-27",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "QLYS": {
       "date": "2027-02-02",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "PLTR": {
+      "date": "2027-02-01",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
     "TSM": {
       "date": "2027-01-14",
-      "isEstimate": true,
+      "isEstimate": false,
       "source": "Yahoo quoteSummary calendarEvents"
     }
   }
