@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-24T09:20:00+08:00",
+    "updated": "2026-12-25T09:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -16902,6 +16902,163 @@
         "idiosyncratic-variance",
         "systematic-variance",
         "language-models"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-tw-endogenous-speculation-herding-ssf-2026",
+      "market": "TW",
+      "type": "paper",
+      "title": "Market Endogenous Speculation and Herding Dynamics: A Time-Varying Markov Switching Analysis of Taiwan Stock Futures",
+      "titleLocalized": {
+        "zh-Hant": "市場內生投機與從眾動態：台灣個股期貨的時變馬可夫轉換分析",
+        "en": "Market Endogenous Speculation and Herding Dynamics: A Time-Varying Markov Switching Analysis of Taiwan Stock Futures",
+        "zh-Hans": "市场内生投机与羊群动态：台湾个股期货的时变马尔可夫转换分析",
+        "ja": "市場内生の投機とハーディング動態：台湾個別株先物の時変マルコフ転換分析"
+      },
+      "authors": [
+        "Chuan-Po Lin"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An SSRN working paper (7784839, December 2026) by Chuan-Po Lin studies herding in Taiwan's institution-dominated single-stock futures market. The sample matches 139 Taiwan single-stock futures with their cash equities over 2,521 trading days from January 2014 to April 2024. The design has three stages. First, five herding measures are compared: CSAD, CSSD, LSV, Sias cross-sectional correlation, and the Hwang-Salmon state-space beta approach, with Monte Carlo checks of CSAD, CSSD, and LSV. Second, two- and three-regime Markov-switching CSAD models let the underlying stock's daily intraday day-trading ratio drive the probability of switching regimes. Third, subsample CSAD checks and fixed-effects panel regressions look at cross-sectional differences. A static CSAD model does not find significant market-wide herding, but the two-regime model finds a persistent high-herding regime with a negative nonlinear coefficient. The author reports that the regime difference, and the extreme-herding coefficient in the three-regime model, are significant at the 10% level, and that the high-herding coefficient for the non-fundamental component is significant at the 5% level. Sias correlations indicate sequential herding among the three major institutional groups, strongest for domestic investment trusts, which the paper reads as consistent with reputational herding. A likelihood-ratio test rejects constant transition probabilities: a higher day-trading ratio is associated with a lower chance of leaving the high-herding state (p = 0.041), while its association with entering that state is insignificant (p = 0.432). Herding is concentrated in electronics-related industries, small caps, and stocks with high day-trading ratios. Caveat: this is an abstract-level paraphrase, and the market studied is single-stock futures rather than the cash stock screen. For this site: a Taiwan watch candidate about when institutional herding persists, not a buy or sell rule.",
+      "summaryLocalized": {
+        "en": "An SSRN working paper (7784839, December 2026) by Chuan-Po Lin studies herding in Taiwan's institution-dominated single-stock futures market. The sample matches 139 Taiwan single-stock futures with their cash equities over 2,521 trading days from January 2014 to April 2024. The design has three stages. First, five herding measures are compared: CSAD, CSSD, LSV, Sias cross-sectional correlation, and the Hwang-Salmon state-space beta approach, with Monte Carlo checks of CSAD, CSSD, and LSV. Second, two- and three-regime Markov-switching CSAD models let the underlying stock's daily intraday day-trading ratio drive the probability of switching regimes. Third, subsample CSAD checks and fixed-effects panel regressions look at cross-sectional differences. A static CSAD model does not find significant market-wide herding, but the two-regime model finds a persistent high-herding regime with a negative nonlinear coefficient. The author reports that the regime difference, and the extreme-herding coefficient in the three-regime model, are significant at the 10% level, and that the high-herding coefficient for the non-fundamental component is significant at the 5% level. Sias correlations indicate sequential herding among the three major institutional groups, strongest for domestic investment trusts, which the paper reads as consistent with reputational herding. A likelihood-ratio test rejects constant transition probabilities: a higher day-trading ratio is associated with a lower chance of leaving the high-herding state (p = 0.041), while its association with entering that state is insignificant (p = 0.432). Herding is concentrated in electronics-related industries, small caps, and stocks with high day-trading ratios. Caveat: this is an abstract-level paraphrase, and the market studied is single-stock futures rather than the cash stock screen. For this site: a Taiwan watch candidate about when institutional herding persists, not a buy or sell rule.",
+        "zh-Hant": "SSRN 7784839（2026 年 12 月），作者 Chuan-Po Lin。論文研究台灣以法人為主的個股期貨市場是否出現從眾。樣本把 139 檔台灣個股期貨與其現股配對，涵蓋 2014 年 1 月至 2024 年 4 月共 2,521 個交易日。做法分三步：先比較 CSAD、CSSD、LSV、Sias 橫斷面相關與 Hwang-Salmon 狀態空間 beta 從眾等五種衡量，並用蒙地卡羅檢查 CSAD、CSSD 與 LSV；再用兩狀態與三狀態的馬可夫轉換 CSAD 模型，讓標的股票當日的現股當沖比率影響狀態轉換機率；最後用子樣本 CSAD 與固定效果面板迴歸看橫斷面差異。靜態 CSAD 沒有發現顯著的全市場從眾，但兩狀態模型找出一個持續較久的高從眾狀態，其非線性係數為負。作者指出，狀態間係數差異以及三狀態模型的極端從眾係數在 10% 水準顯著，非基本面成分在高從眾狀態的係數在 5% 水準顯著。Sias 相關顯示三大法人有前後相隨的從眾，其中國內投信最強，作者認為這符合聲譽從眾的說法。概似比檢定拒絕固定轉換機率：當沖比率較高時，離開高從眾狀態的機率較低（p = 0.041），但與進入該狀態的關係不顯著（p = 0.432）。從眾較集中在電子相關產業、小型股與高當沖比率股票。提醒：此處依公開摘要改寫，研究對象是個股期貨，不是現股選股清單。本站定位：觀察台灣法人從眾何時延續的候選，不是買賣規則。",
+        "zh-Hans": "SSRN 7784839（2026 年 12 月），作者 Chuan-Po Lin。论文研究台湾以机构为主的个股期货市场是否出现羊群行为。样本把 139 只台湾个股期货与其现货配对，涵盖 2014 年 1 月至 2024 年 4 月共 2,521 个交易日。做法分三步：先比较 CSAD、CSSD、LSV、Sias 横截面相关与 Hwang-Salmon 状态空间 beta 羊群等五种衡量，并用蒙特卡洛检查 CSAD、CSSD 与 LSV；再用两状态与三状态的马尔可夫转换 CSAD 模型，让标的股票当日的现货日内交易比率影响状态转换概率；最后用子样本 CSAD 与固定效应面板回归看横截面差异。静态 CSAD 没有发现显著的全市场羊群行为，但两状态模型找出一个持续较久的高羊群状态，其非线性系数为负。作者指出，状态间系数差异以及三状态模型的极端羊群系数在 10% 水平显著，非基本面成分在高羊群状态的系数在 5% 水平显著。Sias 相关显示三大机构有前后相随的羊群行为，其中国内投信最强，作者认为这符合声誉羊群的说法。似然比检验拒绝固定转换概率：日内交易比率较高时，离开高羊群状态的概率较低（p = 0.041），但与进入该状态的关系不显著（p = 0.432）。羊群行为较集中在电子相关行业、小盘股与高日内交易比率股票。提醒：此处依公开摘要改写，研究对象是个股期货，不是现货选股清单。本站定位：观察台湾机构羊群行为何时延续的候选，不是买卖规则。",
+        "ja": "SSRN 7784839（2026年12月）、Chuan-Po Lin 著。台湾の機関投資家主導の個別株先物市場におけるハーディングを調べた研究。139銘柄の個別株先物を現物株と対応させ、2014年1月から2024年4月までの2,521営業日を対象とする。CSAD、CSSD、LSV、Siasのクロスセクション相関、Hwang-Salmonの状態空間ベータという5つの指標を比較し、現物の日中デイトレ比率がレジーム転換確率を動かす時変マルコフ転換CSADモデルを用いる。静的CSADでは市場全体の有意なハーディングは見えにくいが、2レジームモデルは負の非線形係数を持つ持続的な高ハーディング状態を示す。デイトレ比率が高いほど高ハーディング状態から抜けにくい（p = 0.041）一方、その状態への入りやすさとの関係は有意でない（p = 0.432）。ハーディングは電子関連、小型株、デイトレ比率の高い銘柄に偏る。抄録に基づく言い換えであり、対象は個別株先物。本サイトでは台湾の観察候補にとどめ、売買ルールにはしない。"
+      },
+      "formulas": [
+        "CSAD sketch: CSAD_t = (1/N) * sum_i |R_i,t - R_m,t|; a negative coefficient on squared market return is the usual nonlinear herding sign",
+        "Two-regime Markov-switching CSAD: estimate separate CSAD slopes in a low-herding and a high-herding regime, with transition probabilities allowed to depend on the underlying equity's daily intraday day-trading ratio",
+        "Reported persistence link: higher day-trading ratio associated with a lower probability of leaving the high-herding state (p = 0.041); association with entering that state insignificant (p = 0.432)",
+        "Evaluation guard: do not turn a futures herding regime into a cash-stock buy signal; keep as a Taiwan watch flag until the math gate passes (passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "台灣個股期貨裡，法人從眾不是天天都一樣強，而是會進入一段持續較久的高從眾狀態",
+        "現股當沖比較熱的時候，高從眾狀態比較不容易結束，但這不代表比較容易開始從眾",
+        "從眾比較集中在電子相關、小型股，以及當沖比率高的股票；投信的前後跟隨最明顯",
+        "本站想法：可當作台股法人從眾的觀察候選，研究對象是個股期貨，數學閘門未通過前不改選股器"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "台灣個股期貨裡，法人從眾不是天天都一樣強，而是會進入一段持續較久的高從眾狀態",
+          "現股當沖比較熱的時候，高從眾狀態比較不容易結束，但這不代表比較容易開始從眾",
+          "從眾比較集中在電子相關、小型股，以及當沖比率高的股票；投信的前後跟隨最明顯",
+          "本站想法：可當作台股法人從眾的觀察候選，研究對象是個股期貨，數學閘門未通過前不改選股器"
+        ],
+        "zh-Hans": [
+          "台湾个股期货里，机构羊群行为不是天天都一样强，而是会进入一段持续较久的高羊群状态",
+          "现货日内交易比较热的时候，高羊群状态比较不容易结束，但这不代表比较容易开始羊群行为",
+          "羊群行为比较集中在电子相关、小盘股，以及日内交易比率高的股票；投信的前后跟随最明显",
+          "本站想法：可当作台股机构羊群行为的观察候选，研究对象是个股期货，数学闸门未通过前不改选股器"
+        ],
+        "en": [
+          "In Taiwan single-stock futures, institutional herding is not equally strong every day; it can settle into a persistent high-herding state",
+          "When cash day trading is hotter, that high-herding state is less likely to end, but it is not clearly more likely to begin",
+          "Herding clusters in electronics-related names, small caps, and high day-trading stocks; domestic investment trusts show the strongest follow-the-leader pattern",
+          "Site idea: a Taiwan watch candidate on institutional herding. The sample is single-stock futures, and the screener stays unchanged while the math gate is closed"
+        ],
+        "ja": [
+          "台湾の個別株先物では、機関投資家のハーディングは毎日同じ強さではなく、長く続く高ハーディング状態に入ることがある",
+          "現物のデイトレが活発なときは高ハーディング状態が終わりにくいが、始まりやすいとは限らない",
+          "ハーディングは電子関連、小型株、デイトレ比率の高い銘柄に偏り、投信の追随が最も強い",
+          "本サイト：台湾の観察候補。対象は個別株先物で、数学ゲート未通過のあいだ選別ルールは変えない"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. SSRN 7784839 (Chuan-Po Lin, Dec 2026) studies regime-dependent herding in 139 Taiwan single-stock futures, Jan 2014–Apr 2024, and links a higher cash day-trading ratio to greater persistence of the high-herding state. It is a market-microstructure watch item on futures, not a cash-stock selection rule. Paraphrased from the public Crossref/SSRN abstract; formulas are our own conceptual sketch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7784839",
+        "https://doi.org/10.2139/ssrn.7784839"
+      ],
+      "tags": [
+        "taiwan",
+        "single-stock-futures",
+        "herding",
+        "csad",
+        "markov-switching",
+        "day-trading"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-fx-risk-pricing-regime-dependent-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Pricing Foreign Exchange Risk in the U.S. Stock Market: A Regime-dependent Asset Pricing Framework",
+      "titleLocalized": {
+        "zh-Hant": "美國股市的匯率風險定價：狀態相依的資產定價框架",
+        "en": "Pricing Foreign Exchange Risk in the U.S. Stock Market: A Regime-dependent Asset Pricing Framework",
+        "zh-Hans": "美国股市的汇率风险定价：状态依存的资产定价框架",
+        "ja": "米国株式市場における為替リスクの価格付け：レジーム依存の資産価格モデル"
+      },
+      "authors": [
+        "Tianyi Chen"
+      ],
+      "year": 2026,
+      "shelf": "econ_analysis",
+      "summary": "An SSRN working paper (7821318, December 2026) by Tianyi Chen asks whether foreign-exchange risk adds pricing information beyond conventional asset-pricing models in the U.S. equity market, extending earlier work on Japanese stocks. The sample uses 312 monthly observations from January 2000 to December 2025 and 25 value-weighted portfolios sorted by size and book-to-market. Two foreign-exchange variables, exchange-rate changes and a forward-premium proxy, are added to conventional models. The tests combine Fama-MacBeth regressions, Shanken-adjusted inference, generalized method of moments, Hansen-Jagannathan distance, moving-block bootstrap tests, and Bayesian structural-break analysis. Adding both foreign-exchange variables raises the six-factor model's adjusted R-squared from 0.5026 to 0.5534. Neither foreign-exchange variable, however, has a statistically significant risk premium, and all seven model specifications are rejected by the GMM specification tests at the 5% level. Preliminary Bayesian analysis finds only limited evidence of structural regime changes. Unlike the earlier Japanese findings cited by the author, bilateral foreign-exchange variables provide little robust incremental pricing information for U.S. stocks. Caveat: abstract-level paraphrase; the exchange-rate definition and portfolio construction are not re-estimated here. For this site: not a U.S. stock-selection candidate. A higher in-sample fit is not evidence of a priced FX premium.",
+      "summaryLocalized": {
+        "en": "An SSRN working paper (7821318, December 2026) by Tianyi Chen asks whether foreign-exchange risk adds pricing information beyond conventional asset-pricing models in the U.S. equity market, extending earlier work on Japanese stocks. The sample uses 312 monthly observations from January 2000 to December 2025 and 25 value-weighted portfolios sorted by size and book-to-market. Two foreign-exchange variables, exchange-rate changes and a forward-premium proxy, are added to conventional models. The tests combine Fama-MacBeth regressions, Shanken-adjusted inference, generalized method of moments, Hansen-Jagannathan distance, moving-block bootstrap tests, and Bayesian structural-break analysis. Adding both foreign-exchange variables raises the six-factor model's adjusted R-squared from 0.5026 to 0.5534. Neither foreign-exchange variable, however, has a statistically significant risk premium, and all seven model specifications are rejected by the GMM specification tests at the 5% level. Preliminary Bayesian analysis finds only limited evidence of structural regime changes. Unlike the earlier Japanese findings cited by the author, bilateral foreign-exchange variables provide little robust incremental pricing information for U.S. stocks. Caveat: abstract-level paraphrase; the exchange-rate definition and portfolio construction are not re-estimated here. For this site: not a U.S. stock-selection candidate. A higher in-sample fit is not evidence of a priced FX premium.",
+        "zh-Hant": "SSRN 7821318（2026 年 12 月），作者 Tianyi Chen。論文延伸先前對日本股市的研究，檢驗匯率風險能否在傳統資產定價模型之外，為美國股市提供額外的定價資訊。樣本為 2000 年 1 月至 2025 年 12 月共 312 個月，以及依規模與淨值市價比分組的 25 個市值加權投資組合。作者把匯率變動與遠期溢價代理變數加入傳統模型，並結合 Fama-MacBeth 迴歸、Shanken 調整推論、一般化動差法、Hansen-Jagannathan 距離、移動區塊拔靴法與貝氏結構斷點分析。兩個匯率變數一起加入後，六因子模型的調整後 R² 從 0.5026 升到 0.5534。但兩個匯率變數都沒有統計上顯著的風險溢酬，七種模型設定也都被一般化動差法的設定檢定在 5% 水準拒絕。初步貝氏分析只看到有限的結構狀態轉換證據。與作者引用的日本結果不同，雙邊匯率變數對美股幾乎沒有穩健的額外定價資訊。提醒：此處依公開摘要改寫，沒有重新估計匯率定義與組合建構。本站定位：不列為美股選股候選；樣本內配適度變高，不代表匯率風險已被定價。",
+        "zh-Hans": "SSRN 7821318（2026 年 12 月），作者 Tianyi Chen。论文延伸先前对日本股市的研究，检验汇率风险能否在传统资产定价模型之外，为美国股市提供额外的定价信息。样本为 2000 年 1 月至 2025 年 12 月共 312 个月，以及按规模与账面市值比分组的 25 个市值加权投资组合。作者把汇率变动与远期溢价代理变量加入传统模型，并结合 Fama-MacBeth 回归、Shanken 调整推断、广义矩方法、Hansen-Jagannathan 距离、移动区块自助法与贝叶斯结构断点分析。两个汇率变量一起加入后，六因子模型的调整后 R² 从 0.5026 升到 0.5534。但两个汇率变量都没有统计上显著的风险溢价，七种模型设定也都被广义矩方法的设定检验在 5% 水平拒绝。初步贝叶斯分析只看到有限的结构状态转换证据。与作者引用的日本结果不同，双边汇率变量对美股几乎没有稳健的额外定价信息。提醒：此处依公开摘要改写，没有重新估计汇率定义与组合构建。本站定位：不列为美股选股候选；样本内拟合度变高，不代表汇率风险已被定价。",
+        "ja": "SSRN 7821318（2026年12月）、Tianyi Chen 著。日本株の先行研究を米国株に広げ、為替リスクが従来の資産価格モデルを超える価格付け情報を持つかを検証する。2000年1月から2025年12月までの312か月と、規模・簿価時価比率で分けた25の時価総額加重ポートフォリオを使う。為替変化とフォワード・プレミアム代理変数を加えると、6ファクターモデルの調整済みR²は0.5026から0.5534へ上がる。ただし両変数のリスクスプレミアムは統計的に有意でなく、7つの仕様はいずれもGMMの設定検定で5%水準で棄却される。ベイズ分析でも構造変化の証拠は限られる。当てはまりの上昇だけでは、為替リスクが米国株で価格付けされているとは言えない。本サイトでは米国株の選別候補にしない。"
+      },
+      "formulas": [
+        "Six-factor fit reported in the abstract: adjusted R-squared rises from 0.5026 to 0.5534 after adding exchange-rate changes and a forward-premium proxy",
+        "Risk-premium check: neither FX variable has a statistically significant risk premium in the reported tests",
+        "Specification check: all seven model specifications are rejected by GMM specification tests at the 5% level",
+        "Evaluation guard: a higher adjusted R-squared is not a priced factor; do not add an FX screen to US stock selection from this result (strategyCandidate=no, passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "把匯率變動和遠期溢價加進美股定價模型後，樣本內的配適度有上升",
+        "但這兩個匯率變數本身沒有顯著的風險溢酬，模型設定檢定也沒有通過",
+        "和作者提到的日本股市結果不同，匯率對美股沒有穩健的額外定價資訊",
+        "本站想法：不把匯率當成美股選股條件；這篇是提醒不要只看配適度上升，數學閘門未通過前也不改選股器"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "把匯率變動和遠期溢價加進美股定價模型後，樣本內的配適度有上升",
+          "但這兩個匯率變數本身沒有顯著的風險溢酬，模型設定檢定也沒有通過",
+          "和作者提到的日本股市結果不同，匯率對美股沒有穩健的額外定價資訊",
+          "本站想法：不把匯率當成美股選股條件；這篇是提醒不要只看配適度上升，數學閘門未通過前也不改選股器"
+        ],
+        "zh-Hans": [
+          "把汇率变动和远期溢价加进美股定价模型后，样本内的拟合度有上升",
+          "但这两个汇率变量本身没有显著的风险溢价，模型设定检验也没有通过",
+          "和作者提到的日本股市结果不同，汇率对美股没有稳健的额外定价信息",
+          "本站想法：不把汇率当成美股选股条件；这篇是提醒不要只看拟合度上升，数学闸门未通过前也不改选股器"
+        ],
+        "en": [
+          "Adding exchange-rate changes and a forward premium raises the in-sample fit of a U.S. pricing model",
+          "Neither FX variable has a significant risk premium, and the specification tests reject the models",
+          "Unlike the Japanese result cited by the author, FX does not add robust pricing information for U.S. stocks",
+          "Site idea: do not use FX as a U.S. stock-selection condition. The paper is a warning not to trust a higher fit alone, and the screener stays unchanged while the math gate is closed"
+        ],
+        "ja": [
+          "為替変化とフォワード・プレミアムを米国株の価格モデルに加えると、標本内の当てはまりは上がる",
+          "ただし二つの為替変数に有意なリスクプレミアムはなく、設定検定もモデルを棄却する",
+          "著者が挙げる日本株の結果とは異なり、為替は米国株に頑健な追加情報を与えない",
+          "本サイト：為替を米国株の選別条件にしない。当てはまりの上昇だけで採用せず、数学ゲート未通過のあいだ選別ルールは変えない"
+        ]
+      },
+      "strategyCandidate": "no",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. SSRN 7821318 (Tianyi Chen, Dec 2026) finds that adding FX changes and a forward-premium proxy raises the six-factor adjusted R-squared on 25 U.S. size/book-to-market portfolios (2000-01 to 2025-12) from 0.5026 to 0.5534, but neither FX variable has a significant risk premium and all seven specifications fail GMM tests at 5%. strategyCandidate=no: do not treat FX as a US stock-selection factor. Paraphrased from the public Crossref/SSRN abstract; formulas are our own conceptual sketch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7821318",
+        "https://doi.org/10.2139/ssrn.7821318"
+      ],
+      "tags": [
+        "us-equities",
+        "foreign-exchange-risk",
+        "asset-pricing",
+        "fama-macbeth",
+        "evaluation-guard"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
