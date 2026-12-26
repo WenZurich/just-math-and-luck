@@ -1,6 +1,6 @@
 {
   "id": "gooaye-episodes",
-  "asOf": "2026-12-20T09:45:24+08:00",
+  "asOf": "2026-12-26T09:50:14+08:00",
   "timezone": "Asia/Taipei",
   "status": "candidate",
   "mathGate": "closed",
@@ -26,15 +26,32 @@
     }
   ],
   "counts": {
-    "total": 724,
-    "withKeyPoints": 723,
-    "notesTeaser": 602,
+    "total": 725,
+    "withKeyPoints": 724,
+    "notesTeaser": 603,
     "notesTitleOnly": 1,
     "notesEmpty": 1,
     "listened": 66,
-    "rssOnly": 658
+    "rssOnly": 659
   },
   "episodes": [
+    {
+      "id": "819a663c-e784-4af7-9bcb-0f4d80cc5a6b",
+      "ep": 725,
+      "title": "EP725 | 🍰",
+      "subtitle": "🍰",
+      "pubDate": "Wed, 23 Dec 2026 07:30:40 GMT",
+      "pubDateIso": "2026-12-23T07:30:40.000Z",
+      "pubDateTw": "2026-12-23",
+      "durationSec": 3041,
+      "link": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/819a663c-e784-4af7-9bcb-0f4d80cc5a6b",
+      "appleShowUrl": "https://podcasts.apple.com/tw/podcast/gooaye-%E8%82%A1%E7%99%8C/id1500839292",
+      "keyPoints": [
+        "我的 grok bot 總機是小梅"
+      ],
+      "notesQuality": "teaser",
+      "source": "soundon-rss"
+    },
     {
       "id": "4c0e562f-4f8b-4e2b-8e19-6f77f53a613d",
       "ep": 724,

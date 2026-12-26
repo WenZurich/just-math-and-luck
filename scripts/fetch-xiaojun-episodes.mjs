@@ -160,9 +160,86 @@ function write(p, data) {
   fs.writeFileSync(p, JSON.stringify(data, null, 2) + "\n");
 }
 
-const xml = curlFeed(FEED);
-const { episodes, thin, titleOnly, empty } = parse(xml);
-const kept = merge(episodes, loadPrev());
+/**
+ * Fallback when the xyzfm RSS answers with a block page (HTTP 200 HTML "403 · 无法访问", seen 2026-12-26).
+ * Apple's public lookup API lists the same show (feedUrl = the xyzfm feed) and its episodeGuid equals the
+ * 小宇宙 episode id used as catalog id. Existing catalog episodes are kept byte-for-byte (incl. listened notes);
+ * only episodes missing from the catalog are appended, with key points taken from Apple's public description.
+ */
+const APPLE_LOOKUP = `https://itunes.apple.com/lookup?id=${APPLE_ID}&entity=podcastEpisode&limit=200`;
+function curlText(url) {
+  const r = spawnSync("curl", ["-fsSL", "-A", UA, url], { encoding: "buffer", maxBuffer: 20 * 1024 * 1024 });
+  if (r.status !== 0) return null;
+  return r.stdout.toString("utf8");
+}
+function xyzDuration(eid) {
+  const html = curlText(`https://www.xiaoyuzhoufm.com/episode/${eid}`);
+  if (!html) return null;
+  // First "duration" after the episode description is the audio length (a later one is the video track).
+  const m = html.match(/"duration":(\d+)/);
+  return m ? +m[1] : null;
+}
+function appleFallback(prevDoc) {
+  const raw = curlText(APPLE_LOOKUP);
+  if (!raw) throw new Error("Apple lookup failed");
+  const results = (JSON.parse(raw).results || []).filter((x) => x.wrapperType === "podcastEpisode" && x.collectionId === +APPLE_ID);
+  if (!results.length) throw new Error("Apple lookup returned no episodes");
+  const prev = Array.isArray(prevDoc?.episodes) ? prevDoc.episodes : [];
+  const ids = new Set(prev.map((e) => e.id));
+  const titles = new Set(prev.map((e) => String(e.title || "").trim()));
+  const added = [];
+  for (const x of results) {
+    const title = String(x.trackName || "").trim();
+    const guid = x.episodeGuid;
+    if (!title || !guid || ids.has(guid) || titles.has(title)) continue;
+    const notes = notesFromDesc(x.description || x.shortDescription || "");
+    const keyPoints = bullets(title, notes);
+    let notesQuality = "rich";
+    if (!keyPoints.length) notesQuality = "empty";
+    else if (!notes || notes.length < 28) notesQuality = notes ? "teaser" : "title-only";
+    else if (keyPoints.length <= 1 && notes.length < 60) notesQuality = "teaser";
+    const m = title.match(/^(\d+)\s*[.、．]/);
+    const durationSec = x.trackTimeMillis ? Math.round(x.trackTimeMillis / 1000) : xyzDuration(guid);
+    added.push({
+      id: guid,
+      ep: m ? +m[1] : null,
+      title,
+      subtitle: title.replace(/^\d+\s*[.、．]\s*/, "").trim() || null,
+      pubDate: new Date(x.releaseDate).toUTCString().replace("GMT", "GMT"),
+      pubDateIso: pubIso(x.releaseDate),
+      pubDateTw: pubTw(x.releaseDate),
+      durationSec,
+      link: `https://www.xiaoyuzhoufm.com/episode/${guid}?utm_source=rss`,
+      appleShowUrl: APPLE,
+      keyPoints,
+      notesQuality,
+      source: "apple-podcasts-lookup",
+    });
+  }
+  const episodes = [...prev, ...added];
+  episodes.sort((a, b) => (Date.parse(b.pubDateIso || 0) - Date.parse(a.pubDateIso || 0)) || ((b.ep || 0) - (a.ep || 0)));
+  return { episodes, added: added.length };
+}
+function loadPrevDoc() {
+  try { return JSON.parse(fs.readFileSync(OUT_PUBLIC, "utf8")); } catch { return null; }
+}
+
+let xml = "";
+try { xml = curlFeed(FEED); } catch (e) { console.warn(`xyzfm RSS fetch failed: ${e.message}`); }
+let parsed = /<item[\s>]/i.test(xml) ? parse(xml) : { episodes: [], thin: 0, titleOnly: 0, empty: 0 };
+const { thin, titleOnly, empty } = parsed;
+let episodes = parsed.episodes;
+let kept = 0;
+let usedApple = false;
+if (!episodes.length) {
+  console.warn("xyzfm RSS returned no <item> (blocked?) — falling back to Apple Podcasts lookup; existing catalog entries kept as-is");
+  const fb = appleFallback(loadPrevDoc());
+  episodes = fb.episodes;
+  usedApple = true;
+  console.log(`  apple fallback: +${fb.added} new episode(s), catalog now ${episodes.length}`);
+} else {
+  kept = merge(episodes, loadPrev());
+}
 if (!episodes.length) { console.error("No episodes"); process.exit(1); }
 const asOf = taipeiNowIso();
 const payload = {
@@ -172,7 +249,9 @@ const payload = {
   sources: [{ type: "rss", url: FEED, label: "小宇宙 / xyzfm RSS" }, { type: "apple", url: APPLE, label: "Apple Podcasts" }],
   counts: {
     total: episodes.length, withKeyPoints: episodes.filter((e) => e.keyPoints.length).length,
-    notesTeaser: thin, notesTitleOnly: titleOnly, notesEmpty: empty,
+    notesTeaser: usedApple ? episodes.filter((e) => e.notesQuality === "teaser").length : thin,
+    notesTitleOnly: usedApple ? episodes.filter((e) => e.notesQuality === "title-only").length : titleOnly,
+    notesEmpty: usedApple ? episodes.filter((e) => e.notesQuality === "empty").length : empty,
     listened: episodes.filter((e) => e.notesQuality === "listened").length,
     rssOnly: episodes.filter((e) => e.notesQuality !== "listened").length,
   },

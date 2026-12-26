@@ -188,7 +188,7 @@ function paint(root, data, { error } = {}) {
 
     <p class="wn-source-line">
       ${escapeHtml(t("whynottvSourceLine"))}
-      <a class="pc-link pc-link-ext" href="${escapeHtml(data.show?.feedUrl || "")}" target="_blank" rel="noopener noreferrer">SoundOn RSS</a>
+      <a class="pc-link pc-link-ext" href="${escapeHtml(data.show?.feedUrl || "")}" target="_blank" rel="noopener noreferrer">Anchor RSS</a>
       ·
       <a class="pc-link pc-link-ext" href="${WHYNOTTV_APPLE}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("podcastsWhynottvApple"))}</a>
       ·

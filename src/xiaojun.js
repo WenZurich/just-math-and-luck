@@ -188,7 +188,7 @@ function paint(root, data, { error } = {}) {
 
     <p class="xj-source-line">
       ${escapeHtml(t("xiaojunSourceLine"))}
-      <a class="pc-link pc-link-ext" href="${escapeHtml(data.show?.feedUrl || "")}" target="_blank" rel="noopener noreferrer">SoundOn RSS</a>
+      <a class="pc-link pc-link-ext" href="${escapeHtml(data.show?.feedUrl || "")}" target="_blank" rel="noopener noreferrer">小宇宙 RSS</a>
       ·
       <a class="pc-link pc-link-ext" href="${XIAOJUN_APPLE}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("podcastsXiaojunApple"))}</a>
       ·

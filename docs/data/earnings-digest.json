@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-25T00:12:55.901Z",
+  "asOf": "2026-12-26T01:51:13.590Z",
   "market": "US",
   "twStub": {
     "status": "planned",
@@ -178,7 +178,7 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": -3.1,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 22.2,
+      "pe": 22.17,
       "forwardPe": 25.08,
       "marketCap": 2965070413824,
       "consensusEpsNext": 2.4911,
@@ -231,8 +231,8 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": -26.2,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 15.15,
-      "forwardPe": 19.02,
+      "pe": 15.3,
+      "forwardPe": 18.94,
       "marketCap": 3601035427840,
       "consensusEpsNext": 3.2487,
       "consensusRevNext": 142259825570,
@@ -280,8 +280,8 @@
       "revenueYoYSource": "Yahoo financialData.revenueGrowth",
       "epsYoYPct": -26.2,
       "epsYoYSource": "Yahoo financialData.earningsGrowth",
-      "pe": 14.92,
-      "forwardPe": 18.78,
+      "pe": 15.1,
+      "forwardPe": 18.7,
       "marketCap": 3555424731136,
       "consensusEpsNext": 3.2487,
       "consensusRevNext": 142259825570,
@@ -501,7 +501,7 @@
       ],
       "whatToWatch": "關注 2027-01-12 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +4801.3%（Yahoo）；獲利成長約 +27.7%（Yahoo earningsGrowth）；本益比暫缺，勿硬套估值",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 18,
+      "daysToEarnings": 17,
       "pool": "most_actives"
     },
     {
@@ -552,7 +552,7 @@
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.2%（Yahoo）；獲利成長約 +9.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 20,
+      "daysToEarnings": 19,
       "pool": "mega_cap"
     },
     {
@@ -603,7 +603,7 @@
       ],
       "whatToWatch": "關注 2027-01-14 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +10.8%（Yahoo）；獲利成長約 +8.2%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 20,
+      "daysToEarnings": 19,
       "pool": "mega_cap"
     },
     {
@@ -654,7 +654,7 @@
       ],
       "whatToWatch": "關注 2027-01-15 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +3.4%（Yahoo）；獲利成長約 -12.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 21,
+      "daysToEarnings": 20,
       "pool": "mega_cap"
     },
     {
@@ -709,7 +709,7 @@
       ],
       "whatToWatch": "關注 2027-01-19 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +23.3%（Yahoo）；獲利成長約 +38.8%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 25,
+      "daysToEarnings": 24,
       "pool": "mega_cap"
     },
     {
@@ -760,7 +760,7 @@
       ],
       "whatToWatch": "關注 2027-01-21 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +15.9%（Yahoo）；獲利成長約 +8.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 27,
+      "daysToEarnings": 26,
       "pool": "mega_cap"
     },
     {
@@ -811,7 +811,7 @@
       ],
       "whatToWatch": "關注 2027-01-21 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +11.8%（Yahoo）；獲利成長約 +47.5%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 27,
+      "daysToEarnings": 26,
       "pool": "mega_cap+most_actives"
     },
     {
@@ -862,7 +862,7 @@
       ],
       "whatToWatch": "關注 2027-01-22 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +4%（Yahoo）；獲利成長約 +0.8%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 28,
+      "daysToEarnings": 27,
       "pool": "mega_cap"
     },
     {
@@ -909,7 +909,7 @@
       ],
       "whatToWatch": "關注 2027-01-26 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +13.2%（Yahoo）；獲利成長約 +21.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 32,
+      "daysToEarnings": 31,
       "pool": "mega_cap"
     },
     {
@@ -956,7 +956,7 @@
       ],
       "whatToWatch": "關注 2027-01-26 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +5.9%（Yahoo）；獲利成長約 -95.9%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 32,
+      "daysToEarnings": 31,
       "pool": "mega_cap"
     },
     {
@@ -1010,7 +1010,7 @@
       ],
       "whatToWatch": "關注 2027-01-26 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +3.9%（Yahoo）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 32,
+      "daysToEarnings": 31,
       "pool": "mega_cap"
     },
     {
@@ -1065,7 +1065,7 @@
       ],
       "whatToWatch": "關注 2027-01-26 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +19.3%（Yahoo）；本益比暫缺，勿硬套估值",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 32,
+      "daysToEarnings": 31,
       "pool": "most_actives"
     },
     {
@@ -1116,7 +1116,7 @@
       ],
       "whatToWatch": "關注 2027-01-27 前後的營收與 EPS 是否達預估；近期營收 YoY 約 +4.7%（Yahoo）；獲利成長約 +25%（Yahoo earningsGrowth）",
       "selectionTag": "calendar_highlight_within_45d",
-      "daysToEarnings": 33,
+      "daysToEarnings": 32,
       "pool": "mega_cap"
     }
   ],

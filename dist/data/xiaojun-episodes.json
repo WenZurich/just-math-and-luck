@@ -1,6 +1,6 @@
 {
   "id": "xiaojun-episodes",
-  "asOf": "2026-10-25T09:39:31+08:00",
+  "asOf": "2026-12-26T09:53:05+08:00",
   "timezone": "Asia/Taipei",
   "status": "candidate",
   "mathGate": "closed",
@@ -26,21 +26,153 @@
     }
   ],
   "counts": {
-    "total": 158,
-    "withKeyPoints": 158,
+    "total": 164,
+    "withKeyPoints": 164,
     "notesTeaser": 0,
     "notesTitleOnly": 0,
     "notesEmpty": 0,
     "listened": 8,
-    "rssOnly": 150
+    "rssOnly": 156
   },
   "listenPipeline": {
     "script": "scripts/listen-xiaojun-episodes.mjs",
     "analysisPack": "scripts/xiaojun-stock-analysis.json",
     "transcriptModel": "faster-whisper small int8 (zh)",
-    "updatedAt": "2026-10-25T09:39:31+08:00"
+    "updatedAt": "2026-12-26T09:53:05+08:00"
   },
   "episodes": [
+    {
+      "id": "6b28e2f7f59d3cbe22727da9",
+      "ep": 161,
+      "title": "161. 对斯坦福丛乐的6小时访谈：AI4S、科学史、鱼竿的重要性、孤独与反直觉、基因的秘密和人类教育的未来",
+      "subtitle": "对斯坦福丛乐的6小时访谈：AI4S、科学史、鱼竿的重要性、孤独与反直觉、基因的秘密和人类教育的未来",
+      "pubDate": "Mon, 21 Dec 2026 09:03:54 GMT",
+      "pubDateIso": "2026-12-21T09:03:54.000Z",
+      "pubDateTw": "2026-12-21",
+      "durationSec": 22071,
+      "link": "https://www.xiaoyuzhoufm.com/episode/6b28e2f7f59d3cbe22727da9?utm_source=rss",
+      "appleShowUrl": "https://podcasts.apple.com/tw/podcast/%E5%BC%A0%E5%B0%8F%E7%8F%BAj%C3%B9n-%E5%95%86%E4%B8%9A%E8%AE%BF%E8%B0%88%E5%BD%95/id1634356920",
+      "keyPoints": [
+        "今天的嘉宾是斯坦福大学医学院终身教授，也是硅谷AI4S创业公司Acelegen创始人丛乐。",
+        "全球的模型公司在AI for Coding、AI for Math之后，正在寻找一些新的共识。",
+        "其中，AI4S（AI for Science）和Robotics是它们试图征服的新的高峰。",
+        "不管是Anthropic还是OpenAI，都投入了大量精力去探索这些新的方向。",
+        "但AI for Science似乎是一个太过广阔的方向。",
+        "它可以走向化学与材料科学，可以走向生物制药，也可以走向无垠的太空——科学无所不包，而科学上的突破，将是“全人类的增量”。"
+      ],
+      "notesQuality": "rich",
+      "source": "apple-podcasts-lookup"
+    },
+    {
+      "id": "6b1ac8891cf81347ed8c0e05",
+      "ep": 160,
+      "title": "160. 齐俊元第二次创业的4小时访谈：洁癖、赛车、最乖的和最叛逆的、Personal Agent爆发脉络和新的网络",
+      "subtitle": "齐俊元第二次创业的4小时访谈：洁癖、赛车、最乖的和最叛逆的、Personal Agent爆发脉络和新的网络",
+      "pubDate": "Fri, 11 Dec 2026 00:00:00 GMT",
+      "pubDateIso": "2026-12-11T00:00:00.000Z",
+      "pubDateTw": "2026-12-11",
+      "durationSec": 16307,
+      "link": "https://www.xiaoyuzhoufm.com/episode/6b1ac8891cf81347ed8c0e05?utm_source=rss",
+      "appleShowUrl": "https://podcasts.apple.com/tw/podcast/%E5%BC%A0%E5%B0%8F%E7%8F%BAj%C3%B9n-%E5%95%86%E4%B8%9A%E8%AE%BF%E8%B0%88%E5%BD%95/id1634356920",
+      "keyPoints": [
+        "今天的嘉宾是连续创业者齐俊元。",
+        "15年前，齐俊元是当年的“小天才”、90后明星CEO。",
+        "过去15年间，他先后经历了第一家创业公司Teambition的创建与收购，在阿里巴巴和字节跳动两家公司工作过6年。",
+        "就在2025年底，齐俊元从字节跳动离职，创建了人生的第二家公司Today。",
+        "在从字节离开，低调了大半年之后，这是齐俊元首度出来聊聊他全新的创业旅途。",
+        "令人意外的是，他要参与的是这个时代最宏大的创业命题，也就是个人助手Personal Agent。"
+      ],
+      "notesQuality": "rich",
+      "source": "apple-podcasts-lookup"
+    },
+    {
+      "id": "6b0b07524f8498e1dc57b4d1",
+      "ep": 159,
+      "title": "159. 对数学家邓煜的3小时访谈：你会是最后的“纯人类”菲尔兹奖得主吗？我想恐怕是的",
+      "subtitle": "对数学家邓煜的3小时访谈：你会是最后的“纯人类”菲尔兹奖得主吗？我想恐怕是的",
+      "pubDate": "Mon, 30 Nov 2026 00:00:00 GMT",
+      "pubDateIso": "2026-11-30T00:00:00.000Z",
+      "pubDateTw": "2026-11-30",
+      "durationSec": 11848,
+      "link": "https://www.xiaoyuzhoufm.com/episode/6b0b07524f8498e1dc57b4d1?utm_source=rss",
+      "appleShowUrl": "https://podcasts.apple.com/tw/podcast/%E5%BC%A0%E5%B0%8F%E7%8F%BAj%C3%B9n-%E5%95%86%E4%B8%9A%E8%AE%BF%E8%B0%88%E5%BD%95/id1634356920",
+      "keyPoints": [
+        "今天这集节目，我在美国芝加哥，访谈了刚刚在2026年获得菲尔兹奖的邓煜。",
+        "2026年7月23日，他和王虹等人在美国费城接受菲尔兹奖的颁奖。",
+        "这是数学界的最高荣誉之一。",
+        "但颇具历史意味的是，就在这一年，数学研究本身正在经历一场前所未有的变化：来自硅谷的人工智能公司，开始接连展示AI解决研究级数学难题的能力，甚至触及了过去被认为只有顶尖数学家才能抵达的领域——人们开始问，他们会是最后一届“纯人类”菲尔兹得主吗？",
+        "最近半年，人工智能一直搅动着数学界的命运。",
+        "邓煜说，很多人误解了他，他从来没有反对过AI，他是积极拥抱AI进行数学研究的；他反对的只是个别公司的某些行为。"
+      ],
+      "notesQuality": "rich",
+      "source": "apple-podcasts-lookup"
+    },
+    {
+      "id": "6b05746801b0ab432eddab62",
+      "ep": 158,
+      "title": "158.【2026年复盘】和沈驿康聊，黄仁勋、xAI内幕、RSI、持续学习、去中心化、预训练白盒、硅谷创业地图",
+      "subtitle": "【2026年复盘】和沈驿康聊，黄仁勋、xAI内幕、RSI、持续学习、去中心化、预训练白盒、硅谷创业地图",
+      "pubDate": "Tue, 24 Nov 2026 23:30:00 GMT",
+      "pubDateIso": "2026-11-24T23:30:00.000Z",
+      "pubDateTw": "2026-11-25",
+      "durationSec": 12156,
+      "link": "https://www.xiaoyuzhoufm.com/episode/6b05746801b0ab432eddab62?utm_source=rss",
+      "appleShowUrl": "https://podcasts.apple.com/tw/podcast/%E5%BC%A0%E5%B0%8F%E7%8F%BAj%C3%B9n-%E5%95%86%E4%B8%9A%E8%AE%BF%E8%B0%88%E5%BD%95/id1634356920",
+      "keyPoints": [
+        "我们要提前开始2026年的年度复盘啦！",
+        "这次，嘉宾是前xAI预训练团队成员、硅谷创业公司Learning Machine创始人兼CEO沈驿康。",
+        "这集节目非常干。",
+        "本集节目录制于黄仁勋辞职后的一周，就在昨天英伟达宣布老黄重新复职。",
+        "我们想了想，还是保留了这部分内容，大家可以感受一下震荡中的硅谷真实的情绪。",
+        "我们的聊天回顾了今年一直在新闻头条的xAI的内部情况（包括最近lay off多模态团队），复盘了2026年大模型的多个跳变时刻，讨论了大家都很关注的RSI、Continual Learning和Personal Agent，涉及硅谷的创业地图和一手的创业者体感。"
+      ],
+      "notesQuality": "rich",
+      "source": "apple-podcasts-lookup"
+    },
+    {
+      "id": "6afd12c6a4a79edf137afd61",
+      "ep": 157,
+      "title": "157. 复盘Personal Agent集体诞生背后：和蔡伟聊AI产品史、需求真伪、入口与未来想象",
+      "subtitle": "复盘Personal Agent集体诞生背后：和蔡伟聊AI产品史、需求真伪、入口与未来想象",
+      "pubDate": "Wed, 18 Nov 2026 03:08:54 GMT",
+      "pubDateIso": "2026-11-18T03:08:54.000Z",
+      "pubDateTw": "2026-11-18",
+      "durationSec": 9820,
+      "link": "https://www.xiaoyuzhoufm.com/episode/6afd12c6a4a79edf137afd61?utm_source=rss",
+      "appleShowUrl": "https://podcasts.apple.com/tw/podcast/%E5%BC%A0%E5%B0%8F%E7%8F%BAj%C3%B9n-%E5%95%86%E4%B8%9A%E8%AE%BF%E8%B0%88%E5%BD%95/id1634356920",
+      "keyPoints": [
+        "今天的嘉宾是蚂蚁灵光负责人蔡伟。",
+        "我们一起聊了聊正在成为中美AI共同焦点的Personal Agent。",
+        "Muse掀起热潮之后，Personal Agent在过去三个月迅速成为AI行业的新赛场。",
+        "Grok Bot、Instinct、OpenAI Dots、Town、Today、Cue等产品密集涌现，蚂蚁灵光也推出了2.0版本。",
+        "一场围绕Personal Agent的竞争，正在加速展开。",
+        "这集节目，我们试图深入讨论：Personal Agent为什么在此刻集中爆发？"
+      ],
+      "notesQuality": "rich",
+      "source": "apple-podcasts-lookup"
+    },
+    {
+      "id": "6af5debf14d01a26f8a900ac",
+      "ep": 156,
+      "title": "156. 对影之刃零梁其伟6小时访谈：3A游戏、15年创业路上斩妖除魔、命运——\"世界没有敌人，只有你和另一个自己\"",
+      "subtitle": "对影之刃零梁其伟6小时访谈：3A游戏、15年创业路上斩妖除魔、命运——\"世界没有敌人，只有你和另一个自己\"",
+      "pubDate": "Fri, 13 Nov 2026 00:00:00 GMT",
+      "pubDateIso": "2026-11-13T00:00:00.000Z",
+      "pubDateTw": "2026-11-13",
+      "durationSec": 23247,
+      "link": "https://www.xiaoyuzhoufm.com/episode/6af5debf14d01a26f8a900ac?utm_source=rss",
+      "appleShowUrl": "https://podcasts.apple.com/tw/podcast/%E5%BC%A0%E5%B0%8F%E7%8F%BAj%C3%B9n-%E5%95%86%E4%B8%9A%E8%AE%BF%E8%B0%88%E5%BD%95/id1634356920",
+      "keyPoints": [
+        "播客新作：《侠》。",
+        "OUTLINE:",
+        "00:00:34 第一章 黑暗",
+        "00:47:55 第二章 角落",
+        "02:22:34 第三章 怪兽",
+        "03:45:52 第四章 正邪"
+      ],
+      "notesQuality": "rich",
+      "source": "apple-podcasts-lookup"
+    },
     {
       "id": "6ad4dacd641ef406308d86e5",
       "ep": 155,
