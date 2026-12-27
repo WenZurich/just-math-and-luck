@@ -100,6 +100,16 @@ function fmtPrice(n, currency) {
   return `${pref}${fmtNum(n, digits)}`;
 }
 
+export function fmtSignedPrice(n, currency) {
+  if (n == null || Number.isNaN(n)) return null;
+  const num = Number(n);
+  const abs = Math.abs(num);
+  const digits = currency === "TWD" && (abs >= 100 || Number.isInteger(abs)) ? 0 : 2;
+  const pref = currency === "USD" ? "$" : currency === "TWD" ? "NT$" : "";
+  const sign = num > 0 ? "+" : num < 0 ? "-" : "";
+  return `${sign}${pref}${fmtNum(abs, digits)}`;
+}
+
 function fmtAsOf(isoOrSec) {
   try {
     const d =
@@ -264,22 +274,74 @@ export function normalizeSymbol(input, marketHint = "US") {
   return { ok: true, market: "US", symbol: us, alt: null, display: us };
 }
 
-function pickChartMeta(data) {
+function exchangeDayKey(sec, tzName, gmtOffset) {
+  if (typeof sec !== "number" || !Number.isFinite(sec)) return null;
+  const ms = sec * (sec < 1e12 ? 1000 : 1);
+  if (tzName) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: tzName,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(new Date(ms));
+      const get = (k) => parts.find((p) => p.type === k)?.value;
+      const y = get("year"), m = get("month"), d = get("day");
+      if (y && m && d) return `${y}-${m}-${d}`;
+    } catch {
+      /* fall back to gmtOffset / UTC */
+    }
+  }
+  const off = typeof gmtOffset === "number" && Number.isFinite(gmtOffset) ? gmtOffset * 1000 : 0;
+  return new Date(ms + off).toISOString().slice(0, 10);
+}
+
+export function pickChartMeta(data) {
   const result = data?.chart?.result?.[0];
   if (!result) return null;
   const meta = result.meta || {};
-  const prev =
-    meta.chartPreviousClose ??
-    meta.previousClose ??
-    (Array.isArray(result.indicators?.quote?.[0]?.close)
-      ? [...result.indicators.quote[0].close].reverse().find((x) => x != null)
-      : null);
-  const price = meta.regularMarketPrice ?? null;
+  const rawCloses = Array.isArray(result.indicators?.quote?.[0]?.close)
+    ? result.indicators.quote[0].close
+    : [];
+  const rawTs = Array.isArray(result.timestamp) ? result.timestamp : [];
+  const validBars = [];
+  for (let i = 0; i < rawCloses.length; i++) {
+    const c = rawCloses[i];
+    if (typeof c === "number" && Number.isFinite(c)) {
+      validBars.push({ close: c, ts: typeof rawTs[i] === "number" ? rawTs[i] : null });
+    }
+  }
+  // Yahoo range=5d&interval=1d sets meta.chartPreviousClose to the close BEFORE the 5-day window,
+  // NOT yesterday's close. Prefer meta.previousClose, then the prior completed daily bar.
+  let prev =
+    typeof meta.previousClose === "number" && Number.isFinite(meta.previousClose)
+      ? meta.previousClose
+      : null;
+  if (prev == null && validBars.length >= 2) {
+    const last = validBars[validBars.length - 1];
+    const prior = validBars[validBars.length - 2];
+    const lastDay = exchangeDayKey(last.ts, meta.exchangeTimezoneName, meta.gmtoffset);
+    const mktDay = exchangeDayKey(meta.regularMarketTime, meta.exchangeTimezoneName, meta.gmtoffset);
+    prev = lastDay && mktDay && lastDay < mktDay ? last.close : prior.close;
+  }
+  if (prev == null && typeof meta.chartPreviousClose === "number" && Number.isFinite(meta.chartPreviousClose)) {
+    prev = meta.chartPreviousClose;
+  }
+  const price =
+    typeof meta.regularMarketPrice === "number" && Number.isFinite(meta.regularMarketPrice)
+      ? meta.regularMarketPrice
+      : null;
   let change = null;
-  let changePct = meta.regularMarketChangePercent ?? meta.fulldayChangePercent ?? null;
-  if (price != null && prev != null) {
+  let changePct = null;
+  if (price != null && prev != null && prev !== 0) {
     change = price - prev;
-    if (changePct == null && prev !== 0) changePct = (change / prev) * 100;
+    changePct = (change / prev) * 100;
+  } else {
+    change =
+      typeof meta.regularMarketChange === "number" && Number.isFinite(meta.regularMarketChange)
+        ? meta.regularMarketChange
+        : null;
+    changePct = meta.regularMarketChangePercent ?? meta.fulldayChangePercent ?? null;
   }
   return {
     symbol: meta.symbol || null,
@@ -1480,7 +1542,7 @@ function paintResult(root, result) {
         <div class="lk-quote ${dir}">
           <div class="lk-price">${escapeHtml(fmtPrice(s.price, s.currency) || "—")}</div>
           <div class="lk-chg">
-            <span>${escapeHtml(fmtPrice(s.change, s.currency) || "—")}</span>
+            <span>${escapeHtml(fmtSignedPrice(s.change, s.currency) || "—")}</span>
             <span>${escapeHtml(fmtPct(s.changePct) || "—")}</span>
           </div>
           ${asOf ? `<div class="lk-asof">${escapeHtml(t("dataAsOf"))} ${escapeHtml(asOf)}</div>` : ""}

@@ -594,7 +594,75 @@ async function main() {
         else if (lk.fmtTwdThousand(4485617293) !== "4.49 兆元") fail(`fmtTwdThousand 千元→兆元 wrong: ${lk.fmtTwdThousand(4485617293)}`);
         else if (tf.rocYmd("1151204") !== "2026-12-04" || tf.rocYm("11510") !== "2026-10" || tf.ratio("0.00") !== null || tf.num("-") !== null) fail("fetch-tw-fundamentals ROC date / blank parsing wrong");
         else if (!/fetch-tw-fundamentals\.mjs/.test(daily)) fail("daily-scan must refresh tw-fundamentals.json");
-        else ok(`查股 台股: official TWSE/TPEx figures (${Object.keys(fund.rows).length} cos, valuation ${vDate}, revenue ${fund.sources?.revenue?.L?.period}, EPS ${fund.sources?.eps?.L?.period}); 2330 ${tsmc.pe}x / EPS NT$${tsmc.eps}; US never matched; 千元→億/兆 exact`);
+        else ok(`查股 台股: official TWSE/TPEx figures (${Object.keys(fund.rows).length} cos, valuation ${vDate}, revenue ${fund.sources?.revenue?.L?.period}, EPS ${fund.sources?.eps?.L?.period}); 2330 ${tsmc.pe}x / EPS NT${tsmc.eps}; US never matched; 千元→億/兆 exact`);
+      }
+      // 2026-12-27: 查股 1-day previousClose & signed change consistency (never use 5-day chartPreviousClose as 前收)
+      {
+        const lk = await import(pathToFileURL(path.join(ROOT, "src/lookup.js")).href);
+        const tw5d = lk.pickChartMeta({
+          chart: {
+            result: [{
+              meta: {
+                symbol: "2330.TW",
+                currency: "TWD",
+                regularMarketPrice: 2120,
+                chartPreviousClose: 2125,
+                regularMarketChangePercent: 2.663,
+                regularMarketTime: Date.parse("2026-12-24T05:30:00Z") / 1000,
+                exchangeTimezoneName: "Asia/Taipei",
+              },
+              timestamp: [
+                Date.parse("2026-12-23T01:00:00Z") / 1000,
+                Date.parse("2026-12-24T01:00:00Z") / 1000,
+              ],
+              indicators: { quote: [{ close: [2065, 2120] }] },
+            }],
+          },
+        });
+        const preOpen = lk.pickChartMeta({
+          chart: {
+            result: [{
+              meta: {
+                symbol: "NVDA",
+                currency: "USD",
+                regularMarketPrice: 143.0,
+                chartPreviousClose: 137.77,
+                regularMarketTime: Date.parse("2026-12-28T14:35:00Z") / 1000,
+                exchangeTimezoneName: "America/New_York",
+              },
+              timestamp: [
+                Date.parse("2026-12-23T14:30:00Z") / 1000,
+                Date.parse("2026-12-24T14:30:00Z") / 1000,
+              ],
+              indicators: { quote: [{ close: [140.81, 141.83] }] },
+            }],
+          },
+        });
+        const oneBar = lk.pickChartMeta({
+          chart: {
+            result: [{
+              meta: { symbol: "IPO", currency: "USD", regularMarketPrice: 25, chartPreviousClose: 20 },
+              timestamp: [Date.parse("2026-12-24T14:30:00Z") / 1000],
+              indicators: { quote: [{ close: [25] }] },
+            }],
+          },
+        });
+        const sPosTw = lk.fmtSignedPrice(55, "TWD");
+        const sNegTw = lk.fmtSignedPrice(-5, "TWD");
+        const sNegTwHalf = lk.fmtSignedPrice(-0.5, "TWD");
+        const sPosUs = lk.fmtSignedPrice(1.02, "USD");
+        const sNegUs = lk.fmtSignedPrice(-1.02, "USD");
+        if (!tw5d || tw5d.previousClose !== 2065 || tw5d.change !== 55 || Math.abs(tw5d.changePct - (55 / 2065) * 100) > 1e-6) {
+          fail(`pickChartMeta 5d TW wrong: ${JSON.stringify(tw5d)}`);
+        } else if (!preOpen || preOpen.previousClose !== 141.83 || Math.abs(preOpen.change - 1.17) > 1e-6) {
+          fail(`pickChartMeta pre-open wrong: ${JSON.stringify(preOpen)}`);
+        } else if (!oneBar || oneBar.previousClose !== 20 || oneBar.change !== 5) {
+          fail(`pickChartMeta 1-bar fallback wrong: ${JSON.stringify(oneBar)}`);
+        } else if (sPosTw !== "+NT$55" || sNegTw !== "-NT$5" || sNegTwHalf !== "-NT$0.50" || sPosUs !== "+$1.02" || sNegUs !== "-$1.02") {
+          fail(`fmtSignedPrice wrong: ${JSON.stringify({ sPosTw, sNegTw, sNegTwHalf, sPosUs, sNegUs })}`);
+        } else {
+          ok("查股 2026-12-27: pickChartMeta uses prior session close (not 5d chartPreviousClose), consistent change/changePct, signed currency format (+NT$55 / -NT$5 / +$1.02)");
+        }
       }
       // Same-day after-close report already in (e.g. MSFT 10/28 seen 10/29 Taipei): 已公布, not 今天公布.
       {

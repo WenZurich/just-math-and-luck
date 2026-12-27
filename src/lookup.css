@@ -130,6 +130,7 @@
 .lk-quote { text-align: right; }
 .lk-price {
   font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-size: 1.85rem;
   font-weight: 800;
   line-height: 1.1;
@@ -139,6 +140,7 @@
   gap: 0.55rem;
   justify-content: flex-end;
   font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   font-size: 0.95rem;
   margin-top: 0.15rem;
@@ -180,6 +182,7 @@
   margin-top: 0.12rem;
   font-weight: 700;
   font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
 }
 .lk-mono { font-family: var(--mono); }
 .lk-empty {
@@ -395,6 +398,7 @@
   font-variant-numeric: tabular-nums;
 }
 @media (min-width: 720px) {
+  .lk-twfund .lk-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .lk-twfund .lk-metric-wide { grid-column: span 2; }
 }
 
