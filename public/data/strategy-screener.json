@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-25T00:18:04.780Z",
+  "asOf": "2026-12-28T00:25:19.001Z",
   "sessionDate": "2026-12-24",
   "ohlcvBarDate": "2026-12-24",
   "timezone": "Asia/Taipei",
@@ -9,7 +9,7 @@
     "us": 27,
     "ohlcvOk": 656,
     "ohlcvFail": 1,
-    "twMarginSeries": 603,
+    "twMarginSeries": 601,
     "twMarginSeriesAllMarket": 1948,
     "twFundamentals": {
       "annualYears": [
@@ -54,8 +54,8 @@
           4
         ]
       ],
-      "peSize": 1555,
-      "pbSize": 1990,
+      "peSize": 881,
+      "pbSize": 1091,
       "directorSize": 1083,
       "debtSize": 1988,
       "fundSize": 1976
@@ -133,7 +133,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.734Z"
+          "generatedAt": "2026-12-28T00:25:18.932Z"
         }
       },
       "ohlcvBarDates": [
@@ -1534,7 +1534,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.738Z"
+          "generatedAt": "2026-12-28T00:25:18.938Z"
         }
       },
       "ohlcvBarDates": [
@@ -1642,7 +1642,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.738Z"
+          "generatedAt": "2026-12-28T00:25:18.938Z"
         }
       },
       "ohlcvBarDates": [
@@ -3115,7 +3115,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.742Z"
+          "generatedAt": "2026-12-28T00:25:18.944Z"
         }
       },
       "ohlcvBarDates": [
@@ -5380,7 +5380,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.749Z"
+          "generatedAt": "2026-12-28T00:25:18.955Z"
         }
       },
       "ohlcvBarDates": [
@@ -5474,20 +5474,6 @@
             "foreignNet1dZhang": 850.4,
             "foreignNet5dZhang": 9887.2,
             "instNet5dZhang": -1844.2,
-            "instDaysCovered": 5
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "3293.TWO",
-          "name": "鈊象",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "foreignBuyStreakDays": 10,
-            "foreignNet1dZhang": 993.2,
-            "foreignNet5dZhang": 7038.1,
-            "instNet5dZhang": 594.1,
             "instDaysCovered": 5
           },
           "ohlcvBarDate": "2026-12-24"
@@ -5642,6 +5628,20 @@
             "foreignNet1dZhang": 475.5,
             "foreignNet5dZhang": 2490.3,
             "instNet5dZhang": -677.5,
+            "instDaysCovered": 5
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "2331.TW",
+          "name": "精英",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "foreignBuyStreakDays": 8,
+            "foreignNet1dZhang": 5,
+            "foreignNet5dZhang": 782.9,
+            "instNet5dZhang": 817.1,
             "instDaysCovered": 5
           },
           "ohlcvBarDate": "2026-12-24"
@@ -6165,6 +6165,20 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2511.TW",
+          "name": "太子",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "foreignBuyStreakDays": 5,
+            "foreignNet1dZhang": 148.9,
+            "foreignNet5dZhang": 619.3,
+            "instNet5dZhang": 616.3,
+            "instDaysCovered": 5
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "4958.TW",
           "name": "臻鼎-KY",
           "market": "TW",
@@ -6366,7 +6380,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.752Z"
+          "generatedAt": "2026-12-28T00:25:18.960Z"
         }
       },
       "ohlcvBarDates": [
@@ -6395,17 +6409,32 @@
       ],
       "hits": [
         {
-          "ticker": "6203.TWO",
-          "name": "海韻電",
+          "ticker": "2923.TW",
+          "name": "鼎固-KY",
           "market": "TW",
           "currency": "TWD",
           "metrics": {
             "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 136.72,
-            "megaHolderPct": 108.48,
-            "largeHolderCount": 19,
-            "megaHolderCount": 7,
+            "largeHolderPct": 99.59,
+            "megaHolderPct": 99.48,
+            "largeHolderCount": 16,
+            "megaHolderCount": 13,
             "major10pctCount": null
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "2849.TW",
+          "name": "安泰銀",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 98.51,
+            "megaHolderPct": 97.94,
+            "largeHolderCount": 60,
+            "megaHolderCount": 42,
+            "major10pctCount": 3
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -6440,6 +6469,36 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2227.TW",
+          "name": "裕日車",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 93.34,
+            "megaHolderPct": 93.18,
+            "largeHolderCount": 11,
+            "megaHolderCount": 10,
+            "major10pctCount": 2
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "1725.TW",
+          "name": "元禎",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 94.49,
+            "megaHolderPct": 93.1,
+            "largeHolderCount": 20,
+            "megaHolderCount": 16,
+            "major10pctCount": 2
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "1110.TW",
           "name": "東泥",
           "market": "TW",
@@ -6455,6 +6514,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2524.TW",
+          "name": "京城",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 93.26,
+            "megaHolderPct": 91.36,
+            "largeHolderCount": 35,
+            "megaHolderCount": 24,
+            "major10pctCount": 3
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "4904.TW",
           "name": "遠傳",
           "market": "TW",
@@ -6466,21 +6540,6 @@
             "largeHolderCount": 390,
             "megaHolderCount": 234,
             "major10pctCount": 1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "8415.TWO",
-          "name": "大國鋼",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 94.3,
-            "megaHolderPct": 90.67,
-            "largeHolderCount": 143,
-            "megaHolderCount": 80,
-            "major10pctCount": null
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -6515,6 +6574,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "1583.TW",
+          "name": "程泰",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 91.54,
+            "megaHolderPct": 88.87,
+            "largeHolderCount": 19,
+            "megaHolderCount": 14,
+            "major10pctCount": 1
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "2838.TW",
           "name": "聯邦銀",
           "market": "TW",
@@ -6525,21 +6599,6 @@
             "megaHolderPct": 88.79,
             "largeHolderCount": 257,
             "megaHolderCount": 132,
-            "major10pctCount": null
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "2718.TWO",
-          "name": "全心投控",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 88.24,
-            "megaHolderPct": 88.24,
-            "largeHolderCount": 16,
-            "megaHolderCount": 16,
             "major10pctCount": null
           },
           "ohlcvBarDate": "2026-12-24"
@@ -6695,6 +6754,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2701.TW",
+          "name": "萬企",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 86.68,
+            "megaHolderPct": 85.14,
+            "largeHolderCount": 37,
+            "megaHolderCount": 26,
+            "major10pctCount": 3
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "2347.TW",
           "name": "聯強",
           "market": "TW",
@@ -6705,6 +6779,21 @@
             "megaHolderPct": 85.06,
             "largeHolderCount": 242,
             "megaHolderCount": 156,
+            "major10pctCount": 1
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "2514.TW",
+          "name": "龍邦",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 87.95,
+            "megaHolderPct": 84.8,
+            "largeHolderCount": 48,
+            "megaHolderCount": 28,
             "major10pctCount": 1
           },
           "ohlcvBarDate": "2026-12-24"
@@ -6770,6 +6859,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2704.TW",
+          "name": "國賓",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 88.69,
+            "megaHolderPct": 83.88,
+            "largeHolderCount": 69,
+            "megaHolderCount": 43,
+            "major10pctCount": 1
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "5007.TW",
           "name": "三星",
           "market": "TW",
@@ -6796,6 +6900,21 @@
             "largeHolderCount": 1251,
             "megaHolderCount": 682,
             "major10pctCount": 2
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "1726.TW",
+          "name": "永記",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 85.51,
+            "megaHolderPct": 83.36,
+            "largeHolderCount": 29,
+            "megaHolderCount": 23,
+            "major10pctCount": 1
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -6845,6 +6964,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2836.TW",
+          "name": "高雄銀",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 85.17,
+            "megaHolderPct": 82.14,
+            "largeHolderCount": 177,
+            "megaHolderCount": 83,
+            "major10pctCount": 2
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "2886.TW",
           "name": "兆豐金",
           "market": "TW",
@@ -6890,6 +7024,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "1907.TW",
+          "name": "永豐餘",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 85.49,
+            "megaHolderPct": 81.95,
+            "largeHolderCount": 224,
+            "megaHolderCount": 129,
+            "major10pctCount": null
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "2382.TW",
           "name": "廣達",
           "market": "TW",
@@ -6920,21 +7069,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "5902.TWO",
-          "name": "德記",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 85.68,
-            "megaHolderPct": 81.74,
-            "largeHolderCount": 16,
-            "megaHolderCount": 10,
-            "major10pctCount": null
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "2706.TW",
           "name": "第一店",
           "market": "TW",
@@ -6950,6 +7084,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2028.TW",
+          "name": "威致",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 83.62,
+            "megaHolderPct": 81.4,
+            "largeHolderCount": 39,
+            "megaHolderCount": 28,
+            "major10pctCount": 1
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "1326.TW",
           "name": "台化",
           "market": "TW",
@@ -6961,6 +7110,21 @@
             "largeHolderCount": 530,
             "megaHolderCount": 289,
             "major10pctCount": 1
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "2722.TW",
+          "name": "夏都",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 87.54,
+            "megaHolderPct": 81.06,
+            "largeHolderCount": 31,
+            "megaHolderCount": 18,
+            "major10pctCount": 3
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -6995,6 +7159,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2024.TW",
+          "name": "志聯",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 83.05,
+            "megaHolderPct": 80.81,
+            "largeHolderCount": 13,
+            "megaHolderCount": 9,
+            "major10pctCount": 3
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "3711.TW",
           "name": "日月光投控",
           "market": "TW",
@@ -7005,21 +7184,6 @@
             "megaHolderPct": 80.75,
             "largeHolderCount": 793,
             "megaHolderCount": 425,
-            "major10pctCount": null
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6101.TWO",
-          "name": "寬魚國際",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 90.43,
-            "megaHolderPct": 80.62,
-            "largeHolderCount": 44,
-            "megaHolderCount": 28,
             "major10pctCount": null
           },
           "ohlcvBarDate": "2026-12-24"
@@ -7070,32 +7234,17 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "6629.TWO",
-          "name": "泰金-KY",
+          "ticker": "2528.TW",
+          "name": "皇普",
           "market": "TW",
           "currency": "TWD",
           "metrics": {
             "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 84.41,
-            "megaHolderPct": 80.08,
-            "largeHolderCount": 10,
-            "megaHolderCount": 7,
-            "major10pctCount": null
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "4166.TWO",
-          "name": "友霖",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 83.34,
-            "megaHolderPct": 80.07,
-            "largeHolderCount": 29,
-            "megaHolderCount": 15,
-            "major10pctCount": null
+            "largeHolderPct": 85.27,
+            "megaHolderPct": 80.16,
+            "largeHolderCount": 92,
+            "megaHolderCount": 50,
+            "major10pctCount": 1
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -7160,6 +7309,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "1541.TW",
+          "name": "錩泰",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 83.76,
+            "megaHolderPct": 79.46,
+            "largeHolderCount": 15,
+            "megaHolderCount": 10,
+            "major10pctCount": 2
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "2466.TW",
           "name": "冠西電",
           "market": "TW",
@@ -7216,21 +7380,6 @@
             "largeHolderCount": 540,
             "megaHolderCount": 306,
             "major10pctCount": 1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "3521.TWO",
-          "name": "台鋼建設",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 82.73,
-            "megaHolderPct": 79,
-            "largeHolderCount": 21,
-            "megaHolderCount": 10,
-            "major10pctCount": null
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -7295,17 +7444,17 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "5278.TWO",
-          "name": "尚凡*",
+          "ticker": "2023.TW",
+          "name": "燁輝",
           "market": "TW",
           "currency": "TWD",
           "metrics": {
             "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 83.55,
-            "megaHolderPct": 78.59,
-            "largeHolderCount": 72,
-            "megaHolderCount": 47,
-            "major10pctCount": null
+            "largeHolderPct": 80.12,
+            "megaHolderPct": 78.38,
+            "largeHolderCount": 116,
+            "megaHolderCount": 65,
+            "major10pctCount": 2
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -7355,6 +7504,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "1735.TW",
+          "name": "日勝化",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "tdccAsOf": "2026-12-24",
+            "largeHolderPct": 78.83,
+            "megaHolderPct": 77.83,
+            "largeHolderCount": 13,
+            "megaHolderCount": 11,
+            "major10pctCount": 1
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "1439.TW",
           "name": "雋揚",
           "market": "TW",
@@ -7400,17 +7564,17 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "8416.TWO",
-          "name": "實威",
+          "ticker": "2239.TW",
+          "name": "英利-KY",
           "market": "TW",
           "currency": "TWD",
           "metrics": {
             "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 77.18,
-            "megaHolderPct": 77.18,
-            "largeHolderCount": 7,
-            "megaHolderCount": 7,
-            "major10pctCount": null
+            "largeHolderPct": 80.17,
+            "megaHolderPct": 77.3,
+            "largeHolderCount": 18,
+            "megaHolderCount": 12,
+            "major10pctCount": 1
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -7443,156 +7607,6 @@
             "major10pctCount": 1
           },
           "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "8464.TW",
-          "name": "億豐",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 87.74,
-            "megaHolderPct": 76.53,
-            "largeHolderCount": 96,
-            "megaHolderCount": 45,
-            "major10pctCount": null
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "3702.TW",
-          "name": "大聯大",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 81.04,
-            "megaHolderPct": 76.52,
-            "largeHolderCount": 313,
-            "megaHolderCount": 182,
-            "major10pctCount": null
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "1103.TW",
-          "name": "嘉泥",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 80.32,
-            "megaHolderPct": 76.46,
-            "largeHolderCount": 137,
-            "megaHolderCount": 85,
-            "major10pctCount": 1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "1615.TW",
-          "name": "大山",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 79.88,
-            "megaHolderPct": 76.34,
-            "largeHolderCount": 34,
-            "megaHolderCount": 22,
-            "major10pctCount": 3
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6526.TW",
-          "name": "達發",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 81.74,
-            "megaHolderPct": 76.21,
-            "largeHolderCount": 26,
-            "megaHolderCount": 10,
-            "major10pctCount": 1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "3555.TWO",
-          "name": "博士旺",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 79.4,
-            "megaHolderPct": 76.17,
-            "largeHolderCount": 9,
-            "megaHolderCount": 7,
-            "major10pctCount": null
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "4938.TW",
-          "name": "和碩",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 80.92,
-            "megaHolderPct": 76.12,
-            "largeHolderCount": 424,
-            "megaHolderCount": 219,
-            "major10pctCount": 1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "2903.TW",
-          "name": "遠百",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 79.18,
-            "megaHolderPct": 75.88,
-            "largeHolderCount": 169,
-            "megaHolderCount": 92,
-            "major10pctCount": 1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "2395.TW",
-          "name": "研華",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 83.94,
-            "megaHolderPct": 75.88,
-            "largeHolderCount": 209,
-            "megaHolderCount": 96,
-            "major10pctCount": 3
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "2027.TW",
-          "name": "大成鋼",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "tdccAsOf": "2026-12-24",
-            "largeHolderPct": 80,
-            "megaHolderPct": 75.59,
-            "largeHolderCount": 395,
-            "megaHolderCount": 208,
-            "major10pctCount": null
-          },
-          "ohlcvBarDate": "2026-12-24"
         }
       ],
       "blockers": [],
@@ -7615,7 +7629,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.756Z"
+          "generatedAt": "2026-12-28T00:25:18.965Z"
         }
       },
       "ohlcvBarDates": [
@@ -11706,7 +11720,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.760Z"
+          "generatedAt": "2026-12-28T00:25:18.971Z"
         }
       },
       "ohlcvBarDates": [
@@ -14233,6 +14247,22 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2527.TW",
+          "name": "宏璟",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "price": 35.35,
+            "avgVol5Zhang": 359,
+            "dayPct": 0.86,
+            "pe": 5.78,
+            "revGrowth2yAvgPct": 61.4,
+            "pretaxGrowth5yAvgPct": 76.9,
+            "debtRatioPct": 24.5
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "8114.TW",
           "name": "振樺電",
           "market": "TW",
@@ -14265,22 +14295,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "8932.TWO",
-          "name": "智通*",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 28.75,
-            "avgVol5Zhang": 6194.9,
-            "dayPct": 6.09,
-            "pe": 14.9,
-            "revGrowth2yAvgPct": 53.7,
-            "pretaxGrowth5yAvgPct": 198.4,
-            "debtRatioPct": 25.1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "3030.TW",
           "name": "德律",
           "market": "TW",
@@ -14293,70 +14307,6 @@
             "revGrowth2yAvgPct": 38.3,
             "pretaxGrowth5yAvgPct": 26.6,
             "debtRatioPct": 25.2
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "8086.TWO",
-          "name": "宏捷科",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 84.3,
-            "avgVol5Zhang": 2827.5,
-            "dayPct": 1.2,
-            "pe": 16.12,
-            "revGrowth2yAvgPct": 28,
-            "pretaxGrowth5yAvgPct": 209.4,
-            "debtRatioPct": 17.6
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "3227.TWO",
-          "name": "原相",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 204,
-            "avgVol5Zhang": 2627.8,
-            "dayPct": -0.97,
-            "pe": 16.28,
-            "revGrowth2yAvgPct": 26.1,
-            "pretaxGrowth5yAvgPct": 15.9,
-            "debtRatioPct": 16.3
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "4303.TWO",
-          "name": "信立",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 21.75,
-            "avgVol5Zhang": 522,
-            "dayPct": 1.16,
-            "pe": 17.83,
-            "revGrowth2yAvgPct": 147.7,
-            "pretaxGrowth5yAvgPct": 308.8,
-            "debtRatioPct": 23.5
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "5490.TWO",
-          "name": "同亨",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 50.2,
-            "avgVol5Zhang": 14787.9,
-            "dayPct": -4.74,
-            "pe": 18.52,
-            "revGrowth2yAvgPct": 45.4,
-            "pretaxGrowth5yAvgPct": 46,
-            "debtRatioPct": 26
           },
           "ohlcvBarDate": "2026-12-24"
         }
@@ -14382,7 +14332,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.767Z"
+          "generatedAt": "2026-12-28T00:25:18.983Z"
         }
       },
       "ohlcvBarDates": [
@@ -14426,6 +14376,21 @@
         }
       ],
       "hits": [
+        {
+          "ticker": "2527.TW",
+          "name": "宏璟",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "price": 35.35,
+            "avgVol5Zhang": 359,
+            "dayPct": 0.86,
+            "pe": 5.78,
+            "pb": 0.24,
+            "debtRatioPct": 24.5
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
         {
           "ticker": "2915.TW",
           "name": "潤泰全",
@@ -14483,6 +14448,21 @@
             "pe": 4.25,
             "pb": 0.4,
             "debtRatioPct": 31.3
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "1907.TW",
+          "name": "永豐餘",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "price": 24.2,
+            "avgVol5Zhang": 690.7,
+            "dayPct": 0.83,
+            "pe": 14.67,
+            "pb": 0.41,
+            "debtRatioPct": 41.4
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -14637,6 +14617,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "2617.TW",
+          "name": "台航",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "price": 29.05,
+            "avgVol5Zhang": 811.8,
+            "dayPct": 0,
+            "pe": 8.23,
+            "pb": 0.65,
+            "debtRatioPct": 32.1
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "2072.TW",
           "name": "世紀風電",
           "market": "TW",
@@ -14678,6 +14673,21 @@
             "pe": 8.68,
             "pb": 0.74,
             "debtRatioPct": 47.5
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "2375.TW",
+          "name": "凱美",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "price": 76.6,
+            "avgVol5Zhang": 697.7,
+            "dayPct": -0.39,
+            "pe": 14.73,
+            "pb": 0.78,
+            "debtRatioPct": 28.2
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -14772,6 +14782,21 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
+          "ticker": "1608.TW",
+          "name": "華榮",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "price": 25.55,
+            "avgVol5Zhang": 515,
+            "dayPct": 0.79,
+            "pe": 3.64,
+            "pb": 0.97,
+            "debtRatioPct": 36.6
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
           "ticker": "6901.TW",
           "name": "鑽石投資",
           "market": "TW",
@@ -14828,6 +14853,21 @@
             "pe": 12.89,
             "pb": 1.07,
             "debtRatioPct": 36.5
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "2010.TW",
+          "name": "春源",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "price": 21.9,
+            "avgVol5Zhang": 537.7,
+            "dayPct": 0.92,
+            "pe": 8.17,
+            "pb": 1.09,
+            "debtRatioPct": 43.3
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -14967,36 +15007,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "6265.TWO",
-          "name": "方土昶",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 29.35,
-            "avgVol5Zhang": 709.9,
-            "dayPct": 0.69,
-            "pe": 2.74,
-            "pb": 1.33,
-            "debtRatioPct": 29.5
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "4167.TWO",
-          "name": "松瑞藥",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 17.9,
-            "avgVol5Zhang": 709.2,
-            "dayPct": 0,
-            "pe": 6.96,
-            "pb": 1.38,
-            "debtRatioPct": 10.8
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "3022.TW",
           "name": "威強電",
           "market": "TW",
@@ -15042,36 +15052,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "3141.TWO",
-          "name": "晶宏",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 59.9,
-            "avgVol5Zhang": 498.2,
-            "dayPct": -0.66,
-            "pe": 12.3,
-            "pb": 1.43,
-            "debtRatioPct": 32.7
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6509.TWO",
-          "name": "聚和",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 42.05,
-            "avgVol5Zhang": 452.8,
-            "dayPct": -1.29,
-            "pe": 10.87,
-            "pb": 1.43,
-            "debtRatioPct": 29.7
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "2504.TW",
           "name": "國產",
           "market": "TW",
@@ -15100,21 +15080,6 @@
             "debtRatioPct": 32.2
           },
           "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "3357.TWO",
-          "name": "臺慶科",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 153.5,
-            "avgVol5Zhang": 453.7,
-            "dayPct": 0.66,
-            "pe": 11.95,
-            "pb": 1.49,
-            "debtRatioPct": 24.4
-          },
-          "ohlcvBarDate": "2026-12-24"
         }
       ],
       "blockers": [],
@@ -15135,7 +15100,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.769Z"
+          "generatedAt": "2026-12-28T00:25:18.986Z"
         }
       },
       "ohlcvBarDates": [
@@ -15210,21 +15175,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "3293.TWO",
-          "name": "鈊象",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 803,
-            "avgVol5Zhang": 2916.8,
-            "dayPct": -1.11,
-            "roe4qPct": 80.8,
-            "opMargin1qPct": 59.8,
-            "debtRatioPct": 23.6
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "2059.TW",
           "name": "川湖",
           "market": "TW",
@@ -15236,21 +15186,6 @@
             "roe4qPct": 57.7,
             "opMargin1qPct": 82.1,
             "debtRatioPct": 20
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6265.TWO",
-          "name": "方土昶",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 29.35,
-            "avgVol5Zhang": 709.9,
-            "dayPct": 0.69,
-            "roe4qPct": 52.8,
-            "opMargin1qPct": 34.4,
-            "debtRatioPct": 29.5
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -15315,36 +15250,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "8932.TWO",
-          "name": "智通*",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 28.75,
-            "avgVol5Zhang": 6194.9,
-            "dayPct": 6.09,
-            "roe4qPct": 34.1,
-            "opMargin1qPct": 44.1,
-            "debtRatioPct": 25.1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6263.TWO",
-          "name": "普萊德",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 208.5,
-            "avgVol5Zhang": 4815.1,
-            "dayPct": -9.94,
-            "roe4qPct": 32.6,
-            "opMargin1qPct": 34.4,
-            "debtRatioPct": 22.8
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "3030.TW",
           "name": "德律",
           "market": "TW",
@@ -15371,21 +15276,6 @@
             "roe4qPct": 31.9,
             "opMargin1qPct": 13.4,
             "debtRatioPct": 34.5
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6465.TWO",
-          "name": "威潤",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 40.65,
-            "avgVol5Zhang": 333.9,
-            "dayPct": 2.91,
-            "roe4qPct": 30.8,
-            "opMargin1qPct": 32.1,
-            "debtRatioPct": 21.6
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -15461,21 +15351,6 @@
             "roe4qPct": 29,
             "opMargin1qPct": 21.7,
             "debtRatioPct": 37.2
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6907.TWO",
-          "name": "雅特力-KY",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 129.5,
-            "avgVol5Zhang": 2363.2,
-            "dayPct": 9.75,
-            "roe4qPct": 28.7,
-            "opMargin1qPct": 19.1,
-            "debtRatioPct": 28.8
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -15615,21 +15490,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "4105.TWO",
-          "name": "東洋",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 92,
-            "avgVol5Zhang": 1276.4,
-            "dayPct": 0.11,
-            "roe4qPct": 24,
-            "opMargin1qPct": 29.5,
-            "debtRatioPct": 32
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "1476.TW",
           "name": "儒鴻",
           "market": "TW",
@@ -15656,36 +15516,6 @@
             "roe4qPct": 23.2,
             "opMargin1qPct": 21.7,
             "debtRatioPct": 27.6
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6584.TWO",
-          "name": "南俊國際",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 286,
-            "avgVol5Zhang": 749.6,
-            "dayPct": -3.38,
-            "roe4qPct": 23.1,
-            "opMargin1qPct": 29.7,
-            "debtRatioPct": 30.1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "8390.TWO",
-          "name": "金益鼎",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 66.4,
-            "avgVol5Zhang": 374.6,
-            "dayPct": -1.04,
-            "roe4qPct": 23,
-            "opMargin1qPct": 20.8,
-            "debtRatioPct": 14.5
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -15825,21 +15655,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "6146.TWO",
-          "name": "耕興",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 210.5,
-            "avgVol5Zhang": 326.4,
-            "dayPct": 0.24,
-            "roe4qPct": 19.8,
-            "opMargin1qPct": 31.3,
-            "debtRatioPct": 29.6
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "2303.TW",
           "name": "聯電",
           "market": "TW",
@@ -15900,36 +15715,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "3088.TWO",
-          "name": "艾訊",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 121.5,
-            "avgVol5Zhang": 1712.8,
-            "dayPct": 2.53,
-            "roe4qPct": 17.7,
-            "opMargin1qPct": 13.1,
-            "debtRatioPct": 32.3
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6199.TWO",
-          "name": "天品",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 190,
-            "avgVol5Zhang": 9632,
-            "dayPct": 1.33,
-            "roe4qPct": 17.6,
-            "opMargin1qPct": 20.8,
-            "debtRatioPct": 34.7
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "8114.TW",
           "name": "振樺電",
           "market": "TW",
@@ -15941,21 +15726,6 @@
             "roe4qPct": 17.3,
             "opMargin1qPct": 18.6,
             "debtRatioPct": 30
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "8069.TWO",
-          "name": "元太",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 145,
-            "avgVol5Zhang": 9904.6,
-            "dayPct": 1.4,
-            "roe4qPct": 17.1,
-            "opMargin1qPct": 34.7,
-            "debtRatioPct": 34.3
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -16099,7 +15869,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.772Z"
+          "generatedAt": "2026-12-28T00:25:18.990Z"
         }
       },
       "ohlcvBarDates": [
@@ -16329,7 +16099,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.773Z"
+          "generatedAt": "2026-12-28T00:25:18.991Z"
         }
       },
       "ohlcvBarDates": [
@@ -16394,26 +16164,6 @@
               38.3
             ],
             "revGrowth3yAvgPct": 17.5
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "3293.TWO",
-          "name": "鈊象",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 803,
-            "avgVol5Zhang": 2916.8,
-            "dayPct": -1.11,
-            "roe4qPct": 80.8,
-            "opMargin1qPct": 59.8,
-            "opMargin3y": [
-              53.1,
-              55.8,
-              59.3
-            ],
-            "revGrowth3yAvgPct": 22.8
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -16658,26 +16408,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "8932.TWO",
-          "name": "智通*",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 28.75,
-            "avgVol5Zhang": 6194.9,
-            "dayPct": 6.09,
-            "roe4qPct": 34.1,
-            "opMargin1qPct": 44.1,
-            "opMargin3y": [
-              17.6,
-              34.5,
-              47.4
-            ],
-            "revGrowth3yAvgPct": 42.6
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "3030.TW",
           "name": "德律",
           "market": "TW",
@@ -16914,26 +16644,6 @@
               26
             ],
             "revGrowth3yAvgPct": 10.3
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "4105.TWO",
-          "name": "東洋",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 92,
-            "avgVol5Zhang": 1276.4,
-            "dayPct": 0.11,
-            "roe4qPct": 24,
-            "opMargin1qPct": 29.5,
-            "opMargin3y": [
-              24.9,
-              23.6,
-              26.4
-            ],
-            "revGrowth3yAvgPct": 8.4
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -17238,26 +16948,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "8069.TWO",
-          "name": "元太",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 145,
-            "avgVol5Zhang": 9904.6,
-            "dayPct": 1.4,
-            "roe4qPct": 17.1,
-            "opMargin1qPct": 34.7,
-            "opMargin3y": [
-              26.9,
-              23.7,
-              29.6
-            ],
-            "revGrowth3yAvgPct": 7
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "9939.TW",
           "name": "宏全",
           "market": "TW",
@@ -17378,26 +17068,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "3227.TWO",
-          "name": "原相",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 204,
-            "avgVol5Zhang": 2627.8,
-            "dayPct": -0.97,
-            "roe4qPct": 14.1,
-            "opMargin1qPct": 19,
-            "opMargin3y": [
-              12.1,
-              21,
-              20.7
-            ],
-            "revGrowth3yAvgPct": 21.4
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "3661.TW",
           "name": "世芯-KY",
           "market": "TW",
@@ -17478,26 +17148,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "3357.TWO",
-          "name": "臺慶科",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 153.5,
-            "avgVol5Zhang": 453.7,
-            "dayPct": 0.66,
-            "roe4qPct": 12.5,
-            "opMargin1qPct": 17.2,
-            "opMargin3y": [
-              10.5,
-              10.3,
-              12
-            ],
-            "revGrowth3yAvgPct": 9.4
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "9958.TW",
           "name": "世紀鋼",
           "market": "TW",
@@ -17534,6 +17184,26 @@
               23.4
             ],
             "revGrowth3yAvgPct": 10.7
+          },
+          "ohlcvBarDate": "2026-12-24"
+        },
+        {
+          "ticker": "2520.TW",
+          "name": "冠德",
+          "market": "TW",
+          "currency": "TWD",
+          "metrics": {
+            "price": 30.75,
+            "avgVol5Zhang": 1616.1,
+            "dayPct": 2.16,
+            "roe4qPct": 11.2,
+            "opMargin1qPct": 21,
+            "opMargin3y": [
+              20.2,
+              26.2,
+              13.6
+            ],
+            "revGrowth3yAvgPct": 5.9
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -17617,7 +17287,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.775Z"
+          "generatedAt": "2026-12-28T00:25:18.995Z"
         }
       },
       "ohlcvBarDates": [
@@ -17722,17 +17392,17 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "4303.TWO",
-          "name": "信立",
+          "ticker": "2527.TW",
+          "name": "宏璟",
           "market": "TW",
           "currency": "TWD",
           "metrics": {
-            "price": 21.75,
-            "avgVol5Zhang": 522,
-            "dayPct": 1.16,
-            "debtRatioPct": 23.5,
-            "revGrowth5yAvgPct": 48.8,
-            "pretaxGrowth5yAvgPct": 308.8
+            "price": 35.35,
+            "avgVol5Zhang": 359,
+            "dayPct": 0.86,
+            "debtRatioPct": 24.5,
+            "revGrowth5yAvgPct": 42.2,
+            "pretaxGrowth5yAvgPct": 76.9
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -17767,21 +17437,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "8932.TWO",
-          "name": "智通*",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 28.75,
-            "avgVol5Zhang": 6194.9,
-            "dayPct": 6.09,
-            "debtRatioPct": 25.1,
-            "revGrowth5yAvgPct": 26.1,
-            "pretaxGrowth5yAvgPct": 198.4
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "3653.TW",
           "name": "健策",
           "market": "TW",
@@ -17808,21 +17463,6 @@
             "debtRatioPct": 29.9,
             "revGrowth5yAvgPct": 24.4,
             "pretaxGrowth5yAvgPct": 32.1
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "3293.TWO",
-          "name": "鈊象",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 803,
-            "avgVol5Zhang": 2916.8,
-            "dayPct": -1.11,
-            "debtRatioPct": 23.6,
-            "revGrowth5yAvgPct": 21.6,
-            "pretaxGrowth5yAvgPct": 26.8
           },
           "ohlcvBarDate": "2026-12-24"
         },
@@ -17964,7 +17604,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.776Z"
+          "generatedAt": "2026-12-28T00:25:18.996Z"
         }
       },
       "ohlcvBarDates": [
@@ -18013,46 +17653,6 @@
       ],
       "hits": [
         {
-          "ticker": "3293.TWO",
-          "name": "鈊象",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 803,
-            "avgVol5Zhang": 2916.8,
-            "dayPct": -1.11,
-            "pe": 17.52,
-            "roe4qPct": 80.8,
-            "debtRatioPct": 23.6,
-            "revGrowth3y": [
-              18.6,
-              30.6,
-              19
-            ]
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "8932.TWO",
-          "name": "智通*",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 28.75,
-            "avgVol5Zhang": 6194.9,
-            "dayPct": 6.09,
-            "pe": 14.9,
-            "roe4qPct": 34.1,
-            "debtRatioPct": 25.1,
-            "revGrowth3y": [
-              20.3,
-              55.5,
-              51.8
-            ]
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "5269.TW",
           "name": "祥碩",
           "market": "TW",
@@ -18094,7 +17694,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.776Z"
+          "generatedAt": "2026-12-28T00:25:18.996Z"
         }
       },
       "ohlcvBarDates": [
@@ -18239,7 +17839,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.777Z"
+          "generatedAt": "2026-12-28T00:25:18.996Z"
         }
       },
       "ohlcvBarDates": [
@@ -18343,44 +17943,6 @@
         }
       ],
       "hits": [
-        {
-          "ticker": "6470.TWO",
-          "name": "宇智",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 53.5,
-            "dayPct": 9.86,
-            "pct5d": 23.27,
-            "pct1m": 32.26,
-            "volRatio": 10.85,
-            "aboveSma20": true,
-            "aboveSma50": true,
-            "aboveSma200": true,
-            "avgVol5Zhang": 301.9,
-            "pack": "vol_breakout"
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6910.TWO",
-          "name": "德鴻",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 28.1,
-            "dayPct": -9.94,
-            "pct5d": 3.88,
-            "pct1m": 39.11,
-            "volRatio": 8.48,
-            "aboveSma20": true,
-            "aboveSma50": true,
-            "aboveSma200": true,
-            "avgVol5Zhang": 941.6,
-            "pack": "vol_breakout"
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
         {
           "ticker": "3447.TW",
           "name": "展達",
@@ -18762,25 +18324,6 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "6584.TWO",
-          "name": "南俊國際",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 286,
-            "dayPct": -3.38,
-            "pct5d": 10.42,
-            "pct1m": 6.72,
-            "volRatio": 2.83,
-            "aboveSma20": true,
-            "aboveSma50": false,
-            "aboveSma200": false,
-            "avgVol5Zhang": 749.6,
-            "pack": "vol_breakout"
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
           "ticker": "2365.TW",
           "name": "昆盈",
           "market": "TW",
@@ -18852,25 +18395,6 @@
             "aboveSma50": true,
             "aboveSma200": false,
             "avgVol5Zhang": 486.3,
-            "pack": "vol_breakout"
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6263.TWO",
-          "name": "普萊德",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 208.5,
-            "dayPct": -9.94,
-            "pct5d": 18.47,
-            "pct1m": 48.4,
-            "volRatio": 2.51,
-            "aboveSma20": true,
-            "aboveSma50": true,
-            "aboveSma200": true,
-            "avgVol5Zhang": 4815.1,
             "pack": "vol_breakout"
           },
           "ohlcvBarDate": "2026-12-24"
@@ -19061,25 +18585,6 @@
             "aboveSma50": true,
             "aboveSma200": true,
             "avgVol5Zhang": 4488.1,
-            "pack": "vol_breakout"
-          },
-          "ohlcvBarDate": "2026-12-24"
-        },
-        {
-          "ticker": "6907.TWO",
-          "name": "雅特力-KY",
-          "market": "TW",
-          "currency": "TWD",
-          "metrics": {
-            "price": 129.5,
-            "dayPct": 9.75,
-            "pct5d": 21.6,
-            "pct1m": 39.55,
-            "volRatio": 2.11,
-            "aboveSma20": true,
-            "aboveSma50": true,
-            "aboveSma200": false,
-            "avgVol5Zhang": 2363.2,
             "pack": "vol_breakout"
           },
           "ohlcvBarDate": "2026-12-24"
@@ -19579,20 +19084,20 @@
           "ohlcvBarDate": "2026-12-24"
         },
         {
-          "ticker": "5490.TWO",
-          "name": "同亨",
+          "ticker": "1563.TW",
+          "name": "巧新",
           "market": "TW",
           "currency": "TWD",
           "metrics": {
-            "price": 50.2,
-            "dayPct": -4.74,
-            "pct5d": 3.72,
-            "pct1m": 101.2,
-            "volRatio": 1.51,
+            "price": 53,
+            "dayPct": 1.73,
+            "pct5d": 0.95,
+            "pct1m": 7.51,
+            "volRatio": 1.53,
             "aboveSma20": true,
-            "aboveSma50": true,
-            "aboveSma200": true,
-            "avgVol5Zhang": 14787.9,
+            "aboveSma50": false,
+            "aboveSma200": false,
+            "avgVol5Zhang": 511.8,
             "pack": "vol_breakout"
           },
           "ohlcvBarDate": "2026-12-24"
@@ -19621,7 +19126,7 @@
           "ohlcvBarDates": [
             "2026-12-24"
           ],
-          "generatedAt": "2026-12-25T00:18:04.780Z"
+          "generatedAt": "2026-12-28T00:25:19.001Z"
         }
       },
       "ohlcvBarDates": [
@@ -20544,5 +20049,5 @@
   ],
   "glossaryHint": "名詞（本益比、營益率、毛利率、外資、投信、自營商、均線多頭、RSI、振幅、張）見站內名詞小辭典。",
   "exportNote": "可複製本 JSON（strategy-screener.json）自行回測；站內不提供券商下單。",
-  "kostolanyRegimeAsOf": "2026-12-25T00:12:55.829Z"
+  "kostolanyRegimeAsOf": "2026-12-28T00:06:26.596Z"
 }

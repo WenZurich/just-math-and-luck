@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-26T01:51:00.795Z",
+  "asOf": "2026-12-28T00:07:11.309Z",
   "market": "US",
   "timezone": "America/New_York",
   "timezoneLabel": "US ET",
   "window": {
-    "from": "2026-12-25",
-    "to": "2027-01-29"
+    "from": "2026-12-27",
+    "to": "2027-01-31"
   },
   "source": {
     "name": "XOOMAR",
@@ -46,7 +46,7 @@
       "source": "dol",
       "officialUrl": "https://www.dol.gov/ui/data.pdf",
       "actual": null,
-      "previous": null,
+      "previous": "181.0000",
       "unit": "thousands, week ending Saturday"
     },
     {
@@ -174,7 +174,7 @@
       "source": "fed",
       "officialUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "actual": null,
-      "previous": null,
+      "previous": "4.1250",
       "unit": "%, target range midpoint"
     },
     {

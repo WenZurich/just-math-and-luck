@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26T01:52:03.340Z",
+  "asOf": "2026-12-28T00:17:31.473Z",
   "market": "US",
   "source": "Yahoo Finance public quoteSummary + fundamentals-timeseries + options + chart (crumb session); YoY trend from quarterly timeseries (SEC companyfacts fallback). Never invents numbers.",
   "trendBasis": "year_over_year: latest quarter vs the same quarter last year; requires ≥5 quarterly points; ±8% = flat; no silent fallback to a 3-quarters-earlier compare",
@@ -116,19 +116,19 @@
         "expirationUnix": 1800576000,
         "atmStrikeCall": 200,
         "atmStrikePut": 200,
-        "atmIv": 0.4669,
-        "atmIvCall": 0.4772,
-        "atmIvPut": 0.4565,
+        "atmIv": 0.4856,
+        "atmIvCall": 0.4999,
+        "atmIvPut": 0.4713,
         "historicalVol": 0.6513,
-        "ivHvRatio": 0.717,
-        "callVolume": 357,
+        "ivHvRatio": 0.746,
+        "callVolume": 367,
         "putVolume": 140,
-        "putCallVolumeRatio": 0.392,
-        "callOpenInterest": 2483,
-        "putOpenInterest": 887,
-        "putCallOiRatio": 0.357,
+        "putCallVolumeRatio": 0.381,
+        "callOpenInterest": 2566,
+        "putOpenInterest": 1068,
+        "putCallOiRatio": 0.416,
         "contractCounts": {
-          "calls": 26,
+          "calls": 28,
           "puts": 20
         },
         "missingFields": [],
@@ -145,9 +145,9 @@
               "premium": 35.8,
               "lastPrice": 35.8,
               "bid": 37.3,
-              "ask": 40.05,
+              "ask": 40,
               "volume": 20,
-              "openInterest": 45,
+              "openInterest": 41,
               "inTheMoney": true
             },
             {
@@ -155,10 +155,10 @@
               "strike": 170,
               "premium": 25.9,
               "lastPrice": 25.9,
-              "bid": 32.85,
-              "ask": 35.5,
+              "bid": 32.5,
+              "ask": 35.4,
               "volume": 7,
-              "openInterest": 29,
+              "openInterest": 28,
               "inTheMoney": true
             },
             {
@@ -169,7 +169,7 @@
               "bid": 28.45,
               "ask": 30.35,
               "volume": 1,
-              "openInterest": 48,
+              "openInterest": 64,
               "inTheMoney": true
             },
             {
@@ -178,9 +178,9 @@
               "premium": 20.35,
               "lastPrice": 20.35,
               "bid": 23.8,
-              "ask": 26.9,
+              "ask": 26.85,
               "volume": 1,
-              "openInterest": 99,
+              "openInterest": 112,
               "inTheMoney": true
             },
             {
@@ -189,7 +189,7 @@
               "premium": 17.6,
               "lastPrice": 17.6,
               "bid": 20.3,
-              "ask": 22.8,
+              "ask": 22.7,
               "volume": 13,
               "openInterest": 152,
               "inTheMoney": true
@@ -202,7 +202,7 @@
               "bid": 16.7,
               "ask": 18.3,
               "volume": 2,
-              "openInterest": 36,
+              "openInterest": 33,
               "inTheMoney": true
             },
             {
@@ -213,7 +213,7 @@
               "bid": 13.6,
               "ask": 15.8,
               "volume": 1,
-              "openInterest": 46,
+              "openInterest": 116,
               "inTheMoney": true
             },
             {
@@ -221,8 +221,8 @@
               "strike": 200,
               "premium": 11.4,
               "lastPrice": 11.4,
-              "bid": 10.9,
-              "ask": 11.7,
+              "bid": 11,
+              "ask": 11.8,
               "volume": 30,
               "openInterest": 45,
               "inTheMoney": true
@@ -235,7 +235,7 @@
               "bid": 8.2,
               "ask": 9.2,
               "volume": 12,
-              "openInterest": 6,
+              "openInterest": 12,
               "inTheMoney": false
             },
             {
@@ -244,9 +244,9 @@
               "premium": 6.8,
               "lastPrice": 6.8,
               "bid": 6.5,
-              "ask": 7,
+              "ask": 7.15,
               "volume": 27,
-              "openInterest": 61,
+              "openInterest": 76,
               "inTheMoney": false
             },
             {
@@ -254,10 +254,10 @@
               "strike": 215,
               "premium": 5.8,
               "lastPrice": 5.8,
-              "bid": 4.8,
-              "ask": 5.35,
+              "bid": 4.85,
+              "ask": 5.55,
               "volume": 1,
-              "openInterest": 4,
+              "openInterest": 60,
               "inTheMoney": false
             },
             {
@@ -266,7 +266,7 @@
               "premium": 3.85,
               "lastPrice": 3.85,
               "bid": 3.55,
-              "ask": 4.15,
+              "ask": 4.1,
               "volume": 12,
               "openInterest": 106,
               "inTheMoney": false
@@ -277,9 +277,9 @@
               "premium": 2.81,
               "lastPrice": 2.81,
               "bid": 2.62,
-              "ask": 2.95,
+              "ask": 3.05,
               "volume": 1,
-              "openInterest": 1,
+              "openInterest": 9,
               "inTheMoney": false
             },
             {
@@ -301,7 +301,7 @@
               "bid": 1.11,
               "ask": 2,
               "volume": 2,
-              "openInterest": 0,
+              "openInterest": 2,
               "inTheMoney": false
             },
             {
@@ -312,7 +312,7 @@
               "bid": 0.7,
               "ask": 1.45,
               "volume": 187,
-              "openInterest": 616,
+              "openInterest": 440,
               "inTheMoney": false
             }
           ],
@@ -325,7 +325,7 @@
               "bid": 0,
               "ask": 0.46,
               "volume": 4,
-              "openInterest": 4,
+              "openInterest": 3,
               "inTheMoney": false
             },
             {
@@ -336,7 +336,7 @@
               "bid": 0,
               "ask": 0.59,
               "volume": 2,
-              "openInterest": 56,
+              "openInterest": 57,
               "inTheMoney": false
             },
             {
@@ -347,7 +347,7 @@
               "bid": 0,
               "ask": 0.74,
               "volume": 5,
-              "openInterest": 351,
+              "openInterest": 349,
               "inTheMoney": false
             },
             {
@@ -358,7 +358,7 @@
               "bid": 0.1,
               "ask": 0.68,
               "volume": 1,
-              "openInterest": 16,
+              "openInterest": 15,
               "inTheMoney": false
             },
             {
@@ -369,7 +369,7 @@
               "bid": 0.26,
               "ask": 0.99,
               "volume": 1,
-              "openInterest": 12,
+              "openInterest": 10,
               "inTheMoney": false
             },
             {
@@ -380,7 +380,7 @@
               "bid": 0.37,
               "ask": 1,
               "volume": 14,
-              "openInterest": 149,
+              "openInterest": 154,
               "inTheMoney": false
             },
             {
@@ -391,7 +391,7 @@
               "bid": 0.79,
               "ask": 1.74,
               "volume": 3,
-              "openInterest": 118,
+              "openInterest": 136,
               "inTheMoney": false
             },
             {
@@ -402,7 +402,7 @@
               "bid": 1.53,
               "ask": 1.93,
               "volume": 21,
-              "openInterest": 74,
+              "openInterest": 107,
               "inTheMoney": false
             },
             {
@@ -410,10 +410,10 @@
               "strike": 180,
               "premium": 1.92,
               "lastPrice": 1.92,
-              "bid": 2.4,
+              "bid": 2.35,
               "ask": 2.71,
               "volume": 7,
-              "openInterest": 40,
+              "openInterest": 41,
               "inTheMoney": false
             },
             {
@@ -422,9 +422,9 @@
               "premium": 3.5,
               "lastPrice": 3.5,
               "bid": 3.4,
-              "ask": 3.9,
+              "ask": 3.85,
               "volume": 14,
-              "openInterest": 7,
+              "openInterest": 70,
               "inTheMoney": false
             },
             {
@@ -432,10 +432,10 @@
               "strike": 190,
               "premium": 4.98,
               "lastPrice": 4.98,
-              "bid": 4.85,
-              "ask": 5.3,
+              "bid": 4.65,
+              "ask": 5.25,
               "volume": 1,
-              "openInterest": 0,
+              "openInterest": 25,
               "inTheMoney": false
             },
             {
@@ -446,7 +446,7 @@
               "bid": 6.35,
               "ask": 6.95,
               "volume": 2,
-              "openInterest": 5,
+              "openInterest": 25,
               "inTheMoney": false
             },
             {
@@ -454,10 +454,10 @@
               "strike": 200,
               "premium": 9,
               "lastPrice": 9,
-              "bid": 8.6,
-              "ask": 9.1,
+              "bid": 8.5,
+              "ask": 9.05,
               "volume": 18,
-              "openInterest": 1,
+              "openInterest": 22,
               "inTheMoney": false
             },
             {
@@ -654,21 +654,21 @@
         "expiration": "2027-01-22",
         "expirationUnix": 1800576000,
         "atmStrikeCall": 505,
-        "atmStrikePut": 510,
-        "atmIv": 0.4939,
-        "atmIvCall": 0.4924,
-        "atmIvPut": 0.4953,
+        "atmStrikePut": 505,
+        "atmIv": 0.5106,
+        "atmIvCall": 0.511,
+        "atmIvPut": 0.5101,
         "historicalVol": 0.6028,
-        "ivHvRatio": 0.819,
-        "callVolume": 219,
-        "putVolume": 938,
-        "putCallVolumeRatio": 4.283,
-        "callOpenInterest": 918,
-        "putOpenInterest": 733,
-        "putCallOiRatio": 0.798,
+        "ivHvRatio": 0.847,
+        "callVolume": 252,
+        "putVolume": 941,
+        "putCallVolumeRatio": 3.734,
+        "callOpenInterest": 1169,
+        "putOpenInterest": 2519,
+        "putCallOiRatio": 2.155,
         "contractCounts": {
-          "calls": 59,
-          "puts": 58
+          "calls": 63,
+          "puts": 63
         },
         "missingFields": [],
         "paperChain": {
@@ -683,7 +683,7 @@
               "strike": 470,
               "premium": 44.96,
               "lastPrice": 44.96,
-              "bid": 44.9,
+              "bid": 47.4,
               "ask": 51.9,
               "volume": 10,
               "openInterest": 42,
@@ -708,7 +708,7 @@
               "bid": 39.8,
               "ask": 45.5,
               "volume": 1,
-              "openInterest": 30,
+              "openInterest": 37,
               "inTheMoney": true
             },
             {
@@ -717,9 +717,9 @@
               "premium": 39.37,
               "lastPrice": 39.37,
               "bid": 36.1,
-              "ask": 39.6,
+              "ask": 41.6,
               "volume": 1,
-              "openInterest": 17,
+              "openInterest": 19,
               "inTheMoney": true
             },
             {
@@ -728,7 +728,7 @@
               "premium": 31.6,
               "lastPrice": 31.6,
               "bid": 33.4,
-              "ask": 37.7,
+              "ask": 39,
               "volume": 4,
               "openInterest": 57,
               "inTheMoney": true
@@ -741,7 +741,7 @@
               "bid": 30.7,
               "ask": 35.5,
               "volume": 7,
-              "openInterest": 7,
+              "openInterest": 50,
               "inTheMoney": true
             },
             {
@@ -749,10 +749,10 @@
               "strike": 500,
               "premium": 30.15,
               "lastPrice": 30.15,
-              "bid": 27.9,
-              "ask": 30.3,
+              "bid": 28.3,
+              "ask": 32.7,
               "volume": 4,
-              "openInterest": 39,
+              "openInterest": 60,
               "inTheMoney": true
             },
             {
@@ -760,10 +760,10 @@
               "strike": 505,
               "premium": 27.17,
               "lastPrice": 27.17,
-              "bid": 25.6,
-              "ask": 27.8,
+              "bid": 26.3,
+              "ask": 29.3,
               "volume": 18,
-              "openInterest": 4,
+              "openInterest": 13,
               "inTheMoney": true
             },
             {
@@ -774,7 +774,7 @@
               "bid": 23.7,
               "ask": 26.8,
               "volume": 4,
-              "openInterest": 10,
+              "openInterest": 12,
               "inTheMoney": false
             },
             {
@@ -782,10 +782,10 @@
               "strike": 515,
               "premium": 23.4,
               "lastPrice": 23.4,
-              "bid": 21.3,
-              "ask": 23.4,
+              "bid": 21.6,
+              "ask": 24.6,
               "volume": 1,
-              "openInterest": 4,
+              "openInterest": 6,
               "inTheMoney": false
             },
             {
@@ -793,10 +793,10 @@
               "strike": 520,
               "premium": 21.59,
               "lastPrice": 21.59,
-              "bid": 19.2,
+              "bid": 19.5,
               "ask": 22.3,
               "volume": 20,
-              "openInterest": 23,
+              "openInterest": 24,
               "inTheMoney": false
             },
             {
@@ -805,7 +805,7 @@
               "premium": 15.82,
               "lastPrice": 15.82,
               "bid": 17.6,
-              "ask": 20.3,
+              "ask": 20.4,
               "volume": 3,
               "openInterest": 6,
               "inTheMoney": false
@@ -815,10 +815,10 @@
               "strike": 530,
               "premium": 17.5,
               "lastPrice": 17.5,
-              "bid": 15.5,
+              "bid": 15.8,
               "ask": 19,
               "volume": 3,
-              "openInterest": 1,
+              "openInterest": 7,
               "inTheMoney": false
             },
             {
@@ -826,10 +826,10 @@
               "strike": 535,
               "premium": 15.47,
               "lastPrice": 15.47,
-              "bid": 13.9,
-              "ask": 15.9,
+              "bid": 14.2,
+              "ask": 16.7,
               "volume": 20,
-              "openInterest": 191,
+              "openInterest": 206,
               "inTheMoney": false
             },
             {
@@ -840,7 +840,7 @@
               "bid": 12.2,
               "ask": 15.1,
               "volume": 1,
-              "openInterest": 11,
+              "openInterest": 12,
               "inTheMoney": false
             },
             {
@@ -849,66 +849,22 @@
               "premium": 9.75,
               "lastPrice": 9.75,
               "bid": 10.9,
-              "ask": 13.6,
+              "ask": 13.8,
               "volume": 1,
-              "openInterest": 2,
+              "openInterest": 3,
               "inTheMoney": false
             }
           ],
           "puts": [
             {
-              "contractSymbol": "APP270122P00430000",
-              "strike": 430,
-              "premium": 4.1,
-              "lastPrice": 4.1,
-              "bid": 3.4,
-              "ask": 4.9,
-              "volume": 2,
-              "openInterest": 33,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP270122P00435000",
-              "strike": 435,
-              "premium": 24.34,
-              "lastPrice": 24.34,
-              "bid": 3.9,
-              "ask": 6.9,
-              "volume": 1,
-              "openInterest": 2,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP270122P00440000",
-              "strike": 440,
-              "premium": 5.37,
-              "lastPrice": 5.37,
-              "bid": 4.8,
-              "ask": 6.2,
-              "volume": 12,
-              "openInterest": 2,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "APP270122P00445000",
-              "strike": 445,
-              "premium": 5.3,
-              "lastPrice": 5.3,
-              "bid": 5.2,
-              "ask": 7.2,
-              "volume": 3,
-              "openInterest": 2,
-              "inTheMoney": false
-            },
-            {
               "contractSymbol": "APP270122P00450000",
               "strike": 450,
               "premium": 7.15,
               "lastPrice": 7.15,
-              "bid": 6.4,
-              "ask": 7.9,
+              "bid": 6.6,
+              "ask": 7.8,
               "volume": 7,
-              "openInterest": 14,
+              "openInterest": 25,
               "inTheMoney": false
             },
             {
@@ -917,9 +873,9 @@
               "premium": 12.71,
               "lastPrice": 12.71,
               "bid": 6.9,
-              "ask": 9.4,
+              "ask": 9,
               "volume": 1,
-              "openInterest": 4,
+              "openInterest": 5,
               "inTheMoney": false
             },
             {
@@ -930,7 +886,18 @@
               "bid": 8,
               "ask": 10.1,
               "volume": 2,
-              "openInterest": 1,
+              "openInterest": 156,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "APP270122P00465000",
+              "strike": 465,
+              "premium": 10.5,
+              "lastPrice": 10.5,
+              "bid": 9,
+              "ask": 11.4,
+              "volume": 1,
+              "openInterest": 3,
               "inTheMoney": false
             },
             {
@@ -939,9 +906,9 @@
               "premium": 16.04,
               "lastPrice": 16.04,
               "bid": 9.9,
-              "ask": 14.6,
+              "ask": 13.9,
               "volume": 1,
-              "openInterest": 0,
+              "openInterest": 2,
               "inTheMoney": false
             },
             {
@@ -952,7 +919,7 @@
               "bid": 11,
               "ask": 15.1,
               "volume": 4,
-              "openInterest": 2,
+              "openInterest": 5,
               "inTheMoney": false
             },
             {
@@ -960,8 +927,8 @@
               "strike": 480,
               "premium": 33.15,
               "lastPrice": 33.15,
-              "bid": 14.5,
-              "ask": 16.7,
+              "bid": 13.9,
+              "ask": 16.3,
               "volume": 1,
               "openInterest": 8,
               "inTheMoney": false
@@ -972,9 +939,9 @@
               "premium": 17.22,
               "lastPrice": 17.22,
               "bid": 14.7,
-              "ask": 18.4,
+              "ask": 17.8,
               "volume": 1,
-              "openInterest": 2,
+              "openInterest": 6,
               "inTheMoney": false
             },
             {
@@ -985,7 +952,7 @@
               "bid": 17.9,
               "ask": 19.8,
               "volume": 3,
-              "openInterest": 2,
+              "openInterest": 3,
               "inTheMoney": false
             },
             {
@@ -993,10 +960,10 @@
               "strike": 495,
               "premium": 29.36,
               "lastPrice": 29.36,
-              "bid": 20.6,
+              "bid": 19.7,
               "ask": 22.9,
               "volume": 7,
-              "openInterest": 0,
+              "openInterest": 26,
               "inTheMoney": false
             },
             {
@@ -1004,10 +971,21 @@
               "strike": 500,
               "premium": 28.5,
               "lastPrice": 28.5,
-              "bid": 22.2,
+              "bid": 21.5,
               "ask": 25.5,
               "volume": 17,
-              "openInterest": 0,
+              "openInterest": 36,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "APP270122P00505000",
+              "strike": 505,
+              "premium": 32.1,
+              "lastPrice": 32.1,
+              "bid": 23.6,
+              "ask": 27.1,
+              "volume": null,
+              "openInterest": 3,
               "inTheMoney": false
             },
             {
@@ -1015,10 +993,21 @@
               "strike": 510,
               "premium": 27.5,
               "lastPrice": 27.5,
-              "bid": 27.5,
-              "ask": 30,
+              "bid": 26.6,
+              "ask": 29.8,
               "volume": 5,
               "openInterest": 2,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "APP270122P00515000",
+              "strike": 515,
+              "premium": 29.2,
+              "lastPrice": 29.2,
+              "bid": 29,
+              "ask": 33.6,
+              "volume": 2,
+              "openInterest": 0,
               "inTheMoney": true
             },
             {
@@ -1026,10 +1015,21 @@
               "strike": 520,
               "premium": 35.36,
               "lastPrice": 35.36,
-              "bid": 32.2,
+              "bid": 31.5,
               "ask": 35.7,
               "volume": 1,
               "openInterest": 2,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "APP270122P00535000",
+              "strike": 535,
+              "premium": 53.31,
+              "lastPrice": 53.31,
+              "bid": 41,
+              "ask": 46.3,
+              "volume": null,
+              "openInterest": 1,
               "inTheMoney": true
             }
           ]
@@ -1194,20 +1194,20 @@
         "expirationUnix": 1800576000,
         "atmStrikeCall": 500,
         "atmStrikePut": 500,
-        "atmIv": 0.4872,
-        "atmIvCall": 0.4971,
-        "atmIvPut": 0.4773,
+        "atmIv": 0.4998,
+        "atmIvCall": 0.5042,
+        "atmIvPut": 0.4953,
         "historicalVol": 0.6349,
-        "ivHvRatio": 0.767,
+        "ivHvRatio": 0.787,
         "callVolume": 533,
-        "putVolume": 987,
-        "putCallVolumeRatio": 1.852,
-        "callOpenInterest": 2243,
-        "putOpenInterest": 2577,
-        "putCallOiRatio": 1.149,
+        "putVolume": 1004,
+        "putCallVolumeRatio": 1.884,
+        "callOpenInterest": 3053,
+        "putOpenInterest": 4174,
+        "putCallOiRatio": 1.367,
         "contractCounts": {
-          "calls": 90,
-          "puts": 68
+          "calls": 92,
+          "puts": 77
         },
         "missingFields": [],
         "paperChain": {
@@ -1223,9 +1223,9 @@
               "premium": 50.67,
               "lastPrice": 50.67,
               "bid": 48.95,
-              "ask": 53.45,
+              "ask": 54.25,
               "volume": 2,
-              "openInterest": 122,
+              "openInterest": 121,
               "inTheMoney": true
             },
             {
@@ -1234,9 +1234,9 @@
               "premium": 50.53,
               "lastPrice": 50.53,
               "bid": 45.3,
-              "ask": 49.5,
+              "ask": 50.7,
               "volume": 2,
-              "openInterest": 15,
+              "openInterest": 14,
               "inTheMoney": true
             },
             {
@@ -1244,10 +1244,10 @@
               "strike": 470,
               "premium": 47.55,
               "lastPrice": 47.55,
-              "bid": 42.1,
-              "ask": 45.75,
+              "bid": 42.75,
+              "ask": 46.45,
               "volume": 1,
-              "openInterest": 44,
+              "openInterest": 46,
               "inTheMoney": true
             },
             {
@@ -1256,9 +1256,9 @@
               "premium": 40.55,
               "lastPrice": 40.55,
               "bid": 38.9,
-              "ask": 42.55,
+              "ask": 43.95,
               "volume": 2,
-              "openInterest": 19,
+              "openInterest": 136,
               "inTheMoney": true
             },
             {
@@ -1266,10 +1266,10 @@
               "strike": 480,
               "premium": 38.4,
               "lastPrice": 38.4,
-              "bid": 36.1,
+              "bid": 37.35,
               "ask": 40.65,
               "volume": 5,
-              "openInterest": 85,
+              "openInterest": 102,
               "inTheMoney": true
             },
             {
@@ -1277,10 +1277,10 @@
               "strike": 485,
               "premium": 36.95,
               "lastPrice": 36.95,
-              "bid": 32.95,
+              "bid": 34.4,
               "ask": 37.6,
               "volume": 2,
-              "openInterest": 6,
+              "openInterest": 24,
               "inTheMoney": true
             },
             {
@@ -1289,9 +1289,9 @@
               "premium": 36.48,
               "lastPrice": 36.48,
               "bid": 30.1,
-              "ask": 32.3,
+              "ask": 34.4,
               "volume": 3,
-              "openInterest": 40,
+              "openInterest": 43,
               "inTheMoney": true
             },
             {
@@ -1299,10 +1299,10 @@
               "strike": 495,
               "premium": 31.1,
               "lastPrice": 31.1,
-              "bid": 27.6,
-              "ask": 30.5,
+              "bid": 28.75,
+              "ask": 31.45,
               "volume": 10,
-              "openInterest": 1,
+              "openInterest": 20,
               "inTheMoney": true
             },
             {
@@ -1311,9 +1311,9 @@
               "premium": 27.5,
               "lastPrice": 27.5,
               "bid": 26.15,
-              "ask": 27.95,
+              "ask": 28.5,
               "volume": 9,
-              "openInterest": 30,
+              "openInterest": 84,
               "inTheMoney": true
             },
             {
@@ -1324,7 +1324,7 @@
               "bid": 23.8,
               "ask": 25.85,
               "volume": 8,
-              "openInterest": 22,
+              "openInterest": 24,
               "inTheMoney": false
             },
             {
@@ -1335,7 +1335,7 @@
               "bid": 21.55,
               "ask": 24.15,
               "volume": 3,
-              "openInterest": 53,
+              "openInterest": 55,
               "inTheMoney": false
             },
             {
@@ -1346,7 +1346,7 @@
               "bid": 18,
               "ask": 21.75,
               "volume": 1,
-              "openInterest": 10,
+              "openInterest": 16,
               "inTheMoney": false
             },
             {
@@ -1354,10 +1354,10 @@
               "strike": 520,
               "premium": 18.33,
               "lastPrice": 18.33,
-              "bid": 16.75,
+              "bid": 17,
               "ask": 19.65,
               "volume": 5,
-              "openInterest": 24,
+              "openInterest": 35,
               "inTheMoney": false
             },
             {
@@ -1365,10 +1365,10 @@
               "strike": 525,
               "premium": 17.35,
               "lastPrice": 17.35,
-              "bid": 15.15,
-              "ask": 16.75,
+              "bid": 15.4,
+              "ask": 18.05,
               "volume": 1,
-              "openInterest": 17,
+              "openInterest": 19,
               "inTheMoney": false
             },
             {
@@ -1376,10 +1376,10 @@
               "strike": 530,
               "premium": 15,
               "lastPrice": 15,
-              "bid": 13.55,
-              "ask": 16,
+              "bid": 13.75,
+              "ask": 15.65,
               "volume": 3,
-              "openInterest": 52,
+              "openInterest": 55,
               "inTheMoney": false
             },
             {
@@ -1387,25 +1387,14 @@
               "strike": 540,
               "premium": 11.56,
               "lastPrice": 11.56,
-              "bid": 10.75,
-              "ask": 11.8,
+              "bid": 10.9,
+              "ask": 12.8,
               "volume": 15,
-              "openInterest": 22,
+              "openInterest": 25,
               "inTheMoney": false
             }
           ],
           "puts": [
-            {
-              "contractSymbol": "PANW270122P00435000",
-              "strike": 435,
-              "premium": 5.15,
-              "lastPrice": 5.15,
-              "bid": 4.8,
-              "ask": 5.55,
-              "volume": 1,
-              "openInterest": 14,
-              "inTheMoney": false
-            },
             {
               "contractSymbol": "PANW270122P00440000",
               "strike": 440,
@@ -1414,7 +1403,7 @@
               "bid": 5.4,
               "ask": 6.4,
               "volume": 9,
-              "openInterest": 94,
+              "openInterest": 171,
               "inTheMoney": false
             },
             {
@@ -1423,9 +1412,9 @@
               "premium": 8.3,
               "lastPrice": 8.3,
               "bid": 6.1,
-              "ask": 7.3,
+              "ask": 7.2,
               "volume": 2,
-              "openInterest": 8,
+              "openInterest": 10,
               "inTheMoney": false
             },
             {
@@ -1434,9 +1423,9 @@
               "premium": 7.67,
               "lastPrice": 7.67,
               "bid": 7.2,
-              "ask": 8.3,
+              "ask": 8.2,
               "volume": 3,
-              "openInterest": 29,
+              "openInterest": 88,
               "inTheMoney": false
             },
             {
@@ -1444,10 +1433,10 @@
               "strike": 455,
               "premium": 8.5,
               "lastPrice": 8.5,
-              "bid": 8.45,
-              "ask": 9.5,
+              "bid": 8.25,
+              "ask": 9.35,
               "volume": 3,
-              "openInterest": 25,
+              "openInterest": 24,
               "inTheMoney": false
             },
             {
@@ -1455,10 +1444,10 @@
               "strike": 460,
               "premium": 9.55,
               "lastPrice": 9.55,
-              "bid": 9.65,
-              "ask": 10.8,
+              "bid": 9.5,
+              "ask": 10.55,
               "volume": 1,
-              "openInterest": 36,
+              "openInterest": 74,
               "inTheMoney": false
             },
             {
@@ -1466,10 +1455,10 @@
               "strike": 465,
               "premium": 11.79,
               "lastPrice": 11.79,
-              "bid": 10.45,
+              "bid": 10.6,
               "ask": 12.6,
               "volume": 1,
-              "openInterest": 13,
+              "openInterest": 17,
               "inTheMoney": false
             },
             {
@@ -1480,7 +1469,7 @@
               "bid": 11.85,
               "ask": 13.85,
               "volume": 5,
-              "openInterest": 108,
+              "openInterest": 117,
               "inTheMoney": false
             },
             {
@@ -1491,7 +1480,7 @@
               "bid": 14.05,
               "ask": 15.55,
               "volume": 6,
-              "openInterest": 4,
+              "openInterest": 5,
               "inTheMoney": false
             },
             {
@@ -1499,10 +1488,10 @@
               "strike": 480,
               "premium": 16.83,
               "lastPrice": 16.83,
-              "bid": 16.1,
+              "bid": 15.5,
               "ask": 17.2,
               "volume": 13,
-              "openInterest": 54,
+              "openInterest": 66,
               "inTheMoney": false
             },
             {
@@ -1513,7 +1502,7 @@
               "bid": 16.9,
               "ask": 20.25,
               "volume": 3,
-              "openInterest": 13,
+              "openInterest": 14,
               "inTheMoney": false
             },
             {
@@ -1524,7 +1513,7 @@
               "bid": 19.5,
               "ask": 21.55,
               "volume": 1,
-              "openInterest": 0,
+              "openInterest": 28,
               "inTheMoney": false
             },
             {
@@ -1535,7 +1524,7 @@
               "bid": 20.95,
               "ask": 25,
               "volume": 1,
-              "openInterest": 19,
+              "openInterest": 74,
               "inTheMoney": false
             },
             {
@@ -1543,10 +1532,10 @@
               "strike": 500,
               "premium": 24.35,
               "lastPrice": 24.35,
-              "bid": 24.65,
+              "bid": 23.6,
               "ask": 25.9,
               "volume": 24,
-              "openInterest": 15,
+              "openInterest": 16,
               "inTheMoney": false
             },
             {
@@ -1557,6 +1546,17 @@
               "bid": 26.65,
               "ask": 29.95,
               "volume": 1,
+              "openInterest": 1,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "PANW270122P00515000",
+              "strike": 515,
+              "premium": 30.86,
+              "lastPrice": 30.86,
+              "bid": 31.25,
+              "ask": 35.35,
+              "volume": 3,
               "openInterest": 0,
               "inTheMoney": true
             },
@@ -1565,10 +1565,10 @@
               "strike": 520,
               "premium": 40.8,
               "lastPrice": 40.8,
-              "bid": 35.1,
+              "bid": 34.3,
               "ask": 38.5,
               "volume": 6,
-              "openInterest": 1,
+              "openInterest": 7,
               "inTheMoney": true
             }
           ]
@@ -1733,19 +1733,19 @@
         "expirationUnix": 1800576000,
         "atmStrikeCall": 100,
         "atmStrikePut": 100,
-        "atmIv": 0.7017,
-        "atmIvCall": 0.7131,
-        "atmIvPut": 0.6902,
+        "atmIv": 0.7259,
+        "atmIvCall": 0.7401,
+        "atmIvPut": 0.7116,
         "historicalVol": 0.7992,
-        "ivHvRatio": 0.878,
+        "ivHvRatio": 0.908,
         "callVolume": 789,
         "putVolume": 716,
         "putCallVolumeRatio": 0.907,
-        "callOpenInterest": 6746,
-        "putOpenInterest": 7473,
-        "putCallOiRatio": 1.108,
+        "callOpenInterest": 8115,
+        "putOpenInterest": 8165,
+        "putCallOiRatio": 1.006,
         "contractCounts": {
-          "calls": 27,
+          "calls": 28,
           "puts": 27
         },
         "missingFields": [],
@@ -1757,25 +1757,25 @@
           "multiplier": 100,
           "calls": [
             {
-              "contractSymbol": "COIN270122C00055000",
-              "strike": 55,
-              "premium": 43.52,
-              "lastPrice": 43.52,
-              "bid": 43.95,
-              "ask": 51.1,
-              "volume": 2,
-              "openInterest": 2,
-              "inTheMoney": true
-            },
-            {
               "contractSymbol": "COIN270122C00070000",
               "strike": 70,
               "premium": 19.55,
               "lastPrice": 19.55,
               "bid": 30.1,
-              "ask": 33.7,
+              "ask": 33.9,
               "volume": 4,
               "openInterest": 13,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "COIN270122C00075000",
+              "strike": 75,
+              "premium": 20.82,
+              "lastPrice": 20.82,
+              "bid": 27.05,
+              "ask": 29.8,
+              "volume": null,
+              "openInterest": 1,
               "inTheMoney": true
             },
             {
@@ -1784,9 +1784,9 @@
               "premium": 22.9,
               "lastPrice": 22.9,
               "bid": 22.3,
-              "ask": 24.2,
+              "ask": 23.45,
               "volume": 1,
-              "openInterest": 1,
+              "openInterest": 5,
               "inTheMoney": true
             },
             {
@@ -1795,9 +1795,9 @@
               "premium": 15.6,
               "lastPrice": 15.6,
               "bid": 18.5,
-              "ask": 19.8,
+              "ask": 19.75,
               "volume": 1,
-              "openInterest": 6,
+              "openInterest": 8,
               "inTheMoney": true
             },
             {
@@ -1808,7 +1808,7 @@
               "bid": 14.3,
               "ask": 15.4,
               "volume": 28,
-              "openInterest": 37,
+              "openInterest": 64,
               "inTheMoney": true
             },
             {
@@ -1819,7 +1819,7 @@
               "bid": 11.5,
               "ask": 11.9,
               "volume": 51,
-              "openInterest": 183,
+              "openInterest": 295,
               "inTheMoney": true
             },
             {
@@ -1830,7 +1830,7 @@
               "bid": 8.7,
               "ask": 8.95,
               "volume": 55,
-              "openInterest": 590,
+              "openInterest": 595,
               "inTheMoney": true
             },
             {
@@ -1838,10 +1838,10 @@
               "strike": 105,
               "premium": 6.5,
               "lastPrice": 6.5,
-              "bid": 6.4,
+              "bid": 6.35,
               "ask": 6.75,
               "volume": 39,
-              "openInterest": 478,
+              "openInterest": 1167,
               "inTheMoney": false
             },
             {
@@ -1852,7 +1852,7 @@
               "bid": 4.6,
               "ask": 4.9,
               "volume": 78,
-              "openInterest": 331,
+              "openInterest": 665,
               "inTheMoney": false
             },
             {
@@ -1860,10 +1860,10 @@
               "strike": 115,
               "premium": 3.43,
               "lastPrice": 3.43,
-              "bid": 3.2,
+              "bid": 3.25,
               "ask": 3.55,
               "volume": 28,
-              "openInterest": 1027,
+              "openInterest": 1031,
               "inTheMoney": false
             },
             {
@@ -1874,7 +1874,7 @@
               "bid": 2.36,
               "ask": 2.49,
               "volume": 139,
-              "openInterest": 200,
+              "openInterest": 306,
               "inTheMoney": false
             },
             {
@@ -1885,7 +1885,7 @@
               "bid": 1.56,
               "ask": 1.76,
               "volume": 57,
-              "openInterest": 256,
+              "openInterest": 309,
               "inTheMoney": false
             },
             {
@@ -1893,10 +1893,10 @@
               "strike": 130,
               "premium": 1.2,
               "lastPrice": 1.2,
-              "bid": 1.12,
+              "bid": 1.14,
               "ask": 1.34,
               "volume": 77,
-              "openInterest": 284,
+              "openInterest": 323,
               "inTheMoney": false
             },
             {
@@ -1907,7 +1907,7 @@
               "bid": 0.67,
               "ask": 0.9,
               "volume": 6,
-              "openInterest": 126,
+              "openInterest": 123,
               "inTheMoney": false
             },
             {
@@ -1918,7 +1918,7 @@
               "bid": 0.53,
               "ask": 0.7,
               "volume": 26,
-              "openInterest": 466,
+              "openInterest": 483,
               "inTheMoney": false
             },
             {
@@ -1926,10 +1926,10 @@
               "strike": 145,
               "premium": 0.47,
               "lastPrice": 0.47,
-              "bid": 0.4,
+              "bid": 0.32,
               "ask": 0.67,
               "volume": 4,
-              "openInterest": 39,
+              "openInterest": 41,
               "inTheMoney": false
             }
           ],
@@ -1939,10 +1939,10 @@
               "strike": 65,
               "premium": 0.22,
               "lastPrice": 0.22,
-              "bid": 0.11,
+              "bid": 0.16,
               "ask": 0.45,
               "volume": 9,
-              "openInterest": 1006,
+              "openInterest": 1030,
               "inTheMoney": false
             },
             {
@@ -1950,10 +1950,10 @@
               "strike": 70,
               "premium": 0.36,
               "lastPrice": 0.36,
-              "bid": 0.31,
-              "ask": 0.44,
+              "bid": 0.34,
+              "ask": 0.47,
               "volume": 58,
-              "openInterest": 1871,
+              "openInterest": 2009,
               "inTheMoney": false
             },
             {
@@ -1961,10 +1961,10 @@
               "strike": 75,
               "premium": 0.66,
               "lastPrice": 0.66,
-              "bid": 0.54,
-              "ask": 0.79,
+              "bid": 0.58,
+              "ask": 0.72,
               "volume": 26,
-              "openInterest": 693,
+              "openInterest": 732,
               "inTheMoney": false
             },
             {
@@ -1973,9 +1973,9 @@
               "premium": 1.12,
               "lastPrice": 1.12,
               "bid": 1.05,
-              "ask": 1.17,
+              "ask": 1.15,
               "volume": 36,
-              "openInterest": 1184,
+              "openInterest": 1265,
               "inTheMoney": false
             },
             {
@@ -1986,7 +1986,7 @@
               "bid": 1.75,
               "ask": 1.96,
               "volume": 45,
-              "openInterest": 289,
+              "openInterest": 434,
               "inTheMoney": false
             },
             {
@@ -1997,7 +1997,7 @@
               "bid": 2.96,
               "ask": 3.15,
               "volume": 202,
-              "openInterest": 516,
+              "openInterest": 616,
               "inTheMoney": false
             },
             {
@@ -2006,9 +2006,9 @@
               "premium": 4.69,
               "lastPrice": 4.69,
               "bid": 4.55,
-              "ask": 4.8,
+              "ask": 4.75,
               "volume": 9,
-              "openInterest": 117,
+              "openInterest": 255,
               "inTheMoney": false
             },
             {
@@ -2017,9 +2017,9 @@
               "premium": 6.84,
               "lastPrice": 6.84,
               "bid": 6.7,
-              "ask": 7,
+              "ask": 6.9,
               "volume": 48,
-              "openInterest": 137,
+              "openInterest": 150,
               "inTheMoney": false
             },
             {
@@ -2030,7 +2030,7 @@
               "bid": 9.4,
               "ask": 9.6,
               "volume": 36,
-              "openInterest": 27,
+              "openInterest": 33,
               "inTheMoney": true
             },
             {
@@ -2039,7 +2039,7 @@
               "premium": 12.15,
               "lastPrice": 12.15,
               "bid": 12.55,
-              "ask": 12.85,
+              "ask": 12.95,
               "volume": 11,
               "openInterest": 28,
               "inTheMoney": true
@@ -2050,9 +2050,9 @@
               "premium": 20.85,
               "lastPrice": 20.85,
               "bid": 16.05,
-              "ask": 17,
+              "ask": 16.65,
               "volume": 1,
-              "openInterest": 11,
+              "openInterest": 12,
               "inTheMoney": true
             },
             {
@@ -2060,10 +2060,10 @@
               "strike": 120,
               "premium": 22.24,
               "lastPrice": 22.24,
-              "bid": 20.25,
+              "bid": 20.15,
               "ask": 20.75,
               "volume": 8,
-              "openInterest": 11,
+              "openInterest": 12,
               "inTheMoney": true
             },
             {
@@ -2071,8 +2071,8 @@
               "strike": 125,
               "premium": 33.5,
               "lastPrice": 33.5,
-              "bid": 24.4,
-              "ask": 25.45,
+              "bid": 23.95,
+              "ask": 25.4,
               "volume": 8,
               "openInterest": 10,
               "inTheMoney": true
@@ -2082,7 +2082,7 @@
               "strike": 130,
               "premium": 27.42,
               "lastPrice": 27.42,
-              "bid": 28.5,
+              "bid": 28.6,
               "ask": 29.95,
               "volume": 1,
               "openInterest": 18,
@@ -2093,10 +2093,10 @@
               "strike": 135,
               "premium": 33.7,
               "lastPrice": 33.7,
-              "bid": 33.05,
-              "ask": 34.15,
+              "bid": 33.15,
+              "ask": 34.4,
               "volume": 4,
-              "openInterest": 83,
+              "openInterest": 84,
               "inTheMoney": true
             },
             {
@@ -2107,7 +2107,7 @@
               "bid": 37.85,
               "ask": 39.7,
               "volume": 2,
-              "openInterest": 6,
+              "openInterest": 9,
               "inTheMoney": true
             }
           ]
@@ -2272,19 +2272,19 @@
         "expirationUnix": 1800576000,
         "atmStrikeCall": 28,
         "atmStrikePut": 28,
-        "atmIv": 0.676,
-        "atmIvCall": 0.6987,
-        "atmIvPut": 0.6533,
+        "atmIv": 0.6963,
+        "atmIvCall": 0.7148,
+        "atmIvPut": 0.6777,
         "historicalVol": 0.7523,
-        "ivHvRatio": 0.899,
-        "callVolume": 1539,
+        "ivHvRatio": 0.926,
+        "callVolume": 1553,
         "putVolume": 675,
-        "putCallVolumeRatio": 0.439,
-        "callOpenInterest": 3254,
-        "putOpenInterest": 3535,
-        "putCallOiRatio": 1.086,
+        "putCallVolumeRatio": 0.435,
+        "callOpenInterest": 6146,
+        "putOpenInterest": 5697,
+        "putCallOiRatio": 0.927,
         "contractCounts": {
-          "calls": 19,
+          "calls": 21,
           "puts": 22
         },
         "missingFields": [],
@@ -2303,7 +2303,7 @@
               "bid": 7.45,
               "ask": 8.6,
               "volume": 2,
-              "openInterest": 27,
+              "openInterest": 31,
               "inTheMoney": true
             },
             {
@@ -2314,7 +2314,7 @@
               "bid": 6.75,
               "ask": 7.7,
               "volume": 1,
-              "openInterest": 98,
+              "openInterest": 93,
               "inTheMoney": true
             },
             {
@@ -2322,8 +2322,8 @@
               "strike": 22,
               "premium": 6.32,
               "lastPrice": 6.32,
-              "bid": 5.9,
-              "ask": 6.45,
+              "bid": 5.85,
+              "ask": 6.4,
               "volume": 1,
               "openInterest": 153,
               "inTheMoney": true
@@ -2333,10 +2333,10 @@
               "strike": 23,
               "premium": 5,
               "lastPrice": 5,
-              "bid": 5.05,
+              "bid": 5,
               "ask": 5.85,
               "volume": 8,
-              "openInterest": 54,
+              "openInterest": 84,
               "inTheMoney": true
             },
             {
@@ -2347,7 +2347,7 @@
               "bid": 4.25,
               "ask": 4.8,
               "volume": 4,
-              "openInterest": 443,
+              "openInterest": 450,
               "inTheMoney": true
             },
             {
@@ -2356,9 +2356,9 @@
               "premium": 3.85,
               "lastPrice": 3.85,
               "bid": 3.55,
-              "ask": 3.8,
+              "ask": 3.85,
               "volume": 8,
-              "openInterest": 915,
+              "openInterest": 840,
               "inTheMoney": true
             },
             {
@@ -2369,7 +2369,7 @@
               "bid": 2.9,
               "ask": 3.3,
               "volume": 33,
-              "openInterest": 94,
+              "openInterest": 550,
               "inTheMoney": true
             },
             {
@@ -2377,10 +2377,10 @@
               "strike": 27,
               "premium": 2.58,
               "lastPrice": 2.58,
-              "bid": 2.27,
-              "ask": 2.57,
+              "bid": 2.15,
+              "ask": 2.54,
               "volume": 317,
-              "openInterest": 111,
+              "openInterest": 441,
               "inTheMoney": true
             },
             {
@@ -2388,10 +2388,10 @@
               "strike": 28,
               "premium": 2.03,
               "lastPrice": 2.03,
-              "bid": 1.89,
+              "bid": 1.83,
               "ask": 2.09,
               "volume": 393,
-              "openInterest": 242,
+              "openInterest": 903,
               "inTheMoney": false
             },
             {
@@ -2399,10 +2399,10 @@
               "strike": 29,
               "premium": 1.58,
               "lastPrice": 1.58,
-              "bid": 1.52,
+              "bid": 1.38,
               "ask": 1.63,
               "volume": 95,
-              "openInterest": 35,
+              "openInterest": 573,
               "inTheMoney": false
             },
             {
@@ -2413,7 +2413,7 @@
               "bid": 1.14,
               "ask": 1.31,
               "volume": 513,
-              "openInterest": 218,
+              "openInterest": 788,
               "inTheMoney": false
             },
             {
@@ -2424,7 +2424,7 @@
               "bid": 0.84,
               "ask": 1,
               "volume": 32,
-              "openInterest": 34,
+              "openInterest": 145,
               "inTheMoney": false
             },
             {
@@ -2435,7 +2435,7 @@
               "bid": 0.66,
               "ask": 0.8,
               "volume": 44,
-              "openInterest": 192,
+              "openInterest": 319,
               "inTheMoney": false
             },
             {
@@ -2446,7 +2446,7 @@
               "bid": 0.49,
               "ask": 0.57,
               "volume": 8,
-              "openInterest": 19,
+              "openInterest": 125,
               "inTheMoney": false
             },
             {
@@ -2457,7 +2457,7 @@
               "bid": 0.36,
               "ask": 0.44,
               "volume": 3,
-              "openInterest": 55,
+              "openInterest": 68,
               "inTheMoney": false
             },
             {
@@ -2466,9 +2466,9 @@
               "premium": 0.31,
               "lastPrice": 0.31,
               "bid": 0.28,
-              "ask": 0.35,
+              "ask": 0.34,
               "volume": 12,
-              "openInterest": 279,
+              "openInterest": 286,
               "inTheMoney": false
             }
           ],
@@ -2481,7 +2481,7 @@
               "bid": 0.06,
               "ask": 0.13,
               "volume": 3,
-              "openInterest": 125,
+              "openInterest": 168,
               "inTheMoney": false
             },
             {
@@ -2489,10 +2489,10 @@
               "strike": 20,
               "premium": 0.14,
               "lastPrice": 0.14,
-              "bid": 0.11,
+              "bid": 0.13,
               "ask": 0.17,
               "volume": 32,
-              "openInterest": 1285,
+              "openInterest": 779,
               "inTheMoney": false
             },
             {
@@ -2503,7 +2503,7 @@
               "bid": 0.2,
               "ask": 0.22,
               "volume": 3,
-              "openInterest": 595,
+              "openInterest": 660,
               "inTheMoney": false
             },
             {
@@ -2511,10 +2511,10 @@
               "strike": 22,
               "premium": 0.31,
               "lastPrice": 0.31,
-              "bid": 0.29,
+              "bid": 0.22,
               "ask": 0.41,
               "volume": 20,
-              "openInterest": 453,
+              "openInterest": 471,
               "inTheMoney": false
             },
             {
@@ -2525,7 +2525,7 @@
               "bid": 0.42,
               "ask": 0.5,
               "volume": 37,
-              "openInterest": 239,
+              "openInterest": 248,
               "inTheMoney": false
             },
             {
@@ -2536,7 +2536,7 @@
               "bid": 0.6,
               "ask": 0.7,
               "volume": 38,
-              "openInterest": 60,
+              "openInterest": 134,
               "inTheMoney": false
             },
             {
@@ -2547,7 +2547,7 @@
               "bid": 0.83,
               "ask": 0.99,
               "volume": 44,
-              "openInterest": 90,
+              "openInterest": 1686,
               "inTheMoney": false
             },
             {
@@ -2558,7 +2558,7 @@
               "bid": 1.17,
               "ask": 1.33,
               "volume": 10,
-              "openInterest": 35,
+              "openInterest": 277,
               "inTheMoney": false
             },
             {
@@ -2569,7 +2569,7 @@
               "bid": 1.6,
               "ask": 1.75,
               "volume": 355,
-              "openInterest": 80,
+              "openInterest": 211,
               "inTheMoney": false
             },
             {
@@ -2580,7 +2580,7 @@
               "bid": 2.09,
               "ask": 2.25,
               "volume": 15,
-              "openInterest": 10,
+              "openInterest": 341,
               "inTheMoney": true
             },
             {
@@ -2591,7 +2591,7 @@
               "bid": 2.68,
               "ask": 2.89,
               "volume": 95,
-              "openInterest": 1,
+              "openInterest": 95,
               "inTheMoney": true
             },
             {
@@ -2599,10 +2599,10 @@
               "strike": 30,
               "premium": 3.74,
               "lastPrice": 3.74,
-              "bid": 3.15,
-              "ask": 3.5,
+              "bid": 3.3,
+              "ask": 3.6,
               "volume": 3,
-              "openInterest": 25,
+              "openInterest": 38,
               "inTheMoney": true
             },
             {
@@ -2611,9 +2611,9 @@
               "premium": 5.35,
               "lastPrice": 5.35,
               "bid": 4.55,
-              "ask": 5.05,
+              "ask": 5.1,
               "volume": 2,
-              "openInterest": 3,
+              "openInterest": 6,
               "inTheMoney": true
             },
             {
@@ -2811,19 +2811,19 @@
         "expirationUnix": 1800576000,
         "atmStrikeCall": 260,
         "atmStrikePut": 260,
-        "atmIv": 0.5251,
-        "atmIvCall": 0.5161,
-        "atmIvPut": 0.5341,
+        "atmIv": 0.5205,
+        "atmIvCall": 0.5355,
+        "atmIvPut": 0.5054,
         "historicalVol": 0.727,
-        "ivHvRatio": 0.722,
+        "ivHvRatio": 0.716,
         "callVolume": 365,
         "putVolume": 262,
         "putCallVolumeRatio": 0.718,
-        "callOpenInterest": 3424,
-        "putOpenInterest": 1805,
-        "putCallOiRatio": 0.527,
+        "callOpenInterest": 4358,
+        "putOpenInterest": 4044,
+        "putCallOiRatio": 0.928,
         "contractCounts": {
-          "calls": 45,
+          "calls": 46,
           "puts": 33
         },
         "missingFields": [],
@@ -2842,7 +2842,7 @@
               "bid": 41.15,
               "ask": 45.75,
               "volume": 1,
-              "openInterest": 5,
+              "openInterest": 8,
               "inTheMoney": true
             },
             {
@@ -2861,10 +2861,10 @@
               "strike": 230,
               "premium": 36.85,
               "lastPrice": 36.85,
-              "bid": 32.8,
+              "bid": 32.9,
               "ask": 35.15,
               "volume": 1,
-              "openInterest": 10,
+              "openInterest": 16,
               "inTheMoney": true
             },
             {
@@ -2875,7 +2875,7 @@
               "bid": 28.6,
               "ask": 32.35,
               "volume": 2,
-              "openInterest": 15,
+              "openInterest": 28,
               "inTheMoney": true
             },
             {
@@ -2886,7 +2886,7 @@
               "bid": 25.05,
               "ask": 27.45,
               "volume": 1,
-              "openInterest": 56,
+              "openInterest": 55,
               "inTheMoney": true
             },
             {
@@ -2897,7 +2897,7 @@
               "bid": 21.75,
               "ask": 25.2,
               "volume": 3,
-              "openInterest": 10,
+              "openInterest": 21,
               "inTheMoney": true
             },
             {
@@ -2905,10 +2905,10 @@
               "strike": 250,
               "premium": 21.85,
               "lastPrice": 21.85,
-              "bid": 19.75,
+              "bid": 19.7,
               "ask": 21.75,
               "volume": 1,
-              "openInterest": 44,
+              "openInterest": 64,
               "inTheMoney": true
             },
             {
@@ -2916,10 +2916,10 @@
               "strike": 255,
               "premium": 17.87,
               "lastPrice": 17.87,
-              "bid": 16.1,
-              "ask": 18.25,
+              "bid": 16.8,
+              "ask": 17.85,
               "volume": 3,
-              "openInterest": 54,
+              "openInterest": 58,
               "inTheMoney": true
             },
             {
@@ -2930,7 +2930,7 @@
               "bid": 14.1,
               "ask": 15.15,
               "volume": 50,
-              "openInterest": 137,
+              "openInterest": 196,
               "inTheMoney": false
             },
             {
@@ -2941,7 +2941,7 @@
               "bid": 11.6,
               "ask": 12.85,
               "volume": 5,
-              "openInterest": 50,
+              "openInterest": 57,
               "inTheMoney": false
             },
             {
@@ -2952,7 +2952,7 @@
               "bid": 9.9,
               "ask": 10.85,
               "volume": 14,
-              "openInterest": 75,
+              "openInterest": 90,
               "inTheMoney": false
             },
             {
@@ -2960,10 +2960,10 @@
               "strike": 275,
               "premium": 9,
               "lastPrice": 9,
-              "bid": 8.25,
+              "bid": 8.4,
               "ask": 9,
               "volume": 3,
-              "openInterest": 55,
+              "openInterest": 81,
               "inTheMoney": false
             },
             {
@@ -2974,7 +2974,7 @@
               "bid": 6.85,
               "ask": 7.35,
               "volume": 13,
-              "openInterest": 222,
+              "openInterest": 277,
               "inTheMoney": false
             },
             {
@@ -2985,7 +2985,7 @@
               "bid": 5.45,
               "ask": 6.15,
               "volume": 15,
-              "openInterest": 61,
+              "openInterest": 62,
               "inTheMoney": false
             },
             {
@@ -2993,10 +2993,10 @@
               "strike": 290,
               "premium": 4.55,
               "lastPrice": 4.55,
-              "bid": 4.5,
-              "ask": 4.75,
+              "bid": 4.55,
+              "ask": 4.95,
               "volume": 2,
-              "openInterest": 77,
+              "openInterest": 459,
               "inTheMoney": false
             },
             {
@@ -3004,10 +3004,10 @@
               "strike": 295,
               "premium": 3.77,
               "lastPrice": 3.77,
-              "bid": 3.6,
-              "ask": 3.85,
+              "bid": 3.65,
+              "ask": 4.25,
               "volume": 12,
-              "openInterest": 72,
+              "openInterest": 85,
               "inTheMoney": false
             }
           ],
@@ -3020,7 +3020,7 @@
               "bid": 2.11,
               "ask": 2.58,
               "volume": 9,
-              "openInterest": 61,
+              "openInterest": 85,
               "inTheMoney": false
             },
             {
@@ -3031,7 +3031,7 @@
               "bid": 3,
               "ask": 3.35,
               "volume": 19,
-              "openInterest": 80,
+              "openInterest": 1388,
               "inTheMoney": false
             },
             {
@@ -3042,7 +3042,7 @@
               "bid": 3.9,
               "ask": 4.25,
               "volume": 18,
-              "openInterest": 80,
+              "openInterest": 101,
               "inTheMoney": false
             },
             {
@@ -3050,10 +3050,10 @@
               "strike": 235,
               "premium": 5.3,
               "lastPrice": 5.3,
-              "bid": 5.05,
+              "bid": 5,
               "ask": 5.45,
               "volume": 13,
-              "openInterest": 55,
+              "openInterest": 503,
               "inTheMoney": false
             },
             {
@@ -3061,10 +3061,10 @@
               "strike": 240,
               "premium": 6.25,
               "lastPrice": 6.25,
-              "bid": 6.5,
+              "bid": 6.3,
               "ask": 6.75,
               "volume": 10,
-              "openInterest": 47,
+              "openInterest": 161,
               "inTheMoney": false
             },
             {
@@ -3075,7 +3075,7 @@
               "bid": 7.6,
               "ask": 8.65,
               "volume": 66,
-              "openInterest": 26,
+              "openInterest": 32,
               "inTheMoney": false
             },
             {
@@ -3086,7 +3086,7 @@
               "bid": 9.55,
               "ask": 10.35,
               "volume": 10,
-              "openInterest": 21,
+              "openInterest": 39,
               "inTheMoney": false
             },
             {
@@ -3097,7 +3097,7 @@
               "bid": 11.6,
               "ask": 12.9,
               "volume": 1,
-              "openInterest": 9,
+              "openInterest": 16,
               "inTheMoney": false
             },
             {
@@ -3106,7 +3106,7 @@
               "premium": 13.15,
               "lastPrice": 13.15,
               "bid": 13.35,
-              "ask": 15.5,
+              "ask": 14.95,
               "volume": 3,
               "openInterest": 39,
               "inTheMoney": true
@@ -3119,7 +3119,7 @@
               "bid": 16.25,
               "ask": 18.45,
               "volume": 5,
-              "openInterest": 13,
+              "openInterest": 16,
               "inTheMoney": true
             },
             {
@@ -3130,7 +3130,7 @@
               "bid": 18.1,
               "ask": 21.25,
               "volume": 1,
-              "openInterest": 20,
+              "openInterest": 21,
               "inTheMoney": true
             },
             {
@@ -3141,7 +3141,7 @@
               "bid": 22.4,
               "ask": 24.35,
               "volume": 1,
-              "openInterest": 18,
+              "openInterest": 26,
               "inTheMoney": true
             },
             {
@@ -3163,7 +3163,7 @@
               "bid": 28.25,
               "ask": 32,
               "volume": 2,
-              "openInterest": 1,
+              "openInterest": 3,
               "inTheMoney": true
             },
             {
@@ -3172,7 +3172,7 @@
               "premium": 39.05,
               "lastPrice": 39.05,
               "bid": 31.5,
-              "ask": 35.8,
+              "ask": 35.7,
               "volume": 2,
               "openInterest": 3,
               "inTheMoney": true
@@ -3350,20 +3350,20 @@
         "expirationUnix": 1800576000,
         "atmStrikeCall": 290,
         "atmStrikePut": 290,
-        "atmIv": 0.5327,
-        "atmIvCall": 0.5319,
-        "atmIvPut": 0.5334,
+        "atmIv": 0.5333,
+        "atmIvCall": 0.552,
+        "atmIvPut": 0.5145,
         "historicalVol": 0.7401,
-        "ivHvRatio": 0.72,
-        "callVolume": 65,
-        "putVolume": 131,
-        "putCallVolumeRatio": 2.015,
-        "callOpenInterest": 343,
-        "putOpenInterest": 156,
-        "putCallOiRatio": 0.455,
+        "ivHvRatio": 0.721,
+        "callVolume": 73,
+        "putVolume": 139,
+        "putCallVolumeRatio": 1.904,
+        "callOpenInterest": 406,
+        "putOpenInterest": 357,
+        "putCallOiRatio": 0.879,
         "contractCounts": {
-          "calls": 44,
-          "puts": 23
+          "calls": 45,
+          "puts": 28
         },
         "missingFields": [],
         "paperChain": {
@@ -3379,9 +3379,9 @@
               "premium": 38.9,
               "lastPrice": 38.9,
               "bid": 42.1,
-              "ask": 45,
+              "ask": 45.2,
               "volume": 1,
-              "openInterest": 3,
+              "openInterest": 4,
               "inTheMoney": true
             },
             {
@@ -3389,7 +3389,7 @@
               "strike": 255,
               "premium": 40.15,
               "lastPrice": 40.15,
-              "bid": 37.6,
+              "bid": 37.85,
               "ask": 41.2,
               "volume": 1,
               "openInterest": 2,
@@ -3423,9 +3423,9 @@
               "premium": 25,
               "lastPrice": 25,
               "bid": 27.2,
-              "ask": 29.3,
+              "ask": 29.45,
               "volume": 8,
-              "openInterest": 31,
+              "openInterest": 39,
               "inTheMoney": true
             },
             {
@@ -3447,7 +3447,7 @@
               "bid": 20.85,
               "ask": 23.1,
               "volume": 1,
-              "openInterest": 5,
+              "openInterest": 25,
               "inTheMoney": true
             },
             {
@@ -3458,7 +3458,7 @@
               "bid": 17.85,
               "ask": 20.2,
               "volume": 1,
-              "openInterest": 1,
+              "openInterest": 21,
               "inTheMoney": true
             },
             {
@@ -3469,7 +3469,7 @@
               "bid": 15.7,
               "ask": 17.75,
               "volume": 1,
-              "openInterest": 4,
+              "openInterest": 9,
               "inTheMoney": false
             },
             {
@@ -3491,7 +3491,7 @@
               "bid": 11.05,
               "ask": 13.5,
               "volume": 6,
-              "openInterest": 14,
+              "openInterest": 16,
               "inTheMoney": false
             },
             {
@@ -3499,7 +3499,7 @@
               "strike": 305,
               "premium": 11.25,
               "lastPrice": 11.25,
-              "bid": 9.35,
+              "bid": 9.5,
               "ask": 11.65,
               "volume": 1,
               "openInterest": 64,
@@ -3521,10 +3521,10 @@
               "strike": 315,
               "premium": 7,
               "lastPrice": 7,
-              "bid": 6.35,
+              "bid": 6.55,
               "ask": 8.35,
               "volume": 1,
-              "openInterest": 3,
+              "openInterest": 5,
               "inTheMoney": false
             },
             {
@@ -3533,9 +3533,9 @@
               "premium": 6.09,
               "lastPrice": 6.09,
               "bid": 5.55,
-              "ask": 6.95,
+              "ask": 6.85,
               "volume": 6,
-              "openInterest": 40,
+              "openInterest": 42,
               "inTheMoney": false
             },
             {
@@ -3543,7 +3543,7 @@
               "strike": 325,
               "premium": 4.94,
               "lastPrice": 4.94,
-              "bid": 4.25,
+              "bid": 4.45,
               "ask": 5.85,
               "volume": 1,
               "openInterest": 6,
@@ -3552,39 +3552,6 @@
           ],
           "puts": [
             {
-              "contractSymbol": "ZS270122P00205000",
-              "strike": 205,
-              "premium": 0.89,
-              "lastPrice": 0.89,
-              "bid": 0,
-              "ask": 1.39,
-              "volume": 20,
-              "openInterest": 23,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "ZS270122P00210000",
-              "strike": 210,
-              "premium": 0.7,
-              "lastPrice": 0.7,
-              "bid": 0.14,
-              "ask": 0.88,
-              "volume": 2,
-              "openInterest": 2,
-              "inTheMoney": false
-            },
-            {
-              "contractSymbol": "ZS270122P00220000",
-              "strike": 220,
-              "premium": 0.92,
-              "lastPrice": 0.92,
-              "bid": 0.19,
-              "ask": 1.35,
-              "volume": 2,
-              "openInterest": 0,
-              "inTheMoney": false
-            },
-            {
               "contractSymbol": "ZS270122P00225000",
               "strike": 225,
               "premium": 1.9,
@@ -3592,7 +3559,18 @@
               "bid": 0.21,
               "ask": 2.19,
               "volume": 30,
-              "openInterest": 11,
+              "openInterest": 37,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "ZS270122P00230000",
+              "strike": 230,
+              "premium": 1.5,
+              "lastPrice": 1.5,
+              "bid": 0.71,
+              "ask": 1.61,
+              "volume": null,
+              "openInterest": 2,
               "inTheMoney": false
             },
             {
@@ -3603,7 +3581,7 @@
               "bid": 1.04,
               "ask": 2.19,
               "volume": 1,
-              "openInterest": 3,
+              "openInterest": 4,
               "inTheMoney": false
             },
             {
@@ -3614,7 +3592,7 @@
               "bid": 1.53,
               "ask": 2.13,
               "volume": 3,
-              "openInterest": 5,
+              "openInterest": 65,
               "inTheMoney": false
             },
             {
@@ -3625,7 +3603,18 @@
               "bid": 2.79,
               "ask": 4.05,
               "volume": 4,
-              "openInterest": 13,
+              "openInterest": 46,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "ZS270122P00255000",
+              "strike": 255,
+              "premium": 7.78,
+              "lastPrice": 7.78,
+              "bid": 2.7,
+              "ask": 5.3,
+              "volume": null,
+              "openInterest": 1,
               "inTheMoney": false
             },
             {
@@ -3633,7 +3622,7 @@
               "strike": 260,
               "premium": 7.8,
               "lastPrice": 7.8,
-              "bid": 3.8,
+              "bid": 4.45,
               "ask": 6.4,
               "volume": 2,
               "openInterest": 11,
@@ -3655,10 +3644,10 @@
               "strike": 270,
               "premium": 8.9,
               "lastPrice": 8.9,
-              "bid": 6.2,
+              "bid": 6.85,
               "ask": 9.25,
               "volume": 1,
-              "openInterest": 39,
+              "openInterest": 42,
               "inTheMoney": false
             },
             {
@@ -3666,7 +3655,7 @@
               "strike": 275,
               "premium": 22.27,
               "lastPrice": 22.27,
-              "bid": 7.7,
+              "bid": 8.7,
               "ask": 10.85,
               "volume": null,
               "openInterest": 2,
@@ -3677,10 +3666,10 @@
               "strike": 280,
               "premium": 14.96,
               "lastPrice": 14.96,
-              "bid": 10.45,
+              "bid": 10.5,
               "ask": 12.75,
               "volume": 10,
-              "openInterest": 0,
+              "openInterest": 10,
               "inTheMoney": false
             },
             {
@@ -3691,7 +3680,7 @@
               "bid": 12.6,
               "ask": 14.6,
               "volume": 3,
-              "openInterest": 8,
+              "openInterest": 10,
               "inTheMoney": false
             },
             {
@@ -3702,7 +3691,7 @@
               "bid": 14.95,
               "ask": 17.35,
               "volume": 12,
-              "openInterest": 3,
+              "openInterest": 13,
               "inTheMoney": true
             },
             {
@@ -3721,10 +3710,21 @@
               "strike": 300,
               "premium": 26.02,
               "lastPrice": 26.02,
-              "bid": 20.1,
+              "bid": 20.5,
               "ask": 22.8,
               "volume": 1,
-              "openInterest": 3,
+              "openInterest": 14,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "ZS270122P00310000",
+              "strike": 310,
+              "premium": 35.75,
+              "lastPrice": 35.75,
+              "bid": 26.8,
+              "ask": 28.95,
+              "volume": null,
+              "openInterest": 6,
               "inTheMoney": true
             }
           ]
@@ -3889,20 +3889,20 @@
         "expirationUnix": 1800576000,
         "atmStrikeCall": 66,
         "atmStrikePut": 66,
-        "atmIv": 0.495,
-        "atmIvCall": 0.5095,
-        "atmIvPut": 0.4805,
+        "atmIv": 0.5049,
+        "atmIvCall": 0.5181,
+        "atmIvPut": 0.4917,
         "historicalVol": 0.2966,
-        "ivHvRatio": 1.669,
-        "callVolume": 2907,
-        "putVolume": 2342,
-        "putCallVolumeRatio": 0.806,
-        "callOpenInterest": 18765,
-        "putOpenInterest": 13919,
-        "putCallOiRatio": 0.742,
+        "ivHvRatio": 1.702,
+        "callVolume": 2968,
+        "putVolume": 2346,
+        "putCallVolumeRatio": 0.79,
+        "callOpenInterest": 27388,
+        "putOpenInterest": 18722,
+        "putCallOiRatio": 0.684,
         "contractCounts": {
-          "calls": 32,
-          "puts": 32
+          "calls": 37,
+          "puts": 34
         },
         "missingFields": [],
         "paperChain": {
@@ -3913,17 +3913,6 @@
           "multiplier": 100,
           "calls": [
             {
-              "contractSymbol": "NFLX270122C00057000",
-              "strike": 57,
-              "premium": 9.37,
-              "lastPrice": 9.37,
-              "bid": 9.25,
-              "ask": 9.6,
-              "volume": 4,
-              "openInterest": 64,
-              "inTheMoney": true
-            },
-            {
               "contractSymbol": "NFLX270122C00058000",
               "strike": 58,
               "premium": 8.65,
@@ -3931,7 +3920,7 @@
               "bid": 8.15,
               "ask": 8.8,
               "volume": 4,
-              "openInterest": 70,
+              "openInterest": 73,
               "inTheMoney": true
             },
             {
@@ -3940,9 +3929,9 @@
               "premium": 7.05,
               "lastPrice": 7.05,
               "bid": 7.35,
-              "ask": 7.9,
+              "ask": 8,
               "volume": 36,
-              "openInterest": 123,
+              "openInterest": 111,
               "inTheMoney": true
             },
             {
@@ -3951,9 +3940,9 @@
               "premium": 7.1,
               "lastPrice": 7.1,
               "bid": 6.9,
-              "ask": 7.15,
+              "ask": 7.2,
               "volume": 31,
-              "openInterest": 880,
+              "openInterest": 881,
               "inTheMoney": true
             },
             {
@@ -3962,9 +3951,9 @@
               "premium": 6.27,
               "lastPrice": 6.27,
               "bid": 6.2,
-              "ask": 6.4,
+              "ask": 6.45,
               "volume": 9,
-              "openInterest": 1679,
+              "openInterest": 1728,
               "inTheMoney": true
             },
             {
@@ -3972,10 +3961,10 @@
               "strike": 62,
               "premium": 5.7,
               "lastPrice": 5.7,
-              "bid": 5.65,
-              "ask": 5.75,
+              "bid": 5.6,
+              "ask": 5.8,
               "volume": 36,
-              "openInterest": 1264,
+              "openInterest": 1287,
               "inTheMoney": true
             },
             {
@@ -3986,7 +3975,7 @@
               "bid": 4.95,
               "ask": 5.15,
               "volume": 117,
-              "openInterest": 1207,
+              "openInterest": 1281,
               "inTheMoney": true
             },
             {
@@ -3994,10 +3983,10 @@
               "strike": 64,
               "premium": 4.5,
               "lastPrice": 4.5,
-              "bid": 4.35,
-              "ask": 4.6,
+              "bid": 4.4,
+              "ask": 4.55,
               "volume": 63,
-              "openInterest": 293,
+              "openInterest": 780,
               "inTheMoney": true
             },
             {
@@ -4008,7 +3997,7 @@
               "bid": 3.85,
               "ask": 4,
               "volume": 189,
-              "openInterest": 4493,
+              "openInterest": 6134,
               "inTheMoney": true
             },
             {
@@ -4019,7 +4008,7 @@
               "bid": 3.35,
               "ask": 3.5,
               "volume": 131,
-              "openInterest": 225,
+              "openInterest": 476,
               "inTheMoney": false
             },
             {
@@ -4027,10 +4016,10 @@
               "strike": 67,
               "premium": 2.89,
               "lastPrice": 2.89,
-              "bid": 2.89,
-              "ask": 2.99,
+              "bid": 2.93,
+              "ask": 3.05,
               "volume": 188,
-              "openInterest": 459,
+              "openInterest": 1238,
               "inTheMoney": false
             },
             {
@@ -4041,7 +4030,7 @@
               "bid": 2.53,
               "ask": 2.63,
               "volume": 169,
-              "openInterest": 861,
+              "openInterest": 2989,
               "inTheMoney": false
             },
             {
@@ -4049,10 +4038,10 @@
               "strike": 69,
               "premium": 2.21,
               "lastPrice": 2.21,
-              "bid": 2.19,
+              "bid": 2.18,
               "ask": 2.25,
               "volume": 149,
-              "openInterest": 667,
+              "openInterest": 790,
               "inTheMoney": false
             },
             {
@@ -4063,7 +4052,7 @@
               "bid": 1.86,
               "ask": 1.93,
               "volume": 653,
-              "openInterest": 2589,
+              "openInterest": 3311,
               "inTheMoney": false
             },
             {
@@ -4074,7 +4063,7 @@
               "bid": 1.54,
               "ask": 1.64,
               "volume": 75,
-              "openInterest": 592,
+              "openInterest": 1014,
               "inTheMoney": false
             },
             {
@@ -4085,22 +4074,22 @@
               "bid": 1.33,
               "ask": 1.39,
               "volume": 103,
-              "openInterest": 597,
+              "openInterest": 1136,
+              "inTheMoney": false
+            },
+            {
+              "contractSymbol": "NFLX270122C00073000",
+              "strike": 73,
+              "premium": 1.13,
+              "lastPrice": 1.13,
+              "bid": 1.1,
+              "ask": 1.16,
+              "volume": 30,
+              "openInterest": null,
               "inTheMoney": false
             }
           ],
           "puts": [
-            {
-              "contractSymbol": "NFLX270122P00057000",
-              "strike": 57,
-              "premium": 0.63,
-              "lastPrice": 0.63,
-              "bid": 0.61,
-              "ask": 0.66,
-              "volume": 92,
-              "openInterest": 113,
-              "inTheMoney": false
-            },
             {
               "contractSymbol": "NFLX270122P00058000",
               "strike": 58,
@@ -4109,7 +4098,7 @@
               "bid": 0.79,
               "ask": 0.82,
               "volume": 506,
-              "openInterest": 3157,
+              "openInterest": 4084,
               "inTheMoney": false
             },
             {
@@ -4120,7 +4109,7 @@
               "bid": 0.98,
               "ask": 1.03,
               "volume": 155,
-              "openInterest": 124,
+              "openInterest": 212,
               "inTheMoney": false
             },
             {
@@ -4131,7 +4120,7 @@
               "bid": 1.22,
               "ask": 1.28,
               "volume": 163,
-              "openInterest": 1544,
+              "openInterest": 1771,
               "inTheMoney": false
             },
             {
@@ -4142,7 +4131,7 @@
               "bid": 1.49,
               "ask": 1.59,
               "volume": 36,
-              "openInterest": 93,
+              "openInterest": 194,
               "inTheMoney": false
             },
             {
@@ -4150,10 +4139,10 @@
               "strike": 62,
               "premium": 1.87,
               "lastPrice": 1.87,
-              "bid": 1.83,
+              "bid": 1.82,
               "ask": 1.91,
               "volume": 173,
-              "openInterest": 82,
+              "openInterest": 225,
               "inTheMoney": false
             },
             {
@@ -4161,10 +4150,10 @@
               "strike": 63,
               "premium": 2.2,
               "lastPrice": 2.2,
-              "bid": 2.2,
+              "bid": 2.14,
               "ask": 2.26,
               "volume": 45,
-              "openInterest": 127,
+              "openInterest": 2234,
               "inTheMoney": false
             },
             {
@@ -4175,7 +4164,7 @@
               "bid": 2.57,
               "ask": 2.71,
               "volume": 16,
-              "openInterest": 46,
+              "openInterest": 471,
               "inTheMoney": false
             },
             {
@@ -4183,10 +4172,10 @@
               "strike": 65,
               "premium": 3.1,
               "lastPrice": 3.1,
-              "bid": 3.05,
+              "bid": 3,
               "ask": 3.15,
               "volume": 76,
-              "openInterest": 87,
+              "openInterest": 150,
               "inTheMoney": false
             },
             {
@@ -4195,9 +4184,9 @@
               "premium": 3.6,
               "lastPrice": 3.6,
               "bid": 3.5,
-              "ask": 3.7,
+              "ask": 3.65,
               "volume": 13,
-              "openInterest": 23,
+              "openInterest": 38,
               "inTheMoney": true
             },
             {
@@ -4208,7 +4197,7 @@
               "bid": 4,
               "ask": 4.25,
               "volume": 3,
-              "openInterest": 11,
+              "openInterest": 16,
               "inTheMoney": true
             },
             {
@@ -4219,7 +4208,7 @@
               "bid": 4.6,
               "ask": 4.85,
               "volume": 2,
-              "openInterest": 19,
+              "openInterest": 21,
               "inTheMoney": true
             },
             {
@@ -4241,7 +4230,7 @@
               "bid": 5.95,
               "ask": 6.2,
               "volume": 32,
-              "openInterest": 52,
+              "openInterest": 64,
               "inTheMoney": true
             },
             {
@@ -4264,6 +4253,17 @@
               "ask": 7.65,
               "volume": 10,
               "openInterest": 30,
+              "inTheMoney": true
+            },
+            {
+              "contractSymbol": "NFLX270122P00073000",
+              "strike": 73,
+              "premium": 8.55,
+              "lastPrice": 8.55,
+              "bid": 8.1,
+              "ask": 8.45,
+              "volume": 2,
+              "openInterest": null,
               "inTheMoney": true
             }
           ]

@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-25T00:12:42Z",
-  "lastProcessedAsOf": "2026-12-25T00:12:42Z",
+  "asOf": "2026-12-28T00:06:12Z",
+  "lastProcessedAsOf": "2026-12-28T00:06:12Z",
   "startDate": "2026-09-15",
   "disclaimer": "累積模擬帳戶（自 2026-09-15 起）。成交價＝當日 latest 標的價，下單即成交；不會每日歸零。非真實券商委託。兩本帳分開計價。",
   "rules": {
@@ -3191,6 +3191,12 @@
         },
         {
           "date": "2026-12-25",
+          "equity": 2801300,
+          "cash": 2040700,
+          "positionsValue": 760600
+        },
+        {
+          "date": "2026-12-28",
           "equity": 2801300,
           "cash": 2040700,
           "positionsValue": 760600
@@ -11516,6 +11522,12 @@
           "equity": 118354.93,
           "cash": 136.22,
           "positionsValue": 118218.71
+        },
+        {
+          "date": "2026-12-28",
+          "equity": 118354.93,
+          "cash": 136.22,
+          "positionsValue": 118218.71
         }
       ],
       "startDate": "2026-09-15"
@@ -11528,22 +11540,22 @@
       "realizedPnl": -207500,
       "unrealizedPnl": 8800,
       "week": {
-        "pct": -1.9118,
-        "pnl": -54600,
+        "pct": -0.8845,
+        "pnl": -25000,
         "label": "7日",
         "sinceInception": false,
         "days": 7,
-        "fromDate": "2026-12-18",
-        "toDate": "2026-12-25"
+        "fromDate": "2026-12-21",
+        "toDate": "2026-12-28"
       },
       "month": {
-        "pct": -6.2734,
-        "pnl": -187500,
+        "pct": -2.785,
+        "pnl": -80250,
         "label": "30日",
         "sinceInception": false,
         "days": 30,
-        "fromDate": "2026-11-25",
-        "toDate": "2026-12-25"
+        "fromDate": "2026-11-27",
+        "toDate": "2026-12-28"
       },
       "quarter": {
         "pct": -9.2549,
@@ -11552,7 +11564,7 @@
         "sinceInception": false,
         "days": 90,
         "fromDate": "2026-09-25",
-        "toDate": "2026-12-25"
+        "toDate": "2026-12-28"
       },
       "year": {
         "pct": -6.6233,
@@ -11561,7 +11573,7 @@
         "sinceInception": true,
         "days": 365,
         "fromDate": "2026-09-15",
-        "toDate": "2026-12-25"
+        "toDate": "2026-12-28"
       }
     },
     "US": {
@@ -11570,22 +11582,22 @@
       "realizedPnl": 14966.3,
       "unrealizedPnl": 3388.61,
       "week": {
-        "pct": 3.8424,
-        "pnl": 4379.37,
+        "pct": 0.5923,
+        "pnl": 696.84,
         "label": "7日",
         "sinceInception": false,
         "days": 7,
-        "fromDate": "2026-12-18",
-        "toDate": "2026-12-25"
+        "fromDate": "2026-12-21",
+        "toDate": "2026-12-28"
       },
       "month": {
-        "pct": 13.097,
-        "pnl": 13705.89,
+        "pct": 13.1668,
+        "pnl": 13770.46,
         "label": "30日",
         "sinceInception": false,
         "days": 30,
-        "fromDate": "2026-11-25",
-        "toDate": "2026-12-25"
+        "fromDate": "2026-11-27",
+        "toDate": "2026-12-28"
       },
       "quarter": {
         "pct": 10.3684,
@@ -11594,7 +11606,7 @@
         "sinceInception": false,
         "days": 90,
         "fromDate": "2026-09-25",
-        "toDate": "2026-12-25"
+        "toDate": "2026-12-28"
       },
       "year": {
         "pct": 18.3549,
@@ -11603,7 +11615,7 @@
         "sinceInception": true,
         "days": 365,
         "fromDate": "2026-09-15",
-        "toDate": "2026-12-25"
+        "toDate": "2026-12-28"
       }
     },
     "combinedNote": "台股帳與美股帳完全獨立；不做匯率加總。"
