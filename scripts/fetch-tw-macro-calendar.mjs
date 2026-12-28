@@ -192,21 +192,40 @@ function extractVueData(html) {
 async function fetchDgbasDept(dept, maxPages = 4) {
   const items = [];
   let yearRoc = null;
+  let startMonth = null;
   for (let page = 1; page <= maxPages; page++) {
     const url = `${DGBAS_BASE}&Dept=${encodeURIComponent(dept)}&page=${page}`;
     const html = await fetchText(url);
     const data = extractVueData(html);
     if (!data || !Array.isArray(data.list) || !data.list.length) break;
     yearRoc = data.year;
+    if (startMonth == null && data.month != null) startMonth = data.month;
     items.push(...data.list);
     if (data.list.length < 10) break;
   }
-  return { yearRoc, items };
+  return { yearRoc, startMonth, items };
 }
 
-function expandDgbasItems(items, yearRoc, fromYmd, toYmd) {
+/**
+ * DGBAS 「當年」 table is a rolling 12-month window: column n (1..12) is the month
+ * VueData.month + n - 1, rolling into VueData.year + 1 past December (header template:
+ * n+month <= 13 → year / n+month-1; otherwise year+1 / n+month-13).
+ * On 2026-12-28 the default table started at 115年10月, so column 0 was Oct 2026 and
+ * January 2027 sat in column 3. Reading column index as calendar month (index 0 = January
+ * of VueData.year) dated those January releases as April 2026 and dropped them, leaving
+ * 台股大事 with only the 1/1 holiday while DGBAS listed CPI 1/8, 外銷訂單 1/20, 失業率 1/25,
+ * 工業生產 1/26 and GDP 概估 1/29.
+ */
+function dgbasColumnMonth(mi, yearRoc, startMonth) {
+  const start = Number(startMonth);
+  const base = Number.isInteger(start) && start >= 1 && start <= 12 ? start : 1;
+  const n = mi + 1;
+  if (n + base > 13) return { gregYear: Number(yearRoc) + 1911 + 1, month: n + base - 13 };
+  return { gregYear: Number(yearRoc) + 1911, month: n + base - 1 };
+}
+
+function expandDgbasItems(items, yearRoc, fromYmd, toYmd, startMonth = 1) {
   if (!yearRoc || !items?.length) return [];
-  const gregYear = Number(yearRoc) + 1911;
   const out = [];
   for (const it of items) {
     const rule = classifyName(it.name);
@@ -215,7 +234,7 @@ function expandDgbasItems(items, yearRoc, fromYmd, toYmd) {
     if (rule.key === "dgbasPpi") continue;
     const timedatas = it.timedatas || [];
     for (let mi = 0; mi < timedatas.length; mi++) {
-      const month = mi + 1;
+      const { gregYear, month } = dgbasColumnMonth(mi, yearRoc, startMonth);
       for (const slot of timedatas[mi] || []) {
         const day = parseDayToken(slot.date);
         if (!day) continue;
@@ -353,8 +372,8 @@ async function main() {
   try {
     const dgbas = await fetchDgbasDept("4527");
     const moea = await fetchDgbasDept("A13000000G");
-    const fromDgbas = expandDgbasItems(dgbas.items, dgbas.yearRoc, fromYmd, toYmd);
-    const fromMoea = expandDgbasItems(moea.items, moea.yearRoc, fromYmd, toYmd);
+    const fromDgbas = expandDgbasItems(dgbas.items, dgbas.yearRoc, fromYmd, toYmd, dgbas.startMonth);
+    const fromMoea = expandDgbasItems(moea.items, moea.yearRoc, fromYmd, toYmd, moea.startMonth);
     events.push(...fromDgbas, ...fromMoea);
     sourceNotes.push("DGBAS NoticeCalendar", "MOEA via DGBAS board");
     console.log(`  DGBAS events: ${fromDgbas.length}, MOEA: ${fromMoea.length}`);

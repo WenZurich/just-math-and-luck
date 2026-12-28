@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-28T00:07:11.701Z",
+  "asOf": "2026-12-28T01:44:01.758Z",
   "market": "TW",
   "timezone": "Asia/Taipei",
   "timezoneLabel": "台北時間",
@@ -34,6 +34,71 @@
       "periodLabel": "依規定放假1日。",
       "source": "twse",
       "officialUrl": "https://www.twse.com.tw/zh/trading/holiday.html"
+    },
+    {
+      "id": "dgbasCpi-2027-01-08T16:00:00+08:00",
+      "eventKey": "dgbasCpi",
+      "eventName": "消費者物價指數",
+      "shortName": "CPI 消費者物價",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-01-08T08:00:00.000Z",
+      "dayTw": "2027-01-08",
+      "periodLabel": "(11512)",
+      "source": "行政院主計總處",
+      "officialUrl": "https://www.stat.gov.tw/cl.aspx?n=2663"
+    },
+    {
+      "id": "moeaExportOrders-2027-01-20T16:00:00+08:00",
+      "eventKey": "moeaExportOrders",
+      "eventName": "外銷訂單統計",
+      "shortName": "外銷訂單",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-01-20T08:00:00.000Z",
+      "dayTw": "2027-01-20",
+      "periodLabel": "(11512)",
+      "source": "經濟部",
+      "officialUrl": "https://www.moea.gov.tw/mns/dos/bulletin/bulletin.aspx?kind=5&html=1&menu_id=6724"
+    },
+    {
+      "id": "dgbasUnemployment-2027-01-25T16:00:00+08:00",
+      "eventKey": "dgbasUnemployment",
+      "eventName": "勞動力、就業人數、失業人數、非勞動力、失業率、勞動力參與率",
+      "shortName": "失業率",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-01-25T08:00:00.000Z",
+      "dayTw": "2027-01-25",
+      "periodLabel": "(11512)",
+      "source": "行政院主計總處",
+      "officialUrl": "https://www.stat.gov.tw/cl.aspx?n=2700"
+    },
+    {
+      "id": "moeaIndustrialProd-2027-01-26T16:00:00+08:00",
+      "eventKey": "moeaIndustrialProd",
+      "eventName": "工業生產統計",
+      "shortName": "工業生產",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-01-26T08:00:00.000Z",
+      "dayTw": "2027-01-26",
+      "periodLabel": "(11512)",
+      "source": "經濟部",
+      "officialUrl": "https://www.moea.gov.tw/mns/dos/bulletin/bulletin.aspx?kind=6&html=1&menu_id=6725"
+    },
+    {
+      "id": "dgbasGdpFlash-2027-01-29T16:00:00+08:00",
+      "eventKey": "dgbasGdpFlash",
+      "eventName": "國民所得概估統計",
+      "shortName": "GDP 概估",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-01-29T08:00:00.000Z",
+      "dayTw": "2027-01-29",
+      "periodLabel": "(115Q4)",
+      "source": "行政院主計總處",
+      "officialUrl": "https://www.stat.gov.tw/News.aspx?n=2677&sms=10980"
     }
   ],
   "refreshHint": "npm run fetch-tw-macro  （可選 FETCH_TW_MACRO=1 接在 daily-scan 後）"
