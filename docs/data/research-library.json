@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-25T09:20:00+08:00",
+    "updated": "2026-12-28T09:20:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -17058,6 +17058,175 @@
         "foreign-exchange-risk",
         "asset-pricing",
         "fama-macbeth",
+        "evaluation-guard"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-tw-two-stage-adaptive-qubo-preference-allocation-2026",
+      "market": "TW",
+      "type": "paper",
+      "title": "Two-Stage Adaptive QUBO Optimization for Preference-Aware Stock Selection and Portfolio Allocation",
+      "titleLocalized": {
+        "zh-Hant": "兩階段自適應 QUBO：依投資偏好選股與配置台股組合",
+        "en": "Two-Stage Adaptive QUBO Optimization for Preference-Aware Stock Selection and Portfolio Allocation",
+        "zh-Hans": "两阶段自适应 QUBO：依投资偏好选股与配置台股组合",
+        "ja": "二段階適応型QUBO：投資選好に応じた台湾株の銘柄選択とポートフォリオ配分"
+      },
+      "authors": [
+        "Po-Hung Liu",
+        "Yen-Jui Chang"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "An arXiv preprint (2612.24053, 15 December 2026) by Po-Hung Liu and Yen-Jui Chang builds a two-stage quadratic unconstrained binary optimization (QUBO) procedure for Taiwan listed stocks. Stage I selects stocks for Growth, Balanced, or Income preferences. Stage II allocates the portfolio each quarter, and a common energy model changes its allocation objective through preset parameter policies, solved with classical simulated annealing. The initial universe has 1,229 TWSE-classified securities, with 764 to 847 eligible candidates per year after screening. The comparison covers 24 quarters from 2019Q2 to 2025Q1. Adaptive risk-coefficient policies cut estimated portfolio variance by 29.2% to 31.4%, and adaptive exposure policies reach an 85% defensive-exposure target without a later adjustment. The fully adaptive policy reports cumulative returns of 384.95% for Growth and 231.22% for Income, above its fully fixed alternatives and the matched Taiwan 50 ETF (0050) benchmarks. For Balanced, a fixed policy has the higher cumulative return, and the fully adaptive Balanced result is 82.61% versus 151.45% for the matched 0050. The authors describe the exercise as a controlled retrospective comparison of energy-model adaptability, not out-of-sample investment performance. Parameter settings were informed by exploratory analysis on the same history. The screened universe, financial-information timing, and weekly forward-label maturity were not fully audited point in time, some corporate-action records still need validation, and transaction costs, taxes, and realistic margin constraints are excluded. Caveat: figures are taken from the public abstract and the paper's own results table; nothing here is re-estimated. For this site: a Taiwan allocation watch candidate only, not a live rule.",
+      "summaryLocalized": {
+        "en": "An arXiv preprint (2612.24053, 15 December 2026) by Po-Hung Liu and Yen-Jui Chang builds a two-stage quadratic unconstrained binary optimization (QUBO) procedure for Taiwan listed stocks. Stage I selects stocks for Growth, Balanced, or Income preferences. Stage II allocates the portfolio each quarter, and a common energy model changes its allocation objective through preset parameter policies, solved with classical simulated annealing. The initial universe has 1,229 TWSE-classified securities, with 764 to 847 eligible candidates per year after screening. The comparison covers 24 quarters from 2019Q2 to 2025Q1. Adaptive risk-coefficient policies cut estimated portfolio variance by 29.2% to 31.4%, and adaptive exposure policies reach an 85% defensive-exposure target without a later adjustment. The fully adaptive policy reports cumulative returns of 384.95% for Growth and 231.22% for Income, above its fully fixed alternatives and the matched Taiwan 50 ETF (0050) benchmarks. For Balanced, a fixed policy has the higher cumulative return, and the fully adaptive Balanced result is 82.61% versus 151.45% for the matched 0050. The authors describe the exercise as a controlled retrospective comparison of energy-model adaptability, not out-of-sample investment performance. Parameter settings were informed by exploratory analysis on the same history. The screened universe, financial-information timing, and weekly forward-label maturity were not fully audited point in time, some corporate-action records still need validation, and transaction costs, taxes, and realistic margin constraints are excluded. Caveat: figures are taken from the public abstract and the paper's own results table; nothing here is re-estimated. For this site: a Taiwan allocation watch candidate only, not a live rule.",
+        "zh-Hant": "Po-Hung Liu 與 Yen-Jui Chang的 arXiv 預印本（2612.24053，2026 年 12 月 15 日）提出兩階段二次無約束二元最佳化（QUBO），用於台灣上市股票。第一階段依成長、平衡或收益偏好選股；第二階段按季配置組合。同一個能量模型透過預先設定的參數政策改變配置目標，並以古典模擬退火求解。初始研究範圍有 1,229 檔證交所分類證券，篩選後每年合格候選為 764 至 847 檔。比較期間為 2019 年第 2 季至 2025 年第 1 季，共 24 季。自適應風險係數政策讓估計組合變異數下降 29.2% 至 31.4%；自適應曝險政策在不做事後調整的情況下達到 85% 的防禦曝險目標。全自適應政策的累積報酬，成長偏好為 384.95%、收益偏好為 231.22%，高於各自的全固定設定，也高於對應的台灣 50 ETF（0050）基準。平衡偏好則是固定設定的累積報酬較高，全自適應為 82.61%，對應 0050 為 151.45%。作者把這項工作定位為能量模型能否調整的受控回溯比較，而不是樣本外投資績效。參數設定參考了同一段歷史的探索分析；篩選後的股票範圍、財務資訊時點與週資料前瞻標籤的成熟時點，沒有完成完整的時間點稽核；部分公司行動紀錄仍待驗證；交易成本、稅與實際融資限制也未納入。注意：數字取自公開摘要與論文結果表，這裡沒有重新估算。本站定位：台股配置的觀察候選，不是上線規則。",
+        "zh-Hans": "Po-Hung Liu 与 Yen-Jui Chang的 arXiv 预印本（2612.24053，2026 年 12 月 15 日）提出两阶段二次无约束二元优化（QUBO），用于台湾上市股票。第一阶段依成长、平衡或收益偏好选股；第二阶段按季配置组合。同一个能量模型通过预先设定的参数政策改变配置目标，并以古典模拟退火求解。初始研究范围有 1,229 只证交所分类证券，筛选后每年合格候选为 764 至 847 只。比较期间为 2019 年第 2 季至 2025 年第 1 季，共 24 季。自适应风险系数政策让估计组合方差下降 29.2% 至 31.4%；自适应敞口政策在不做事后调整的情况下达到 85% 的防御敞口目标。全自适应政策的累积收益，成长偏好为 384.95%、收益偏好为 231.22%，高于各自的全固定设定，也高于对应的台湾 50 ETF（0050）基准。平衡偏好则是固定设定的累积收益较高，全自适应为 82.61%，对应 0050 为 151.45%。作者把这项工作定位为能量模型能否调整的受控回溯比较，而不是样本外投资绩效。参数设定参考了同一段历史的探索分析；筛选后的股票范围、财务信息时点与周数据前瞻标签的成熟时点，没有完成完整的时间点稽核；部分公司行动记录仍待验证；交易成本、税与实际融资限制也未纳入。注意：数字取自公开摘要与论文结果表，这里没有重新估算。本站定位：台股配置的观察候选，不是上线规则。",
+        "ja": "Po-Hung LiuとYen-Jui ChangによるarXivプレプリント（2612.24053、2026年12月15日）は、台湾上場株を対象に二段階の二次制約なし二値最適化（QUBO）を提案する。第一段階は成長・バランス・インカムの選好に沿って銘柄を選び、第二段階は四半期ごとにポートフォリオを配分する。共通のエネルギーモデルが、あらかじめ定めたパラメータ方針によって配分目的を変え、古典的なシミュレーテッドアニーリングで解く。初期の対象は証券取引所分類の1,229銘柄で、スクリーニング後の適格候補は年764〜847銘柄。比較は2019年第2四半期から2025年第1四半期までの24四半期。適応的なリスク係数の方針は推定ポートフォリオ分散を29.2%〜31.4%下げ、適応的なエクスポージャー方針は事後調整なしで85%の防御エクスポージャー目標に達する。完全適応方針の累積リターンは成長384.95%、インカム231.22%で、それぞれの完全固定方針と対応する台湾50 ETF（0050）を上回る。バランスでは固定方針の累積リターンの方が高く、完全適応は82.61%、対応する0050は151.45%。著者はこの作業を、エネルギーモデルの適応性を見る統制された遡及比較であり、アウトオブサンプルの投資成績ではないと位置づける。パラメータは同じ履歴での探索に基づき、対象範囲・財務情報の時点・週次フォワードラベルの確定時点は完全なポイントインタイム監査を受けておらず、一部のコーポレートアクション記録は追加検証が必要で、取引費用・税・現実的な証拠金制約は除外されている。注意：数値は公開要旨と論文の結果表によるもので、ここでは再推定していない。本サイトでは台湾株配分のウォッチ候補とし、実運用ルールにはしない。"
+      },
+      "formulas": [
+        "Two stages: annual preference-aware selection (Growth / Balanced / Income), then quarterly QUBO allocation solved by classical simulated annealing",
+        "Adaptive risk coefficient: reported estimated portfolio-variance reduction of 29.2% to 31.4% versus the compared fixed policies",
+        "Adaptive exposure target: defensive exposure target of 85% reached without a post-optimization adjustment",
+        "Reported cumulative returns over 24 quarters (2019Q2-2025Q1), fully adaptive policy: Growth 384.95%, Income 231.22%; Balanced fully adaptive 82.61% versus matched 0050 151.45%",
+        "Evaluation guard: retrospective, same-period parameter exploration, incomplete point-in-time audit, and no transaction costs, taxes, or margin constraints; do not treat the cumulative returns as implementable performance (strategyCandidate=watch, passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "這篇用兩階段做法處理台股：先依成長、平衡或收益偏好選股，再按季調整組合權重",
+        "全自適應設定在成長與收益偏好的回溯累積報酬高於固定設定，也高於對應的 0050 比較基準",
+        "平衡偏好不是這樣：固定設定的累積報酬較高，全自適應為 82.61%，對應 0050 為 151.45%",
+        "作者自己說明這是回溯比較，參數參考了同一段歷史，時間點資料沒有完整稽核，也沒有扣交易成本與稅",
+        "本站想法：只列為台股配置的觀察候選，數學閘門未通過前不改選股器"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "這篇用兩階段做法處理台股：先依成長、平衡或收益偏好選股，再按季調整組合權重",
+          "全自適應設定在成長與收益偏好的回溯累積報酬高於固定設定，也高於對應的 0050 比較基準",
+          "平衡偏好不是這樣：固定設定的累積報酬較高，全自適應為 82.61%，對應 0050 為 151.45%",
+          "作者自己說明這是回溯比較，參數參考了同一段歷史，時間點資料沒有完整稽核，也沒有扣交易成本與稅",
+          "本站想法：只列為台股配置的觀察候選，數學閘門未通過前不改選股器"
+        ],
+        "zh-Hans": [
+          "这篇用两阶段做法处理台股：先依成长、平衡或收益偏好选股，再按季调整组合权重",
+          "全自适应设定在成长与收益偏好的回溯累积收益高于固定设定，也高于对应的 0050 比较基准",
+          "平衡偏好不是这样：固定设定的累积收益较高，全自适应为 82.61%，对应 0050 为 151.45%",
+          "作者自己说明这是回溯比较，参数参考了同一段历史，时间点数据没有完整稽核，也没有扣交易成本与税",
+          "本站想法：只列为台股配置的观察候选，数学闸门未通过前不改选股器"
+        ],
+        "en": [
+          "A two-stage Taiwan study first selects stocks for a Growth, Balanced, or Income preference, then resets portfolio weights each quarter",
+          "For Growth and Income, the fully adaptive setting's retrospective cumulative return is above the fixed settings and the matched 0050 benchmark",
+          "Balanced is different: a fixed setting has the higher cumulative return, and the fully adaptive result is 82.61% versus 151.45% for matched 0050",
+          "The authors call this a retrospective comparison: parameters used the same history, point-in-time data were not fully audited, and costs and taxes are excluded",
+          "Site idea: keep it as a Taiwan allocation watch candidate, and do not change the screener while the math gate is closed"
+        ],
+        "ja": [
+          "台湾株を二段階で扱う研究で、成長・バランス・インカムの選好に沿って銘柄を選び、四半期ごとに配分を調整する",
+          "成長とインカムでは、完全適応設定の遡及的な累積リターンが固定設定と対応する0050比較を上回る",
+          "バランスは異なり、固定設定の累積リターンの方が高く、完全適応は82.61%、対応する0050は151.45%",
+          "著者自身が遡及比較だと述べており、パラメータは同じ履歴を参照し、時点データの完全な監査はなく、取引費用と税も除いている",
+          "本サイト：台湾株の配分ウォッチ候補にとどめ、数学ゲート未通過のあいだ選別ルールは変えない"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2612.24053 (Po-Hung Liu, Yen-Jui Chang, 15 Dec 2026) studies a two-stage adaptive QUBO on TWSE-classified securities over 24 quarters (2019Q2-2025Q1). Fully adaptive cumulative returns are 384.95% (Growth) and 231.22% (Income), above fixed policies and matched 0050, but Balanced fully adaptive is 82.61% versus matched 0050 151.45%. The paper calls the comparison retrospective, notes same-period parameter exploration, an incomplete point-in-time audit, and excludes transaction costs, taxes, and margin constraints. strategyCandidate=watch. Paraphrased from the public abstract and results table; formulas are our own conceptual sketch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://arxiv.org/abs/2612.24053",
+        "https://arxiv.org/pdf/2612.24053"
+      ],
+      "tags": [
+        "tw-equities",
+        "qubo",
+        "portfolio-allocation",
+        "0050",
+        "retrospective-backtest"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-factor-structure-apparent-causal-precedence-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Factor Structure and Apparent Causal Precedence in US Equity Returns",
+      "titleLocalized": {
+        "zh-Hant": "美國股票報酬的因子結構與表面上的因果先後",
+        "en": "Factor Structure and Apparent Causal Precedence in US Equity Returns",
+        "zh-Hans": "美国股票收益的因子结构与表面上的因果先后",
+        "ja": "米国株リターンのファクター構造と見かけ上の因果的先行"
+      },
+      "authors": [
+        "Hero Ozagho"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An SSRN working paper (7822378, December 2026) by Hero Ozagho asks how much of the reported lead-lag structure among U.S. equities is shared factor exposure rather than one stock carrying information about another. The sample is a ten-year daily panel of 78 large-capitalization U.S. equities from 13 December 2016 to 11 December 2026, 2,513 trading days. Granger tests at three lags, with Benjamini-Hochberg false-discovery control at q = 0.05, mark 2,240 of 6,006 ordered pairs (37.3%) as significant on raw returns. Removing one principal component leaves 105 pairs (1.7%), and removing two leaves 62 pairs (1.0%). About 95% of the apparent network does not survive removal of a single factor. Apparent causal strength correlates with company size, measured by median dollar volume, at r = +0.254 (p = 0.025) on raw returns and at r = -0.004 (p = 0.972) after one factor is removed. The first principal component explains 37.7% of standardized return variance, and all 78 loadings share one sign. The author states that the result measures how much of a precedence network is common exposure, and that Granger tests do not identify structural causation. Caveat: abstract-level paraphrase; the tests are not re-estimated here. For this site: not a stock-selection candidate. A lead-lag map among large U.S. stocks should not be read as a tradable signal until the common factor is removed.",
+      "summaryLocalized": {
+        "en": "An SSRN working paper (7822378, December 2026) by Hero Ozagho asks how much of the reported lead-lag structure among U.S. equities is shared factor exposure rather than one stock carrying information about another. The sample is a ten-year daily panel of 78 large-capitalization U.S. equities from 13 December 2016 to 11 December 2026, 2,513 trading days. Granger tests at three lags, with Benjamini-Hochberg false-discovery control at q = 0.05, mark 2,240 of 6,006 ordered pairs (37.3%) as significant on raw returns. Removing one principal component leaves 105 pairs (1.7%), and removing two leaves 62 pairs (1.0%). About 95% of the apparent network does not survive removal of a single factor. Apparent causal strength correlates with company size, measured by median dollar volume, at r = +0.254 (p = 0.025) on raw returns and at r = -0.004 (p = 0.972) after one factor is removed. The first principal component explains 37.7% of standardized return variance, and all 78 loadings share one sign. The author states that the result measures how much of a precedence network is common exposure, and that Granger tests do not identify structural causation. Caveat: abstract-level paraphrase; the tests are not re-estimated here. For this site: not a stock-selection candidate. A lead-lag map among large U.S. stocks should not be read as a tradable signal until the common factor is removed.",
+        "zh-Hant": "Hero Ozagho 的 SSRN 工作論文（7822378，2026 年 12 月）探討美國股票之間被報告的領先落後結構，有多少其實是共同因子曝險，而不是一檔股票真的帶有另一檔的資訊。樣本是 78 檔大型美國股票的十年日資料，期間為 2016 年 12 月 13 日至 2026 年 12 月 11 日，共 2,513 個交易日。三階 Granger 檢定並以 Benjamini-Hochberg 方法把錯誤發現率控制在 q = 0.05 時，原始報酬上 6,006 組有方向的配對中有 2,240 組（37.3%）顯著。拿掉一個主成分後剩 105 組（1.7%），拿掉兩個後剩 62 組（1.0%）。表面上的網絡大約有 95% 在移除單一因子後不再成立。以成交金額中位數衡量的公司規模，和表面因果強度的相關，在原始報酬上為 r = +0.254（p = 0.025），拿掉一個因子後為 r = -0.004（p = 0.972）。第一主成分解釋標準化報酬變異的 37.7%，且 78 個負荷量同號。作者說明，這個結果描述的是先後網絡有多少來自共同曝險，而 Granger 檢定本身不能識別結構性因果。注意：本摘要依公開摘要改寫，這裡沒有重做檢定。本站定位：不是選股候選。在拿掉共同因子之前，不應把大型美股的領先落後圖當成可交易訊號。",
+        "zh-Hans": "Hero Ozagho 的 SSRN 工作论文（7822378，2026 年 12 月）探讨美国股票之间被报告的领先落后结构，有多少其实是共同因子敞口，而不是一只股票真的带有另一只的信息。样本是 78 只大型美国股票的十年日数据，期间为 2016 年 12 月 13 日至 2026 年 12 月 11 日，共 2,513 个交易日。三阶 Granger 检验并以 Benjamini-Hochberg 方法把错误发现率控制在 q = 0.05 时，原始收益上 6,006 组有方向的配对中有 2,240 组（37.3%）显著。拿掉一个主成分后剩 105 组（1.7%），拿掉两个后剩 62 组（1.0%）。表面上的网络大约有 95% 在移除单一因子后不再成立。以成交金额中位数衡量的公司规模，和表面因果强度的相关，在原始收益上为 r = +0.254（p = 0.025），拿掉一个因子后为 r = -0.004（p = 0.972）。第一主成分解释标准化收益方差的 37.7%，且 78 个载荷同号。作者说明，这个结果描述的是先后网络有多少来自共同敞口，而 Granger 检验本身不能识别结构性因果。注意：本摘要依公开摘要改写，这里没有重做检验。本站定位：不是选股候选。在拿掉共同因子之前，不应把大型美股的领先落后图当成可交易信号。",
+        "ja": "Hero OzaghoによるSSRNワーキングペーパー（7822378、2026年12月）は、米国株のあいだで報告される先行・遅行構造のうち、どれだけが共通ファクターへの露出であり、一方の銘柄が他方の情報を持つわけではないのかを調べる。対象は米国大型株78銘柄の10年分の日次パネルで、2016年12月13日から2026年12月11日まで、2,513営業日。3ラグのGranger検定にBenjamini-Hochberg法で偽発見率をq = 0.05に制御すると、生のリターンでは方向付き6,006ペアのうち2,240ペア（37.3%）が有意になる。主成分を一つ除くと105ペア（1.7%）、二つ除くと62ペア（1.0%）が残る。見かけのネットワークの約95%は、単一因子を除くと残らない。売買代金の中央値で測った企業規模と見かけの因果の強さの相関は、生のリターンでr = +0.254（p = 0.025）、因子を一つ除くとr = -0.004（p = 0.972）。第1主成分は標準化リターン分散の37.7%を説明し、78のローディングはすべて同符号である。著者は、この結果は先行ネットワークのどれだけが共通露出に帰せられるかを示すものであり、Granger検定は構造的な因果を識別しないと述べる。注意：公開要旨に基づく言い換えで、検定は再推定していない。本サイトでは銘柄選択の候補にしない。共通因子を除く前に、米国大型株の先行・遅行図を売買信号とみなさない。"
+      },
+      "formulas": [
+        "Raw-return Granger screen: 2,240 of 6,006 ordered pairs (37.3%) significant at three lags with Benjamini-Hochberg q = 0.05",
+        "After removing one principal component: 105 pairs (1.7%); after removing two: 62 pairs (1.0%)",
+        "Size link: correlation of apparent causal strength with median dollar volume is r = +0.254 (p = 0.025) on raw returns and r = -0.004 (p = 0.972) after one factor is removed",
+        "First principal component explains 37.7% of standardized return variance, with all 78 loadings the same sign",
+        "Evaluation guard: do not treat a raw lead-lag network as a U.S. selection signal; Granger precedence is not structural causation (strategyCandidate=no, passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "大型美股之間看起來有先後領先關係，但多數可能只是一起跟著同一個大因子動",
+        "原始報酬上，6,006 組有方向的股票配對裡有 2,240 組（37.3%）通過 Granger 檢定",
+        "拿掉一個主成分後只剩 105 組（1.7%），表面上的網絡大約 95% 消失",
+        "原始報酬上，這種表面因果強度和公司規模有正相關，拿掉一個因子後相關幾乎變成零",
+        "本站想法：不要把原始的領先落後關係當成美股選股訊號；數學閘門未通過前也不改選股器"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "大型美股之間看起來有先後領先關係，但多數可能只是一起跟著同一個大因子動",
+          "原始報酬上，6,006 組有方向的股票配對裡有 2,240 組（37.3%）通過 Granger 檢定",
+          "拿掉一個主成分後只剩 105 組（1.7%），表面上的網絡大約 95% 消失",
+          "原始報酬上，這種表面因果強度和公司規模有正相關，拿掉一個因子後相關幾乎變成零",
+          "本站想法：不要把原始的領先落後關係當成美股選股訊號；數學閘門未通過前也不改選股器"
+        ],
+        "zh-Hans": [
+          "大型美股之间看起来有先后领先关系，但多数可能只是一起跟着同一个大因子动",
+          "原始收益上，6,006 组有方向的股票配对里有 2,240 组（37.3%）通过 Granger 检验",
+          "拿掉一个主成分后只剩 105 组（1.7%），表面上的网络大约 95% 消失",
+          "原始收益上，这种表面因果强度和公司规模有正相关，拿掉一个因子后相关几乎变成零",
+          "本站想法：不要把原始的领先落后关系当成美股选股信号；数学闸门未通过前也不改选股器"
+        ],
+        "en": [
+          "Large U.S. stocks can look as if one leads another, but most of that pattern may be a shared move with one common factor",
+          "On raw returns, 2,240 of 6,006 ordered pairs (37.3%) pass the Granger test",
+          "After one principal component is removed, 105 pairs (1.7%) remain, so about 95% of the apparent network disappears",
+          "On raw returns the apparent causal strength rises with company size; after one factor is removed that link is about zero",
+          "Site idea: do not use a raw lead-lag map as a U.S. stock-selection signal, and do not change the screener while the math gate is closed"
+        ],
+        "ja": [
+          "米国大型株のあいだに先行・遅行があるように見えても、その多くは一つの共通ファクターと一緒に動いているだけかもしれない",
+          "生のリターンでは、方向付き6,006ペアのうち2,240ペア（37.3%）がGranger検定を通る",
+          "主成分を一つ除くと105ペア（1.7%）だけが残り、見かけのネットワークの約95%が消える",
+          "生のリターンでは見かけの因果の強さが企業規模と正に相関するが、因子を一つ除くとその相関はほぼゼロになる",
+          "本サイト：生の先行・遅行マップを米国株の選別信号にせず、数学ゲート未通過のあいだ選別ルールは変えない"
+        ]
+      },
+      "strategyCandidate": "no",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. SSRN 7822378 (Hero Ozagho, Dec 2026) finds that on 78 large U.S. equities, 2016-12-13 to 2026-12-11, 2,240 of 6,006 ordered pairs (37.3%) are Granger-significant on raw returns, falling to 105 (1.7%) after one principal component is removed. strategyCandidate=no: a raw lead-lag network is mostly common-factor exposure, not a selection signal. Paraphrased from the public Crossref/SSRN abstract; formulas are our own conceptual sketch. No screener, picks, or paper-ledger change. Never status=adopted while passedGate=false.",
+      "sources": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7822378",
+        "https://doi.org/10.2139/ssrn.7822378"
+      ],
+      "tags": [
+        "us-equities",
+        "lead-lag",
+        "granger",
+        "common-factor",
         "evaluation-guard"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
