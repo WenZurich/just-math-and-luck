@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-28T00:09:47.998Z",
-  "scanAsOf": "2026-12-28T00:06:12Z",
-  "usCloseDate": "2026-12-24",
+  "asOf": "2026-12-29T00:06:20.333Z",
+  "scanAsOf": "2026-12-29T00:05:03Z",
+  "usCloseDate": "2026-12-28",
   "market": "US",
   "source": "Yahoo Finance quoteSummary calendarEvents (public)",
   "note": "Display-only next earnings date per US pick (US calendar day). null = Yahoo has no date; never guessed.",
@@ -11,9 +11,19 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "APP": {
-      "date": "2027-02-10",
+    "AVGO": {
+      "date": "2027-03-03",
+      "isEstimate": false,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "QLYS": {
+      "date": "2027-02-02",
       "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "ASML": {
+      "date": "2027-01-27",
+      "isEstimate": false,
       "source": "Yahoo quoteSummary calendarEvents"
     },
     "PANW": {
@@ -21,18 +31,8 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "COIN": {
-      "date": "2027-02-11",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "SMCI": {
-      "date": "2027-02-02",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "CRWD": {
-      "date": "2027-03-02",
+    "SNOW": {
+      "date": "2027-02-24",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
@@ -41,18 +41,18 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "NFLX": {
-      "date": "2027-01-21",
-      "isEstimate": false,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "META": {
-      "date": "2027-01-27",
+    "INTC": {
+      "date": "2027-01-28",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "QLYS": {
-      "date": "2027-02-02",
+    "CRWD": {
+      "date": "2027-03-02",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "OKTA": {
+      "date": "2027-03-03",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },

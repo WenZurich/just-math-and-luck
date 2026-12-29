@@ -1,25 +1,25 @@
 {
-  "asOf": "2026-12-28T00:25:38.234Z",
+  "asOf": "2026-12-29T00:16:24.153Z",
   "market": "TW",
   "note": "Official closes for the header 熱門 strip; used only when newer than latest.json twCloseDate.",
   "tw": {
     "name": "台灣加權 TAIEX",
-    "date": "2026-12-24",
-    "value": 38040.02,
-    "dayAbs": 768.89,
-    "dayPct": 2.06,
+    "date": "2026-12-28",
+    "value": 37870.34,
+    "dayAbs": -169.68,
+    "dayPct": -0.45,
     "source": "TWSE MI_INDEX",
     "sourceUrl": "https://www.twse.com.tw/zh/indices/taiex/mi-5min-indices.html",
-    "fetchedAt": "2026-12-28T00:25:38.234Z"
+    "fetchedAt": "2026-12-29T00:16:24.153Z"
   },
   "otc": {
     "name": "櫃買",
-    "date": "2026-12-24",
-    "value": 290.22,
-    "dayAbs": 0.28,
-    "dayPct": 0.1,
+    "date": "2026-12-28",
+    "value": 288.87,
+    "dayAbs": -1.35,
+    "dayPct": -0.47,
     "source": "TPEx OpenAPI tpex_index",
     "sourceUrl": "https://www.tpex.org.tw/zh-tw/mainboard/trading/info/daily-indices.html",
-    "fetchedAt": "2026-12-28T00:25:39.788Z"
+    "fetchedAt": "2026-12-29T00:16:26.413Z"
   }
 }

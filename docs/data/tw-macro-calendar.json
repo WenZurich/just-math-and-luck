@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-28T01:44:01.758Z",
+  "asOf": "2026-12-29T00:05:38.069Z",
   "market": "TW",
   "timezone": "Asia/Taipei",
   "timezoneLabel": "台北時間",
   "window": {
-    "from": "2026-12-28",
-    "to": "2027-02-01"
+    "from": "2026-12-29",
+    "to": "2027-02-02"
   },
   "source": {
     "name": "DGBAS / CBC / TWSE / MOEA",
