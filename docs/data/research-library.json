@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-28T09:20:00+08:00",
+    "updated": "2026-12-29T09:10:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -17227,6 +17227,177 @@
         "lead-lag",
         "granger",
         "common-factor",
+        "evaluation-guard"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-partial-membership-mutual-fund-peers-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Similar Returns, Similar Holdings? A Partial Membership Approach to Comparing Mutual Funds",
+      "titleLocalized": {
+        "zh-Hant": "報酬相似就代表持股相似嗎？以部分歸屬模型比較美國共同基金",
+        "en": "Similar Returns, Similar Holdings? A Partial Membership Approach to Comparing Mutual Funds",
+        "zh-Hans": "收益相似就代表持仓相似吗？以部分归属模型比较美国共同基金",
+        "ja": "リターンが似ていれば保有銘柄も似ているのか？部分帰属モデルによる米国投資信託の比較"
+      },
+      "authors": [
+        "Sonya Lakhani",
+        "Jared N. Lakhani"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "An arXiv working paper (2612.41277, December 2026) by Sonya Lakhani and Jared N. Lakhani tests whether monthly return histories can identify U.S. mutual funds with similar underlying holdings. Using 326 U.S. mutual fund portfolios across 34 fund families, they fit a partial membership (PM) model that extracts latent return profiles and assigns each fund membership weights across those profiles. Candidate peers are ranked by membership-weight overlap and evaluated against subsequently disclosed holdings. For fund families held out during profile estimation, PM correctly orders 68.4% to 71.4% of peer comparisons by size-and-industry holdings overlap, outperforming long-only Sharpe style weights (63.7% to 66.0%). PM also delivers the most accurate returns-based ordering at the individual-security level, and the peers it ranks least similar show the lowest subsequent holdings overlap. Adding PM similarity to five conventional returns-based similarity measures in a linear regression lowers root mean squared error for both overlap metrics across all three held-out quarters. Caveat: abstract-level paraphrase; the sample covers U.S. mutual funds rather than individual stocks or ETFs, and full estimation details are not re-estimated here. For this site: watch-level reference for U.S. fund/style peer comparison, not a direct single-stock screener rule.",
+      "summaryLocalized": {
+        "en": "An arXiv working paper (2612.41277, December 2026) by Sonya Lakhani and Jared N. Lakhani tests whether monthly return histories can identify U.S. mutual funds with similar underlying holdings. Using 326 U.S. mutual fund portfolios across 34 fund families, they fit a partial membership (PM) model that extracts latent return profiles and assigns each fund membership weights across those profiles. Candidate peers are ranked by membership-weight overlap and evaluated against subsequently disclosed holdings. For fund families held out during profile estimation, PM correctly orders 68.4% to 71.4% of peer comparisons by size-and-industry holdings overlap, outperforming long-only Sharpe style weights (63.7% to 66.0%). PM also delivers the most accurate returns-based ordering at the individual-security level, and the peers it ranks least similar show the lowest subsequent holdings overlap. Adding PM similarity to five conventional returns-based similarity measures in a linear regression lowers root mean squared error for both overlap metrics across all three held-out quarters. Caveat: abstract-level paraphrase; the sample covers U.S. mutual funds rather than individual stocks or ETFs, and full estimation details are not re-estimated here. For this site: watch-level reference for U.S. fund/style peer comparison, not a direct single-stock screener rule.",
+        "zh-Hant": "Sonya Lakhani 與 Jared N. Lakhani 的 arXiv 論文（2612.41277，2026 年 12 月）檢驗只看月報酬歷史，能不能找出底層持股相近的美國共同基金。作者以 34 家基金公司、326 檔美國共同基金投資組合為樣本，建立部分歸屬（Partial Membership, PM）模型，從月報酬估計潛在風格輪廓並計算每檔基金在各輪廓的歸屬權重，再依權重重疊度替同業排序，並以事後揭露的實際持股檢驗。在未參與估計的保留基金公司樣本上，PM 依規模與產業持股重疊度排序的正確率達 68.4% 至 71.4%，高於純多頭 Sharpe 風格權重的 63.7% 至 66.0%；在個股層級重疊度上同樣是最準確的報酬法，且被排在最不相似的同業事後重疊度最低。將 PM 相似度加入五種傳統報酬相似度指標的線性迴歸後，在三個保留季度都能降低兩種重疊指標的均方根誤差（RMSE）。提醒：此為摘要層級改寫，樣本為美國共同基金而非單一股票，且未重算模型細節。本站定位：列為觀察參考，可用於美股基金／風格同業比較，暫不作為個股選股規則。",
+        "zh-Hans": "Sonya Lakhani 与 Jared N. Lakhani 的 arXiv 论文（2612.41277，2026 年 12 月）检验仅凭月度收益历史，能否识别底层持仓相近的美国共同基金。作者以 34 家基金公司、326 只美国共同基金组合为样本，构建部分归属（Partial Membership, PM）模型，从月度收益估计潜在风格轮廓并计算每只基金在各轮廓上的归属权重，再按权重重叠度为同业排序，并以事后披露的实际持仓验证。在未参与估计的保留基金公司样本中，PM 按规模与行业持仓重叠度排序的准确率达 68.4% 至 71.4%，高于纯多头 Sharpe 风格权重的 63.7% 至 66.0%；在个股层级重叠度上同样是最准确的收益法，且被排在最不相似的同业事后重叠度最低。将 PM 相似度加入五种传统收益相似度指标的线性回归后，在三个保留季度均降低了两种重叠指标的均方根误差（RMSE）。提示：此为摘要层级改写，样本为美国共同基金而非单只股票，且未重算模型细节。本站定位：列为观察参考，可用于美股基金／风格同业比较，暂不作为个股选股规则。",
+        "ja": "Sonya LakhaniとJared N. LakhaniによるarXiv論文（2612.41277、2026年12月）は、月次リターン履歴だけから保有銘柄の近い米国投資信託を見分けられるかを検証する。34運用会社の米国投資信託326ポートフォリオを対象に、部分帰属（PM）モデルで潜在プロファイルを推定し、各ファンドの帰属ウェイトの重なりで類似ファンドを順位付けして、事後開示された保有銘柄と照合した。推定から除外した運用会社群では、規模・業種ベースの保有重なり順位の正答率が68.4〜71.4%となり、ロングオンリーのSharpeスタイル分析（63.7〜66.0%）を上回った。個別銘柄レベルでもリターン指標の中で最も精度が高く、最も非類似とされた組は事後の重なりが最小だった。従来の5つのリターン類似度指標にPM類似度を加えた線形回帰では、検証した3四半期すべてで両指標のRMSEが低下した。注意点：要旨レベルの要約であり、対象は米国投資信託で個別株ではない。本サイトでは米国ファンド・スタイル比較の観察候補とし、個別株スクリーナーには組み込まない。"
+      },
+      "formulas": [
+        "Partial Membership (PM) representation: estimate latent return profiles from monthly fund returns and map each fund i to membership weight vector w_i",
+        "Peer similarity ranking: sort candidate peers (i, j) by overlap(w_i, w_j) and evaluate out-of-family against subsequently disclosed holdings overlap",
+        "Held-out size-and-industry overlap ordering accuracy: PM 68.4%–71.4% vs long-only Sharpe style weights 63.7%–66.0% (326 U.S. funds, 34 families)",
+        "Incremental fit: linear regression adding PM similarity to five conventional returns-based similarity metrics lowers RMSE across all 3 held-out quarters for both size-industry and security-level overlap",
+        "Candidate scope: useful for U.S. fund/ETF style-peer comparison; not a single-stock alpha factor (strategyCandidate=watch; math gate passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "只看過去月報酬，用部分歸屬（PM）模型也能比傳統 Sharpe 風格分析更準確找出持股相近的美國共同基金",
+        "在未參與訓練的基金公司樣本上，PM 判斷規模與產業持股重疊的排序正確率達 68.4%～71.4%，高於 Sharpe 風格權重的 63.7%～66.0%",
+        "在個股層級重疊度上同樣領先其他報酬法，而且排在最不相似的同業事後持股重疊度也最低",
+        "把 PM 相似度加入五種傳統報酬指標後，三個保留季度的預測誤差（RMSE）全部下降",
+        "本站想法：列為美股基金／風格同業比較的觀察工具，不直接改動個股選股器（數學閘門未通過）"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "只看過去月報酬，用部分歸屬（PM）模型也能比傳統 Sharpe 風格分析更準確找出持股相近的美國共同基金",
+          "在未參與訓練的基金公司樣本上，PM 判斷規模與產業持股重疊的排序正確率達 68.4%～71.4%，高於 Sharpe 風格權重的 63.7%～66.0%",
+          "在個股層級重疊度上同樣領先其他報酬法，而且排在最不相似的同業事後持股重疊度也最低",
+          "把 PM 相似度加入五種傳統報酬指標後，三個保留季度的預測誤差（RMSE）全部下降",
+          "本站想法：列為美股基金／風格同業比較的觀察工具，不直接改動個股選股器（數學閘門未通過）"
+        ],
+        "zh-Hans": [
+          "只看过去月度收益，用部分归属（PM）模型也能比传统 Sharpe 风格分析更准确找出持仓相近的美国共同基金",
+          "在未参与训练的基金公司样本上，PM 判断规模与行业持仓重叠的排序准确率达 68.4%～71.4%，高于 Sharpe 风格权重的 63.7%～66.0%",
+          "在个股层级重叠度上同样领先其他收益法，而且排在最不相似的同业事后持仓重叠度也最低",
+          "把 PM 相似度加入五种传统收益指标后，三个保留季度的预测误差（RMSE）全部下降",
+          "本站想法：列为美股基金／风格同业比较的观察工具，不直接改动个股选股器（数学闸门未通过）"
+        ],
+        "en": [
+          "From monthly returns alone, a partial membership (PM) model identifies U.S. mutual funds with similar holdings better than long-only Sharpe style weights",
+          "On held-out fund families, PM orders 68.4%–71.4% of peer pairs correctly by size-and-industry overlap versus 63.7%–66.0% for Sharpe style weights",
+          "PM also leads returns-based methods at the individual-security overlap level, and its least-similar peers show the lowest subsequent overlap",
+          "Adding PM similarity to five conventional returns-based metrics lowers RMSE in all three held-out quarters",
+          "Site idea: keep as a watch-level reference for U.S. fund/style peer comparison; do not alter the single-stock screener while the math gate is closed"
+        ],
+        "ja": [
+          "月次リターンだけでも、部分帰属（PM）モデルは従来のSharpeスタイル分析より正確に保有銘柄の近い米国投資信託を見つけられる",
+          "検証用の運用会社群では、規模・業種の保有重なり順位の正答率が68.4〜71.4%で、Sharpeスタイル分析の63.7〜66.0%を上回った",
+          "個別銘柄レベルの重なりでもリターン指標の中で最高精度となり、最も非類似と判定された組は事後の重なりが最小だった",
+          "従来の5つのリターン類似度指標にPM類似度を加えると、検証した3四半期すべてでRMSEが低下した",
+          "本サイト：米国ファンド・スタイル比較の観察候補にとどめ、数学ゲート未通過のあいだ個別株スクリーナーは変更しない"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2612.41277 (Lakhani & Lakhani, Dec 2026) evaluates U.S. mutual-fund peer similarity from monthly returns (68.4%–71.4% held-out ordering accuracy vs 63.7%–66.0% Sharpe style); relevant as a future fund/ETF peer-comparison reference, not a live single-stock screener rule.",
+      "sources": [
+        "https://arxiv.org/abs/2612.41277",
+        "https://arxiv.org/pdf/2612.41277"
+      ],
+      "tags": [
+        "us-equities",
+        "mutual-funds",
+        "style-analysis",
+        "partial-membership",
+        "peer-comparison"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-tw-quantum-rl-sector-rotation-reward-gap-2025",
+      "market": "TW",
+      "type": "paper",
+      "title": "Quantum Reinforcement Learning Trading Agent for Sector Rotation in the Taiwan Stock Market",
+      "titleLocalized": {
+        "zh-Hant": "台股類股輪動的量子強化學習交易代理與獎勵落差檢驗",
+        "en": "Quantum Reinforcement Learning Trading Agent for Sector Rotation in the Taiwan Stock Market",
+        "zh-Hans": "台股板块轮动的量子强化学习交易代理与奖励落差检验",
+        "ja": "台湾株式市場のセクターローテーション向け量子強化学習エージェントと報酬ギャップの検証"
+      },
+      "authors": [
+        "Chi-Sheng Chen",
+        "Xinyu Zhang",
+        "Ya-Chuan Chen"
+      ],
+      "year": 2025,
+      "shelf": "market_analysis",
+      "summary": "An arXiv paper (2506.20930, June 2025) by Chi-Sheng Chen, Xinyu Zhang, and Ya-Chuan Chen benchmarks hybrid quantum-classical reinforcement learning for sector rotation in the Taiwan stock market. Using Proximal Policy Optimization (PPO) as the backbone and an automated feature pipeline built from capital-share financial indicators, the authors compare classical policy/value networks (LSTM, Transformer) against quantum-enhanced architectures (QNN, QRWKV, QASA). Empirical backtesting uncovers a sharp reward-performance gap: although quantum-enhanced agents consistently earn higher training rewards, they underperform classical models on actual investment metrics such as cumulative return and Sharpe ratio. The authors trace this divergence to a mismatch between proxy RL reward signals and true risk-adjusted investment objectives, where agents overfit short-term volatility—an effect amplified by the expressiveness and optimization instability of NISQ-era quantum circuits. They suggest reward shaping, stronger regularization, and validation-based early stopping. Caveat: abstract-level paraphrase; exact sample dates, sector universe, and transaction-cost assumptions are not re-verified here. For this site: not a Taiwan stock-selection candidate; instead, it serves as a Taiwan-market evaluation guard against optimizing proxy scores that diverge from realized risk-adjusted returns.",
+      "summaryLocalized": {
+        "en": "An arXiv paper (2506.20930, June 2025) by Chi-Sheng Chen, Xinyu Zhang, and Ya-Chuan Chen benchmarks hybrid quantum-classical reinforcement learning for sector rotation in the Taiwan stock market. Using Proximal Policy Optimization (PPO) as the backbone and an automated feature pipeline built from capital-share financial indicators, the authors compare classical policy/value networks (LSTM, Transformer) against quantum-enhanced architectures (QNN, QRWKV, QASA). Empirical backtesting uncovers a sharp reward-performance gap: although quantum-enhanced agents consistently earn higher training rewards, they underperform classical models on actual investment metrics such as cumulative return and Sharpe ratio. The authors trace this divergence to a mismatch between proxy RL reward signals and true risk-adjusted investment objectives, where agents overfit short-term volatility—an effect amplified by the expressiveness and optimization instability of NISQ-era quantum circuits. They suggest reward shaping, stronger regularization, and validation-based early stopping. Caveat: abstract-level paraphrase; exact sample dates, sector universe, and transaction-cost assumptions are not re-verified here. For this site: not a Taiwan stock-selection candidate; instead, it serves as a Taiwan-market evaluation guard against optimizing proxy scores that diverge from realized risk-adjusted returns.",
+        "zh-Hant": "Chi-Sheng Chen、Xinyu Zhang 與 Ya-Chuan Chen 的 arXiv 論文（2506.20930，2025 年 6 月）在台股類股輪動任務上比較混合量子—古典強化學習架構。系統以近端策略優化（PPO）為骨幹，從資金／股本比重資料自動抽取財務指標作為一致輸入，對比古典網路（LSTM、Transformer）與量子強化網路（QNN、QRWKV、QASA）。回測發現一個關鍵落差：量子強化模型在訓練階段穩定拿到更高的代理獎勵（training reward），但在真實投資指標（累積報酬率與夏普值）上卻輸給古典模型。作者指出，問題核心在於強化學習的代理獎勵訊號與真實風險調整報酬目標不一致，容易誘導模型過度擬合短期波動，加上 NISQ 時代量子電路的表達力與優化不穩定性放大了這種落差，並提出獎勵塑形、模型正則化與驗證集提早停止等改進方向。提醒：此為摘要層級改寫，完整樣本期間與交易成本假設未於本站重算。本站定位：不列為台股選股候選，而是作為模型驗證護欄——訓練分數漂亮不代表實戰風險調整報酬較佳。",
+        "zh-Hans": "Chi-Sheng Chen、Xinyu Zhang 与 Ya-Chuan Chen 的 arXiv 论文（2506.20930，2025 年 6 月）在台股板块轮动任务上比较混合量子—经典强化学习架构。系统以近端策略优化（PPO）为骨干，从股本／资金占比数据自动抽取财务指标作为一致输入，对比经典网络（LSTM、Transformer）与量子增强网络（QNN、QRWKV、QASA）。回测发现一个关键落差：量子增强模型在训练阶段稳定获得更高的代理奖励（training reward），但在真实投资指标（累计收益率与夏普比率）上却弱于经典模型。作者指出，核心问题在于强化学习的代理奖励信号与真实风险调整收益目标不一致，容易诱导模型过拟合短期波动，加上 NISQ 时代量子电路的表达力与优化不稳定性放大了该落差，并提出奖励塑形、模型正则化与基于验证集的早停等改进方向。提示：此为摘要层级改写，完整样本期间与交易成本假设未在本站重算。本站定位：不列为台股选股候选，而是作为模型验证护栏——训练分数好看并不代表实战风险调整收益更佳。",
+        "ja": "Chi-Sheng Chen、Xinyu Zhang、Ya-Chuan ChenによるarXiv論文（2506.20930、2025年6月）は、台湾株式市場のセクターローテーションを対象に、ハイブリッド量子・古典強化学習の比較実験を行う。PPOを基盤とし、資本シェア系データから自動抽出した財務指標を共通入力として、古典モデル（LSTM、Transformer）と量子強化モデル（QNN、QRWKV、QASA）を比較した。バックテストの結果、量子強化モデルは学習時の報酬が一貫して高い一方で、累積リターンやシャープレシオといった実際の投資指標では古典モデルを下回った。著者は代理報酬と真のリスク調整リターン目標の不一致による短期変動への過学習、およびNISQ制約下の量子回路の最適化不安定性を要因に挙げ、報酬設計・正則化・検証ベースの早期終了を提案している。注意点：要旨レベルの要約であり、詳細な期間や取引コストは未再検証。本サイトでは台湾株の選別候補とせず、代理スコア最適化への警戒ルールとして扱う。"
+      },
+      "formulas": [
+        "Backbone: PPO sector-rotation policy/value agent on Taiwan stock market with uniform capital-share-derived financial feature inputs",
+        "Model comparison: classical (LSTM, Transformer) vs quantum-enhanced (QNN, QRWKV, QASA) policy/value networks",
+        "Reward-performance gap check: training proxy reward(quantum) > training proxy reward(classical), yet realized cumulative return & Sharpe(quantum) < classical",
+        "Validation guard: require out-of-sample cumulative return and Sharpe improvement with regularization and validation-based early stopping before accepting any sector-rotation model",
+        "Evaluation guard: do not adopt complex RL/quantum sector-rotation signals in TW screener; proxy reward != realized risk-adjusted return (strategyCandidate=no; passedGate=false)"
+      ],
+      "plainTakeaways": [
+        "這篇台股類股輪動研究用 PPO 比較古典模型（LSTM、Transformer）與量子強化模型（QNN、QRWKV、QASA）",
+        "實證結果顯示，量子強化模型雖然在訓練時拿到更高的獎勵分數，但在真實的累積報酬與夏普值上反而輸給古典模型",
+        "核心教訓是「訓練用的代理獎勵」和「真正的風險調整後報酬」常不一致，模型容易過度擬合短期波動",
+        "作者建議以獎勵塑形、模型正則化與驗證集提早停止來避免模型只在訓練分數上表現漂亮",
+        "本站想法：不把複雜量子／強化學習輪動納入台股選股，只當作驗證護欄；數學閘門未通過前不改選股器"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "這篇台股類股輪動研究用 PPO 比較古典模型（LSTM、Transformer）與量子強化模型（QNN、QRWKV、QASA）",
+          "實證結果顯示，量子強化模型雖然在訓練時拿到更高的獎勵分數，但在真實的累積報酬與夏普值上反而輸給古典模型",
+          "核心教訓是「訓練用的代理獎勵」和「真正的風險調整後報酬」常不一致，模型容易過度擬合短期波動",
+          "作者建議以獎勵塑形、模型正則化與驗證集提早停止來避免模型只在訓練分數上表現漂亮",
+          "本站想法：不把複雜量子／強化學習輪動納入台股選股，只當作驗證護欄；數學閘門未通過前不改選股器"
+        ],
+        "zh-Hans": [
+          "这篇台股板块轮动研究用 PPO 比较经典模型（LSTM、Transformer）与量子增强模型（QNN、QRWKV、QASA）",
+          "实证结果显示，量子增强模型虽然在训练时拿到更高的奖励分数，但在真实的累计收益与夏普比率上反而输给经典模型",
+          "核心教训是“训练用的代理奖励”和“真正的风险调整后收益”常不一致，模型容易过拟合短期波动",
+          "作者建议以奖励塑形、模型正则化与验证集早停来避免模型只在训练分数上表现漂亮",
+          "本站想法：不把复杂量子／强化学习轮动纳入台股选股，只当作验证护栏；数学闸门未通过前不改选股器"
+        ],
+        "en": [
+          "This Taiwan stock-market sector-rotation study compares classical PPO agents (LSTM, Transformer) with quantum-enhanced ones (QNN, QRWKV, QASA)",
+          "Quantum-enhanced models consistently score higher training rewards, yet underperform classical models on realized cumulative return and Sharpe ratio",
+          "The core lesson is a reward-performance gap: proxy training rewards can incentivize overfitting short-term volatility instead of risk-adjusted returns",
+          "The authors recommend reward shaping, model regularization, and validation-based early stopping to curb proxy overfitting",
+          "Site idea: do not adopt RL/quantum sector rotation for Taiwan stock selection; keep it as a validation guard while the math gate remains closed"
+        ],
+        "ja": [
+          "台湾株式市場のセクターローテーション研究で、PPO上の古典モデル（LSTM、Transformer）と量子強化モデル（QNN、QRWKV、QASA）を比較した",
+          "量子強化モデルは学習報酬では一貫して優れるものの、実際の累積リターンとシャープレシオでは古典モデルを下回った",
+          "最大の教訓は、学習用の代理報酬と真のリスク調整リターンの不一致により、短期変動への過学習が起きやすいことにある",
+          "著者は報酬設計・正則化・検証ベースの早期終了による過学習抑制を提案している",
+          "本サイト：複雑な量子・強化学習ローテーションは台湾株選別に採用せず、検証ガードとして記録する（数学ゲート未通過）"
+        ]
+      },
+      "strategyCandidate": "no",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted because the math gate is not passed. arXiv 2506.20930 (Chen, Zhang, Chen, Jun 2025) shows on Taiwan sector rotation that higher RL training rewards (quantum-enhanced PPO) can underperform classical models on realized cumulative return and Sharpe ratio; recorded as a TW evaluation guard, no screener change.",
+      "sources": [
+        "https://arxiv.org/abs/2506.20930",
+        "https://arxiv.org/pdf/2506.20930"
+      ],
+      "tags": [
+        "tw-equities",
+        "sector-rotation",
+        "reinforcement-learning",
+        "reward-gap",
         "evaluation-guard"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
