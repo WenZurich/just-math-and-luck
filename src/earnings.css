@@ -198,3 +198,25 @@
 
 /* 2026-12-06: EPS estimate tile — the "上季實際" reference line is secondary, not accent */
 .er-sub.er-sub-muted { color: var(--text-muted); font-family: var(--font); font-weight: 600; font-size: 0.74rem; }
+
+/* 2026-12-29: a lone date/EPS tile gets its own full row on phones; ratio tiles wrap
+   instead of squeezing long percentages and labels into neighboring tiles. */
+@media (max-width: 640px) {
+  .er-metrics > .er-metric-wide:first-child:not(:has(+ .er-metric-wide)) {
+    flex: 1 1 100%;
+  }
+  .er-metric:not(.er-metric-wide) {
+    flex-grow: 1;
+    min-width: max-content;
+  }
+  .er-metric:not(.er-metric-wide) .m-l,
+  .er-metric:not(.er-metric-wide) .m-v {
+    white-space: nowrap;
+  }
+}
+
+/* Desktop: wider cards keep dates and EPS figures on one line. */
+@media (min-width: 901px) {
+  .er-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+}
+.er-metric .m-v { font-variant-numeric: tabular-nums; }

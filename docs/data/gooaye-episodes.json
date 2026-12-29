@@ -1,6 +1,6 @@
 {
   "id": "gooaye-episodes",
-  "asOf": "2026-12-26T09:50:14+08:00",
+  "asOf": "2026-12-29T09:36:44+08:00",
   "timezone": "Asia/Taipei",
   "status": "candidate",
   "mathGate": "closed",
@@ -26,15 +26,32 @@
     }
   ],
   "counts": {
-    "total": 725,
-    "withKeyPoints": 724,
-    "notesTeaser": 603,
+    "total": 726,
+    "withKeyPoints": 725,
+    "notesTeaser": 604,
     "notesTitleOnly": 1,
     "notesEmpty": 1,
     "listened": 66,
-    "rssOnly": 659
+    "rssOnly": 660
   },
   "episodes": [
+    {
+      "id": "75cd35b2-8a0b-4079-976e-62282d0c8336",
+      "ep": 726,
+      "title": "EP726 | 🎄",
+      "subtitle": "🎄",
+      "pubDate": "Sat, 26 Dec 2026 08:00:00 GMT",
+      "pubDateIso": "2026-12-26T08:00:00.000Z",
+      "pubDateTw": "2026-12-26",
+      "durationSec": 2998,
+      "link": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/75cd35b2-8a0b-4079-976e-62282d0c8336",
+      "appleShowUrl": "https://podcasts.apple.com/tw/podcast/gooaye-%E8%82%A1%E7%99%8C/id1500839292",
+      "keyPoints": [
+        "were so back"
+      ],
+      "notesQuality": "teaser",
+      "source": "soundon-rss"
+    },
     {
       "id": "819a663c-e784-4af7-9bcb-0f4d80cc5a6b",
       "ep": 725,

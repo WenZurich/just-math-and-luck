@@ -314,7 +314,13 @@ function buildEvents(quote, seed) {
     detail: `下方持股權重來自美國證管會（SEC）最新公開的 SOXL N-PORT 持股申報（統計到 ${seed?.holdings_asof || "—"}${seed?.holdings_source?.filing_date ? `，${seed.holdings_source.filing_date} 公告` : ""}）。現金與指數交換常佔淨資產大宗；日權重會變動，勿當成今日即時持股。`,
     sources: [seed?.holdings_source?.url || NPORT_URL],
   });
-  const skHynixNews = (seed?.news || []).find((n) => /SK Hynix|SK Hanik|海力士/i.test(n.title + (n.summary || "")));
+  // Media reports older than 30 days are historical; do not present them as current events.
+  const eventNow = Date.now();
+  const recentEventNews = (seed?.news || []).filter((n) => {
+    const published = Date.parse(n.published || "");
+    return Number.isFinite(published) && eventNow - published <= 30 * 86400000;
+  });
+  const skHynixNews = recentEventNews.find((n) => /SK Hynix|SK Hanik|海力士/i.test(n.title + (n.summary || "")));
   if (skHynixNews) {
     events.push({
       type: "rebalance",
@@ -324,7 +330,7 @@ function buildEvents(quote, seed) {
       sources: [skHynixNews.url],
     });
   }
-  const divNews = (seed?.news || []).find((n) => /dividend|配息|分配/i.test(n.title + (n.summary || "")));
+  const divNews = recentEventNews.find((n) => /dividend|配息|分配/i.test(n.title + (n.summary || "")));
   if (divNews) {
     events.push({
       type: "dividend",

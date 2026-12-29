@@ -45,24 +45,6 @@
       "sources": [
         "https://www.direxion.com/holdings/SOXL.csv"
       ]
-    },
-    {
-      "type": "rebalance",
-      "severity": "info",
-      "title": "媒體：SK Hynix ADR  reportedly 納入 SOXL",
-      "detail": "Edaily reports that SK Hynix ADRs were added to SOXL, with a reported 2.06% fund weight as of September 21, alongside broader ETF rebalancing activity.",
-      "sources": [
-        "https://en.edaily.co.kr/news/eda202609225437/"
-      ]
-    },
-    {
-      "type": "dividend",
-      "severity": "info",
-      "title": "配息公告（媒體）",
-      "detail": "DividendInvestor reports a $0.0929 per-share distribution declared September 21, with a September 29 payment date for holders of record September 22.",
-      "sources": [
-        "https://www.dividendinvestor.com/dividend-news/20260921/daily-semiconductor-bull-3x-shs-direxion-shares-exchange-traded-fund-trust-nyse-soxl-declared-a-dividend-of-$0.0929-per-share/"
-      ]
     }
   ],
   "news": [
