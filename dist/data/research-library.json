@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-29T09:10:00+08:00",
+    "updated": "2026-12-30T09:10:41+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -17399,6 +17399,178 @@
         "reinforcement-learning",
         "reward-gap",
         "evaluation-guard"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-nber-prestakes-investor-expectations-2025",
+      "market": "US",
+      "type": "paper",
+      "title": "The Prestakes of Stock Market Investing",
+      "titleLocalized": {
+        "zh-Hant": "投資美股時可預見的預測錯誤",
+        "en": "The Prestakes of Stock Market Investing",
+        "zh-Hans": "投资美股时可预见的预测错误",
+        "ja": "米国株投資における予測可能な見込み違い"
+      },
+      "authors": [
+        "Francesco Bianchi",
+        "Do Q. Lee",
+        "Sydney C. Ludvigson",
+        "Sai Ma"
+      ],
+      "year": 2025,
+      "shelf": "psych_randomness",
+      "summary": "NBER Working Paper 34420 (October 2025; Francesco Bianchi, Do Q. Lee, Sydney C. Ludvigson, and Sai Ma) uses an adaptive forecasting model that follows company fundamentals, credit risk, and market sentiment to detect repeated errors in investors' expectations. According to NBER's digest, the model was trained on 1970–2005 data and evaluated on real-time forecasts for 2005–2023 using only information available at the time. Its corporate earnings-growth forecasts were 63% more accurate than those of the median I/B/E/S analyst, and its one-year stock-return forecasts were 26%–35% more predictive than surveys of individuals, CFOs, and professional forecasters. Survey forecasts tended to extrapolate recent trends during the global financial crisis, while the model responded to earlier warnings such as credit risk and Federal Reserve policy changes. A long-only strategy holding the CRSP value-weighted index when forecast excess returns were positive, and Treasury bills otherwise, earned 4.6 percentage points a year more than a CAPM-based portfolio; gains were concentrated in turbulent periods. Caveats: this concerns US market-level allocation, and the digest does not establish performance net of transaction costs. For this site: watch-only US defensive allocation candidate.",
+      "summaryLocalized": {
+        "en": "NBER Working Paper 34420 (October 2025; Francesco Bianchi, Do Q. Lee, Sydney C. Ludvigson, and Sai Ma) uses an adaptive forecasting model that follows company fundamentals, credit risk, and market sentiment to detect repeated errors in investors' expectations. According to NBER's digest, the model was trained on 1970–2005 data and evaluated on real-time forecasts for 2005–2023 using only information available at the time. Its corporate earnings-growth forecasts were 63% more accurate than those of the median I/B/E/S analyst, and its one-year stock-return forecasts were 26%–35% more predictive than surveys of individuals, CFOs, and professional forecasters. Survey forecasts tended to extrapolate recent trends during the global financial crisis, while the model responded to earlier warnings such as credit risk and Federal Reserve policy changes. A long-only strategy holding the CRSP value-weighted index when forecast excess returns were positive, and Treasury bills otherwise, earned 4.6 percentage points a year more than a CAPM-based portfolio; gains were concentrated in turbulent periods. Caveats: this concerns US market-level allocation, and the digest does not establish performance net of transaction costs. For this site: watch-only US defensive allocation candidate.",
+        "zh-Hant": "NBER 第 34420 號工作論文（2025 年 10 月）研究投資人預測美股與公司獲利時，會反覆犯哪些錯。作者用會隨新資料調整的模型追蹤基本面、企業借貸風險與市場情緒；依 NBER 的研究摘要介紹，模型以 1970 至 2005 年資料訓練，再只用當時已公開的資訊預測 2005 至 2023 年。它預測公司獲利成長的準確度比分析師中位數高 63%，預測未來一年股票報酬的能力比個人投資人、財務長與專業預測者的調查高 26% 至 35%。金融危機期間，受訪者多半延續近期趨勢，模型則較早注意到信用風險與聯準會政策變化。若模型預期股票表現優於短期國庫券就持有美股市值加權指數，否則改持短期國庫券，年報酬比依資本資產定價模型建立的組合高 4.6 個百分點，優勢集中在市場動盪期。限制：這是美股大盤配置研究，NBER 介紹未說明扣除交易成本後的結果，本站僅列為觀察。",
+        "zh-Hans": "NBER 第 34420 号工作论文（2025 年 10 月）研究投资者预测美股和公司盈利时会反复犯哪些错。作者用随新数据调整的模型跟踪基本面、企业借贷风险和市场情绪；据 NBER 的研究介绍，模型使用 1970 至 2005 年数据训练，再仅用当时已公开的信息预测 2005 至 2023 年。它预测公司盈利增长的准确度比分析师中位数高 63%，预测未来一年股票收益的能力比个人投资者、首席财务官和专业预测者的调查高 26% 至 35%。金融危机期间，受访者多半延续近期趋势，模型则更早注意到信用风险和美联储政策变化。若模型预期股票表现优于短期国债，就持有美股市值加权指数，否则改持短期国债，年收益比基于资本资产定价模型的组合高 4.6 个百分点，优势集中在市场动荡期。限制：这是美股大盘配置研究，NBER 介绍未说明扣除交易成本后的结果，本站仅列为观察。",
+        "ja": "NBERワーキングペーパー34420（2025年10月）は、投資家が米国株や企業利益を予測する際に繰り返す誤りを研究した。著者のモデルは企業の基礎的な業績、信用リスク、市場心理を見て、新しいデータに適応する。NBERの解説によると、1970～2005年のデータで学習し、2005～2023年について当時入手できた情報だけで予測した。企業利益の成長予測はアナリスト中央値より63%正確で、1年先の株価リターンの予測力は個人投資家、CFO、専門予測者への調査より26～35%高かった。金融危機時、回答者は直近の傾向を延長しがちだったが、モデルは信用リスクやFRBの政策変化に早く反応した。株式の予想リターンが短期国債を上回るとモデルが判断したときはCRSP時価総額加重指数を持ち、それ以外は短期国債を持つ戦略は、CAPMに基づくポートフォリオを年4.6ポイント上回り、優位性は市場の混乱期に集中した。米国市場全体の資産配分に関する研究であり、解説には取引費用控除後の結果がないため、当サイトでは観察対象とする。"
+      },
+      "formulas": [
+        "US data rule: at each forecast date, use only macroeconomic, financial, credit-risk, Federal Reserve policy, and sentiment data already available",
+        "Research split: train on 1970–2005; evaluate real-time forecasts over 2005–2023",
+        "Deviation rule: allow the model forecast to differ from the paired survey forecast only if immediately preceding validation shows improved predictive accuracy",
+        "Forecast gap = model forecast − survey forecast; track this gap as a measure of systematic errors in investor expectations",
+        "US long-only allocation: if forecast market return > Treasury bill return, hold the CRSP value-weighted index; otherwise hold Treasury bills",
+        "Watch only: validate US allocation after transaction costs out of sample; no screener change while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "市場很平靜或最近一直上漲時，大家容易以為接下來也一樣好；金融危機期間，投資人的預測就常延續近期趨勢",
+        "除了公司獲利，也要留意企業借錢是否變難、債券市場與聯準會政策是否出現變化",
+        "模型只用預測當時已經公開的資料，回測時也不能偷看後來才公布的消息",
+        "論文測試的做法：預期美股大盤表現比短期國庫券好時持有股票指數，其他時候持有短期國庫券",
+        "這是美股大盤配置的觀察項目，優勢主要出現在動盪期；本站尚未改動選股器"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "市場很平靜或最近一直上漲時，大家容易以為接下來也一樣好；金融危機期間，投資人的預測就常延續近期趨勢",
+          "除了公司獲利，也要留意企業借錢是否變難、債券市場與聯準會政策是否出現變化",
+          "模型只用預測當時已經公開的資料，回測時也不能偷看後來才公布的消息",
+          "論文測試的做法：預期美股大盤表現比短期國庫券好時持有股票指數，其他時候持有短期國庫券",
+          "這是美股大盤配置的觀察項目，優勢主要出現在動盪期；本站尚未改動選股器"
+        ],
+        "zh-Hans": [
+          "市场平静或最近持续上涨时，人们容易以为接下来也会一样好；金融危机期间，投资者的预测就常延续近期趋势",
+          "除了公司盈利，也要留意企业借钱是否变难、债券市场和美联储政策是否出现变化",
+          "模型只用预测当时已经公开的数据，回测时也不能使用后来才公布的消息",
+          "论文测试的做法：预期美股大盘表现优于短期国债时持有股票指数，其他时候持有短期国债",
+          "这是美股大盘配置的观察项目，优势主要出现在动荡期；本站尚未改动选股器"
+        ],
+        "en": [
+          "During the financial crisis, investors often assumed recent trends would continue",
+          "Alongside company earnings, watch whether borrowing is becoming harder and how bonds and Federal Reserve policy are changing",
+          "The model used only information available at each forecast date; backtests must avoid later information too",
+          "Tested rule: hold the US stock index when the model expects it to beat short-term Treasury bills; otherwise hold Treasury bills",
+          "Watch-only US market allocation idea; most gains occurred in turbulent periods, and the site's screener is unchanged"
+        ],
+        "ja": [
+          "金融危機の際、投資家は直近の傾向が続くと考えることが多かった",
+          "企業利益に加えて、企業の資金調達が難しくなっていないか、債券市場やFRBの政策に変化がないかを確認する",
+          "モデルは予測時点で公開されていた情報だけを使用した。過去の検証でも後から出た情報は使わない",
+          "検証されたルール：米国株指数が短期国債を上回ると予測したら指数を保有し、それ以外は短期国債を保有する",
+          "米国市場全体の配分に関する観察項目。優位性は主に混乱期に見られ、当サイトの銘柄選別は変更していない"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted. NBER w34420 (2025) concerns US market-level defensive allocation based on adaptive forecasts; requires independent point-in-time, after-cost validation. No screener change.",
+      "sources": [
+        "https://www.nber.org/papers/w34420",
+        "https://www.nber.org/digest/202602/are-there-predictable-errors-investor-expectations"
+      ],
+      "tags": [
+        "us-equities",
+        "investor-expectations",
+        "earnings-forecasts",
+        "credit-risk",
+        "defensive-allocation"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-tw-earnings-quality-regimes-value-growth-2026",
+      "market": "TW",
+      "type": "paper",
+      "title": "盈餘品質對股票報酬之影響：以臺灣股市為例",
+      "titleLocalized": {
+        "zh-Hant": "盈餘品質對股票報酬之影響：以臺灣股市為例",
+        "en": "The Impact of Earning Quality on Stock Price Returns: Study of Taiwan Stock Market",
+        "zh-Hans": "盈余质量对股票收益的影响：以台湾股市为例",
+        "ja": "利益の質が株式リターンに与える影響：台湾株式市場の研究"
+      },
+      "authors": [
+        "鄭韋智 (Wei Chih Cheng)"
+      ],
+      "year": 2026,
+      "shelf": "financials",
+      "summary": "Wei Chih Cheng's 2026 degree thesis at National Chengchi University examines whether earnings quality predicts subsequent stock returns for 697 Taiwan-listed firms, excluding financial companies, from 2014 Q1 to 2025 Q3. The study separates low- and high-volatility market periods and value and growth companies, and measures earnings quality through accrual quality, earnings persistence, and earnings smoothness. Across the full sample, earnings quality did not significantly predict next-period returns. It had a significant negative relationship for value stocks and no significant relationship for growth stocks, contrary to the author's expectation. In historical backtests, strategies that included market-cycle information delivered higher cumulative returns and Sharpe ratios than baseline strategies that ignored it, especially in high-volatility markets. Caveat: this is a university degree thesis; the public abstract reports no numerical backtest returns or transaction-cost assumptions. For this site: watch-only Taiwan research candidate; do not reduce a live fundamental-quality score on the basis of this single study.",
+      "summaryLocalized": {
+        "en": "Wei Chih Cheng's 2026 degree thesis at National Chengchi University examines whether earnings quality predicts subsequent stock returns for 697 Taiwan-listed firms, excluding financial companies, from 2014 Q1 to 2025 Q3. The study separates low- and high-volatility market periods and value and growth companies, and measures earnings quality through accrual quality, earnings persistence, and earnings smoothness. Across the full sample, earnings quality did not significantly predict next-period returns. It had a significant negative relationship for value stocks and no significant relationship for growth stocks, contrary to the author's expectation. In historical backtests, strategies that included market-cycle information delivered higher cumulative returns and Sharpe ratios than baseline strategies that ignored it, especially in high-volatility markets. Caveat: this is a university degree thesis; the public abstract reports no numerical backtest returns or transaction-cost assumptions. For this site: watch-only Taiwan research candidate; do not reduce a live fundamental-quality score on the basis of this single study.",
+        "zh-Hant": "鄭韋智 2026 年的政治大學學位論文研究獲利品質能否預測台股後續報酬，樣本為 2014 年第一季至 2025 年第三季、排除金融業的 697 家台灣上市公司。作者把市場分成高低波動兩種時期，公司分成價值股與成長股，並從帳面獲利與實際現金流的關係、獲利能否持續、獲利是否平穩三方面衡量獲利品質。整體來看，獲利品質對下一期股票報酬沒有統計上顯著的預測力；在價值股中反而呈現顯著負向關係，在成長股中則不顯著，與原本假設不同。歷史回測中，加入市場週期資訊的策略，累積報酬與考慮風險後的報酬表現都優於忽略市場週期的基準策略，高波動時期尤其明顯。限制：這是一篇大學學位論文，公開摘要沒有列出具體回測報酬或交易成本假設。本站僅列為台股觀察項目，不會因單一研究就降低現有的基本面評分。",
+        "zh-Hans": "郑韦智 2026 年的政治大学学位论文研究盈利质量能否预测台湾股票后续收益，样本为 2014 年第一季度至 2025 年第三季度、排除金融业的 697 家台湾上市公司。作者把市场分为高低波动两种时期，公司分为价值股和成长股，并从应计质量、盈利持续性和盈利平滑性三方面衡量盈利质量。整体来看，盈利质量对下一期股票收益没有统计上显著的预测力；在价值股中反而呈显著负向关系，在成长股中则不显著，与原假设不同。历史回测中，加入市场周期信息的策略，累积收益和夏普比率都优于忽略市场周期的基准策略，高波动时期尤其明显。限制：这是一篇大学学位论文，公开摘要没有列出具体回测收益或交易成本假设。本站仅列为台湾股票观察项目，不会因单一研究就降低现有的基本面评分。",
+        "ja": "鄭韋智による2026年の国立政治大学の学位論文は、利益の質が台湾株のその後のリターンを予測できるかを調べた。対象は2014年第1四半期から2025年第3四半期までの台湾上場企業697社で、金融業を除く。市場を低変動と高変動に分け、企業を割安株と成長株に分けて、発生項目の質、利益の持続性、利益の平滑性で利益の質を測った。全体では次期リターンとの有意な予測関係はなく、割安株では有意な負の関係、成長株では有意な関係が見られず、当初の仮説と異なった。過去の検証では、市場サイクルの情報を加えた戦略は加えなかった戦略より累積リターンとシャープレシオが高く、特に高変動期に優位性が目立った。大学の学位論文であり、公開要旨には具体的なリターンや取引費用の前提が記載されていない。当サイトでは台湾株の観察項目とし、この研究だけで既存の企業業績の評価は下げない。"
+      },
+      "formulas": [
+        "TW research universe: Taiwan-listed companies excluding financial firms; study sample = 697 firms, 2014 Q1–2025 Q3",
+        "Classify each company as value or growth and its market cycle as low or high volatility, using a regime-switching model",
+        "Measure earnings quality in three parts: accrual quality, earnings persistence, and earnings smoothness",
+        "Evaluate each of the four company-type and market-cycle groups separately against next-period stock returns",
+        "Compare cumulative return and Sharpe ratio of a market-cycle-aware strategy with a baseline that ignores market cycles",
+        "Proposed site safeguards: use only financial reports already published at the decision date and include Taiwan trading costs; watch only, no change to live fundamental scores while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "研究涵蓋 2014 年第一季到 2025 年第三季的 697 家台灣上市公司，不含金融業",
+        "獲利品質看三件事：帳面獲利是否合理反映現金流、獲利能否持續、各期獲利是否平穩",
+        "不能假設獲利品質越高，下一季股價就一定漲得越多；研究整體沒有找到顯著的預測關係",
+        "價值股中，獲利品質與後續報酬呈反向關係；成長股中則沒有顯著關係",
+        "回測時將股價平穩與劇烈波動的時期分開檢驗，加入市場週期的策略表現較好；基本面仍優先，本站只列觀察"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "研究涵蓋 2014 年第一季到 2025 年第三季的 697 家台灣上市公司，不含金融業",
+          "獲利品質看三件事：帳面獲利是否合理反映現金流、獲利能否持續、各期獲利是否平穩",
+          "不能假設獲利品質越高，下一季股價就一定漲得越多；研究整體沒有找到顯著的預測關係",
+          "價值股中，獲利品質與後續報酬呈反向關係；成長股中則沒有顯著關係",
+          "回測時將股價平穩與劇烈波動的時期分開檢驗，加入市場週期的策略表現較好；基本面仍優先，本站只列觀察"
+        ],
+        "zh-Hans": [
+          "研究涵盖 2014 年第一季度到 2025 年第三季度的 697 家台湾上市公司，不含金融业",
+          "盈利质量看三件事：账面盈利是否合理反映现金流、盈利能否持续、各期盈利是否平稳",
+          "不能假设盈利质量越高，下一季度股价就一定涨得越多；研究整体没有发现显著的预测关系",
+          "价值股中，盈利质量与后续收益呈反向关系；成长股中则没有显著关系",
+          "回测时分开检验股价平稳与剧烈波动的时期，加入市场周期的策略表现较好；基本面仍优先，本站只列观察"
+        ],
+        "en": [
+          "The study covers 697 Taiwan-listed companies, excluding financial firms, from 2014 Q1 through 2025 Q3",
+          "Earnings quality was assessed by accrual quality, how persistently earnings continued, and how smooth earnings were",
+          "Higher earnings quality did not necessarily mean higher next-period returns; the full sample showed no significant predictive relationship",
+          "Among value stocks the relationship was negative; among growth stocks it was not significant",
+          "Backtests that accounted for calm and volatile market periods performed better; fundamentals remain the priority, and this item is watch-only"
+        ],
+        "ja": [
+          "2014年第1四半期から2025年第3四半期まで、金融業を除く台湾上場企業697社を分析した",
+          "利益の質は、会計上の利益とキャッシュフローの関係、利益の持続性、利益の平滑性で評価した",
+          "利益の質が高いほど次の期間の株価が上がるとは限らず、全体では有意な予測関係は見られなかった",
+          "割安株では利益の質と後のリターンが逆の関係となり、成長株では有意な関係がなかった",
+          "相場が穏やかな時期と大きく動く時期を考慮した過去の検証は成績が良かった。当サイトは企業の業績を優先し、本件は観察のみとする"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted. NCCU 2026 degree thesis on 697 Taiwan-listed nonfinancial firms finds earnings-quality relationships differ between value and growth stocks; requires independent point-in-time, after-cost validation. No screener change.",
+      "sources": [
+        "https://ah.lib.nccu.edu.tw/item?item_id=183924"
+      ],
+      "tags": [
+        "tw-equities",
+        "earnings-quality",
+        "value-growth",
+        "market-regimes",
+        "financials"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
