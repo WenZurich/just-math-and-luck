@@ -1,0 +1,95 @@
+{
+  "sessionSource": {
+    "TW": "加權指數收盤先比 Yahoo ^TWII；Yahoo 該日 close 為空時改用證交所 MI_5MINS_HIST 官方收盤"
+  },
+  "scanAsOf": "2026-12-30T00:05:49Z",
+  "date": "2026-12-30",
+  "sessions": {
+    "US": "2026-12-29",
+    "TW": "2026-12-29"
+  },
+  "note": "只補持有中、但當天掃描沒有的股票；掃描有報價的一律用掃描價。抓不到就列在 missing，當天不對該檔做買賣。",
+  "quotes": [
+    {
+      "ticker": "SMCI",
+      "name": "Super Micro",
+      "market": "US",
+      "session": "2026-12-29",
+      "price": 26.34,
+      "dayPct": -1.46,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "HOOD",
+      "name": "Robinhood",
+      "market": "US",
+      "session": "2026-12-29",
+      "price": 72.07,
+      "dayPct": -2.38,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "ISRG",
+      "name": "Intuitive Surgical",
+      "market": "US",
+      "session": "2026-12-29",
+      "price": 432.49,
+      "dayPct": -0.9,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "market": "US",
+      "session": "2026-12-29",
+      "price": 140.11,
+      "dayPct": -1.23,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "ASML",
+      "name": "ASML",
+      "market": "US",
+      "session": "2026-12-29",
+      "price": 1375.28,
+      "dayPct": -1.91,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "INTC",
+      "name": "Intel",
+      "market": "US",
+      "session": "2026-12-29",
+      "price": 57.5,
+      "dayPct": -1.61,
+      "aboveSma20": true,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "2881.TW",
+      "name": "富邦金",
+      "market": "TW",
+      "session": "2026-12-29",
+      "price": 126.5,
+      "dayPct": 3.27,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    },
+    {
+      "ticker": "2891.TW",
+      "name": "中信金",
+      "market": "TW",
+      "session": "2026-12-29",
+      "price": 57.4,
+      "dayPct": 3.05,
+      "aboveSma20": false,
+      "source": "Yahoo Finance 日線收盤（一般交易時段）"
+    }
+  ],
+  "missing": []
+}

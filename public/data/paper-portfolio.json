@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-29T00:05:03Z",
-  "lastProcessedAsOf": "2026-12-29T00:05:03Z",
+  "asOf": "2026-12-30T00:05:49Z",
+  "lastProcessedAsOf": "2026-12-30T00:05:49Z",
   "startDate": "2026-09-15",
   "disclaimer": "累積模擬帳戶（自 2026-09-15 起）。成交價＝當日 latest 標的價，下單即成交；不會每日歸零。非真實券商委託。兩本帳分開計價。",
   "rules": {
@@ -33,9 +33,9 @@
       "market": "TW",
       "currency": "TWD",
       "startCash": 3000000,
-      "cash": 2220700,
-      "equity": 2789000,
-      "positionsValue": 568300,
+      "cash": 2030700,
+      "equity": 2805800,
+      "positionsValue": 775100,
       "realizedPnl": -213500,
       "positions": [
         {
@@ -43,12 +43,12 @@
           "name": "富邦金",
           "qty": 1000,
           "avgCost": 122.5,
-          "mark": 122.5,
+          "mark": 126.5,
           "currency": "TWD",
           "openedOn": "2026-12-17",
           "lastAddDate": "2026-12-17",
           "limitUpStyle": false,
-          "dayPct": -1.61,
+          "dayPct": 3.27,
           "aboveSma20": false
         },
         {
@@ -56,27 +56,38 @@
           "name": "鴻海",
           "qty": 1000,
           "avgCost": 222.5,
-          "mark": 223,
+          "mark": 229,
           "currency": "TWD",
           "openedOn": "2026-12-21",
           "lastAddDate": "2026-12-21",
           "limitUpStyle": false,
-          "dayPct": -0.89,
+          "dayPct": 2.69,
           "aboveSma20": true,
-          "volRatio": 0.38
+          "volRatio": 0.87
         },
         {
           "ticker": "2891.TW",
           "name": "中信金",
           "qty": 4000,
           "avgCost": 55.2,
-          "mark": 55.7,
+          "mark": 57.4,
           "currency": "TWD",
           "openedOn": "2026-12-24",
           "lastAddDate": "2026-12-24",
           "limitUpStyle": false,
-          "dayPct": -1.24,
+          "dayPct": 3.05,
           "aboveSma20": false
+        },
+        {
+          "ticker": "3035.TW",
+          "name": "智原",
+          "qty": 1000,
+          "avgCost": 190,
+          "mark": 190,
+          "currency": "TWD",
+          "openedOn": "2026-12-30",
+          "lastAddDate": "2026-12-30",
+          "limitUpStyle": false
         }
       ],
       "trades": [
@@ -2794,6 +2805,18 @@
           "reason": "stop",
           "reasonText": "停損：未實現報酬 ≤ −3%",
           "realizedPnl": -6000
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "BUY",
+          "ticker": "3035.TW",
+          "name": "智原",
+          "qty": 1000,
+          "price": 190,
+          "reason": "screen-buy",
+          "reasonText": "名單新開倉（單檔上限 8%）",
+          "realizedPnl": 0
         }
       ],
       "dailyEquity": [
@@ -3204,6 +3227,12 @@
           "equity": 2789000,
           "cash": 2220700,
           "positionsValue": 568300
+        },
+        {
+          "date": "2026-12-30",
+          "equity": 2805800,
+          "cash": 2030700,
+          "positionsValue": 775100
         }
       ],
       "startDate": "2026-09-15"
@@ -3212,119 +3241,64 @@
       "market": "US",
       "currency": "USD",
       "startCash": 100000,
-      "cash": 67.54,
-      "equity": 117102.89,
-      "positionsValue": 117035.35,
-      "realizedPnl": 14769.28,
+      "cash": 473.43,
+      "equity": 116529.63,
+      "positionsValue": 116056.2,
+      "realizedPnl": 14626.67,
       "positions": [
-        {
-          "ticker": "PANW",
-          "name": "Palo Alto Networks",
-          "qty": 1,
-          "avgCost": 439.12,
-          "mark": 500.11,
-          "currency": "USD",
-          "openedOn": "2026-12-11",
-          "lastAddDate": "2026-12-11",
-          "limitUpStyle": false,
-          "dayPct": -0.17,
-          "aboveSma20": true,
-          "volRatio": 0.4
-        },
         {
           "ticker": "FTNT",
           "name": "Fortinet",
-          "qty": 2,
+          "qty": 1,
           "avgCost": 173.11,
-          "mark": 202.79,
+          "mark": 208.01,
           "currency": "USD",
           "openedOn": "2026-12-14",
           "lastAddDate": "2026-12-14",
           "limitUpStyle": false,
-          "dayPct": 0.32,
+          "dayPct": 2.57,
           "aboveSma20": true,
-          "volRatio": 0.42
+          "volRatio": 0.65
         },
         {
           "ticker": "SNOW",
           "name": "Snowflake",
           "qty": 31,
           "avgCost": 279.1825806451613,
-          "mark": 302.31,
+          "mark": 303.62,
           "currency": "USD",
           "openedOn": "2026-12-15",
           "lastAddDate": "2026-12-21",
           "limitUpStyle": false,
-          "dayPct": 1.29,
+          "dayPct": 0.43,
           "aboveSma20": true,
-          "volRatio": 0.38
+          "volRatio": 0.37
         },
         {
           "ticker": "ZS",
           "name": "Zscaler",
           "qty": 33,
           "avgCost": 275.70242424242423,
-          "mark": 289.85,
+          "mark": 293.71,
           "currency": "USD",
           "openedOn": "2026-12-15",
           "lastAddDate": "2026-12-23",
           "limitUpStyle": false,
-          "dayPct": 0.15,
+          "dayPct": 1.33,
           "aboveSma20": true,
-          "volRatio": 0.26
-        },
-        {
-          "ticker": "OKTA",
-          "name": "Okta",
-          "qty": 1,
-          "avgCost": 196.33,
-          "mark": 230.97,
-          "currency": "USD",
-          "openedOn": "2026-12-15",
-          "lastAddDate": "2026-12-15",
-          "limitUpStyle": false,
-          "dayPct": 0.22,
-          "aboveSma20": true,
-          "volRatio": 0.33
-        },
-        {
-          "ticker": "PLTR",
-          "name": "Palantir",
-          "qty": 1,
-          "avgCost": 177.96,
-          "mark": 206.82,
-          "currency": "USD",
-          "openedOn": "2026-12-16",
-          "lastAddDate": "2026-12-16",
-          "limitUpStyle": false,
-          "dayPct": -0.64,
-          "aboveSma20": true,
-          "volRatio": 0.62
+          "volRatio": 0.4
         },
         {
           "ticker": "SMCI",
           "name": "Super Micro",
           "qty": 361,
           "avgCost": 25.338781163434902,
-          "mark": 26.73,
+          "mark": 26.34,
           "currency": "USD",
           "openedOn": "2026-12-17",
           "lastAddDate": "2026-12-21",
           "limitUpStyle": true,
-          "dayPct": -3.43,
-          "aboveSma20": true
-        },
-        {
-          "ticker": "HOOD",
-          "name": "Robinhood",
-          "qty": 126,
-          "avgCost": 72.45079365079364,
-          "mark": 73.83,
-          "currency": "USD",
-          "openedOn": "2026-12-18",
-          "lastAddDate": "2026-12-22",
-          "limitUpStyle": true,
-          "dayPct": -3.67,
+          "dayPct": -1.46,
           "aboveSma20": true
         },
         {
@@ -3332,12 +3306,12 @@
           "name": "Intuitive Surgical",
           "qty": 22,
           "avgCost": 429.9,
-          "mark": 436.4,
+          "mark": 432.49,
           "currency": "USD",
           "openedOn": "2026-12-22",
           "lastAddDate": "2026-12-22",
           "limitUpStyle": false,
-          "dayPct": -0.43,
+          "dayPct": -0.9,
           "aboveSma20": true
         },
         {
@@ -3345,100 +3319,113 @@
           "name": "Amazon",
           "qty": 34,
           "avgCost": 272.83,
-          "mark": 274.04,
+          "mark": 273.99,
           "currency": "USD",
           "openedOn": "2026-12-23",
           "lastAddDate": "2026-12-23",
           "limitUpStyle": false,
-          "dayPct": -0.06,
-          "aboveSma20": true
-        },
-        {
-          "ticker": "NVDA",
-          "name": "NVIDIA",
-          "qty": 66,
-          "avgCost": 140.81,
-          "mark": 141.85,
-          "currency": "USD",
-          "openedOn": "2026-12-24",
-          "lastAddDate": "2026-12-24",
-          "limitUpStyle": false,
-          "dayPct": 0.01,
-          "aboveSma20": true
+          "dayPct": -0.02,
+          "aboveSma20": true,
+          "volRatio": 0.47
         },
         {
           "ticker": "CRWD",
           "name": "CrowdStrike",
           "qty": 36,
           "avgCost": 257.07,
-          "mark": 259.28,
+          "mark": 263.13,
           "currency": "USD",
           "openedOn": "2026-12-24",
           "lastAddDate": "2026-12-24",
           "limitUpStyle": false,
-          "dayPct": -0.14,
+          "dayPct": 1.48,
           "aboveSma20": true,
-          "volRatio": 0.43
+          "volRatio": 0.56
         },
         {
           "ticker": "TSM",
           "name": "TSMC (ADR)",
           "qty": 26,
           "avgCost": 349.85,
-          "mark": 348.03,
+          "mark": 342.59,
           "currency": "USD",
           "openedOn": "2026-12-24",
           "lastAddDate": "2026-12-24",
           "limitUpStyle": false,
-          "dayPct": -0.02,
+          "dayPct": -1.56,
           "aboveSma20": false,
-          "volRatio": 0.65
+          "volRatio": 0.63
         },
         {
           "ticker": "QLYS",
           "name": "Qualys",
           "qty": 38,
           "avgCost": 242.6313157894737,
-          "mark": 242.76,
+          "mark": 247.11,
           "currency": "USD",
           "openedOn": "2026-12-25",
           "lastAddDate": "2026-12-29",
           "limitUpStyle": false,
-          "dayPct": 2.06,
+          "dayPct": 1.79,
           "aboveSma20": true,
-          "volRatio": 0.46
+          "volRatio": 0.83
         },
         {
           "ticker": "AVGO",
           "name": "Broadcom",
           "qty": 23,
           "avgCost": 404.12,
-          "mark": 404.12,
+          "mark": 397.98,
           "currency": "USD",
           "openedOn": "2026-12-29",
           "lastAddDate": "2026-12-29",
+          "limitUpStyle": false,
+          "dayPct": -1.52,
+          "aboveSma20": true,
+          "volRatio": 0.39
+        },
+        {
+          "ticker": "OKTA",
+          "name": "Okta",
+          "qty": 38,
+          "avgCost": 242.5,
+          "mark": 242.5,
+          "currency": "USD",
+          "openedOn": "2026-12-30",
+          "lastAddDate": "2026-12-30",
           "limitUpStyle": false
         },
         {
-          "ticker": "ASML",
-          "name": "ASML",
-          "qty": 6,
-          "avgCost": 1402.11,
-          "mark": 1402.11,
+          "ticker": "PANW",
+          "name": "Palo Alto Networks",
+          "qty": 18,
+          "avgCost": 507.71,
+          "mark": 507.71,
           "currency": "USD",
-          "openedOn": "2026-12-29",
-          "lastAddDate": "2026-12-29",
+          "openedOn": "2026-12-30",
+          "lastAddDate": "2026-12-30",
           "limitUpStyle": false
         },
         {
-          "ticker": "INTC",
-          "name": "Intel",
-          "qty": 72,
-          "avgCost": 58.44,
-          "mark": 58.44,
+          "ticker": "PLTR",
+          "name": "Palantir",
+          "qty": 44,
+          "avgCost": 208.53,
+          "mark": 208.53,
           "currency": "USD",
-          "openedOn": "2026-12-29",
-          "lastAddDate": "2026-12-29",
+          "openedOn": "2026-12-30",
+          "lastAddDate": "2026-12-30",
+          "limitUpStyle": false
+        },
+        {
+          "ticker": "APP",
+          "name": "AppLovin",
+          "qty": 8,
+          "avgCost": 493.94,
+          "mark": 493.94,
+          "currency": "USD",
+          "openedOn": "2026-12-30",
+          "lastAddDate": "2026-12-30",
           "limitUpStyle": false
         }
       ],
@@ -11267,6 +11254,158 @@
           "reason": "screen-buy",
           "reasonText": "名單新開倉（單檔上限 8%）",
           "realizedPnl": 0
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "SELL",
+          "ticker": "PANW",
+          "name": "Palo Alto Networks",
+          "qty": 1,
+          "price": 507.71,
+          "avgCostAtSale": 439.12,
+          "reason": "take-profit",
+          "reasonText": "停利：未實現報酬 ≥ +12%（賣一半或全數）",
+          "realizedPnl": 68.59
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "SELL",
+          "ticker": "FTNT",
+          "name": "Fortinet",
+          "qty": 1,
+          "price": 208.01,
+          "avgCostAtSale": 173.11,
+          "reason": "take-profit",
+          "reasonText": "停利：未實現報酬 ≥ +12%（賣一半或全數）",
+          "realizedPnl": 34.9
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "SELL",
+          "ticker": "OKTA",
+          "name": "Okta",
+          "qty": 1,
+          "price": 242.5,
+          "avgCostAtSale": 196.33,
+          "reason": "take-profit",
+          "reasonText": "停利：未實現報酬 ≥ +12%（賣一半或全數）",
+          "realizedPnl": 46.17
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "SELL",
+          "ticker": "PLTR",
+          "name": "Palantir",
+          "qty": 1,
+          "price": 208.53,
+          "avgCostAtSale": 177.96,
+          "reason": "take-profit",
+          "reasonText": "停利：未實現報酬 ≥ +12%（賣一半或全數）",
+          "realizedPnl": 30.57
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "SELL",
+          "ticker": "HOOD",
+          "name": "Robinhood",
+          "qty": 126,
+          "price": 72.07,
+          "avgCostAtSale": 72.450794,
+          "reason": "off-list",
+          "reasonText": "離開當日名單且未實現虧損",
+          "realizedPnl": -47.98
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "SELL",
+          "ticker": "NVDA",
+          "name": "NVIDIA",
+          "qty": 66,
+          "price": 140.11,
+          "avgCostAtSale": 140.81,
+          "reason": "off-list",
+          "reasonText": "離開當日名單且未實現虧損",
+          "realizedPnl": -46.2
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "SELL",
+          "ticker": "ASML",
+          "name": "ASML",
+          "qty": 6,
+          "price": 1375.28,
+          "avgCostAtSale": 1402.11,
+          "reason": "off-list",
+          "reasonText": "離開當日名單且未實現虧損",
+          "realizedPnl": -160.98
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "SELL",
+          "ticker": "INTC",
+          "name": "Intel",
+          "qty": 72,
+          "price": 57.5,
+          "avgCostAtSale": 58.44,
+          "reason": "off-list",
+          "reasonText": "離開當日名單且未實現虧損",
+          "realizedPnl": -67.68
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "BUY",
+          "ticker": "OKTA",
+          "name": "Okta",
+          "qty": 38,
+          "price": 242.5,
+          "reason": "screen-buy",
+          "reasonText": "名單新開倉（單檔上限 8%）",
+          "realizedPnl": 0
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "BUY",
+          "ticker": "PANW",
+          "name": "Palo Alto Networks",
+          "qty": 18,
+          "price": 507.71,
+          "reason": "screen-buy",
+          "reasonText": "名單新開倉（單檔上限 8%）",
+          "realizedPnl": 0
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "BUY",
+          "ticker": "PLTR",
+          "name": "Palantir",
+          "qty": 44,
+          "price": 208.53,
+          "reason": "screen-buy",
+          "reasonText": "名單新開倉（單檔上限 8%）",
+          "realizedPnl": 0
+        },
+        {
+          "date": "2026-12-30",
+          "asOf": "2026-12-30T00:05:49Z",
+          "side": "BUY",
+          "ticker": "APP",
+          "name": "AppLovin",
+          "qty": 8,
+          "price": 493.94,
+          "reason": "screen-buy",
+          "reasonText": "名單新開倉（單檔上限 8%）",
+          "realizedPnl": 0
         }
       ],
       "dailyEquity": [
@@ -11677,6 +11816,12 @@
           "equity": 117102.89,
           "cash": 67.54,
           "positionsValue": 117035.35
+        },
+        {
+          "date": "2026-12-30",
+          "equity": 116529.63,
+          "cash": 473.43,
+          "positionsValue": 116056.2
         }
       ],
       "startDate": "2026-09-15"
@@ -11684,87 +11829,87 @@
   },
   "metrics": {
     "TW": {
-      "totalPnl": -211000,
-      "totalPnlPct": -7.0333,
+      "totalPnl": -194200,
+      "totalPnlPct": -6.4733,
       "realizedPnl": -213500,
-      "unrealizedPnl": 2500,
+      "unrealizedPnl": 19300,
       "week": {
-        "pct": -1.989,
-        "pnl": -56600,
+        "pct": -0.792,
+        "pnl": -22400,
         "label": "7日",
         "sinceInception": false,
         "days": 7,
-        "fromDate": "2026-12-22",
-        "toDate": "2026-12-29"
+        "fromDate": "2026-12-23",
+        "toDate": "2026-12-30"
       },
       "month": {
-        "pct": -3.2118,
-        "pnl": -92550,
+        "pct": -2.3407,
+        "pnl": -67250,
         "label": "30日",
         "sinceInception": false,
         "days": 30,
-        "fromDate": "2026-11-27",
-        "toDate": "2026-12-29"
+        "fromDate": "2026-11-30",
+        "toDate": "2026-12-30"
       },
       "quarter": {
-        "pct": -9.8155,
-        "pnl": -303550,
+        "pct": -9.5356,
+        "pnl": -295750,
         "label": "90日",
         "sinceInception": false,
         "days": 90,
-        "fromDate": "2026-09-30",
-        "toDate": "2026-12-29"
+        "fromDate": "2026-10-01",
+        "toDate": "2026-12-30"
       },
       "year": {
-        "pct": -7.0333,
-        "pnl": -211000,
+        "pct": -6.4733,
+        "pnl": -194200,
         "label": "成立以來",
         "sinceInception": true,
         "days": 365,
         "fromDate": "2026-09-15",
-        "toDate": "2026-12-29"
+        "toDate": "2026-12-30"
       }
     },
     "US": {
-      "totalPnl": 17102.89,
-      "totalPnlPct": 17.1029,
-      "realizedPnl": 14769.28,
-      "unrealizedPnl": 2333.59,
+      "totalPnl": 16529.63,
+      "totalPnlPct": 16.5296,
+      "realizedPnl": 14626.67,
+      "unrealizedPnl": 1902.94,
       "week": {
-        "pct": -1.1126,
-        "pnl": -1317.55,
+        "pct": -0.292,
+        "pnl": -341.29,
         "label": "7日",
         "sinceInception": false,
         "days": 7,
-        "fromDate": "2026-12-22",
-        "toDate": "2026-12-29"
+        "fromDate": "2026-12-23",
+        "toDate": "2026-12-30"
       },
       "month": {
-        "pct": 11.9697,
-        "pnl": 12518.42,
+        "pct": 9.1263,
+        "pnl": 9745.46,
         "label": "30日",
         "sinceInception": false,
         "days": 30,
-        "fromDate": "2026-11-27",
-        "toDate": "2026-12-29"
+        "fromDate": "2026-11-30",
+        "toDate": "2026-12-30"
       },
       "quarter": {
-        "pct": 10.3049,
-        "pnl": 10940.02,
+        "pct": 9.0215,
+        "pnl": 9642.77,
         "label": "90日",
         "sinceInception": false,
         "days": 90,
-        "fromDate": "2026-09-30",
-        "toDate": "2026-12-29"
+        "fromDate": "2026-10-01",
+        "toDate": "2026-12-30"
       },
       "year": {
-        "pct": 17.1029,
-        "pnl": 17102.89,
+        "pct": 16.5296,
+        "pnl": 16529.63,
         "label": "成立以來",
         "sinceInception": true,
         "days": 365,
         "fromDate": "2026-09-15",
-        "toDate": "2026-12-29"
+        "toDate": "2026-12-30"
       }
     },
     "combinedNote": "台股帳與美股帳完全獨立；不做匯率加總。"

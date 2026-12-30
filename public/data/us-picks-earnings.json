@@ -1,29 +1,19 @@
 {
-  "asOf": "2026-12-29T00:06:20.333Z",
-  "scanAsOf": "2026-12-29T00:05:03Z",
-  "usCloseDate": "2026-12-28",
+  "asOf": "2026-12-30T00:07:24.938Z",
+  "scanAsOf": "2026-12-30T00:05:49Z",
+  "usCloseDate": "2026-12-29",
   "market": "US",
   "source": "Yahoo Finance quoteSummary calendarEvents (public)",
   "note": "Display-only next earnings date per US pick (US calendar day). null = Yahoo has no date; never guessed.",
   "tickers": {
+    "OKTA": {
+      "date": "2027-03-03",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
     "FTNT": {
       "date": "2027-02-04",
       "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "AVGO": {
-      "date": "2027-03-03",
-      "isEstimate": false,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "QLYS": {
-      "date": "2027-02-02",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "ASML": {
-      "date": "2027-01-27",
-      "isEstimate": false,
       "source": "Yahoo quoteSummary calendarEvents"
     },
     "PANW": {
@@ -31,18 +21,8 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "SNOW": {
-      "date": "2027-02-24",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "ZS": {
-      "date": "2027-02-25",
-      "isEstimate": true,
-      "source": "Yahoo quoteSummary calendarEvents"
-    },
-    "INTC": {
-      "date": "2027-01-28",
+    "QLYS": {
+      "date": "2027-02-02",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
@@ -51,14 +31,34 @@
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
-    "OKTA": {
-      "date": "2027-03-03",
+    "ZS": {
+      "date": "2027-02-25",
       "isEstimate": true,
       "source": "Yahoo quoteSummary calendarEvents"
     },
     "PLTR": {
       "date": "2027-02-01",
       "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "SNOW": {
+      "date": "2027-02-24",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "AMZN": {
+      "date": "2027-02-04",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "APP": {
+      "date": "2027-02-10",
+      "isEstimate": true,
+      "source": "Yahoo quoteSummary calendarEvents"
+    },
+    "AVGO": {
+      "date": "2027-03-03",
+      "isEstimate": false,
       "source": "Yahoo quoteSummary calendarEvents"
     },
     "TSM": {
