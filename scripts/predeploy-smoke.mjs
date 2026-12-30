@@ -1792,6 +1792,11 @@ async function main() {
     if (!/rel="preload" href="%BASE_URL%data\/latest\.json" as="fetch" crossorigin="anonymous"/.test(htmlSrc)) {
       fail("index.html should preload data/latest.json (as=fetch, crossorigin=anonymous)");
     } else ok("index.html preloads latest.json");
+    const paperPreloads = (htmlSrc.match(/<link\b[^>]*>/gi) || []).filter(
+      (tag) => /\brel\s*=\s*["'][^"']*\bpreload\b[^"']*["']/i.test(tag) && /paper-portfolio\.json/i.test(tag),
+    );
+    if (paperPreloads.length) fail("index.html must not unconditionally preload data/paper-portfolio.json; load it only for #paper");
+    else ok("index.html does not preload paper-portfolio.json");
     if (!/const corpP = loadCorporateActions\(\);[\s\S]{0,200}await fetch\(DATA_URL\)/.test(mainSrc)) {
       fail("main(): corporate-actions.json should be requested in parallel with latest.json");
     } else if (/const paperP = loadPaperPortfolio\(\)/.test(mainSrc)) {

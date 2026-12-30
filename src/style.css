@@ -200,6 +200,8 @@ h1 {
 
 
 /* —— Live quote clock: suffix on .brand-meta (never on 熱門 strip) —— */
+.brand-asof-compact { display: none; }
+
 .lq-live-suffix {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -4767,4 +4769,22 @@ html.marquee-static .macro-strip .index-marquee-group--clone {
   .chrome-brand .brand-text { min-width: 0; }
   .chrome-actions { flex: 0 0 auto; }
   .brand-meta { display: flex; flex-wrap: wrap; column-gap: 0.25rem; }
+}
+
+/* 2026-12-30: narrow phones keep the compact data time and live status on one stable line. */
+@media (max-width: 480px) {
+  .chrome-row { gap: var(--sp-2) 8px; }
+  .chrome-brand { gap: 8px; }
+  .chrome-brand .brand-text { flex: 1 1 auto; }
+  .brand-meta {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    white-space: nowrap;
+    column-gap: 0.2rem;
+    font-size: 11px;
+  }
+  .brand-meta > span { flex: 0 0 auto; white-space: nowrap; }
+  #brand-asof .brand-asof-full { display: none; }
+  #brand-asof .brand-asof-compact { display: inline; }
 }

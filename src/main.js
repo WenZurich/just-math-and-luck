@@ -97,6 +97,27 @@ function fmtAsOf(iso) {
   }
 }
 
+/** Compact header date for narrow phones; the full Taipei timestamp remains available. */
+function fmtAsOfMobile(iso) {
+  try {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Taipei",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      })
+        .formatToParts(new Date(iso))
+        .map(({ type, value }) => [type, value]),
+    );
+    return `${parts.month}/${parts.day} ${parts.hour}:${parts.minute}`;
+  } catch {
+    return iso;
+  }
+}
+
 /** Plain-language chip: visible short label + full sentence as tooltip / accessible name. */
 function chip(cls, label, tip) {
   const tipEsc = escapeHtml(tip);
@@ -931,7 +952,7 @@ function renderApp(data, corpActions) {
           <img class="brand-mark" src="${logoUrl}" width="40" height="40" alt="" decoding="async" />
           <div class="brand-text">
             <h1>${escapeHtml(t("siteTitle"))}</h1>
-            <p class="brand-meta"><span id="brand-asof">${escapeHtml(t("dataAsOf"))} ${fmtAsOf(data.asOf)}</span><span id="lq-live-suffix" class="lq-live-suffix" hidden aria-live="polite"></span></p>
+            <p class="brand-meta"><span id="brand-asof" title="${escapeHtml(t("dataAsOf"))} ${fmtAsOf(data.asOf)}"><span class="brand-asof-full">${escapeHtml(t("dataAsOf"))} ${fmtAsOf(data.asOf)}</span><span class="brand-asof-compact">${escapeHtml(t("dataAsOf"))} ${escapeHtml(fmtAsOfMobile(data.asOf))}</span></span><span id="lq-live-suffix" class="lq-live-suffix" hidden aria-live="polite"></span></p>
           </div>
         </div>
         <div class="chrome-actions">
@@ -1550,13 +1571,24 @@ function ensureSection(viewId, route = null) {
   return p;
 }
 
-/** After 今日 is up, quietly pre-mount the light, often-tapped tabs (not 研究/股東信/曼報). */
+let intentWarmupBound = false;
+/** Load only the tab the user points to, focuses, or touches; nothing downloads on idle. */
 function scheduleIdleWarmup() {
-  const warm = () => {
-    for (const id of ["strategies", "earnings", "txf", "soxl"]) void ensureSection(id);
+  if (intentWarmupBound) return;
+  intentWarmupBound = true;
+  const intentTabs = new Set(["strategies", "earnings", "txf", "soxl"]);
+  const onIntent = (event) => {
+    if (navigator.connection?.saveData) return;
+    if (!(event.target instanceof Element)) return;
+    const item = event.target.closest("[data-nav]");
+    if (!item) return;
+    const id = item.dataset.nav;
+    // ensureSection caches both in-flight and completed mounts for the current UI.
+    if (intentTabs.has(id) && !sectionInits.has(id)) void ensureSection(id);
   };
-  if ("requestIdleCallback" in window) window.requestIdleCallback(warm, { timeout: 4000 });
-  else window.setTimeout(warm, 2500);
+  document.addEventListener("pointerover", onIntent, { capture: true, passive: true });
+  document.addEventListener("focusin", onIntent, { capture: true });
+  document.addEventListener("touchstart", onIntent, { capture: true, passive: true });
 }
 
 async function remount() {
