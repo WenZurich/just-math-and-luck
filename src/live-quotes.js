@@ -20,6 +20,7 @@
 import { escapeHtml } from "./glossary.js";
 import { t, numberLocale } from "./i18n.js";
 import { fetchViaRelayChain } from "./relay.js";
+import { isTwHoliday, isUsHoliday, newYorkParts, US_EARLY_CLOSES } from "./market-holidays.js";
 
 const YAHOO_HOSTS = [
   "https://query2.finance.yahoo.com",
@@ -222,9 +223,12 @@ export function marketSessions(now = new Date()) {
   const usFriSpillSat = p.weekday === "Sat" && mins <= 5 * 60 + 15;
   // US Sunday evening open in Taipei (Sun ≥ 21:00) — futures / cash open
   const usSunEve = p.weekday === "Sun" && mins >= 21 * 60;
+  // The US session belongs to the New York calendar day, including after midnight in Taipei.
+  const ny = newYorkParts(now);
+  const usEarlyClosed = US_EARLY_CLOSES.has(ny.ymd) && ny.minutes >= 13 * 60;
   return {
-    twOpen,
-    usOpen: usWeeknight || usFriSpillSat || usSunEve,
+    twOpen: twOpen && !isTwHoliday(p.ymd),
+    usOpen: (usWeeknight || usFriSpillSat || usSunEve) && !isUsHoliday(ny.ymd) && !usEarlyClosed,
     weekday,
     parts: p,
   };

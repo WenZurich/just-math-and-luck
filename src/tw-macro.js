@@ -3,7 +3,7 @@
  * Horizontal marquee (same UX as index-marquee) with clickable official release links.
  * Data: public/data/tw-macro-calendar.json  — refresh via npm run fetch-tw-macro
  */
-import { t, numberLocale } from "./i18n.js";
+import { t, getLang, numberLocale } from "./i18n.js";
 import { escapeHtml } from "./glossary.js";
 
 const DATA_URL = "./data/tw-macro-calendar.json";
@@ -110,16 +110,22 @@ function renderChip(ev, { todayTw, nextId, timeZone }) {
   const badges = [];
   if (isToday) badges.push(`<span class="macro-chip-tag">${escapeHtml(t("macroToday"))}</span>`);
   else if (isNext) badges.push(`<span class="macro-chip-tag macro-chip-tag--next">${escapeHtml(t("macroNext"))}</span>`);
+  else if (isPast && ev.eventKey === "twseHoliday") {
+    // A past market closure was never an economic release.
+    const labels = { "zh-Hant": "已過", en: "Past", "zh-Hans": "已过", ja: "終了" };
+    badges.push(`<span class="macro-chip-tag macro-chip-tag--past">${escapeHtml(labels[getLang()] || labels["zh-Hant"])}</span>`);
+  }
   else if (isPast) badges.push(`<span class="macro-chip-tag macro-chip-tag--past">${escapeHtml(t("macroPast"))}</span>`);
   if (ev.highImpact || ev.importance === "high") {
     badges.push(`<span class="macro-chip-tag macro-chip-tag--high">${escapeHtml(t("macroHighImpact"))}</span>`);
   }
 
-  const titleBits = [ev.eventName, ev.periodLabel, `${ev.dayTw} ${timePart} 台北`, ev.officialUrl ? "↗ official" : null]
+  const allDay = ev.eventKey === "twseHoliday";
+  const titleBits = [ev.eventName, ev.periodLabel, allDay ? ev.dayTw : `${ev.dayTw} ${timePart} 台北`, ev.officialUrl ? "↗ official" : null]
     .filter(Boolean)
     .join(" · ");
 
-  const when = timePart
+  const when = timePart && !allDay
     ? `${escapeHtml(datePart)} ${escapeHtml(timePart)}`
     : escapeHtml(datePart);
 

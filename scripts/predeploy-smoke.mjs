@@ -3538,6 +3538,13 @@ async function main() {
     else ok("策略選股 layout/mobile-ux 2026-12-23: desktop watchlist col, mobile quote-in-header + xq-hit-foot, zero orphan metric cell, watchlistCol x4 locales");
   }
 
+  try {
+    await import("./test-market-holidays.mjs");
+    ok("market holidays 2026-12-31: TWSE/NYSE closures, New York date boundaries, early close, localized US holiday events");
+  } catch (e) {
+    fail("market holidays 2026-12-31: " + (e?.stack || e));
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }

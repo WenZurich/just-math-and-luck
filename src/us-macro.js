@@ -3,7 +3,8 @@
  * Horizontal marquee (same UX as index-marquee) with clickable official release links.
  * Data: public/data/us-macro-calendar.json  — refresh via npm run fetch-us-macro
  */
-import { t, numberLocale } from "./i18n.js";
+import { t, getLang, numberLocale } from "./i18n.js";
+import { withUsHolidays, usHolidayLabel } from "./market-holidays.js";
 import { escapeHtml } from "./glossary.js";
 
 const DATA_URL = "./data/us-macro-calendar.json";
@@ -25,6 +26,7 @@ function isWeekendTaipei(now = new Date()) {
 let refreshTimer = null;
 
 function eventLabel(ev) {
+  if (ev?.eventKey === "nyseHoliday") return usHolidayLabel(ev, getLang());
   const key = ev?.eventKey ? `macroEvent_${ev.eventKey}` : null;
   if (key) {
     const localized = t(key, "");
@@ -115,11 +117,12 @@ function renderChip(ev, { todayEt, nextId, timeZone }) {
     badges.push(`<span class="macro-chip-tag macro-chip-tag--high">${escapeHtml(t("macroHighImpact"))}</span>`);
   }
 
-  const titleBits = [ev.eventName, ev.periodLabel, `${ev.dayEt} ${timePart} ET`, ev.officialUrl ? "↗ official" : null]
+  const allDay = ev.eventKey === "nyseHoliday";
+  const titleBits = [allDay ? eventLabel(ev) : ev.eventName, ev.periodLabel, allDay ? `${ev.dayEt} ET · NYSE` : `${ev.dayEt} ${timePart} ET`, ev.officialUrl ? "↗ official" : null]
     .filter(Boolean)
     .join(" · ");
 
-  const when = timePart
+  const when = timePart && !allDay
     ? `${escapeHtml(datePart)} ${escapeHtml(timePart)}`
     : escapeHtml(datePart);
 
@@ -163,7 +166,7 @@ function paint(root, data) {
   if (!root) return;
   const timeZone = data?.timezone || "America/New_York";
   const todayEt = ymdInTz(new Date(), timeZone);
-  const events = Array.isArray(data?.events) ? data.events : [];
+  const events = withUsHolidays(data?.events, todayEt);
   const nextId = pickHighlight(events, todayEt);
 
   const asOf = data?.asOf || null;
