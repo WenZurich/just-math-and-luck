@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-30T09:10:41+08:00",
+    "updated": "2026-12-31T09:09:00+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -17571,6 +17571,174 @@
         "value-growth",
         "market-regimes",
         "financials"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-cepr-residual-underreaction-analyst-revisions-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Residual Underreaction: Analyst Revisions Beyond the Factor Zoo",
+      "titleLocalized": {
+        "zh-Hant": "殘差反應不足：超越眾多因子的分析師預測修正",
+        "en": "Residual Underreaction: Analyst Revisions Beyond the Factor Zoo",
+        "zh-Hans": "残差反应不足：超越众多因子的分析师预测修正",
+        "ja": "残差的な過小反応：多数のファクターを超えたアナリスト予想の修正"
+      },
+      "authors": [
+        "Luiz Bissoto",
+        "Semyon Malamud",
+        "Matias Palmunen"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "CEPR Discussion Paper 22359, published on December 29, 2026 by Luiz Bissoto, Semyon Malamud, and Matias Palmunen, studies how US stock prices respond when analysts change their consensus forecasts. Forecasts of earnings, sales, investment, and long-term growth tend to adjust gradually. The authors find that prices lag mainly behind the portion of each revision that cannot be explained by existing company characteristics, which they term residual underreaction. Among the largest US stocks, a portfolio combining 1,702 consensus revisions had an out-of-sample Sharpe ratio of 0.44; removing each revision's exposure to 143 firm characteristics raised this to 1.52. That portfolio was nearly uncorrelated with the best risk-adjusted portfolio built from existing factors and performed better, with roughly twice the Sharpe ratio of current-year earnings revisions alone. The authors attribute part of the hidden signal to exposure to firm characteristics, which adds volatility and obscures which forecasts are useful. Caveats: this working paper's public summary does not report results after transaction costs. For this site: watch-only US candidate; fundamentals remain the priority.",
+      "summaryLocalized": {
+        "en": "CEPR Discussion Paper 22359, published on December 29, 2026 by Luiz Bissoto, Semyon Malamud, and Matias Palmunen, studies how US stock prices respond when analysts change their consensus forecasts. Forecasts of earnings, sales, investment, and long-term growth tend to adjust gradually. The authors find that prices lag mainly behind the portion of each revision that cannot be explained by existing company characteristics, which they term residual underreaction. Among the largest US stocks, a portfolio combining 1,702 consensus revisions had an out-of-sample Sharpe ratio of 0.44; removing each revision's exposure to 143 firm characteristics raised this to 1.52. That portfolio was nearly uncorrelated with the best risk-adjusted portfolio built from existing factors and performed better, with roughly twice the Sharpe ratio of current-year earnings revisions alone. The authors attribute part of the hidden signal to exposure to firm characteristics, which adds volatility and obscures which forecasts are useful. Caveats: this working paper's public summary does not report results after transaction costs. For this site: watch-only US candidate; fundamentals remain the priority.",
+        "zh-Hant": "Luiz Bissoto、Semyon Malamud 與 Matias Palmunen 於 2026 年 12 月 29 日發表 CEPR 討論論文第 22359 號，研究分析師調整共識預測後，美國股價如何反應。分析師對盈餘、營收、投資及長期成長的預測通常只會逐步調整；作者發現，股價落後反應的主要是預測修正中無法用既有公司特徵解釋的部分，作者稱之為殘差反應不足。在美國最大型的股票中，整合 1,702 項共識預測修正的投資組合，樣本外夏普比率為 0.44；扣除各項修正與 143 種公司特徵相關的部分後，夏普比率升至 1.52。這個組合與既有因子所能組成的最佳風險調整組合幾乎不相關，而且表現更好，其夏普比率約為只使用當年度盈餘預測修正的兩倍。作者認為，與公司特徵相關的波動會掩蓋訊號，使人更難判斷哪些預測有用。限制：這篇工作論文的公開摘要未提供扣除交易成本後的結果。本站僅列為美股觀察項目，仍以基本面為優先。",
+        "zh-Hans": "Luiz Bissoto、Semyon Malamud 与 Matias Palmunen 于 2026 年 12 月 29 日发表 CEPR 讨论论文第 22359 号，研究分析师调整共识预测后，美国股价如何反应。分析师对盈利、收入、投资及长期增长的预测通常只会逐步调整；作者发现，股价滞后反应的主要是预测修正中无法用既有公司特征解释的部分，作者称之为残差反应不足。在美国最大型的股票中，整合 1,702 项共识预测修正的投资组合，样本外夏普比率为 0.44；扣除各项修正与 143 种公司特征相关的部分后，夏普比率升至 1.52。这个组合与既有因子所能组成的最佳风险调整组合几乎不相关，而且表现更好，其夏普比率约为只使用当年度盈利预测修正的两倍。作者认为，与公司特征相关的波动会掩盖信号，使人更难判断哪些预测有用。限制：这篇工作论文的公开摘要未提供扣除交易成本后的结果。本站仅列为美股观察项目，仍以基本面为优先。",
+        "ja": "Luiz Bissoto、Semyon Malamud、Matias Palmunen が2026年12月29日に公開したCEPRディスカッションペーパー22359号は、アナリストのコンセンサス予想の修正に米国株価がどう反応するかを調べた。利益、売上、投資、長期成長などの予想は徐々に変わる傾向がある。株価の反応が遅れるのは主に、既存の企業特性では説明できない予想修正の部分だと著者らは示した。米国の最大手企業を対象に、1,702のコンセンサス予想修正を組み合わせたポートフォリオのサンプル外シャープレシオは0.44だった。143の企業特性に関連する成分を除くと1.52に上昇した。このポートフォリオは既存ファクターから作った最良のリスク調整済みポートフォリオとほぼ無相関で、それを上回った。また、当年度の利益予想の修正だけを使った場合と比べ、シャープレシオは約2倍だった。企業特性に伴う変動がシグナルを覆い隠すと著者らは説明する。公開概要には取引費用控除後の結果がない。当サイトでは米国株の観察対象とし、引き続き企業の基礎的な業績を優先する。"
+      },
+      "formulas": [
+        "US research universe: largest US stocks; inputs = consensus analyst forecast revisions for earnings, sales, investment, long-term growth, and other fundamentals",
+        "Study counts: 1,702 consensus revisions; 143 firm characteristics used to remove known exposures",
+        "Proposed research implementation: residual revision = observed consensus revision minus the component explained by firm characteristics estimated using only data available at that date",
+        "Out-of-sample Sharpe ratio: combined raw revisions = 0.44; combined residual revisions = 1.52",
+        "Proposed site safeguards: use timestamped forecasts, evaluate out of sample after transaction and short-selling costs, and keep fundamentals first; watch only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "分析師調整對公司盈餘、營收等項目的預測時，通常是一點一點地改",
+        "股價反應較慢的，主要是那些無法用公司既有特徵解釋的預測變化",
+        "研究美國大型股時，扣除與公司特徵重疊的部分後，未用於建立模型的資料上，考慮風險後的表現明顯提高",
+        "公開摘要沒有說明扣除交易費用後還能賺多少",
+        "本站仍以公司基本面為優先，這項研究只列為觀察"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "分析師調整對公司盈餘、營收等項目的預測時，通常是一點一點地改",
+          "股價反應較慢的，主要是那些無法用公司既有特徵解釋的預測變化",
+          "研究美國大型股時，扣除與公司特徵重疊的部分後，未用於建立模型的資料上，考慮風險後的表現明顯提高",
+          "公開摘要沒有說明扣除交易費用後還能賺多少",
+          "本站仍以公司基本面為優先，這項研究只列為觀察"
+        ],
+        "zh-Hans": [
+          "分析师调整对公司盈利、收入等项目的预测时，通常是一点一点地改",
+          "股价反应较慢的，主要是那些无法用公司既有特征解释的预测变化",
+          "研究美国大型股时，扣除与公司特征重叠的部分后，在未用于建立模型的数据上，考虑风险后的表现明显提高",
+          "公开摘要没有说明扣除交易费用后还能赚多少",
+          "本站仍以公司基本面为优先，这项研究只列为观察"
+        ],
+        "en": [
+          "Analysts usually adjust their forecasts of company earnings, sales, and other items little by little",
+          "Stock prices are slowest to reflect forecast changes that existing company characteristics cannot explain",
+          "Among large US stocks, removing the overlap with company characteristics substantially improved risk-adjusted performance on out-of-sample data",
+          "The public summary does not say how much remains after trading costs",
+          "This site still puts company fundamentals first, and this study is watch-only"
+        ],
+        "ja": [
+          "アナリストは、企業の利益や売上などの予測を少しずつ修正する傾向がある",
+          "株価の反応が遅れやすいのは、既存の企業特性では説明できない予測の変化である",
+          "米国大型株では、企業特性と重なる部分を除くと、サンプル外のデータでリスクを考慮した成績が大きく改善した",
+          "公開されている概要では、取引費用を差し引いた後の利益は分からない",
+          "当サイトは企業の基礎的な業績を優先し、この研究は観察対象とする"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted. CEPR DP22359 (2026) reports higher out-of-sample Sharpe ratios for residual analyst revisions among large US stocks; requires independent point-in-time, after-cost validation. No screener change.",
+      "sources": [
+        "https://cepr.org/publications/dp22359"
+      ],
+      "tags": [
+        "us-equities",
+        "analyst-revisions",
+        "underreaction",
+        "factor-investing",
+        "market-analysis"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-tw-emerging-stock-market-new-listings-insider-eps-2025",
+      "market": "TW",
+      "type": "paper",
+      "title": "台灣興櫃市場新掛牌公司股票報酬率之影響因素",
+      "titleLocalized": {
+        "zh-Hant": "台灣興櫃市場新掛牌公司股票報酬率之影響因素",
+        "en": "Factors Influencing Stock Returns of Newly Listed Companies on Taiwan Emerging Stock Market",
+        "zh-Hans": "台湾兴柜市场新挂牌公司股票收益率的影响因素",
+        "ja": "台湾エマージング株式市場における新規登録企業の株式リターンの影響要因"
+      },
+      "authors": [
+        "劉珍伶 (Chen-Lin Liu)"
+      ],
+      "year": 2025,
+      "shelf": "financials",
+      "summary": "Chen-Lin Liu's 2025 degree thesis at National Chengchi University, uploaded to the university repository in February 2026, examines first-month returns of companies that joined Taiwan's Emerging Stock Market in 2024. This market has no daily price limits, lighter disclosure requirements, and dealer-negotiated trading. Of 83 companies, 78 remained after removing outliers; data came from the Market Observation Post System, the Taipei Exchange, and TEJ. In a multiple regression, ownership by directors, supervisors, and major shareholders, as well as after-tax earnings per share, had significant positive relationships with first-month returns. The subscription price, revenue growth, and market index returns were not statistically significant. The author also notes that industry themes, economic conditions, and capital-raising prices can influence new listings. Caveats: the sample covers a single year and only one month of trading, and the abstract reports explanatory relationships rather than a tradable after-cost strategy. For this site: watch-only Taiwan candidate.",
+      "summaryLocalized": {
+        "en": "Chen-Lin Liu's 2025 degree thesis at National Chengchi University, uploaded to the university repository in February 2026, examines first-month returns of companies that joined Taiwan's Emerging Stock Market in 2024. This market has no daily price limits, lighter disclosure requirements, and dealer-negotiated trading. Of 83 companies, 78 remained after removing outliers; data came from the Market Observation Post System, the Taipei Exchange, and TEJ. In a multiple regression, ownership by directors, supervisors, and major shareholders, as well as after-tax earnings per share, had significant positive relationships with first-month returns. The subscription price, revenue growth, and market index returns were not statistically significant. The author also notes that industry themes, economic conditions, and capital-raising prices can influence new listings. Caveats: the sample covers a single year and only one month of trading, and the abstract reports explanatory relationships rather than a tradable after-cost strategy. For this site: watch-only Taiwan candidate.",
+        "zh-Hant": "劉珍伶 2025 年的政治大學學位論文（2026 年 2 月上傳至校內典藏庫）研究 2024 年登錄台灣興櫃市場的公司，在掛牌後第一個月的股票報酬。興櫃市場沒有每日漲跌幅限制，資訊揭露要求較低，並採議價交易。原始樣本有 83 家公司，排除極端值後剩 78 家；資料來自公開資訊觀測站、櫃買中心及 TEJ。多元迴歸結果顯示，董監事及大股東持股比例與稅後每股盈餘，皆與掛牌後一個月報酬呈顯著正向關係；認購價格、營收成長率及大盤報酬則未達統計顯著。作者也提到，產業題材、景氣及增資定價可能影響新掛牌股。限制：樣本只有單一年份，且只觀察一個月的交易；摘要呈現的是解釋性關係，並未提供扣除交易成本後可執行的策略。本站僅列為台股觀察項目。",
+        "zh-Hans": "刘珍伶 2025 年的政治大学学位论文（2026 年 2 月上传至校内典藏库）研究 2024 年登录台湾兴柜市场的公司，在挂牌后第一个月的股票收益。兴柜市场没有每日涨跌幅限制，信息披露要求较低，并采用议价交易。原始样本有 83 家公司，排除极端值后剩 78 家；数据来自公开资讯观测站、柜台买卖中心及 TEJ。多元回归结果显示，董事、监事及大股东持股比例与税后每股收益，均与挂牌后一个月收益呈显著正向关系；认购价格、收入增长率及大盘收益则未达统计显著。作者也提到，行业题材、经济周期及增资定价可能影响新挂牌股票。限制：样本只有单一年度，且只观察一个月的交易；摘要呈现的是解释性关系，并未提供扣除交易成本后可执行的策略。本站仅列为台湾股票观察项目。",
+        "ja": "劉珍伶による2025年の国立政治大学の学位論文（2026年2月に大学のリポジトリへ登録）は、2024年に台湾のエマージング株式市場へ登録された企業の、登録後1か月の株式リターンを分析した。この市場には値幅制限がなく、情報開示の要件が比較的少なく、証券会社との相対取引が行われる。83社から極端な値を除き、78社を分析した。データは公開資訊観測站、台北交易所、TEJから取得された。重回帰分析では、取締役・監査役・大株主の持株比率と税引後の1株当たり利益が、1か月のリターンと有意な正の関係を示した。引受価格、売上成長率、市場指数のリターンは統計的に有意ではなかった。業界の話題、景気、増資価格も影響し得ると著者は述べている。対象は1年分のみで、観察期間も1か月に限られ、公開概要には取引費用控除後の売買戦略がない。当サイトでは台湾株の観察対象とする。"
+      },
+      "formulas": [
+        "TW research universe: companies registered on Taiwan's Emerging Stock Market in 2024; 83 companies, 78 after excluding outliers",
+        "Dependent variable: stock return over the first month after registration",
+        "Multiple-regression inputs: EPS for the year before the application year, subscription price, ownership by directors, supervisors and major shareholders, revenue growth, and Taipei Exchange index return",
+        "Reported significant positive relationships: insider and major-shareholder ownership, after-tax EPS; no statistical significance: subscription price, revenue growth, market return",
+        "Proposed site safeguards: use only information published before each decision, test on later listing cohorts including outliers, and account for dealer spreads and low liquidity; watch only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "研究對象是 2024 年在台灣興櫃掛牌的公司，排除極端值後共 78 家",
+        "董監事與大股東持股較多、稅後每股盈餘較高的公司，掛牌後第一個月的報酬傾向較高",
+        "認購價格、營收成長和大盤表現，在研究中沒有顯著影響",
+        "興櫃沒有漲跌幅限制，揭露的資訊也較少，這篇研究只涵蓋一年的新公司",
+        "本站仍以長期基本面為優先，這項研究只列為觀察"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "研究對象是 2024 年在台灣興櫃掛牌的公司，排除極端值後共 78 家",
+          "董監事與大股東持股較多、稅後每股盈餘較高的公司，掛牌後第一個月的報酬傾向較高",
+          "認購價格、營收成長和大盤表現，在研究中沒有顯著影響",
+          "興櫃沒有漲跌幅限制，揭露的資訊也較少，這篇研究只涵蓋一年的新公司",
+          "本站仍以長期基本面為優先，這項研究只列為觀察"
+        ],
+        "zh-Hans": [
+          "研究对象是 2024 年在台湾兴柜挂牌的公司，排除极端值后共 78 家",
+          "董事、监事与大股东持股较多、税后每股收益较高的公司，挂牌后第一个月的收益倾向较高",
+          "认购价格、收入增长和大盘表现，在研究中没有显著影响",
+          "兴柜没有涨跌幅限制，披露的信息也较少，这项研究只涵盖一年的新公司",
+          "本站仍以长期基本面为优先，这项研究只列为观察"
+        ],
+        "en": [
+          "The study examines companies that joined Taiwan's Emerging Stock Market in 2024, with 78 remaining after removing outliers",
+          "Companies with more ownership by directors, supervisors, and major shareholders, and higher after-tax earnings per share, tended to have higher first-month returns",
+          "Subscription price, revenue growth, and market performance showed no significant effect in the study",
+          "This market has no daily price limits and provides less company disclosure; the study covers only one year of new listings",
+          "This site still puts long-term fundamentals first, and this study is watch-only"
+        ],
+        "ja": [
+          "2024年に台湾のエマージング株式市場へ登録された企業のうち、極端な値を除いた78社を分析した",
+          "取締役・監査役・大株主の持株比率や税引後1株当たり利益が高い企業は、登録後1か月のリターンが高い傾向があった",
+          "引受価格、売上成長、市場全体の動きに有意な影響は見られなかった",
+          "この市場には値幅制限がなく、開示情報も少ない。研究対象は1年分の新規登録企業のみである",
+          "当サイトは長期的な企業業績を優先し、この研究は観察対象とする"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted. NCCU 2025 degree thesis on 78 newly registered Taiwan Emerging Stock Market companies finds first-month returns associated with insider ownership and EPS; requires independent validation on other cohorts and after trading costs. No screener change.",
+      "sources": [
+        "https://ah.lib.nccu.edu.tw/item?item_id=180970"
+      ],
+      "tags": [
+        "tw-equities",
+        "emerging-stock-market",
+        "new-listings",
+        "insider-ownership",
+        "earnings"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
