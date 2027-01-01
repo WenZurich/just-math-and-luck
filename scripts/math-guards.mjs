@@ -2036,6 +2036,87 @@ assert(stockRealizedPnl({ fillPrice: 10, avgCost: Infinity, sharesSold: 1 }) ===
   n++; { const w = windowPerformance([], 7); if (!(w && w.pct === 0 && w.sinceInception)) bad(`empty series row`); }
   for (const de of [[{ date: "2026-10-08", equity: 1 }, { date: "2026-10-01", equity: 1 }], [{ date: "2026-10-01", equity: 1 }, { date: "2026-10-01", equity: 2 }], [{ date: "2026-10-01", equity: NaN }], [{ date: "2026-10-01", equity: "5" }], [{ date: "2026-02-30", equity: 1 }], [null]]) { n++; if (windowPerformance(de, 7) !== null) bad(`window junk not refused ${JSON.stringify(de)}`); }
   for (const d of [0, -7, 7.5, NaN]) { n++; if (windowPerformance([{ date: "2026-10-01", equity: 1 }], d) !== null) bad(`window bad days ${d}`); }
+  // Independent full-ledger audit for the live accounting identity.
+  function ledgerRoundingAudit(b) {
+    const errs = [];
+    const finite = (x) => typeof x === "number" && Number.isFinite(x);
+    const cent = (x) => roundHalfAway(x, 2);
+    const close = (a, c, tol = 1e-6) => finite(a) && finite(c) && Math.abs(a - c) <= tol;
+    if (!Array.isArray(b.trades) || !Array.isArray(b.positions) || !finite(b.startCash)) return ["ledger missing or invalid"];
+    let cash = b.startCash, exactCash = b.startCash, realized = 0, exactRealized = 0;
+    const pos = new Map();
+    try {
+      for (const t of b.trades) {
+        let flow, pnl = 0;
+        const p = pos.get(t.ticker);
+        if (!finite(t.qty) || t.qty <= 0) throw new Error("invalid quantity " + t.ticker + " " + t.date);
+        if (t.side === "BUY") {
+          if (!finite(t.price) || t.price <= 0) throw new Error("invalid buy price " + t.ticker + " " + t.date);
+          flow = -t.qty * t.price;
+          if (p) {
+            p.avg = (p.qty * p.avg + t.qty * t.price) / (p.qty + t.qty);
+            p.qty += t.qty;
+          } else pos.set(t.ticker, { qty: t.qty, avg: t.price });
+          if (t.realizedPnl !== 0) throw new Error("buy has realized P&L " + t.ticker + " " + t.date);
+        } else if (t.side === "SELL") {
+          if (!p || p.qty < t.qty || !finite(t.price) || t.price <= 0) throw new Error("invalid sell " + t.ticker + " " + t.date);
+          flow = t.qty * t.price;
+          pnl = (t.price - p.avg) * t.qty;
+          if (!close(t.realizedPnl, cent(pnl))) throw new Error("sell P&L mismatch " + t.ticker + " " + t.date);
+          p.qty -= t.qty;
+          if (p.qty === 0) pos.delete(t.ticker);
+          realized = cent(realized + t.realizedPnl);
+          exactRealized += pnl;
+        } else if (t.side === "CONVERT") {
+          const c = t.conversion;
+          if (!p || p.qty !== t.qty || !c || !c.acquirerTicker) throw new Error("invalid conversion " + t.ticker + " " + t.date);
+          for (const k of ["cashTotal", "wholeShares", "acquirerPrice", "stockValue", "considerationValue"]) {
+            if (!finite(c[k]) || c[k] < 0) throw new Error("invalid conversion field " + k);
+          }
+          if (!close(c.stockValue, cent(c.wholeShares * c.acquirerPrice)) || !close(c.considerationValue, cent(c.cashTotal + c.stockValue))) throw new Error("conversion consideration mismatch");
+          if (!close(t.realizedPnl, cent(c.considerationValue - cent(p.qty * p.avg)))) throw new Error("conversion realized P&L mismatch");
+          flow = c.cashTotal;
+          pnl = c.cashTotal + c.wholeShares * c.acquirerPrice - p.qty * p.avg;
+          pos.delete(t.ticker);
+          if (c.wholeShares > 0) {
+            const a = pos.get(c.acquirerTicker);
+            if (a) {
+              a.avg = (a.qty * a.avg + c.wholeShares * c.acquirerPrice) / (a.qty + c.wholeShares);
+              a.qty += c.wholeShares;
+            } else pos.set(c.acquirerTicker, { qty: c.wholeShares, avg: c.acquirerPrice });
+          }
+          realized = cent(realized + t.realizedPnl);
+          exactRealized += pnl;
+        } else {
+          throw new Error("unknown trade side " + t.side);
+        }
+        cash = cent(cash + flow);
+        exactCash += flow;
+      }
+    } catch (e) {
+      return [e.message];
+    }
+    if (!close(b.cash, cash)) errs.push("cash " + b.cash + " differs from ledger " + cash);
+    if (!close(b.realizedPnl, realized)) errs.push("realized P&L " + b.realizedPnl + " differs from ledger " + realized);
+    if (b.positions.length !== pos.size) errs.push("position count differs from ledger");
+    const seen = new Set();
+    let marked = 0, unreal = 0;
+    for (const p of b.positions) {
+      const q = pos.get(p.ticker);
+      if (!q || seen.has(p.ticker) || q.qty !== p.qty || !close(q.avg, p.avgCost, 1e-7 * Math.max(1, Math.abs(q.avg)))) errs.push("position " + p.ticker + " differs from ledger");
+      seen.add(p.ticker);
+      marked += p.qty * p.mark;
+      unreal += (p.mark - p.avgCost) * p.qty;
+    }
+    if (!close(b.equity, cent(cash + marked))) errs.push("equity differs from ledger cash + marked positions");
+    const exactIdentity = (exactCash + marked - b.startCash) - (exactRealized + unreal);
+    if (!close(exactIdentity, 0, 1e-6)) errs.push("unrounded ledger identity differs by " + exactIdentity);
+    const rounding = (b.equity - (exactCash + marked)) - (realized - exactRealized);
+    const actual = (b.equity - b.startCash) - (b.realizedPnl + unreal);
+    if (!close(actual, rounding, 1e-6)) errs.push("unexplained accounting difference: actual " + actual + ", ledger rounding " + rounding);
+    return errs;
+  }
+
   // 6) live: published books satisfy equity = cash + Σ qty·mark, identity, and every published metric recomputes
   try {
     const pf = JSON.parse(readFileSync(join(ROOT_MG, "public", "data", "paper-portfolio.json"), "utf8"));
@@ -2045,7 +2126,19 @@ assert(stockRealizedPnl({ fillPrice: 10, avgCost: Infinity, sharesSold: 1 }) ===
       const v = bookMarkValue(b.positions, b.cash); n++; live++;
       if (!v || roundHalfAway(v.equity, 2) !== b.equity || roundHalfAway(v.positionsValue, 2) !== b.positionsValue) bad(`live ${m} equity ${b.equity} ≠ cash + Σ qty·mark`);
       const un = b.positions.reduce((acc, p) => acc + unrealizedPnlOf(p.mark, p.avgCost, p.qty), 0); n++;
-      if (!(Math.abs((b.equity - b.startCash) - (b.realizedPnl + un)) <= 0.02 + 1e-9 * b.startCash)) bad(`live ${m} identity: equity − start ${b.equity - b.startCash} vs realized + unrealized ${b.realizedPnl + un}`);
+      // Individual realized P&L entries are rounded to cents. Over a growing ledger their
+      // accumulated rounding can exceed a fixed 2-cent tolerance. Reconcile with a full
+      // ledger replay, allowing only the rounding produced by the recorded trades.
+      const audit = ledgerRoundingAudit(b);
+      for (const msg of audit) bad("live " + m + " identity: " + msg);
+      if (!audit.length) {
+        // Negative checks: a one-cent unexplained change must block publication.
+        for (const key of ["cash", "realizedPnl", "equity"]) {
+          const changed = { ...b, [key]: roundHalfAway(b[key] + 0.01, 2) };
+          n++;
+          if (!ledgerRoundingAudit(changed).length) bad("live " + m + " identity negative check failed to reject changed " + key);
+        }
+      }
       const met = pf.metrics?.[m]; n++;
       if (!met || roundHalfAway(un, 2) !== met.unrealizedPnl || roundHalfAway(b.equity - b.startCash, 2) !== met.totalPnl) bad(`live ${m} published total/unrealized P&L do not recompute`);
       for (const [key, days] of [["week", 7], ["month", 30], ["quarter", 90], ["year", 365]]) { n++; if (JSON.stringify(windowPerformance(b.dailyEquity, days)) !== JSON.stringify(met?.[key])) bad(`live ${m} ${key} window does not recompute`); }

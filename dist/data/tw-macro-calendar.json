@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-31T00:06:38.074Z",
+  "asOf": "2027-01-01T00:04:16.677Z",
   "market": "TW",
   "timezone": "Asia/Taipei",
   "timezoneLabel": "台北時間",
   "window": {
-    "from": "2026-12-31",
-    "to": "2027-02-04"
+    "from": "2027-01-01",
+    "to": "2027-02-05"
   },
   "source": {
     "name": "DGBAS / CBC / TWSE / MOEA",
@@ -109,6 +109,19 @@
       "highImpact": false,
       "scheduledAt": "2027-02-04T01:00:00.000Z",
       "dayTw": "2027-02-04",
+      "periodLabel": "依規定於2月4日至2月10日放假7日。2月6日及2月7日(初一及初二)適逢例假日，於2月9日（星期二）及2月10日（星期三）補假。",
+      "source": "twse",
+      "officialUrl": "https://www.twse.com.tw/zh/trading/holiday.html"
+    },
+    {
+      "id": "twseHoliday-2027-02-05",
+      "eventKey": "twseHoliday",
+      "eventName": "台股休市 · 農曆除夕及春節",
+      "shortName": "台股休市 · 農曆除夕及春節",
+      "importance": "med",
+      "highImpact": false,
+      "scheduledAt": "2027-02-05T01:00:00.000Z",
+      "dayTw": "2027-02-05",
       "periodLabel": "依規定於2月4日至2月10日放假7日。2月6日及2月7日(初一及初二)適逢例假日，於2月9日（星期二）及2月10日（星期三）補假。",
       "source": "twse",
       "officialUrl": "https://www.twse.com.tw/zh/trading/holiday.html"

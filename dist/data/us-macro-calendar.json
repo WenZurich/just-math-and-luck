@@ -1,38 +1,22 @@
 {
-  "asOf": "2026-12-31T00:06:37.623Z",
+  "asOf": "2027-01-01T00:04:16.312Z",
   "market": "US",
   "timezone": "America/New_York",
   "timezoneLabel": "US ET",
   "window": {
-    "from": "2026-12-30",
-    "to": "2027-02-03"
+    "from": "2026-12-31",
+    "to": "2027-02-04"
   },
   "source": {
     "name": "XOOMAR",
     "url": "https://xoomar.com/api/markets/calendar",
     "docs": "https://xoomar.com/markets/api/calendar",
-    "remoteUpdatedAt": "2026-12-23T14:41:03.300Z",
+    "remoteUpdatedAt": "2026-12-31T15:40:02.582Z",
     "attribution": "Credit XOOMAR with a link to the dataset page on xoomar.com when you republish this data",
     "license": "https://xoomar.com/terms"
   },
   "stale": false,
   "events": [
-    {
-      "id": "fomcMinutes-2026-12-30T19:00:00.000Z",
-      "eventKey": "fomcMinutes",
-      "eventName": "FOMC Minutes",
-      "shortName": "FOMC Minutes",
-      "importance": "med",
-      "highImpact": true,
-      "scheduledAt": "2026-12-30T19:00:00.000Z",
-      "dayEt": "2026-12-30",
-      "periodLabel": "December 2026 meeting",
-      "source": "fed",
-      "officialUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "actual": null,
-      "previous": null,
-      "unit": null
-    },
     {
       "id": "joblessClaims-2026-12-31T13:30:00.000Z",
       "eventKey": "joblessClaims",
@@ -45,8 +29,8 @@
       "periodLabel": "Week ending 2026-12-26",
       "source": "dol",
       "officialUrl": "https://www.dol.gov/ui/data.pdf",
-      "actual": null,
-      "previous": "181.0000",
+      "actual": "188.0000",
+      "previous": "182.0000",
       "unit": "thousands, week ending Saturday"
     },
     {
@@ -62,7 +46,7 @@
       "source": "dol",
       "officialUrl": "https://www.dol.gov/ui/data.pdf",
       "actual": null,
-      "previous": null,
+      "previous": "188.0000",
       "unit": "thousands, week ending Saturday"
     },
     {
@@ -224,6 +208,22 @@
       "actual": null,
       "previous": "3.8000",
       "unit": "% y/y, PCE price index"
+    },
+    {
+      "id": "joblessClaims-2027-02-04T13:30:00.000Z",
+      "eventKey": "joblessClaims",
+      "eventName": "Initial Jobless Claims",
+      "shortName": "Jobless Claims",
+      "importance": "high",
+      "highImpact": true,
+      "scheduledAt": "2027-02-04T13:30:00.000Z",
+      "dayEt": "2027-02-04",
+      "periodLabel": "Week ending 2027-01-30",
+      "source": "dol",
+      "officialUrl": "https://www.dol.gov/ui/data.pdf",
+      "actual": null,
+      "previous": null,
+      "unit": "thousands, week ending Saturday"
     }
   ],
   "refreshHint": "npm run fetch-us-macro  （可選 FETCH_US_MACRO=1 接在 daily-scan 後）"
