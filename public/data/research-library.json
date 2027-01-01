@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "research-library",
-    "updated": "2026-12-31T09:09:00+08:00",
+    "updated": "2027-01-01T09:11:36+08:00",
     "timezone": "Asia/Taipei",
     "purpose": "Growing US+TW bookshelf + papers + podcasts across Buffett/Futu classics and curated Chinese taxonomy shelves; strategy candidates with honest calibration (weekday expand 2026-10-08)",
     "copyright": "Original short summaries only — no copyrighted verbatim book text",
@@ -17739,6 +17739,176 @@
         "new-listings",
         "insider-ownership",
         "earnings"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-us-lepto-ratio-daily-returns-tail-weight-2026",
+      "market": "US",
+      "type": "paper",
+      "title": "Tail Weight Beyond Volatility: The Lepto Ratio of U.S. Daily Stock Returns, 1926-2026",
+      "titleLocalized": {
+        "zh-Hant": "波動率之外的尾部風險：1926至2026年美國股票日報酬的 Lepto 比率",
+        "en": "Tail Weight Beyond Volatility: The Lepto Ratio of U.S. Daily Stock Returns, 1926-2026",
+        "zh-Hans": "波动率之外的尾部风险：1926至2026年美国股票日收益的 Lepto 比率",
+        "ja": "ボラティリティだけでは捉えられないテールリスク：1926～2026年の米国株日次リターンとLepto比率"
+      },
+      "authors": [
+        "Vassilis Polimenis"
+      ],
+      "year": 2026,
+      "shelf": "market_analysis",
+      "summary": "Vassilis Polimenis submitted this arXiv paper on December 30, 2026, examining daily excess returns of the US market across 100 fiscal years from 1926 to 2026. The author uses a one-split regression tree applied to a variable itself to separate its variance into two components, and defines the lepto ratio as the residual component divided by total variance. Under a normal distribution this ratio is approximately 36.34%, and in every sample it cannot exceed one minus the square of Geary's ratio. The annual ratio tracks the weight of extreme returns independently of scale: log-kurtosis explains it with R² of 0.81 and the Geary-based bound with R² of 0.93, whereas volatility, skewness, and time do not. Adjusting returns with forecasts from GARCH and GJR-GARCH-t models eliminates only 25–31% of the within-year amount above the normal benchmark, compared with about 61% for the pooled ratio of 58%. Differences between years therefore mostly concern volatility, while movements within a year mostly concern extreme, jump-like shocks. Although adjusted ratios are consistent on average with a Student-t distribution having about 6 degrees of freedom, 22 of the 100 years reject that distribution, some in each direction. Caveats: the abstract describes risk measurement rather than a return-predicting or tradable signal. For this site: a US risk-monitoring reference only.",
+      "summaryLocalized": {
+        "en": "Vassilis Polimenis submitted this arXiv paper on December 30, 2026, examining daily excess returns of the US market across 100 fiscal years from 1926 to 2026. The author uses a one-split regression tree applied to a variable itself to separate its variance into two components, and defines the lepto ratio as the residual component divided by total variance. Under a normal distribution this ratio is approximately 36.34%, and in every sample it cannot exceed one minus the square of Geary's ratio. The annual ratio tracks the weight of extreme returns independently of scale: log-kurtosis explains it with R² of 0.81 and the Geary-based bound with R² of 0.93, whereas volatility, skewness, and time do not. Adjusting returns with forecasts from GARCH and GJR-GARCH-t models eliminates only 25–31% of the within-year amount above the normal benchmark, compared with about 61% for the pooled ratio of 58%. Differences between years therefore mostly concern volatility, while movements within a year mostly concern extreme, jump-like shocks. Although adjusted ratios are consistent on average with a Student-t distribution having about 6 degrees of freedom, 22 of the 100 years reject that distribution, some in each direction. Caveats: the abstract describes risk measurement rather than a return-predicting or tradable signal. For this site: a US risk-monitoring reference only.",
+        "zh-Hant": "Vassilis Polimenis 於 2026 年 12 月 30 日提交此 arXiv 論文，分析 1926 至 2026 年間 100 個會計年度的美國市場每日超額報酬。作者以只分割一次、對自身進行擬合的迴歸樹，把報酬的變異數拆成兩部分，並將剩餘變異數占總變異數的比重定義為 Lepto 比率。常態分配下，這個比率約為 36.34%；在任何樣本中，其上限都是 1 減去 Geary 比率的平方。年度比率不受尺度影響，能衡量極端報酬的比重：對數峰度的解釋力 R² 為 0.81，以 Geary 比率構成的上限則為 0.93，而波動率、偏態及時間無法解釋它。使用 GARCH 與 GJR-GARCH-t 的事前波動預測標準化報酬後，年內超出常態基準的部分只減少 25–31%；整體混合資料的比率為 58%，其超出部分則約減少 61%。因此，不同年份之間的差異主要來自波動率，同一年內則主要來自類似跳躍的極端衝擊。標準化後的比率平均而言符合自由度約為 6 的 Student-t 分配，但 100 年中有 22 年拒絕此分配，且兩個方向的偏離都有出現。限制：摘要討論的是風險衡量，並未提出預測報酬或可交易的訊號。本站僅作為美股風險觀察參考。",
+        "zh-Hans": "Vassilis Polimenis 于 2026 年 12 月 30 日提交此 arXiv 论文，分析 1926 至 2026 年间 100 个会计年度的美国市场每日超额收益。作者以只分割一次、对自身进行拟合的回归树，把收益的方差拆成两部分，并将剩余方差占总方差的比重定义为 Lepto 比率。正态分布下，这个比率约为 36.34%；在任何样本中，其上限都是 1 减去 Geary 比率的平方。年度比率不受尺度影响，能衡量极端收益的比重：对数峰度的解释力 R² 为 0.81，以 Geary 比率构成的上限则为 0.93，而波动率、偏度和时间无法解释它。使用 GARCH 与 GJR-GARCH-t 的事前波动率预测标准化收益后，年内超出正态基准的部分只减少 25–31%；整体混合数据的比率为 58%，其超出部分则约减少 61%。因此，不同年份之间的差异主要来自波动率，同一年内则主要来自类似跳跃的极端冲击。标准化后的比率平均而言符合自由度约为 6 的 Student-t 分布，但 100 年中有 22 年拒绝此分布，且两个方向的偏离都有出现。限制：摘要讨论的是风险衡量，并未提出预测收益或可交易的信号。本站仅作为美股风险观察参考。",
+        "ja": "Vassilis Polimenis は2026年12月30日にこの論文をarXivに投稿し、1926年から2026年までの100会計年度について、米国市場の日次超過リターンを分析した。変数自身に対して一度だけ分割する回帰木を用い、分散を二つの成分に分け、残差側の分散が全体の分散に占める割合をLepto比率と定義している。正規分布ではこの比率は約36.34%であり、どの標本でも1からGeary比率の二乗を引いた値を超えない。年間の比率は尺度に依存せず極端なリターンの重みを表し、対数尖度による説明力はR²=0.81、Geary比率に基づく上限ではR²=0.93だが、ボラティリティ、歪度、時間では説明されない。GARCHとGJR-GARCH-tの事前ボラティリティ予測でリターンを標準化しても、年内の正規分布ベンチマークからの超過分は25～31%しか減らない。一方、全期間をまとめた比率は58%で、その超過分は約61%減少する。年ごとの違いは主にボラティリティ、年内の特徴は主にジャンプのような極端なショックを反映する。標準化後の比率は平均的には自由度約6のStudent-t分布に合うが、100年中22年では上下いずれかの方向に乖離して棄却された。注意点：要旨はリスクの測定を扱っており、リターン予測や売買シグナルは提示していない。本サイトでは米国株のリスク監視の参考にとどめる。"
+      },
+      "formulas": [
+        "US research universe: daily US market excess returns for 100 fiscal years, 1926-2026",
+        "1-bit lepto ratio = residual lepto-variance / total variance, from an optimal one-split regression tree of the variable on itself",
+        "Gaussian benchmark = 1 - 2/pi ≈ 36.34%; upper bound for any distribution and sample: lepto ratio <= 1 - G^2, where G is Geary's ratio",
+        "Reported explanatory power for annual lepto ratio: log-kurtosis R²=0.81; 1-G² R²=0.93; volatility, skewness and time do not explain it",
+        "Ex-ante GARCH and GJR-GARCH-t standardization removes 25-31% of within-year excess over the Gaussian benchmark, versus about 61% of the excess in the pooled 58% ratio",
+        "Risk-monitoring reference only; not a directional trading signal; passedGate=false"
+      ],
+      "plainTakeaways": [
+        "這篇研究分析 1926 至 2026 年共 100 個會計年度的美國市場每日超額報酬",
+        "Lepto 比率可衡量極端漲跌的程度，提供波動率以外的風險資訊",
+        "常態分配下，這個比率約為 36.34%",
+        "即使調整了每日波動率的變化，同一年內仍有許多極端衝擊無法被解釋，而且尾部風險的型態會隨年份改變",
+        "這是風險衡量方法，不是買賣訊號；本站仍以基本面為優先"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "這篇研究分析 1926 至 2026 年共 100 個會計年度的美國市場每日超額報酬",
+          "Lepto 比率可衡量極端漲跌的程度，提供波動率以外的風險資訊",
+          "常態分配下，這個比率約為 36.34%",
+          "即使調整了每日波動率的變化，同一年內仍有許多極端衝擊無法被解釋，而且尾部風險的型態會隨年份改變",
+          "這是風險衡量方法，不是買賣訊號；本站仍以基本面為優先"
+        ],
+        "zh-Hans": [
+          "这篇研究分析 1926 至 2026 年共 100 个会计年度的美国市场每日超额收益",
+          "Lepto 比率可衡量极端涨跌的程度，提供波动率以外的风险信息",
+          "正态分布下，这个比率约为 36.34%",
+          "即使调整了每日波动率的变化，同一年内仍有许多极端冲击无法被解释，而且尾部风险的形态会随年份改变",
+          "这是风险衡量方法，不是买卖信号；本站仍以基本面为优先"
+        ],
+        "en": [
+          "The study covers 100 fiscal years of daily US market excess returns, from 1926 to 2026",
+          "The lepto ratio measures the importance of extreme moves and adds information beyond volatility",
+          "For a normal distribution, the ratio is about 36.34%",
+          "Adjusting for changing volatility still leaves much of the extreme movement within a year, and the pattern of tail risk changes across years",
+          "This is a risk measure, not a buy or sell signal; this site continues to prioritize fundamentals"
+        ],
+        "ja": [
+          "1926年から2026年までの100会計年度にわたる米国市場の日次超過リターンを分析している",
+          "Lepto比率は極端な値動きの程度を測り、ボラティリティとは別のリスク情報を提供する",
+          "正規分布では、この比率は約36.34%になる",
+          "日々のボラティリティ変化を調整しても年内の極端な値動きの多くは残り、テールリスクの形も年によって変わる",
+          "これは売買シグナルではなくリスク指標であり、本サイトは引き続きファンダメンタルズを優先する"
+        ]
+      },
+      "strategyCandidate": "no",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted. arXiv 2026 paper measures tail weight in daily US market excess returns with the 1-bit lepto ratio; risk-monitoring reference only, no trading signal tested. No screener change.",
+      "sources": [
+        "https://arxiv.org/abs/2612.48842",
+        "https://arxiv.org/pdf/2612.48842"
+      ],
+      "tags": [
+        "us-equities",
+        "tail-risk",
+        "volatility",
+        "risk-management",
+        "fat-tails"
+      ],
+      "coverUrl": "./covers/placeholder-paper.svg",
+      "coverFallback": "./covers/placeholder-paper.svg"
+    },
+    {
+      "id": "paper-tw-target-volatility-0050-00679b-2026",
+      "market": "TW",
+      "type": "paper",
+      "title": "目標波動策略投資組合在臺灣股票市場之表現",
+      "titleLocalized": {
+        "zh-Hant": "目標波動策略投資組合在臺灣股票市場之表現",
+        "en": "Target Volatility Strategies in the Taiwan Stock Market",
+        "zh-Hans": "目标波动策略投资组合在台湾股票市场之表现",
+        "ja": "台湾株式市場における目標ボラティリティ戦略ポートフォリオのパフォーマンス"
+      },
+      "authors": [
+        "李婕菱 (Chieh-Ling Lee)"
+      ],
+      "year": 2026,
+      "shelf": "asset_allocation",
+      "summary": "Chieh-Ling Lee's 2026 master's thesis at National Chengchi University tests dynamic target-volatility allocation for the Taiwan stock market using backtests from 2017 through 2025. The portfolio combines the Yuanta Taiwan 50 ETF (0050) and the Yuanta US Treasury 20+ Year ETF (00679B). Three risk estimates are compared: conventional historical total volatility, historical downside volatility, and implied volatility from the VIX. The implementation includes a time delay, a 5% weight tolerance band, one-way trading costs of 0.2425%, and an equity leverage cap of 1.0. At the baseline volatility target of 15%, all three approaches provided strong downside protection. The downside-volatility version avoided cutting risk excessively during rising markets and achieved the largest long-term growth and cumulative return, while the VIX version reduced exposure early in black-swan events and limited large losses. Tests at 10% and 20% targets supported the framework across different risk budgets. Caveats: these results are historical backtests over a single period, and the abstract does not describe an independent out-of-sample test. For this site: watch-only Taiwan candidate.",
+      "summaryLocalized": {
+        "en": "Chieh-Ling Lee's 2026 master's thesis at National Chengchi University tests dynamic target-volatility allocation for the Taiwan stock market using backtests from 2017 through 2025. The portfolio combines the Yuanta Taiwan 50 ETF (0050) and the Yuanta US Treasury 20+ Year ETF (00679B). Three risk estimates are compared: conventional historical total volatility, historical downside volatility, and implied volatility from the VIX. The implementation includes a time delay, a 5% weight tolerance band, one-way trading costs of 0.2425%, and an equity leverage cap of 1.0. At the baseline volatility target of 15%, all three approaches provided strong downside protection. The downside-volatility version avoided cutting risk excessively during rising markets and achieved the largest long-term growth and cumulative return, while the VIX version reduced exposure early in black-swan events and limited large losses. Tests at 10% and 20% targets supported the framework across different risk budgets. Caveats: these results are historical backtests over a single period, and the abstract does not describe an independent out-of-sample test. For this site: watch-only Taiwan candidate.",
+        "zh-Hant": "李婕菱 2026 年的政治大學碩士論文，以 2017 至 2025 年的回測，檢驗台灣股票市場中動態調整至目標波動率的資產配置方法。投資組合由元大台灣50（0050）與元大美債20年（00679B）組成，並比較三種風險估計：傳統歷史總波動、歷史下行波動，以及 VIX 隱含波動。模型納入時間延遲、5% 權重容忍區間、0.2425% 單邊交易成本，並將權益槓桿限制在最高 1.0。在基準目標波動率 15% 下，三種方法都能有效降低下跌風險。下行波動模型減少了多頭市場過度避險的情況，取得最高的長期資產增值與累積報酬；VIX 模型則在黑天鵝事件初期減碼，限制大幅損失。以 10% 和 20% 目標波動率進行的測試，也支持此架構能適用於不同風險預算。限制：結果來自單一期間的歷史回測，摘要未提及獨立的樣本外測試。本站僅列為台股觀察項目。",
+        "zh-Hans": "李婕菱 2026 年的政治大学硕士论文，以 2017 至 2025 年的回测，检验台湾股票市场中动态调整至目标波动率的资产配置方法。投资组合由元大台湾50（0050）与元大美债20年（00679B）组成，并比较三种风险估计：传统历史总波动、历史下行波动，以及 VIX 隐含波动。模型纳入时间延迟、5% 权重容忍区间、0.2425% 单边交易成本，并将权益杠杆限制在最高 1.0。在基准目标波动率 15% 下，三种方法都能有效降低下跌风险。下行波动模型减少了牛市中过度避险的情况，取得最高的长期资产增值与累计收益；VIX 模型则在黑天鹅事件初期减仓，限制大幅损失。以 10% 和 20% 目标波动率进行的测试，也支持此框架能适用于不同风险预算。限制：结果来自单一期间的历史回测，摘要未提及独立的样本外测试。本站仅列为台股观察项目。",
+        "ja": "李婕菱による2026年の国立政治大学の修士論文は、2017年から2025年までのバックテストで、台湾株式市場における目標ボラティリティに向けた動的な資産配分を検証した。ポートフォリオは元大台湾50（0050）と元大米国債20年（00679B）で構成され、従来の過去の全体ボラティリティ、過去の下方ボラティリティ、VIXのインプライド・ボラティリティという三つのリスク推定を比較している。モデルには時間的な遅延、5%の比率許容幅、片道0.2425%の取引コスト、最大1.0の株式レバレッジ制限が組み込まれている。基準となる目標ボラティリティ15%では、三手法とも下落リスクを効果的に抑えた。下方ボラティリティを用いる手法は上昇相場での過度なリスク回避を減らし、長期的な資産増加と累積リターンが最大となった。VIXを用いる手法はブラックスワン事象の初期に保有を減らし、大きな損失を抑えた。目標を10%と20%にした検証でも、異なるリスク許容度への適応が支持された。注意点：結果は単一期間の過去のバックテストであり、要旨には独立したサンプル外検証の記載がない。本サイトでは台湾市場の観察項目にとどめる。"
+      },
+      "formulas": [
+        "TW research universe: dynamic allocation between Yuanta Taiwan 50 (0050) and Yuanta US Treasury 20+ Year (00679B), backtested 2017-2025",
+        "Risk estimates compared: historical total volatility, historical downside volatility, and VIX implied volatility",
+        "Constraints: time delay, 5% weight tolerance band, one-way transaction cost 0.2425%, equity leverage <= 1.0",
+        "Baseline target volatility 15%; robustness checks at 10% and 20%",
+        "Reported results: all three models provided downside protection; downside-volatility model had the highest cumulative return; VIX model reduced exposure early in black-swan events",
+        "Proposed site safeguards: consult the full thesis for exact weighting formulas and estimation windows, prevent look-ahead in VIX timing, and run independent out-of-sample tests; watch only while passedGate=false"
+      ],
+      "plainTakeaways": [
+        "研究以 2017 至 2025 年資料，回測元大台灣50（0050）與元大美債20年（00679B）的動態配置",
+        "比較歷史總波動、只看下跌的波動，以及反映市場恐慌預期的 VIX",
+        "只根據下跌波動調整的方法，在三種方法中累積報酬最高；使用 VIX 的方法能較早應對極端事件",
+        "回測已計入單邊交易成本 0.2425%，且權益槓桿不超過 1.0",
+        "過去的回測不代表未來表現；本站僅列為觀察，仍以基本面為優先"
+      ],
+      "plainTakeawaysLocalized": {
+        "zh-Hant": [
+          "研究以 2017 至 2025 年資料，回測元大台灣50（0050）與元大美債20年（00679B）的動態配置",
+          "比較歷史總波動、只看下跌的波動，以及反映市場恐慌預期的 VIX",
+          "只根據下跌波動調整的方法，在三種方法中累積報酬最高；使用 VIX 的方法能較早應對極端事件",
+          "回測已計入單邊交易成本 0.2425%，且權益槓桿不超過 1.0",
+          "過去的回測不代表未來表現；本站僅列為觀察，仍以基本面為優先"
+        ],
+        "zh-Hans": [
+          "研究以 2017 至 2025 年数据，回测元大台湾50（0050）与元大美债20年（00679B）的动态配置",
+          "比较历史总波动、只看下跌的波动，以及反映市场恐慌预期的 VIX",
+          "只根据下跌波动调整的方法，在三种方法中累计收益最高；使用 VIX 的方法能较早应对极端事件",
+          "回测已计入单边交易成本 0.2425%，且权益杠杆不超过 1.0",
+          "过去的回测不代表未来表现；本站仅列为观察，仍以基本面为优先"
+        ],
+        "en": [
+          "The study backtests dynamic allocation between Yuanta Taiwan 50 (0050) and Yuanta US Treasury 20+ Year (00679B) from 2017 to 2025",
+          "It compares total historical volatility, downside volatility, and the VIX, which reflects expected market fear",
+          "Using only downside volatility produced the highest cumulative return of the three methods, while using the VIX allowed an earlier response to extreme events",
+          "The backtest includes one-way trading costs of 0.2425% and limits equity leverage to 1.0",
+          "Past backtests do not guarantee future results; this site lists the study for observation only and continues to prioritize fundamentals"
+        ],
+        "ja": [
+          "2017年から2025年のデータを使い、元大台湾50（0050）と元大米国債20年（00679B）の動的な配分を検証している",
+          "過去の全体ボラティリティ、下落時のボラティリティ、市場の不安予想を反映するVIXを比較している",
+          "下方ボラティリティを用いた手法が三者の中で累積リターン最大となり、VIXを用いた手法は極端な事象により早く対応できた",
+          "バックテストは片道0.2425%の取引コストを含み、株式レバレッジは1.0以下に制限されている",
+          "過去のバックテストは将来の成果を保証せず、本サイトでは観察項目にとどめ、引き続きファンダメンタルズを優先する"
+        ]
+      },
+      "strategyCandidate": "watch",
+      "status": "candidate",
+      "mathGateNote": "Olympiad gold-gate passedGate=false — candidate only, not adopted. NCCU 2026 master's thesis backtests three target-volatility allocations between 0050 and 00679B over 2017-2025; requires exact rule reconstruction and independent out-of-sample validation after costs. No screener change.",
+      "sources": [
+        "https://ah.lib.nccu.edu.tw/item?item_id=183966",
+        "https://thesis.lib.nccu.edu.tw/thesis/detail/ad7f868c94192fa47b9bebf54663f6bf/"
+      ],
+      "tags": [
+        "tw-equities",
+        "target-volatility",
+        "dynamic-asset-allocation",
+        "downside-risk",
+        "etf"
       ],
       "coverUrl": "./covers/placeholder-paper.svg",
       "coverFallback": "./covers/placeholder-paper.svg"
