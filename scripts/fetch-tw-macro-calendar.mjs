@@ -303,13 +303,30 @@ async function fetchCbcMeetings(fromYmd, toYmd) {
 }
 
 async function fetchTwseHolidays(fromYmd, toYmd) {
-  const res = await fetch(TWSE_HOLIDAY_URL, {
-    headers: { Accept: "application/json", "User-Agent": UA },
-  });
-  if (!res.ok) throw new Error(`TWSE holiday HTTP ${res.status}`);
-  const json = await res.json();
-  if (json.stat !== "ok" || !Array.isArray(json.data)) {
-    throw new Error("TWSE holiday: unexpected payload");
+  const fetchYear = async (url) => {
+    const res = await fetch(url, {
+      headers: { Accept: "application/json", "User-Agent": UA },
+    });
+    if (!res.ok) throw new Error(`TWSE holiday HTTP ${res.status}`);
+    const json = await res.json();
+    if (json.stat !== "ok" || !Array.isArray(json.data)) {
+      throw new Error("TWSE holiday: unexpected payload");
+    }
+    return json;
+  };
+  const json = await fetchYear(TWSE_HOLIDAY_URL);
+  // The default TWSE response covers only the current year. Near year-end the
+  // rolling window also needs the next year's official calendar.
+  const currentYear = String(json.queryYear || ymdInTz(new Date(), TZ).slice(0, 4));
+  for (const year of new Set([fromYmd.slice(0, 4), toYmd.slice(0, 4)])) {
+    if (year === currentYear) continue;
+    try {
+      const extra = await fetchYear(`${TWSE_HOLIDAY_URL}&date=${year}0101`);
+      if (String(extra.queryYear) === year) json.data.push(...extra.data);
+      else console.warn(`TWSE holiday calendar for ${year} is not available yet`);
+    } catch (err) {
+      console.warn(`TWSE holiday calendar for ${year} skipped:`, err?.message || err);
+    }
   }
   const out = [];
   for (const row of json.data) {
@@ -318,9 +335,13 @@ async function fetchTwseHolidays(fromYmd, toYmd) {
     if (dayTw < fromYmd || dayTw > toYmd) continue;
     const name = String(row[1] || "休市").trim();
     const note = String(row[2] || "").trim();
-    // Skip "開始交易日" / settlement-only noise — keep closed-market holidays
+    // Keep trading-start days out of the closure list. Settlement-only days
+    // (note attached to the preceding last trading day) are actual closures:
+    // TWSE explicitly says 市場無交易 on those separate rows.
     if (/開始交易/.test(name)) continue;
-    if (/僅辦理結算/.test(name) || /僅辦理結算/.test(note)) continue;
+    const settlementOnly = /市場無交易/.test(name) && /僅辦理結算/.test(name);
+    if (/最後交易日/.test(name)) continue;
+    if (!settlementOnly && (/僅辦理結算/.test(name) || /僅辦理結算/.test(note))) continue;
     // Saturday/Sunday are never trading days; listing them as 「台股休市」 only confuses readers
     // (e.g. 10/25 is a Sunday — the market-relevant day is the 10/26 補假).
     const dow = new Date(`${dayTw}T00:00:00Z`).getUTCDay();
@@ -330,7 +351,7 @@ async function fetchTwseHolidays(fromYmd, toYmd) {
       id: `twseHoliday-${dayTw}`,
       eventKey: "twseHoliday",
       eventName: `台股休市 · ${name}`,
-      shortName: `${SHORT_NAME.twseHoliday} · ${name}`.slice(0, 40),
+      shortName: `${SHORT_NAME.twseHoliday} · ${settlementOnly ? "僅辦理結算交割" : name}`.slice(0, 40),
       importance: "med",
       highImpact: false,
       scheduledAt,

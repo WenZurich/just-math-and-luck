@@ -28,6 +28,8 @@ import {
 } from "./section-shells.js";
 import { startLiveQuotes, stopLiveQuotes, repaintLiveQuotes } from "./live-quotes.js";
 import { initTablistA11y } from "./a11y-tabs.js";
+import { initPageJump, refreshPageJump } from "./page-jump.js";
+import "./page-jump.css";
 import {
   renderUsMacroStripSlot,
   initUsMacroStrip,
@@ -1252,6 +1254,7 @@ function showView(root, viewId, { updateHash = true, scrollTop = true } = {}) {
     // Keyboard / SR: after SPA nav, land in main (pairs with skip-link).
     focusMainContent(root);
   }
+  refreshPageJump();
   return id;
 }
 
@@ -1438,6 +1441,7 @@ async function mountUi(app) {
   showView(app, viewBefore, { updateHash: !keepNested, scrollTop: false });
   bindTabs(app);
   initTablistA11y();
+  initPageJump();
   bindWhyAll(app);
   bindMarketMarquee(app);
   bindMarqueeToggle(app);

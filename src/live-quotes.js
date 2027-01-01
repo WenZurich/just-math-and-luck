@@ -18,7 +18,7 @@
  *  Status pill shows Taipei clock 「報價 HH:MM:SS」 on each successful poll.
  */
 import { escapeHtml } from "./glossary.js";
-import { t, numberLocale } from "./i18n.js";
+import { t, numberLocale, getLang } from "./i18n.js";
 import { fetchViaRelayChain } from "./relay.js";
 import { isTwHoliday, isUsHoliday, newYorkParts, US_EARLY_CLOSES } from "./market-holidays.js";
 
@@ -689,7 +689,10 @@ function applySoxl(root, quote) {
   }
   if (session) {
     const asOf = fmtAsOfShort(quote.asOfMs || Date.now());
-    patchText(session, `live · ${t("dataAsOf")} ${asOf}`);
+    const usOpen = marketSessions().usOpen;
+    const labels = { "zh-Hant": "最近報價", en: "Last quote", "zh-Hans": "最近报价", ja: "直近の価格" };
+    const status = usOpen ? "live" : (labels[getLang()] || labels["zh-Hant"]);
+    patchText(session, `${status} · ${t("dataAsOf")} ${asOf}`);
   }
 }
 
