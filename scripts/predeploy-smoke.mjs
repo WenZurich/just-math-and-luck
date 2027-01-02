@@ -3545,6 +3545,13 @@ async function main() {
     fail("market holidays 2026-12-31: " + (e?.stack || e));
   }
 
+  try {
+    await import("./test-options-basics.mjs");
+    ok("options basics 2027-01-02: call/put costs, break-even, expiration scenarios, missing quotes");
+  } catch (e) {
+    fail("options basics 2027-01-02: " + (e?.stack || e));
+  }
+
   if (errors.length) {
     for (const e of errors) fail(`window error: ${e}`);
   }

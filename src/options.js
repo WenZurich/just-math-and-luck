@@ -6,6 +6,7 @@
  */
 import { escapeHtml } from "./glossary.js";
 import { t, getLang, numberLocale } from "./i18n.js";
+import { renderOptionsBasics } from "./options-basics.js";
 
 const DATA_URL = "./data/us-options-snapshot.json";
 const PRIMARY_BOOK_ID = "book-mcmillan-options-handbook";
@@ -431,6 +432,7 @@ function paint(root, data, state) {
             )
             .join("")}
         </div>
+        ${renderOptionsBasics(selected, state.basicsOpen === true)}
         <div class="uo-detail" id="uo-detail">
           ${renderOptionsDetail(selected, data?.asOf)}
         </div>
@@ -462,8 +464,14 @@ function paint(root, data, state) {
     </div>
   `;
 
+  const basics = root.querySelector(".uo-basics");
+  basics?.addEventListener("toggle", () => {
+    if (root.querySelector(".uo-basics") === basics) state.basicsOpen = basics.open;
+  });
+
   root.querySelectorAll("[data-uo-select]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (basics) state.basicsOpen = basics.open;
       state.ticker = btn.getAttribute("data-uo-select");
       const cls = btn.classList.contains("uo-chip") ? "uo-chip" : btn.closest(".uo-mobile") ? "uo-mobile-btn" : "uo-table-btn";
       paint(root, data, state);
